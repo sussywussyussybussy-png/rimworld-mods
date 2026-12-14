@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events, IX (PitSpeciesEventsIX.cs, 13 Dec): the song, the nose, the flock, the old one. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_BelugaSong</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a beluga sang to me</label>
+        <description>A beluga sang to me under the aurora: whistles, chirps, a creak like a door. Then it played my own breathing back to me, bubble for bubble, and looked so pleased with itself.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_KelpSealNose</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a seal looked in my mask</label>
+        <description>A kelp seal put its nose right on my mask and looked in at me with its big black eyes, and blew a bubble, and then pulled my fin. I think it wanted me to play.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_FeatherfinFlock</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the featherfins went over me</label>
+        <description>A whole flock of featherfins burst out of the cloud floor and went over me in one long blue arc, so close their fins hissed. Then they were gone into the cloud as if they had never been.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_FrostshellTurtle</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the old turtle looked at me</label>
+        <description>A frostshell turtle looked at me a long time, as if it were comparing me with somebody. There were initials scratched in its shell, years and years ago. Someone else was here before us, and it remembers them.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

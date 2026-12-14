@@ -366,6 +366,20 @@
     </stages>
   </ThoughtDef>
 
+  <!-- the record holder at the pit bar (PitBar.RecordHolder, cloud bar round 13 Dec) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_KnownAtTheBar</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>known at the bar</label>
+        <description>They know me at the pit bar. People nudge each other and look: that one has been further down than anybody. I pretended not to notice.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- ============================================================ the choristers' hum (PitChorus.cs, round 1127) -->
   <ThoughtDef>
     <defName>OS_PitThought_ChoristerHum</defName>
@@ -17295,6 +17309,55 @@
         <glowColor>(170,140,255,0)</glowColor>
       </li>
     </comps>
+  </ThingDef>
+  <!-- round 396: the open water between the curtains -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShedZooids</defName>
+    <label>fallen links</label>
+    <description>A length of the living chain that broke off the curtain overhead and sank: a string of little clear animals, each one a bell or a leaf or a feeding tentacle, still joined on their one thread and lying in loops on the black silt. They have not quite died yet. Each still holds a little of the violet, fading from the ends in. Here and there along the thread a bead of eggs. Taken apart: the eggs, if there are any.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShedZooids</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(150,110,240,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShedZooidsLit</defName>
+    <label>fallen links (lit)</label>
+    <description>The fallen links at night, when every bell and leaf along the thread lights up at once, as if the chain still thought it was part of the curtain: a violet that runs along the loops in slow pulses from one end to the other and back, brightest where the eggs are. By morning most of them have gone out for good. Taken apart: the eggs, if there are any.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShedZooidsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(205,150,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SnowMounds</defName>
+    <label>marine snow</label>
+    <description>What falls through the curtain's light all the time, very slowly, like snow: flakes of everything that ever lived further up, dead and drifting down. Down here it has drifted into soft pale heaps against the stones and in the hollows of the silt, light as ash, and it goes up in a cloud if anything touches it. Across one heap runs the double row of dimples a sea pig left walking over it. Taken apart: a pinch of salt, when the rest has been rinsed away.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SnowMounds</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">
@@ -36593,6 +36656,34 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- round 404: the drowned boatyard's planking -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WoodShavings</defName>
+    <label>wood shavings</label>
+    <description>Curls of oak the planes took off the boats, drifted into heaps against nothing and scattered thin between, with the flat chips the adzes split off, the green of a copper nail here and there, and sawdust ground into the boards under it all. Somebody would have swept it up at the end of the day. Down here the shavings have gone the colour of weak tea but never rotted. Taken apart: a little firewood.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WoodShavings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TarSpills</defName>
+    <label>tar spills</label>
+    <description>Pitch that was spilled hot from the pots on the way down to the slips and set where it fell: black pools gone hard and glossy on the boards, the rings where it cooled showing in them, a run of drops leading off where the pot was carried on, a tuft of the tarred oakum the seams were driven with stuck in one. It is still a little soft in the middle. Taken apart: a scrape of it, that will burn.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TarSpills</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <pathCost>4</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_BlockRack</defName>
     <label>ropes and blocks</label>
@@ -37405,4 +37496,135 @@
     </stages>
   </ThoughtDef>
 
+  <!-- something came up for the pit bar's scraps (cloud bar round, 13 Dec; PitScraps.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ScrapsTaker</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>something came for the scraps</label>
+        <description>The scraps went into the water at closing and something came up for them: a head under the water longer than a boat, and an eye that looked at the bar as if it knew where its supper came from. Then it went down again. I keep thinking about how far down.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- (round 417) the fairground's litter, on its open ground: PitPlaces2.cs, the end of FairLayout -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TicketStubs</defName>
+    <label>ticket stubs</label>
+    <description>Torn ticket stubs trodden into the fairground floor, red and yellow and blue, ADMIT ONE, ADMIT ONE, ADMIT ONE, the halves the man at the booth tears off and drops. Some still have a thumbprint on them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TicketStubs</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PopcornSpill</defName>
+    <label>spilled popcorn</label>
+    <description>A striped paper bag of popcorn dropped on its side, the popcorn spilled out of it in a fan and gone soft and grey in the water, except a few pieces that are somehow still white. Something has been eating the rest.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PopcornSpill</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LostBalloon</defName>
+    <label>lost balloon</label>
+    <description>A balloon that got away, gone soft and wrinkled and lying flat on the silt at the end of its string, red or yellow or blue, with a face drawn on it that has slid. The fair sold them at the gate. Somebody cried.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LostBalloon</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
+  <!-- (round 420) on the drowned school's playground: PitPlaces3.cs, the end of SchoolLayout -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Conkers</defName>
+    <label>conkers</label>
+    <description>Two or three conkers on the playground, glossy brown horse chestnuts with a hole bored through each and a knotted bootlace through the hole, one of them split where the other hit it. The game stopped when the bell went. A sixer, the scratched one, by the look of it, with its owner's initials cut in.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Conkers</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PaperDart</defName>
+    <label>paper dart</label>
+    <description>A paper dart folded out of a page of an exercise book, sums in pencil on its wings and a red tick on one of them, flown once out of a classroom window and come down on the playground, gone soft and grey in the water. Its nose is still sharp. Somebody wrote their name on it so they'd get it back.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PaperDart</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
+  <!-- (round 421) on the wishing floor's open coins: PitPlaces14.cs, the end of WishesLayout -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CoinRipple</defName>
+    <label>coin ripples</label>
+    <description>The coins drifted by the current into ripples, like sand on a beach, ridge after ridge, the old green copper sunk in the troughs and the new brass on every crest catching what light there is. Step on it and the coins slide and chink for a long time after, settling, wish on wish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CoinRipple</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WishNotes</defName>
+    <label>wish notes</label>
+    <description>A note folded small, and another, weighted down on the coins with a pebble each: wishes written out by people who had no coin to throw, or thought a coin wasn't enough. The ink has run. One of them still says, quite clearly, PLEASE.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WishNotes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
+  <!-- Round 423: the CoinRipple's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CoinRippleLit</defName>
+    <label>coin ripples, glinting</label>
+    <description>The coin ripples at night: along every crest the brass is lit, a soft gold, though there is nothing down here to light it, and here and there a single coin glints bright and goes out. The old people say it is the wishes. Taken apart: a few coins, if anybody dared.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CoinRippleLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,210,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

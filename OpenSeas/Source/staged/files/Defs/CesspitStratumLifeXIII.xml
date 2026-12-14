@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XIII (PitStratumLifeXIII.cs, 13 Dec): one creature more for each of four more places of the ninth layer. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Pinfish</defName>
+    <label>pinfish</label>
+    <description>A pinfish: a deep little silver fish striped lengthwise blue and yellow, with a black spot at the shoulder and a spined fin along its back that has pricked many a fisherman. In the drowned bowling alley they stand on their tails at the ends of the lanes, ten at a time, in a triangle where the pins should be, and when anything is rolled at them they scatter every way and come back and stand up again in their places, waiting for the next ball.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Pinfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ThimbleHermit</defName>
+    <label>thimble hermit</label>
+    <description>A hermit crab that has taken a silver thimble off the lost property shelves for its shell: the dimpled thimble on its back, the open end forward, red-banded legs and one big claw coming out of it. At night it goes through the lost property, tag by tag, as if looking for something of its own, and now and then it brings a diver something it has found, and leaves it at their feet with the brown paper tag still tied on.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ThimbleHermit</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PerformingWalrus</defName>
+    <label>performing walrus</label>
+    <description>A walrus calf from the drowned menagerie: plump and wrinkled and pink-brown, with little tusks just through and a moustache of stiff whiskers. Somebody trained it once, before the wagons went down, and it has not forgotten: it does its whole act for anyone who stops by its cage, the ball balanced on its nose, the clap of its flippers, the roll, the bow, and then looks up for the fish that never comes, and does it again anyway.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PerformingWalrus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WindowLobster</defName>
+    <label>window lobster</label>
+    <description>A blue lobster, one in a couple of million, the blue of a shop's best silk. In the drowned department store it climbs into the display windows at night among the mannequins in their coats, gets up on a plinth, and poses there with its great claws held out and quite still, as if it were the thing on sale this season. Nobody has ever been able to afford it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WindowLobster</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>40.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_WindowShopping</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>went window shopping</label>
+        <description>A blue lobster was posing in a drowned shop window among the mannequins, and I stood and looked in at it and at the coats and hats, the way people used to on a Saturday. I did not buy anything. That was not the point.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

@@ -1,0 +1,2678 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- THE CESSPIT'S LEVIATHANS (PitLeviathans.cs; Design/PitLeviathans.md) -->
+
+  <!-- ============================================================ shared -->
+  <HediffDef>
+    <defName>OS_PitLeviathanHide</defName>
+    <label>leviathan's hide</label>
+    <description>A hide like old rubber over muscle like rope. Blows that would kill anything else on the layer only bruise it, it does not seem to feel pain at all, and its wounds close over almost as fast as they open.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.7, 0.95)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <painFactor>0</painFactor>
+        <totalBleedFactor>0.25</totalBleedFactor>
+        <statFactors>
+          <IncomingDamageFactor>0.6</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>OS_PitLeviathanScarred</defName>
+    <label>scarred, and angry</label>
+    <description>It has been driven off once, and it carries the scars. It has come back to finish it: faster, and harder, and it will not be driven off again.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.45, 0.4)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>1.15</MoveSpeed>
+          <MeleeDamageFactor>1.25</MeleeDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ============================================================ the Lantern Thief (the pressing dark) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LanternThief</defName>
+    <label>lantern thief</label>
+    <description>A gulper the size of a whale, nearly all mouth, black on black, with one blue light on a long rod over its jaws and a red one at the tip of its whip of a tail. It lives in the pressing dark and eats lights, and what carries them. Its flesh is soft, black-skinned and blue-white under the skin, and faintly luminous for a day after it is cut.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LanternThief</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>40.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_PitDazzled</defName>
+    <label>dazzled</label>
+    <description>The dark closed over them all at once and then a blue light went off in their eyes. Shapes swim in front of everything they look at. It will pass in an hour or so.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.75, 1)</defaultLabelColor>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2200~2800</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Sight</capacity><offset>-0.45</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- the blue light: its omen at the layer's edge, and its lure swung out beside it -->
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>OS_PitLanternLureLight</defName>
+    <label>a blue light in the dark</label>
+    <thingClass>ThingWithComps</thingClass>
+    <selectable>false</selectable>
+    <tickerType>Never</tickerType>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(110,190,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- what it leaves: its lure, a lamp that needs no fuel -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitLanternLure</defName>
+    <label>lantern thief's lure</label>
+    <description>The Lantern Thief's lure: the long rod that grew over its jaws, and at the end of it the light, still burning blue, set in a foot of black stone. It needs no fuel and it has never gone out. Everything that lives in the dark comes towards it, and so do people: at a sushi bar it draws diners in after dark, as it drew the divers.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLanternLure</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.15</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>14</Beauty>
+      <Mass>8</Mass>
+      <MarketValue>1400</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>9</glowRadius>
+        <glowColor>(110,190,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ============================================================ the Grotto Bull (the ice grotto, in winter) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GrottoBull</defName>
+    <label>grotto bull</label>
+    <description>A bull walrus the size of a boat, with tusks as long as a man is tall and frost standing in its bristles. It keeps the cesspit's ice grotto in winter, and what is taken from the grotto it comes up through the ice for. It warns before it fights. Its meat is dark and dense under a hand's depth of blubber, sweet and a little like the sea smells.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GrottoBull</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>40.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: its tusks, a trophy -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitGrottoTusks</defName>
+    <label>grotto bull's tusks</label>
+    <description>The Grotto Bull's two tusks, as long as a man is tall and white as the ice they came up through, set crossed in a foot of grey stone. Frost still forms on them on a cold morning. Whoever sees them knows somebody here went down into the ice grotto in winter and came back up.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitGrottoTusks</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>22</Beauty>
+      <Mass>14</Mass>
+      <MarketValue>1200</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- the Lantern Thief's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes) -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_LanternThief</defName>
+    <label>thief's lantern nigiri</label>
+    <description>The Lantern Thief's throat, the meat under the light it carried, cut thin over rice with a black rind of its skin left on. It still glows: three small blue lights on a black slate, and they light the face of whoever eats them. It tastes of cold, clean water and, very faintly, of lamp oil.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureLanternThief</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(110,190,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_LanternBroth</defName>
+    <label>black broth</label>
+    <description>The Lantern Thief's bones and black skin simmered all night into a broth as black as ink, with pale slices of its flesh in it and a slick of its blue light turning on top. Whoever drinks it has the thief's eyes for a day: the dark is nothing to them, and the thing it came from would not see them if it lived.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureLanternBroth</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>360</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_PitThiefsEyes</defName>
+    <label>the thief's eyes</label>
+    <description>A bowl of black broth made of the Lantern Thief, and for a day the eyes have its darkness in them. The dark neither slows them nor troubles them, the hunters of the layers do not see them at night, and a Lantern Thief would look straight through them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.45, 0.6, 0.9)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Sight</capacity><offset>0.05</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_LanternThief</defName>
+    <label>make thief's lantern nigiri</label>
+    <description>Cut the Lantern Thief's glowing throat thin over rice. Only its meat will do, and only a practised cook should try: cut wrong, the light goes out of it.</description>
+    <jobString>Making thief's lantern nigiri.</jobString>
+    <workAmount>1400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LanternThief</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><categories><li>PlantFoodRaw</li></categories></filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_LanternThief</li></thingDefs>
+      <categories><li>PlantFoodRaw</li></categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_LanternThief>1</OS_Dish_Signature_LanternThief>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_LanternBroth</defName>
+    <label>make black broth</label>
+    <description>Simmer the Lantern Thief's flesh down into a broth as black as ink. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making black broth.</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LanternThief</li></thingDefs></filter>
+        <count>0.6</count>
+      </li>
+      <li>
+        <filter><categories><li>PlantFoodRaw</li></categories></filter>
+        <count>0.2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_LanternThief</li></thingDefs>
+      <categories><li>PlantFoodRaw</li></categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_LanternBroth>1</OS_Dish_Signature_LanternBroth>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <!-- the Grotto Bull's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes) -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_GrottoBull</defName>
+    <label>grotto bull tartare</label>
+    <description>The Grotto Bull's dark meat chopped fine by hand and heaped on a block of clear ice, a raw yolk in a hollow on top, curls of its blubber fried crisp round it. The meat is so red it is nearly black, sweet and cold and dense, and it tastes, a little, the way the sea smells on a winter morning.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureGrottoBull</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_IceHoleStew</defName>
+    <label>ice-hole stew</label>
+    <description>The Grotto Bull's meat cut in fist-sized pieces and stewed all day in an iron pot with roots and a great deal of its own blubber, until it is red-brown and thick enough to stand a spoon in. What the bull had against the cold, whoever eats this has for a day: the chill goes out of the bones and stays out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureIceHoleStew</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>340</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_PitIceHoleWarmth</defName>
+    <label>the bull's warmth</label>
+    <description>A bowl of ice-hole stew made of the Grotto Bull, and for a day its blubber is in the blood: the cold does not get into the bones.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.65, 0.45)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ComfyTemperatureMin>-25</ComfyTemperatureMin>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_GrottoBull</defName>
+    <label>make grotto bull tartare</label>
+    <description>Chop the Grotto Bull's dark meat fine by hand and heap it on ice with a raw yolk and its blubber fried crisp. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making grotto bull tartare.</jobString>
+    <workAmount>1400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_GrottoBull</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><categories><li>PlantFoodRaw</li></categories></filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_GrottoBull</li></thingDefs>
+      <categories><li>PlantFoodRaw</li></categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_GrottoBull>1</OS_Dish_Signature_GrottoBull>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_IceHoleStew</defName>
+    <label>make ice-hole stew</label>
+    <description>Stew the Grotto Bull's meat all day with roots and its own blubber until a spoon will stand in it. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making ice-hole stew.</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_GrottoBull</li></thingDefs></filter>
+        <count>0.6</count>
+      </li>
+      <li>
+        <filter><categories><li>PlantFoodRaw</li></categories></filter>
+        <count>0.3</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_GrottoBull</li></thingDefs>
+      <categories><li>PlantFoodRaw</li></categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_IceHoleStew>1</OS_Dish_Signature_IceHoleStew>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <!-- ============================================================ the Ironfoot (the brine vents, on its round) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Ironfoot</defName>
+    <label>Ironfoot</label>
+    <description>A scaly-foot snail as big as a house: a black shell that smokes in the hot water of the cesspit's brine vents, and a foot plated all over in overlapping scales of iron that grind on the stone. Every few days it comes over the vents on its round, grazing the mats of bacteria off the chimneys, and pays divers no mind unless they hurt it or take from the vents beside it. Its shell turns most blows; its foot is soft only when it rears. Under the scales its meat is pale and firm, like a scallop the size of a cart.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Ironfoot</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- its shell: off only while it rears for the shell slam (PitLeviathans.cs, Ironfoot) -->
+  <HediffDef>
+    <defName>OS_PitIronfootShell</defName>
+    <label>iron-scaled shell</label>
+    <description>A black shell over a foot plated in scales of iron. Most blows glance off it. When it rears up to slam the floor, the soft underside of its foot is bare for a moment.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.65, 0.75)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>0.3</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- what it leaves: its operculum, a trophy -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitIronfootOperculum</defName>
+    <label>Ironfoot's operculum</label>
+    <description>The door the Ironfoot shut its shell with: a round plate of dark horn as wide as a cartwheel, grown in rings like a tree, and studded with scales of iron that still smell of the vents. It stands on its edge in an iron cradle. Whoever sees it knows somebody here went down to the brine vents on the day of the Ironfoot's round and came back up.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitIronfootOperculum</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>800</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>25</Mass>
+      <MarketValue>1300</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- the Ironfoot's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes), and on a stove -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Ironfoot</defName>
+    <label>ironfoot escargot</label>
+    <description>Rounds cut across the Ironfoot's foot, each one baked in its own hollow of an iron dish under garlic butter until the butter bubbles green round it. The meat is pale and firm as a scallop's, and there is iron in it from everything the Ironfoot grazed off the vents: it tastes faintly of blood and of the sea's floor. It is said to put back what a wound took out, and it does.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureIronfoot</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>380</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_VentSmokedFoot</defName>
+    <label>vent-smoked foot</label>
+    <description>A block of the Ironfoot's foot hung for a day and a night in the smoke of a fire banked with old ship's timber, until the outside is dark amber and shines and the inside is still pale and sweet. It is served cut, on a black slate, with a pinch of red salt and two of the foot's own iron scales beside it to show what it was. Whoever eats it has something of the Ironfoot's hide for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureVentSmokedFoot</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>360</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_PitIronBlood</defName>
+    <label>iron in the blood</label>
+    <description>A dish of ironfoot escargot, and the iron the Ironfoot grazed off the vents is in the blood: for a day, what blood is lost comes back fast.</description>
+    <hediffClass>OpenSeas.Hediff_PitIronBlood</hediffClass>
+    <defaultLabelColor>(0.8, 0.45, 0.4)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>OS_PitIronfootFirm</defName>
+    <label>the Ironfoot's hide</label>
+    <description>A plate of the Ironfoot's smoked foot, and for a day something of its hide is in the eater: blows land a little softer.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.65, 0.75)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>0.9</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Ironfoot</defName>
+    <label>make ironfoot escargot</label>
+    <description>Cut the Ironfoot's foot into rounds and bake each one in an iron dish under garlic butter until it bubbles green. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making ironfoot escargot.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Ironfoot</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><categories><li>PlantFoodRaw</li></categories></filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Ironfoot</li></thingDefs>
+      <categories><li>PlantFoodRaw</li></categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Ironfoot>1</OS_Dish_Signature_Ironfoot>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_VentSmokedFoot</defName>
+    <label>make vent-smoked foot</label>
+    <description>Hang a block of the Ironfoot's foot in the smoke of a banked fire until it is dark amber outside and still pale within. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Smoking the Ironfoot's foot.</jobString>
+    <workAmount>2200</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Ironfoot</li></thingDefs></filter>
+        <count>0.6</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Ironfoot</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_VentSmokedFoot>1</OS_Dish_Signature_VentSmokedFoot>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+
+  <!-- ============================================================ the Amber Sleeper (the amber trench, woken by cracking the amber) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_AmberSleeper</defName>
+    <label>Amber Sleeper</label>
+    <description>A fish as long as a ship, lobe-finned like the first fish that ever dragged itself up a shore, blue under blotches of white, with scales like plates of enamel and a mouth that could take a boat. It was caught in a block of amber in the cesspit's amber trench since before these seas were, and it is not dead: it was asleep. Crack enough of the amber and it wakes, crusted in resin, slow and very angry. Its flesh, kept by the amber, is pale and sweet and smells of pine and the sea at once.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_AmberSleeper</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- the resin crusting it until it is down to half (PitLeviathans.cs, AmberSleeper) -->
+  <HediffDef>
+    <defName>OS_PitAmberCrust</defName>
+    <label>crusted in amber</label>
+    <description>A crust of old resin, half set, still holding it to the shape it slept in. It is slow in it, and blows glance off. When it is hurt badly enough the crust will crack off.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.68, 0.22)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>0.6</IncomingDamageFactor>
+        </statFactors>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.4</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- its resin spit: a diver set in amber -->
+  <HediffDef>
+    <defName>OS_PitSetInAmber</defName>
+    <label>set in amber</label>
+    <description>Caught in a gout of the Amber Sleeper's resin, which has set hard round them. They can hardly move or use their hands. It wears off, slowly; a friend standing beside them can chip them out sooner.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.68, 0.22)</defaultLabelColor>
+    <isBad>true</isBad>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Moving</capacity><setMax>0.2</setMax></li>
+          <li><capacity>Manipulation</capacity><setMax>0.3</setMax></li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>800~1000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- its sticky floor: fresh resin on the feet -->
+  <HediffDef>
+    <defName>OS_PitResinFeet</defName>
+    <label>resin on the feet</label>
+    <description>Fresh resin from the Amber Sleeper, stuck thick to the boots. Every step pulls.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.55, 0.15)</defaultLabelColor>
+    <isBad>true</isBad>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.35</offset></li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1100~1400</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- its old breath: dizzy -->
+  <HediffDef>
+    <defName>OS_PitOldBreath</defName>
+    <label>breathed old air</label>
+    <description>A breath of air the Amber Sleeper has held since before these seas, with too little in it to live on and something else in it instead. The head swims.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.85, 0.7)</defaultLabelColor>
+    <isBad>true</isBad>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.2</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.1</offset></li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1300~1700</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- what it leaves: a lump of the amber that held it, a trophy -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitLivingAmber</defName>
+    <label>living amber</label>
+    <description>A lump of the amber that held the Amber Sleeper, the size of a barrel, honey-gold and clear right through, and warm to the hand. Deep in it, caught in the resin since before these seas, are a frond, a shell, a cloud of bubbles, and something small with legs that moves, very slowly, when nobody is looking straight at it. It stands on a plinth of trench stone.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLivingAmber</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>30</Beauty>
+      <Mass>30</Mass>
+      <MarketValue>1500</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+
+  <!-- the Amber Sleeper's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes), and the soup on a stove -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_AmberSleeper</defName>
+    <label>amber-cured sashimi</label>
+    <description>Slices of the Amber Sleeper cut thin as paper and laid out on a slab of the amber that held it, overlapping like shingles. The meat has been cured by the amber since before the seas: it is pale and sweet and faintly gold at the edges, and it smells of pine and the sea at once, with a sprig of pine beside it to say so. Nobody alive has tasted anything as old. Whoever eats it has a calm in them for a day that is older than the sea.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureAmberSleeper</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>390</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_FirstSeaSoup</defName>
+    <label>first-sea soup</label>
+    <description>A bowl of dark trench stone, and in it a clear broth gold-green as the first sea must have been, made by simmering the Amber Sleeper's bones for a day, with pieces of its blue-skinned flesh in it and ribbons of the oldest weed there is. It tastes of salt and of something there is no word for any more. Whoever drinks it has the health of a sea that had no sickness in it yet, for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureFirstSeaSoup</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>350</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_PitOlderCalm</defName>
+    <label>a calm older than the sea</label>
+    <description>A dish of amber-cured sashimi, meat kept since before the seas, and for a day there is a calm in the eater older than the sea: it will take a great deal to break them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.75, 0.35)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MentalBreakThreshold>-0.08</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>OS_PitFirstSeaHale</defName>
+    <label>the first sea's health</label>
+    <description>A bowl of first-sea soup, and for a day the eater has the health of a sea that had no sickness in it yet: their body fights off illness faster, and mends a little quicker.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.85, 0.5)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <ImmunityGainSpeed>1.3</ImmunityGainSpeed>
+          <InjuryHealingFactor>1.15</InjuryHealingFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_AmberSleeper</defName>
+    <label>make amber-cured sashimi</label>
+    <description>Slice the Amber Sleeper's amber-cured meat thin as paper and lay it out on a slab of amber. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making amber-cured sashimi.</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_AmberSleeper</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_AmberSleeper</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_AmberSleeper>1</OS_Dish_Signature_AmberSleeper>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_FirstSeaSoup</defName>
+    <label>make first-sea soup</label>
+    <description>Simmer the Amber Sleeper's bones for a day into a clear broth, and put pieces of its flesh in it with ribbons of weed. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making first-sea soup.</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_AmberSleeper</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><categories><li>PlantFoodRaw</li></categories></filter>
+        <count>0.2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_AmberSleeper</li></thingDefs>
+      <categories><li>PlantFoodRaw</li></categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_FirstSeaSoup>1</OS_Dish_Signature_FirstSeaSoup>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <!-- ============================================================ the Wreck-Borer (the ship graveyard, woken by the noise of the wrecks being taken apart) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WreckBorer</defName>
+    <label>Wreck-Borer</label>
+    <description>A shipworm grown long enough to bore a ship's keel from end to end: a pale soft body as long as a ship and as thick as a mast, ringed and glistening, lined with the chalk of its own tube, and on its head two shell-blades ridged like files and edged like ploughshares, that grind back and forth and cut through oak. It lives under the silt of the cesspit's ship graveyard and eats the wrecks, and it hears them being taken apart. Its flesh is long and white and clean.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WreckBorer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- under the silt it can hardly be hurt (PitLeviathans.cs, WreckBorer) -->
+  <HediffDef>
+    <defName>OS_PitBorerUnder</defName>
+    <label>under the silt</label>
+    <description>Down under the silt, with only a moving mound of it to show where it is. Blows hardly reach it there, and it goes quicker. It comes up when it strikes.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.68, 0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>0.1</IncomingDamageFactor>
+        </statFactors>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>0.2</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- the chalky tube it leaves behind it, which crumbles away in an hour -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitBorerTube</defName>
+    <label>borer's tube</label>
+    <description>A wall of chalky white tube that the Wreck-Borer lined its way with as it ploughed through, ringed like a worm and still wet. It is crumbling already, and in an hour it will be gone.</description>
+    <thingClass>OpenSeas.Building_BorerTube</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBorerTube</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.9</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Rare</tickerType>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <building>
+      <isInert>true</isInert>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+    </building>
+  </ThingDef>
+
+  <!-- what it leaves: its two shell-blades, a trophy -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitBorerBlades</defName>
+    <label>Wreck-Borer's shell-blades</label>
+    <description>The Wreck-Borer's two shell-blades, each as long as a man's arm, white and ridged like files on the outside and edged like ploughshares, set back to back in a foot of old ship's oak with the wormholes still in it. Splinters of the last keel it was boring are caught in the ridges. Whoever sees them knows somebody here went down among the wrecks and came back up.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBorerBlades</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.7,1.7)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>18</Mass>
+      <MarketValue>1300</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- the Wreck-Borer's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes), and the smoked borer on a stove -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_WreckBorer</defName>
+    <label>borer sashimi</label>
+    <description>The Wreck-Borer's long white flesh cut lengthwise into ribbons as wide as a thumb and as long as the plank they lie on, folded back and forth on a plank of old ship's oak with the wormholes still in it, a little shaved radish beside them. It is clean and sweet and very slightly of the sea and of wood at once, and it is firm the way nothing soft should be. Whoever eats it has the borer's grind in them for a day: rock gives before them as oak gave before it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureWreckBorer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>370</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_KeelSmoked</defName>
+    <label>keel-smoked borer</label>
+    <description>Thick rounds of the Wreck-Borer smoked for a night over the wood of the very keel it was boring, salt-cured oak that burns slow and blue, until the white flesh is gold at the edges and smells of tar and the sea. It comes on a split board with a twist of rope round it and a wedge of lemon. Whoever eats it has a shipwright's hands for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureKeelSmoked</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>340</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_PitBorerGrind</defName>
+    <label>the borer's grind</label>
+    <description>A plate of borer sashimi, and for a day the eater has the Wreck-Borer's grind in them: rock gives before them as oak gave before it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.92, 0.9, 0.84)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <MiningSpeed>1.3</MiningSpeed>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>OS_PitShipwrightHands</defName>
+    <label>a shipwright's hands</label>
+    <description>A plate of keel-smoked borer, smoked over the keel it was boring, and for a day the eater has a shipwright's hands: they build faster.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.7, 0.45)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <ConstructionSpeed>1.25</ConstructionSpeed>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_WreckBorer</defName>
+    <label>make borer sashimi</label>
+    <description>Cut the Wreck-Borer's long white flesh lengthwise into ribbons and fold them on a plank of old oak. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making borer sashimi.</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_WreckBorer</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_WreckBorer</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_WreckBorer>1</OS_Dish_Signature_WreckBorer>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_KeelSmoked</defName>
+    <label>make keel-smoked borer</label>
+    <description>Smoke rounds of the Wreck-Borer for a night over old ship's wood. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making keel-smoked borer.</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_WreckBorer</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>WoodLog</li></thingDefs></filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_WreckBorer</li><li>WoodLog</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_KeelSmoked>1</OS_Dish_Signature_KeelSmoked>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+
+  <!-- ============================================================ the Lash Viper (the open eye, roused by its lashes being cut and the eye being picked at) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LashViper</defName>
+    <label>Lash Viper</label>
+    <description>An eyelash viper grown as long as a river barge and as thick as a barrel: yellow as the open eye's iris, freckled with black, with a broad flat head, pits on its face between eye and nostril that feel the warmth of a diver through any suit, and over each eye a crest of stiff pointed scales that stand up like lashes. It lives coiled among the lash fans of the open eye, and cannot be told from them until it moves, and it does not like them cut. Its flesh is pale gold and sweet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LashViper</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- among the lashes it can hardly be hurt (PitLashViper.cs) -->
+  <HediffDef>
+    <defName>OS_PitViperHidden</defName>
+    <label>among the lashes</label>
+    <description>Coiled among the lash fans, yellow among black, where blows catch on the lashes and glance off. Out on the open white of the eye it is bare.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.86, 0.3)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>0.3</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- what it leaves: its head, a trophy -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitViperHead</defName>
+    <label>Lash Viper's head</label>
+    <description>The Lash Viper's head, mounted on a block of dark wood: as broad as a cart's tailboard, yellow freckled with black, the crests of stiff scales still standing over its eyes like lashes and the long fangs folded back along the roof of the open mouth. The heat-pits on its face are dark. People stand in front of it longer than they mean to, and come away rubbing their eyes.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitViperHead</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.7,1.7)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.6</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>16</Mass>
+      <MarketValue>1300</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its venom, drawn off into glass -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitViperVenom</defName>
+    <label>Lash Viper venom</label>
+    <description>A dose of the Lash Viper's venom, drawn off its glands into a little stoppered glass vial: pale yellow, thick as honey, enough in one to stop a horse. Apothecaries and poisoners pay well for it, and there are cooks who use the faintest trace of it, very carefully, to make a dish tingle.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitViperVenom</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <MaxHitPoints>20</MaxHitPoints>
+      <MarketValue>120</MarketValue>
+      <Mass>0.1</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- the Lash Viper's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes), and the hotpot on a stove -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_LashViper</defName>
+    <label>lash viper sashimi</label>
+    <description>The Lash Viper's pale gold flesh cut so thin the slate shows through it, each slice left with a thread of its yellow skin freckled black along one edge, and laid overlapping round and round the plate in a coil, the way it lay among the lashes. In the middle of the coil sits a glass dish the size of a thumbnail with one bead of its venom in it, and a fine brush: the cook touches the brush to the bead and the bead to each slice, and the eater's lips tingle and go quiet. It is sweet and very clean. Whoever eats it has something of the viper's quickness for a day: they strike and they are not where the blow lands.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureLashViper</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>390</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_ViperHotpot</defName>
+    <label>lash viper hotpot</label>
+    <description>Chunks of the Lash Viper, skin and all, simmered in a black iron pot with greens and chillies and one whole vial of its own venom, cooked down for half a day until every bit of the harm has gone out of it and only the numbness is left. The broth is gold and the lips go quiet at the first spoon and the whole mouth by the third. Whoever eats it is numbed for a day: what hurts hurts much less.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureViperHotpot</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_PitViperQuick</defName>
+    <label>the viper's quickness</label>
+    <description>A plate of lash viper sashimi, a touch of its venom on every slice, and for a day the eater has something of the Lash Viper's quickness: they strike surer, and are not where the blow lands.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.86, 0.3)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MeleeHitChance>4</MeleeHitChance>
+          <MeleeDodgeChance>8</MeleeDodgeChance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>OS_PitVenomNumb</defName>
+    <label>venom-numbed</label>
+    <description>A bowl of lash viper hotpot, a whole vial of its venom cooked down in it until only the numbness was left, and for a day the eater is numbed through: what hurts hurts much less.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.85, 0.5)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.5</painFactor>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_LashViper</defName>
+    <label>make lash viper sashimi</label>
+    <description>Cut the Lash Viper's pale gold flesh thin enough to see through, lay it in a coil, and set a bead of its venom in the middle. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making lash viper sashimi.</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LashViper</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_LashViper</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_LashViper>1</OS_Dish_Signature_LashViper>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_ViperHotpot</defName>
+    <label>make lash viper hotpot</label>
+    <description>Simmer chunks of the Lash Viper with a whole vial of its venom for half a day, until only the numbness is left. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making lash viper hotpot.</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LashViper</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_PitViperVenom</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_LashViper</li><li>OS_PitViperVenom</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_ViperHotpot>1</OS_Dish_Signature_ViperHotpot>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <!-- ============================================================ the Steeple Crab (the sunken city, roused by its houses being taken apart; PitSteepleCrab.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SteepleCrab</defName>
+    <label>Steeple Crab</label>
+    <description>A hermit crab as big as a house, that lives in the sunken city's church steeple and carries it on its back the way a little one carries a whelk: the whole tower, slates and weathercock and the clock face stopped at a quarter to something, and the bell still hanging in the belfry, ringing when it walks. Out from under it come a claw as long as a cart, banded red and cream, and legs like the town's lamp posts. Every house in the city is a shell it has looked at, and it does not like them taken. Its meat is white and sweet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SteepleCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- pulled up into the steeple, it can hardly be hurt (PitSteepleCrab.cs) -->
+  <HediffDef>
+    <defName>OS_PitSteepleWithdrawn</defName>
+    <label>up in the steeple</label>
+    <description>Pulled right up into the steeple it carries, with only the tip of the great claw blocking the way in. Blows land on stone.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 0.75, 0.85)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>0.15</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- what it leaves: the bell out of its belfry, a trophy -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitSteepleBell</defName>
+    <label>Steeple Crab's bell</label>
+    <description>The bell out of the steeple the Steeple Crab carried, hung in a frame of black oak: bronze gone green, barnacled round the lip, with a crack down one side and the name of a saint nobody has heard of cast round the shoulder. It still rings, a deep cracked note that goes on a long time. Struck, it can be heard across a whole colony.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSteepleBell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.7,1.7)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>18</Beauty>
+      <Mass>40</Mass>
+      <MarketValue>1400</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- the Steeple Crab's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes), and the boiled claw on a stove too -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_SteepleCrab</defName>
+    <label>steeple crab nigiri</label>
+    <description>The Steeple Crab's leg meat, white and sweet and pulled out of the shell in pieces as long as a hand, each laid on its finger of rice and tied on with a strip of seaweed, and the row of them served on a grey slate off the spire it carried, the nail holes still in it. Down the middle of the slate is a line of its pink-orange roe. Whoever eats it could carry a house on their back for a day, and very nearly does: they carry half as much again.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureSteepleCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>380</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_BellClaw</defName>
+    <label>bell-copper claw</label>
+    <description>A length of the Steeple Crab's great claw, banded red and cream, boiled whole in a copper with handfuls of sea salt until the shell goes scarlet, and brought to the table on a board with a mallet. It is cracked open at the table: the first blow rings like a bell, every time, and the whole room turns to look, and inside is a single piece of white meat as thick as a forearm. Whoever eats it talks for a day the way a bell rings: they are listened to.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureBellClaw</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>410</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitHouseOnBack</defName>
+    <label>a house on their back</label>
+    <description>A slate of steeple crab nigiri, and for a day the eater has something of the crab that carried a church: they carry half as much again and hardly feel it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.85, 0.75)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <CarryingCapacity>40</CarryingCapacity>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitBellVoice</defName>
+    <label>a voice like a bell</label>
+    <description>A boiled length of the Steeple Crab's claw, cracked at the table with a blow that rang like a bell, and for a day the eater talks the way the bell rang: clear, and listened to.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.75, 0.4)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <SocialImpact>0.3</SocialImpact>
+          <NegotiationAbility>0.15</NegotiationAbility>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_SteepleCrab</defName>
+    <label>make steeple crab nigiri</label>
+    <description>Pull the Steeple Crab's leg meat out in long pieces, tie each to its rice with seaweed, and lay the row on a slate off its spire. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making steeple crab nigiri.</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_SteepleCrab</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_SteepleCrab</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_SteepleCrab>1</OS_Dish_Signature_SteepleCrab>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_BellClaw</defName>
+    <label>make bell-copper claw</label>
+    <description>Boil a length of the Steeple Crab's great claw in a copper with sea salt until the shell goes scarlet, to be cracked at the table. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Boiling the Steeple Crab's claw.</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_SteepleCrab</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_SeaSalt</li></thingDefs></filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_SteepleCrab</li><li>OS_SeaSalt</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_BellClaw>1</OS_Dish_Signature_BellClaw>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <!-- ============================================================ the Old Jaw (the fossil bed, brought by blood in the water; PitOldJaw.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_OldJaw</defName>
+    <label>Old Jaw</label>
+    <description>A fish as long as a boat from the seas before the seas, of the kind pressed into half the slabs of the fossil bed: the front third of it a helmet of bone plates, dark bronze and grey, riveted together at the seams, with a small eye looking out of a ring of bone; behind that a long grey body like a shark's, and no teeth at all but two blades of bone that close like shears and sharpen themselves on each other. From in front the helmet turns almost anything. It is the oldest hunter in the pit, and it comes for blood in the water. Behind the helmet its flesh is pale and firm, like a sturgeon's.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OldJaw</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: its helmet, a trophy -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitOldJawHelm</defName>
+    <label>Old Jaw's helmet</label>
+    <description>The head of the Old Jaw, come away whole: a helmet of bone plates the size of a rowing boat's bow, dark bronze and grey, still riveted together at their seams like armour, with the empty eye ring staring and the two jaw blades still shut, still sharp enough to cut a rope laid across them. It is older than anything your colony has ever owned, older than the colony's world by the look of it. People stand in front of it and go quiet.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitOldJawHelm</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>45</Mass>
+      <MarketValue>1500</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- ============================================================ the Listener (the hollow moon, brought by noise; PitListener.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Listener</defName>
+    <label>Listener</label>
+    <description>A blind wyrm as long as a barge, moon-pale and soft as a caecilian, ringed like an earthworm and pitted all down its length like the craters it lives under. It has no eyes at all: on its blunt head stand two great fans of ears, thin as sails and veined pink, that it holds up and turns. It lives under the dust of the hollow moon, the quietest place in the pit, and comes up when there is noise. It hunts whoever it last heard, and cannot find a diver who is quiet. Its flesh is white and soft, like a squid's.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Listener</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: one of its ears, a trophy -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitListenerEar</defName>
+    <label>Listener's ear</label>
+    <description>One of the Listener's ears, come away whole and stretched on a frame of driftwood like a sail to dry: a fan of skin as tall as a person, thin enough that the light comes through it pink, veined from the root out like a leaf. Out of the water it has stiffened into a shell. People who stand close to it say that the room goes quieter, and that if they put their own ear to the middle of it they can hear the hollow moon.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitListenerEar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <Beauty>22</Beauty>
+      <Mass>12</Mass>
+      <MarketValue>1400</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- the Old Jaw's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes), and the plate roast on a stove too -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_OldJaw</defName>
+    <label>old jaw usuzukuri</label>
+    <description>The Old Jaw's flesh from behind the helmet, pale and firm as a sturgeon's, cut so thin the stone shows through each slice, and the slices laid overlapping round and round on a split slab from the fossil bed until they make the coil of an ammonite, with the print of a real one pressed into the corner of the stone. A little stone cup of green sauce beside. It tastes clean and very old. Whoever eats it thinks for a day the way the stone remembers, in ages: they learn everything a quarter as fast again.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureOldJaw</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>390</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_PlateRoast</defName>
+    <label>plate-roasted Old Jaw</label>
+    <description>A thick piece of the Old Jaw's flank roasted over coals in one of the plates of its own helmet, curved like a dish, bronze and grey and pitted, still riveted at its edge; it comes to the table in the plate, browned and crusted with sea salt, sitting in its own juices. The bone holds the heat a long time. Whoever eats it has a hide like the helmet for a day: blows land on them a little softer.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignaturePlateRoast</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitDeepTime</defName>
+    <label>deep time</label>
+    <description>A slab of old jaw usuzukuri, cut thin as paper and laid in an ammonite's coil, and for a day the eater thinks the way the fossil bed remembers, in ages, and everything sticks: they learn a quarter as fast again.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.85, 0.7)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <GlobalLearningFactor>0.25</GlobalLearningFactor>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitBoneHide</defName>
+    <label>a hide like a helmet</label>
+    <description>The Old Jaw's flank roasted in a plate of its own helmet, and for a day something of the helmet is in the eater: blows land on them a little softer.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.8, 0.65, 0.45)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Sharp>0.12</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_OldJaw</defName>
+    <label>make old jaw usuzukuri</label>
+    <description>Cut the Old Jaw's flesh paper-thin and lay it in an ammonite's coil on a slab of the fossil bed. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making old jaw usuzukuri.</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_OldJaw</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_OldJaw</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_OldJaw>1</OS_Dish_Signature_OldJaw>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_PlateRoast</defName>
+    <label>make plate-roasted Old Jaw</label>
+    <description>Roast a thick piece of the Old Jaw's flank over coals in a plate of its own helmet, crusted with sea salt. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Roasting the Old Jaw in its plate.</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_OldJaw</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_SeaSalt</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_OldJaw</li><li>OS_SeaSalt</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_PlateRoast>1</OS_Dish_Signature_PlateRoast>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+
+  <!-- the Listener's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes), and the ear crisp on a stove too -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Listener</defName>
+    <label>listener ika-somen</label>
+    <description>The Listener's white flesh, soft as a squid's, cut into threads as fine as noodles and piled in a wide grey stoneware bowl made in the shape of a crater, its rim raised and pitted, with a raw yolk set in the middle of the pile for the moon and a scatter of black sesame, and a little cup of cold dashi to dip in. It is very quiet to eat. Whoever eats it is as quiet as the hollow moon for a day: a Listener could not hear them, and their hands are very steady.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureListener</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>380</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_EarCrisp</defName>
+    <label>Listener's ear crisp</label>
+    <description>A fan of the Listener's ear, dried and then fried hot until it puffs into a crisp as big as a hand fan, pink and translucent, blistered all over, the veins showing through it like a leaf held up to the light, dusted with sea salt and served standing up in the slot of a little black lacquer stand. It crackles loud enough to stop a conversation. Whoever eats it hears for a day what people mean, not only what they say.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureEarCrisp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitHushed</defName>
+    <label>hushed</label>
+    <description>A bowl of listener ika-somen, and for a day the eater is as quiet as the hollow moon: a Listener cannot hear a thing they do, and their hands are very steady.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.85, 0.9)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ShootingAccuracyPawn>0.03</ShootingAccuracyPawn>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitGoodListener</defName>
+    <label>a good listener</label>
+    <description>A crisp of the Listener's ear, and for a day the eater hears what people mean, not only what they say. People find themselves telling them things, and agreeing with them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.7, 0.75)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <SocialImpact>0.15</SocialImpact>
+          <TradePriceImprovement>0.06</TradePriceImprovement>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Listener</defName>
+    <label>make listener ika-somen</label>
+    <description>Cut the Listener's white flesh into threads as fine as noodles and pile them in a crater of a bowl with a yolk for the moon. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making listener ika-somen.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Listener</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Listener</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Listener>1</OS_Dish_Signature_Listener>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_EarCrisp</defName>
+    <label>make Listener's ear crisp</label>
+    <description>Dry a fan of the Listener's ear and fry it hot until it puffs into a crisp, and salt it. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Frying the Listener's ear.</jobString>
+    <workAmount>1800</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Listener</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_SeaSalt</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Listener</li><li>OS_SeaSalt</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_EarCrisp>1</OS_Dish_Signature_EarCrisp>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+
+  <!-- THE LEVIATHAN MORIAWASE (PitLeviathanDishes.cs, cloud bar round 13 Dec): a board of three leviathans, at either sushi counter -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Moriawase</defName>
+    <label>leviathan moriawase</label>
+    <description>A long board of black lacquer with a thin gold rim, and on it three portions divided by cut green leaves, each the meat of a different leviathan of the cesspit, cut the way that leviathan is best cut: a fan of slices here, a heap of ribbons there. A little card on a stick names the three, in the cook's hand. Nobody alive has eaten them all together but the people at this table. Whoever eats it has a taste of each: for a few hours something of every leviathan on the board is in them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureMoriawase</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>620</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>600</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Ingredients" />
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Moriawase</defName>
+    <label>make leviathan moriawase</label>
+    <description>Lay out a board of three leviathans, each cut its own way, with leaves between. Any leviathan's meat will do for each portion, but a board of three different ones is the thing itself. Only a cook of real mastery should try.</description>
+    <jobString>Laying out a leviathan moriawase.</jobString>
+    <workAmount>2600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs></filter>
+        <count>0.25</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs></filter>
+        <count>0.25</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs></filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Moriawase>1</OS_Dish_Signature_Moriawase>
+    </products>
+    <skillRequirements>
+      <Cooking>12</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Moriawase</defName>
+    <durationDays>1.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ate a leviathan</label>
+        <description>A board with a leviathan of the cesspit on it, cut its own way. I have eaten a thing that hunted divers.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>ate two leviathans at one sitting</label>
+        <description>Two leviathans of the cesspit on one board, side by side, and I ate them both. I could taste the depths they came from, and they were not the same depths.</description>
+        <baseMoodEffect>7</baseMoodEffect>
+      </li>
+      <li>
+        <label>ate three leviathans at one sitting</label>
+        <description>Three leviathans of the cesspit on one board, each cut its own way, and I ate them all. Nobody alive has eaten like that. For an hour afterwards I could feel all three of them in me, looking out.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- LEVIATHAN BUSHI (PitLeviathanDishes.Shave, 13 Dec): any leviathan, smoked and dried hard as wood, keeps all year and is
+       shaved over the plates at a sushi bar from its stock ring. -->
+  <ThingDef>
+    <defName>OS_PitLeviathanBushi</defName>
+    <label>leviathan bushi</label>
+    <description>A block of leviathan, filleted, simmered, smoked over hardwood for days and left to grow a grey-blue bloom until it is as hard and dry as a piece of wood and rings when two blocks are knocked together. It keeps all year. Kept in a sushi bar's stock ring it is shaved over the plates with a plane, flakes as thin as paper that curl and move in the heat of the rice, and every dish it goes over tastes a little of the deep: which leviathan it was, the review will say.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <pathCost>14</pathCost>
+    <altitudeLayer>Item</altitudeLayer>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/LeviathanBushi</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <stackLimit>50</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>22</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>0.6</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Ingredients" />
+    </comps>
+  </ThingDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitMake_LeviathanBushi</defName>
+    <label>make leviathan bushi</label>
+    <description>Fillet a leviathan, simmer it, smoke it over hardwood for days and leave it to bloom until it is as hard as wood: ten blocks of bushi that keep all year, to be shaved over the plates at the bar.</description>
+    <jobString>Smoking leviathan bushi.</jobString>
+    <workAmount>4000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitLeviathanBushi>10</OS_PitLeviathanBushi>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <!-- LEVIATHAN HIREZAKE (PitLeviathanDishes.Hirezake, 13 Dec): a leviathan's fin, toasted, dropped into hot sake at either bar. -->
+  <ThingDef>
+    <defName>OS_PitLeviathanFin</defName>
+    <label>toasted leviathan fin</label>
+    <description>A leviathan's fin (or whatever it has that does for one: a frill, a flap, the web between two spines), cut, salted, dried in the wind and toasted over the coals until it curls up and goes amber and smells of the sea on fire. It keeps for a long time. Kept in a sushi bar's stock ring, one is dropped into a cup of hot sake, the cup lidded for a minute, and the fumes lit with a match to burn off blue: hirezake, the way it is done with the fins of the poisonous fish in the old country, only this fish was a good deal bigger.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <pathCost>14</pathCost>
+    <altitudeLayer>Item</altitudeLayer>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/LeviathanFin</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <stackLimit>50</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>18</MarketValue>
+      <Mass>0.05</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <DeteriorationRate>0.6</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Ingredients" />
+    </comps>
+  </ThingDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitMake_LeviathanFin</defName>
+    <label>toast leviathan fins</label>
+    <description>Cut the fins (or frills, or flaps) off a leviathan, salt them, dry them and toast them over the coals until they curl and go amber: eight fins that keep a long time, each to be dropped into a cup of hot sake at the bar.</description>
+    <jobString>Toasting leviathan fins.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs></filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitLeviathanFin>8</OS_PitLeviathanFin>
+    </products>
+    <skillRequirements>
+      <Cooking>8</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <!-- THE BUSHI PLANE (PitLeviathanDishes.Shave, backlog 324, 13 Dec): a plane for the bushi, made at the smithy. -->
+  <ThingDef>
+    <defName>OS_PitBushiPlane</defName>
+    <label>bushi plane</label>
+    <description>A squat plane of dark oak, its sole shod and its nose knobbed with a fist of leviathan bone pegged on, the bone ground flat and true as glass, and a steel iron wedged through its mouth at a slant and honed until it shaves a hair. Kept in a sushi bar's stock ring with leviathan bushi, it is drawn over the block instead of a knife: the flakes come off as thin as paper and curl up on themselves, and a block goes twice as far. A diner who watches it done remembers the curl.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <pathCost>14</pathCost>
+    <altitudeLayer>Item</altitudeLayer>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/BushiPlane</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>160</MarketValue>
+      <Mass>1.2</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.6</Flammability>
+      <DeteriorationRate>0.4</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="OpenSeas.CompProperties_BushiPlane" />
+    </comps>
+  </ThingDef>
+  <RecipeDef>
+    <defName>OS_PitMake_BushiPlane</defName>
+    <label>make bushi plane</label>
+    <description>Make a plane for shaving leviathan bushi: a block of oak, a steel iron forged and honed, and a knob and sole of leviathan bone, ground flat and true.</description>
+    <jobString>Making a bushi plane.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <workAmount>3000</workAmount>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>25</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>WoodLog</li></thingDefs></filter>
+        <count>8</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs></filter>
+        <count>0.1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Steel</li><li>WoodLog</li><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitBushiPlane>1</OS_PitBushiPlane>
+    </products>
+    <skillRequirements>
+      <Crafting>6</Crafting>
+    </skillRequirements>
+    <researchPrerequisite>Smithing</researchPrerequisite>
+    <recipeUsers>
+      <li>FueledSmithy</li>
+      <li>ElectricSmithy</li>
+    </recipeUsers>
+  </RecipeDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_BushiCurl</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the curl of the bushi</label>
+        <description>They drew a plane over a block of leviathan as hard as wood and a flake came off it so thin I could see the lamp through it, and it curled up on my rice like something alive. I could have watched that all night.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- THE BONES OF THE BOARD (PitLeviathanDishes.Jar, backlog 322, 13 Dec): the stick cards of the moriawase, kept. -->
+  <ThingDef>
+    <defName>OS_PitBoardJar</defName>
+    <label>jar of stick cards</label>
+    <description>A tall glass jar stuffed with the little bamboo sticks that stand in a leviathan moriawase, each with its paper card still on it and the three names written there in the cook's hand, in the order the leviathans fell. Every board the bar has served is in it. Guests ask to see it, and read the cards one by one, and ask which was the worst to fight.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <pathCost>14</pathCost>
+    <altitudeLayer>Item</altitudeLayer>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/BoardJar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MarketValue>40</MarketValue>
+      <Mass>1.5</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>0.2</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+  <!-- THE FIN SAVED FOR A FRIEND (backlog 328, PitLeviathanDishes.KeptFinFor) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_FinKeptForMe</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a fin kept back for me</label>
+        <description>A friend had the leviathan's fin in their own cup the night I was not there, and asked for it to be dried and saved for me, and tonight it went into mine. Fancy them thinking of me.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_FinPassedOn</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my fin passed on</label>
+        <description>The fin I asked them to keep back went into my friend's cup after all. I am glad I thought of it.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- Backlog 332: a kept fin that went round, given to a stranger at the bar (PitKeptFin.cs, PitLeviathanDishes.FinWentRound). -->
+  <ThoughtDef>
+    <defName>OS_PitThought_FinFromStranger</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>20</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>shared a leviathan fin</label>
+        <baseOpinionOffset>8</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- Backlog 339: two diners with their own hirezake cups shared one fin (PitFinCup.Share). -->
+  <ThoughtDef>
+    <defName>OS_PitThought_TwoCupsOneFin</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>30</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>two cups, one fin</label>
+        <baseOpinionOffset>10</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- Backlog 334: a visiting cook tried a named bushi plane (PitBushiPlane.cs, PitLeviathanDishes.Visitor). -->
+  <ThoughtDef>
+    <defName>OS_PitThought_TriedThePlane</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>30</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>let me try their plane</label>
+        <baseOpinionOffset>10</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- Backlog 338: the cup that waits (PitFinCup.Waits). -->
+  <ThoughtDef>
+    <defName>OS_PitThought_CupThatWaits</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>the cup that waits</label>
+        <description>The host set a dead diner's own cup out on the counter tonight, full, with a fin in it, and lit it. We watched the blue burn down by the empty stool. Then it went back on the shelf, turned down.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- Backlog 341: the slayer at the counter (PitSlayer.Review). -->
+  <ThoughtDef>
+    <defName>OS_Bar_ToldTheSlaying</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>told how I slew it</label>
+        <description>A diner at the bar was served the leviathan I killed and asked who had done it, and I told them, and the whole bar listened. The plate went cold while I talked. Nobody minded.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- Backlog 342: the slayer's toast (PitSlayer.Toast). -->
+  <ThoughtDef>
+    <defName>OS_Bar_SlayersToast</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the bar drank to me</label>
+        <description>It was a year to the day since I slew the leviathan, and the whole pit bar stood up and drank to me. I did not know anybody had kept count.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- Backlog 343: a hunter of the deep (PitSlayer.Hunter). -->
+  <ThoughtDef>
+    <defName>OS_Bar_StoodFor</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the bar stood for me</label>
+        <description>I came into the bar and the diners stood up. Two leviathans. I suppose that is what it is for.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Bar_AskedAfter</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>asked after by name</label>
+        <description>A trader I have never met asked after me by name. They had heard about the leviathans in a settlement I have never been to.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- Backlog 344: the place laid (PitSlayer.PlaceLaid). -->
+  <ThoughtDef>
+    <defName>OS_Bar_PlaceLaid</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a place laid for the slayer</label>
+        <description>There was a place laid at the counter tonight, a plate and a cup and the stool pulled out, for the diver who slew the leviathan, who is dead. Nobody sat in it. Nobody needed to say why.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- THE EYE IN BRINE (PitEyeInBrine.cs, backlog 346, 13 Dec). -->
+  <ThingDef>
+    <defName>OS_PitLeviathanEyeJar</defName>
+    <label>leviathan eye in brine</label>
+    <description>One of a cesspit leviathan's eyes, taken the day it was slain and put up in a squat jar of yellow-green brine under a waxed cloth: a great pale ball veined red, a gold iris, a black slit of a pupil, a strand of nerve trailing down. By day it lies still. At night, everyone at the pit bar swears, it turns to follow whoever is behind the counter. Some diners love it. Some cannot eat for it.</description>
+    <thingClass>OpenSeas.PitEyeJar</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <pathCost>14</pathCost>
+    <altitudeLayer>Item</altitudeLayer>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/EyeJar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MarketValue>60</MarketValue>
+      <Mass>2</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <DeteriorationRate>0.1</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_Bar_EyeThrilled</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the eye in brine watched</label>
+        <description>The leviathan's eye in its jar behind the pit bar turned in the dark to follow the host. I saw it. I want to see it again.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Bar_EyeUnsettled</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the eye in brine watched</label>
+        <description>The leviathan's eye in its jar behind the pit bar turned in the dark to follow the host. Dead things should not do that. I could not finish my plate.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- THE BOWL OF THE DEEP (PitDeepBowl.cs, backlog 348, 13 Dec). -->
+  <ThingDef>
+    <defName>OS_PitDeepBowl</defName>
+    <label>bowl of the deep</label>
+    <description>A deep black lacquer bowl, red inside the rim, of a clear amber stock simmered a whole day at the pit counter from the bones of leviathans: three different ones, if it is done right, and then there are three colours of fat on it, a blue, a gold, a red, that will not run together however it is stirred. Kept in the pit bar's stock ring, a bowl is brought to a diner now and then. One bowl warms, numbs and steadies all at once, and lasts the day. Made with fewer than three, it is only a good stock.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <pathCost>14</pathCost>
+    <altitudeLayer>Item</altitudeLayer>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/DeepBowl</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>45</MarketValue>
+      <Mass>0.4</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Ingredients" />
+    </comps>
+  </ThingDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitMake_DeepBowl</defName>
+    <label>simmer the bowl of the deep</label>
+    <description>Crack the bones of three different leviathans and simmer them a whole day at the pit counter, skimming, never letting it boil, until the stock is clear amber and three fats stand on it that will not run together: six bowls of the deep, for the pit bar. With fewer than three different leviathans it is only a good stock.</description>
+    <jobString>Simmering the bowl of the deep.</jobString>
+    <workAmount>6000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs></filter>
+        <count>0.1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs></filter>
+        <count>0.1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs></filter>
+        <count>0.1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitDeepBowl>6</OS_PitDeepBowl>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_PitSushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <HediffDef>
+    <defName>OS_PitDeepBowlWarmth</defName>
+    <label>the bowl of the deep</label>
+    <description>A bowl of stock from the bones of three leviathans, and the cold has gone out of them, and the aches, and the shake in their hands, all at once. It will last the day.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.75, 0.4)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.7</painFactor>
+        <statOffsets>
+          <ComfyTemperatureMin>-10</ComfyTemperatureMin>
+          <MentalBreakThreshold>-0.04</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <!-- The night of the deep (BarNightOfTheDeep.cs, backlog 347). -->
+  <ThoughtDef>
+    <defName>OS_Bar_NightOfTheDeep</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the night of the deep</label>
+        <description>We went down after a leviathan and killed it, and the bar on the beach kept its doors open late for us: the best seat at the counter, the first plate off the board, and everybody in the place on their feet when we came in.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Bar_StoodADrink</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>stood a drink by everyone</label>
+        <description>It was a year to the day since I slew it, and the bar had its trophy polished on the wall, and when I came in everyone in the place stood up and stood me a drink. There were a great many drinks.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- The slayer's bowl (PitDeepBowl.cs, backlog 355). -->
+  <ThoughtDef>
+    <defName>OS_Bar_SlayersBowl</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>tasted my own leviathan</label>
+        <description>They brought me a bowl of the stock from the pit, and there was a fat on the top of it I knew. It was the one I slew. I did not think I would know it again, but I did, at the first spoonful.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Bar_DishNamedForMe</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a dish named after me</label>
+        <description>I sat down to a plate of the thing I slew, and the cook came out and chalked it up on the board again under my name. It is called that there now. People will ask why.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- The patient's bowl (PitPatientsBowl.cs, backlog 356). -->
+  <JobDef>
+    <defName>OS_CarryDeepBowl</defName>
+    <driverClass>OpenSeas.JobDriver_CarryDeepBowl</driverClass>
+    <reportString>carrying a bowl of the deep to TargetB.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+  <HediffDef>
+    <defName>OS_PitPatientsBowl</defName>
+    <label>leviathan stock, in bed</label>
+    <description>A bowl of the pit bar's leviathan stock, carried to the sickbed and drunk lying down. Wounds close faster for it, for a day.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.75, 0.4)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <InjuryHealingFactor>1.25</InjuryHealingFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_PatientsBowl</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>brought me the leviathan stock in bed</label>
+        <description>I was lying hurt in the sickbed and they carried me a bowl of the stock from the pit bar and held it while I drank. I could feel it doing me good.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+        <baseOpinionOffset>8</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

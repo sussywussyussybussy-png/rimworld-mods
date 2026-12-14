@@ -139,4 +139,85 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 377: shatter cones beyond the craters' rims (PitPlacesH.StarfallLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShatterCones</defName>
+    <label>shatter cones</label>
+    <description>Where a star came down, the rock under it did not crack as rock cracks: it broke in cones. Here the dust has blown off a slab of the floor beside a crater and the fractures show, nested cones striped from the point outwards like horses' tails, every one pointing back up the way the star came in. Nothing else in the world makes them. Taken apart: a block of the broken stone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShatterCones</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 379: the ShatterCones's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShatterConesLit</defName>
+    <label>shatter cones, star-dusted</label>
+    <description>Shatter cones at night, full of star-dust: the fine dust of the fallen stars settles into the grooves the impact cut, and in the dark it gives back what light there is, pale violet, so each cone shows up as a sheaf of lit lines and the specks in the slab twinkle. Taken apart: a block of the shocked stone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShatterConesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(200,170,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 426: the open black and the thrown dust were bare (PitPlacesH.cs, the end of StarfallLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IronSpherules</defName>
+    <label>iron spherules</label>
+    <description>Beads of iron no bigger than peppercorns, strewn over the black grit where they rained out of a fireball as it came down: molten drops of the star that cooled round on the way. Most have rusted, and bled a little rust into the grit round them; a few have flaked and shine like new shot.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IronSpherules</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShockedShards</defName>
+    <label>shocked shards</label>
+    <description>Splinters of rock flung out of a crater onto the pale dust, angular and grey-blue, and striped across with fine white lines in sets, close as the lines on a page: the mark a shock wave leaves in stone, and nothing else on earth leaves.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShockedShards</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 427: the IronSpherules's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IronSpherulesLit</defName>
+    <label>iron spherules, still warm</label>
+    <description>Iron spherules at night: the bright beads among them glow a dull ember red, as if they had never quite cooled from the fireball they rained out of, and the rusted ones round them catch the light of it. Pick one up and it is cold. Put it down and it glows again. Taken apart: a pinch of iron.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IronSpherulesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,110,50,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

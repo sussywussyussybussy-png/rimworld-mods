@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XI (PitStratumLifeXI.cs, 13 Dec): one creature more for each of four more places of the ninth layer. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Archerfish</defName>
+    <label>archerfish</label>
+    <description>An archerfish: a deep-bodied little fish, silver with broad black bars across its back, a flat top to its head and its eyes set high, so that it can look up out of the water without moving. In the world above it shoots down flies off the leaves with a jet of water spat from a groove in its mouth. In the upturned aquarium there are no flies; it shoots at the lamps in the dry rooms behind the glass instead, and never misses.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Archerfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HarlequinShrimp</defName>
+    <label>harlequin shrimp</label>
+    <description>A harlequin shrimp: a little shrimp of white porcelain, spotted all over with blue spots edged in pink, with a pair of great flat claws like painted fans held up before it. It eats nothing but starfish. In the drowned theatre it has come out of the wings into the one light left burning on the empty stage, and dances there, this way and that, for nobody.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HarlequinShrimp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BalloonPuffer</defName>
+    <label>balloon puffer</label>
+    <description>A pufferfish that has learned the fairground: it takes in water until it is round as a balloon, spines standing out all over it, its little fins whirring, and bobs up among the stalls with the painted horses. Blown up, it is far too round to steer and bumps into everything. Things fall off shelves. It seems to enjoy it. Its flesh is deadly; it is not for the table.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BalloonPuffer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CandyCrab</defName>
+    <label>candy crab</label>
+    <description>A candy crab: a tiny crab, pink and white and covered all over in little round dots like a sugared almond, which in the sea lives on soft coral of the same colours and cannot be told from it. In the drowned ice-cream parlour it lives under the glass of the counters among the tubs of ice cream that never melts, and has gone the same colours as the tubs.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CandyCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>

@@ -131,7 +131,9 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the scroll of names: " + e, 81223409); }
             BarWorld lw = BarWorld.Get;
             if (lw != null && lw.lostCount > 0) sb.AppendLine("Named dishes never served: " + lw.lostCount);
-            if (lw != null && lw.beatenRivals != null && lw.beatenRivals.Count > 0) sb.AppendLine("Rivals seen off, written at the foot: " + lw.beatenRivals.Count + " (beauty +" + (3 * lw.beatenRivals.Count) + ")");
+            if (lw != null && lw.festivalYears != null && lw.festivalYears.Count > 0) sb.AppendLine("Festival years, fireworks at all four: " + lw.festivalYears.Count + " (beauty +" + BarWorld.FestivalYearBeauty * lw.festivalYears.Count + ")");      // THE FESTIVAL YEAR
+            if (lw != null && lw.allFirsts != null && lw.allFirsts.Count > 0) sb.AppendLine("Seasons with every first served: " + lw.allFirsts.Count + " (beauty +" + BarWorld.AllFirstsBeauty * lw.allFirsts.Count + ")");      // ALL THE FIRSTS
+            if (lw != null && lw.beatenRivals != null && lw.beatenRivals.Count > 0) sb.AppendLine("Rivals seen off, written at the foot: " + lw.beatenRivals.Count + " (beauty +" + (3 * lw.beatenRivals.Count + 3 * lw.rivalsPraised) + (lw.rivalsPraised > 0 ? ", " + lw.rivalsPraised + " with five stars from the owner" : "") + ")");
             return sb.ToString().TrimEndNewlines();
         }
 
@@ -182,6 +184,20 @@ namespace OpenSeas
                         text.AppendLine("The tea sets with a name:");
                         for (int i = 0; i < w.namedSets.Count; i++) text.AppendLine("- " + w.namedSets[i] + ".");
                     }
+                    if (w != null && w.festivalYears != null && w.festivalYears.Count > 0)
+                    {
+                        // THE FESTIVAL YEAR (BarProgress.cs)
+                        text.AppendLine();
+                        text.AppendLine("Festival years:");
+                        for (int i = 0; i < w.festivalYears.Count; i++) text.AppendLine("- " + w.festivalYears[i] + ".");
+                    }
+                    if (w != null && w.allFirsts != null && w.allFirsts.Count > 0)
+                    {
+                        // ALL THE FIRSTS (BarProgress.cs)
+                        text.AppendLine();
+                        text.AppendLine("Seasons with every first served:");
+                        for (int i = 0; i < w.allFirsts.Count; i++) text.AppendLine("- " + w.allFirsts[i] + ".");
+                    }
                     if (w != null && w.beatenRivals != null && w.beatenRivals.Count > 0)
                     {
                         text.AppendLine();
@@ -202,11 +218,16 @@ namespace OpenSeas
             if (req.HasThing && req.Thing is Building_GuestBook) return GuestBook.Beauty();
             if (req.HasThing && req.Thing is Building_BottleShelf) return 2f * Building_BottleShelf.Shown();
             if (req.HasThing && req.Thing is Building_BarCertificate) return Building_BarCertificate.Shining(req.Thing) ? 6f : 0f;
-            if (req.HasThing && req.Thing is Building_SushiBar) return 5f * ((Building_SushiBar)req.Thing).milestoneTold;       // TEN THOUSAND PLATES
+            if (req.HasThing && req.Thing is Building_BarLantern) return ((Building_BarLantern)req.Thing).FestiveLit ? Building_BarLantern.FestiveBeauty : 0f;   // LIGHTS ON THE LANTERNS
+            if (req.HasThing && req.Thing is Building_SushiBar) return 5f * ((Building_SushiBar)req.Thing).milestoneTold       // TEN THOUSAND PLATES
+                + PitBar.PostcardsBeauty((Building_SushiBar)req.Thing);                                                         // POSTCARDS FROM BELOW (PitBar.cs)
             if (!req.HasThing || !(req.Thing is Building_FameScroll)) return 0f;
             BarWorld sw = BarWorld.Get;
             return Mathf.Min(30, Building_FameScroll.Names().Count) + (sw == null ? 0 : sw.FameSigned())       // THE DINER SIGNS TOO
-                + (sw == null || sw.beatenRivals == null ? 0 : 3 * sw.beatenRivals.Count);                       // RIVALS ON THE SCROLL
+                + (sw == null || sw.beatenRivals == null ? 0 : 3 * sw.beatenRivals.Count)                        // RIVALS ON THE SCROLL
+                + (sw == null ? 0 : 3 * sw.rivalsPraised)                                                         // A RIVAL COMES TO EAT
+                + (sw == null || sw.allFirsts == null ? 0 : BarWorld.AllFirstsBeauty * sw.allFirsts.Count)           // ALL THE FIRSTS
+                + (sw == null || sw.festivalYears == null ? 0 : BarWorld.FestivalYearBeauty * sw.festivalYears.Count);   // THE FESTIVAL YEAR
         }
 
         public override void TransformValue(StatRequest req, ref float val) { val += Bonus(req); }
@@ -215,7 +236,7 @@ namespace OpenSeas
         {
             float b = Bonus(req);
             if (b == 0f) return null;
-            return (req.Thing is Building_GuestBook ? "Pages written in: +" : req.Thing is Building_BottleShelf ? "Bottles kept: +" : req.Thing is Building_BarCertificate ? "The seal shines: +" : req.Thing is Building_SushiBar ? "Plates served: +" : "Names on the scroll: +") + b.ToString("0");
+            return (req.Thing is Building_GuestBook ? "Pages written in: +" : req.Thing is Building_BottleShelf ? "Bottles kept: +" : req.Thing is Building_BarCertificate ? "The seal shines: +" : req.Thing is Building_SushiBar ? (PitBar.PostcardsBeauty((Building_SushiBar)req.Thing) > 0f ? "Plates served and postcards from below: +" : "Plates served: +") : req.Thing is Building_BarLantern ? "Lit for the festival: +" : "Names on the scroll: +") + b.ToString("0");
         }
 
         public static void Add()

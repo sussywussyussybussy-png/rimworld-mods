@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events, II (PitSpeciesEventsII.cs, 13 Dec): the vampire squid's glowing cloud. -->
+<Defs>
+
+  <!-- a diver was near when a vampire squid turned inside out and threw its glow (PitSpeciesEventsII.Cloak) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SawVampireGlow</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw the vampire's cloud</label>
+        <description>A little black squid turned itself inside out in front of me and threw a cloud of blue light out of its arms, and the cloud just hung there in the dark, sparkling, long after it had gone. I didn't know anything down there could be so pretty on purpose.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

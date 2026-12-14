@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XIV (PitSpeciesEventsXIV.cs, 13 Dec). -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_RightedCrab</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>righted a horseshoe crab</label>
+        <description>A horseshoe crab was stuck on its back in the amber trench, and I turned it over. It went off the way they have gone for four hundred million years. I was there for it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

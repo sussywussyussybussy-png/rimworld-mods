@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XX (PitStratumLifeXX.cs, 13 Dec): one creature more by night for four more places of the cesspit. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SeaButterfly</defName>
+    <label>sea butterfly</label>
+    <description>A sea butterfly of the glass forest: a snail no bigger than a lentil, with a shell as clear as a lamp chimney and the little orange body showing through it, and where its foot should be, two wings. By day it hangs deep in the cold between the spires. At dark the whole swarm of them rows up through the water, beating, and the light from a diver's lamp comes back off them in pieces.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SeaButterfly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>4.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_QueueLobster</defName>
+    <label>spiny lobster</label>
+    <description>A spiny lobster of the sunken city: tan and brown, its shell set with forward-pointing spines, two cream spots on the tail, no great claws at all but two thick spiny horns as long as its body, which it rasps to make a noise like a creaking door when it is caught. By day they sit in the city's doorways, horns out. By night they walk its streets in a queue, twenty or more, each with a feeler on the tail of the one in front, and go round whatever is in the way in good order.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_QueueLobster</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SalpChain</defName>
+    <label>salp chain</label>
+    <description>A chain of salps of the jellyfish bloom: clear barrels a finger long, hooped round with muscle, each with a gut like an orange coal in it, budded off one another and joined end to end into a chain longer than a man. They pump water through themselves to move and to eat, all together, and rise through the bloom at dark like a string of lanterns being drawn up on a rope.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SalpChain</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HorseshoeCrab</defName>
+    <label>horseshoe crab</label>
+    <description>A horseshoe crab of the amber trench, which is not a crab: a domed olive shield shaped like a horseshoe, a spined plate behind it, a long spike of a tail to right itself with, and ten eyes. Its kind is older than the amber in the trench's walls and older than the stone the amber is in. It comes up out of the sand at dark. Its blood is blue, and clots at once round anything foul.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HorseshoeCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SalpChain</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw a salp chain rise</label>
+        <description>A chain of glass barrels went up past me through the bloom, each one with a little orange light in it, like lanterns on a rope. All of them breathing at once.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

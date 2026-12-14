@@ -553,6 +553,68 @@ namespace OpenSeas
                 if (!w) { if (G_Room(p, winch, c, 1) && G_Joined(p, c, 60)) { Put(p, winch, c.x, c.z); w = true; } continue; }
                 if (G_Room(p, fittings, c, 1) && G_Joined(p, c, 60)) { Put(p, fittings, c.x, c.z); piles--; }
             }
+            // (round 397) close under the wrecks, out of their sides, the cargo they were carrying: burst crates and staved-in
+            // barrels spilled over the silt; out in the open silt, far from any of them, the buoys that marked where they
+            // went down, sunk after them and lying on their sides with the weed grown up their chains
+            {
+                ThingDef cargo = F("SpilledCargo"), buoy = F("SunkBuoys");
+                for (int gx = 4; gx < p.map.Size.x - 4; gx += 6)
+                    for (int gz = 4; gz < p.map.Size.z - 4; gz += 6)
+                    {
+                        IntVec3 c = new IntVec3(gx + Rand.RangeInclusive(-2, 2), 0, gz + Rand.RangeInclusive(-2, 2));
+                        if (!p.In(c) || p.Solid(c) || c.GetEdifice(p.map) != null || p.Middle(c)) continue;
+                        TerrainDef tt = c.GetTerrain(p.map);
+                        if (tt != p.main && tt != p.lo) continue;                                      // not in a hull or a heap
+                        float near = 99f;
+                        foreach (IntVec3 o in GenRadial.RadialCellsAround(c, 9f, true))
+                        {
+                            if (!o.InBounds(p.map)) continue;
+                            Building e = o.GetEdifice(p.map);
+                            if (e != null && e.def == ThingDefOf.Wall) { float dd = Mathf.Sqrt((o.x - c.x) * (o.x - c.x) + (o.z - c.z) * (o.z - c.z)); if (dd < near) near = dd; }
+                        }
+                        ThingDef t = near >= 1.5f && near <= 5f ? cargo : near > 9f ? buoy : null;
+                        if (t == null || !Chance(t == cargo ? 0.55f : 0.3f) || !G_Room(p, t, c, 1) || !G_Joined(p, c, 60)) continue;
+                        Put(p, t, c.x, c.z);
+                    }
+            }
+            // (round 461) the silt between the wrecks was bare: now the weed beds have what the weed has caught balled up in
+            // them, wrack round a length of rope with a float or a feather in it; a little out from the hulls, the brass
+            // portholes that fell out of them as they rotted, a bolt or two by; and out on the open silt, ballast stones
+            // spilled from a hold as she broke up, worn round, half sunk
+            {
+                ThingDef tangle = F("WeedTangles"), port = F("Portholes"), stones = F("Ballast");
+                for (int gx = 5; gx < p.map.Size.x - 5; gx += 6)
+                    for (int gz = 5; gz < p.map.Size.z - 5; gz += 6)
+                    {
+                        IntVec3 c = new IntVec3(gx + Rand.RangeInclusive(-2, 2), 0, gz + Rand.RangeInclusive(-2, 2));
+                        if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Solid(c) || c.GetEdifice(p.map) != null || p.Middle(c)) continue;
+                        if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                        TerrainDef tt = c.GetTerrain(p.map);
+                        if (tt != p.main && tt != p.lo) continue;
+                        float near = 99f;
+                        foreach (IntVec3 o in GenRadial.RadialCellsAround(c, 9f, true))
+                        {
+                            if (!o.InBounds(p.map)) continue;
+                            Building e = o.GetEdifice(p.map);
+                            if (e != null && e.def == ThingDefOf.Wall) { float dd = Mathf.Sqrt((o.x - c.x) * (o.x - c.x) + (o.z - c.z) * (o.z - c.z)); if (dd < near) near = dd; }
+                        }
+                        ThingDef t; float ch;
+                        if (tt == p.lo) { t = tangle; ch = 0.5f; }
+                        else if (near > 5f && near <= 9f) { t = port; ch = 0.4f; }
+                        else if (near > 9f) { t = stones; ch = 0.35f; }
+                        else continue;
+                        if (!Chance(ch)) continue;
+                        bool clear = true;
+                        for (int dx = -1; dx <= 1 && clear; dx++)
+                            for (int dz = -1; dz <= 1; dz++)
+                            {
+                                IntVec3 o = new IntVec3(c.x + dx, 0, c.z + dz);
+                                if (!o.InBounds(p.map) || o.GetEdifice(p.map) != null) { clear = false; break; }
+                            }
+                        if (!clear || !G_Room(p, t, c, 0) || !G_Joined(p, c, 60)) continue;
+                        Put(p, t, c.x, c.z);
+                    }
+            }
         }
 
         // a hull: pointed at the bow, square at the stern, open in places; timbers in her, and her bits about her
@@ -755,6 +817,31 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 414) the open silt between the drifts was bare: the prints the bells left where they sat and were hauled
+            // up again, and the sounding leads let down ahead of them on their marked lines; and in the soft black hollows,
+            // air still seeping up from bells gone down into them mouth first. Never beside anything standing
+            ThingDef printD = F("BellPrint"), leadD = F("SoundingLead"), seepD = F("AirSeep");
+            for (int sx = 7; printD != null && leadD != null && seepD != null && sx < p.W - 7; sx += 6)
+                for (int sz = 7; sz < p.H - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, 14f)) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    ThingDef what;
+                    if (tf == p.main) { if (!Chance(0.32f)) continue; what = Chance(0.6f) ? printD : leadD; }
+                    else if (tf == p.lo) { if (!Chance(0.5f)) continue; what = seepD; }
+                    else continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
     }
 }

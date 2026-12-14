@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events, VIII (PitSpeciesEventsVIII.cs, 13 Dec): the raft, the knot, the cleaning, the flash. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_OtterRaft</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw otters holding paws</label>
+        <description>Two sea otters lay on their backs holding paws so they would not drift apart in their sleep. One of them cracked an oyster on its chest and shared it. I have not stopped thinking about it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_HagSlimed</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>slimed by a hagfish</label>
+        <description>A hagfish turned the water round me into jelly. I hung in it like fruit in aspic. It is still in my hair, and in my ears, and in places it has no business being.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_WrasseCleaned</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>cleaned by a wrasse</label>
+        <description>A little blue fish danced in front of my mask until I held still, and then cleaned me all over, very thoroughly, the way it does the sharks. I feel looked after.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LanternFlash</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the lanternfish answered</label>
+        <description>I showed my lamp to a lanternfish and the whole school answered, wave after wave of blue lights down the curtain as far as I could see. I think they were saying hello.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

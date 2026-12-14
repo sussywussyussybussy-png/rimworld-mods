@@ -614,6 +614,8 @@ namespace OpenSeas
             PitBiome b = PitBiomes.Named(biome);
             if (b == null || seen.Contains(b.key)) return false;
             seen.Add(b.key);
+            try { PitBar.Postcard(b); }      // POSTCARDS FROM BELOW (PitBar.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a postcard for the pit bar: " + e, 81241047); }
             string when = b.season < 0 ? "" : " In " + PitBiomes.SeasonName(b.season) + " the layer is this place; in other seasons it is somewhere else entirely.";
             Find.LetterStack.ReceiveLetter("The cesspit: " + b.name,
                 "Layer " + at + " is " + b.name + ".\n\n" + b.about + "\n\n" + (PitBiomes.NightNow() ? "It is night at the cesspit, and what is out down here is what comes out at night." : "It is day at the cesspit; at night different things come out down here.")
@@ -867,7 +869,12 @@ namespace OpenSeas
                     {
                         IntVec3 at = CesspitWhirl.SpotIn(surface);         // up out of the whirlpool
                         if (!at.IsValid) at = Spot(surface, Scale(p.Position, from, surface), true);
-                        if (at.IsValid) Move(p, surface, at);
+                        if (at.IsValid)
+                        {
+                            Move(p, surface, at);
+                            try { PitBar.Surfaced(p, surface); }      // UP OUT OF THE WHIRLPOOL (PitBar.cs)
+                            catch (Exception e) { Log.ErrorOnce("[Open Seas] a diver cheered at the pit bar: " + e, 81241018); }
+                        }
                     }
                     catch (Exception e) { Log.Error("[Open Seas] surfacing from the cesspit: " + e); }
                 }

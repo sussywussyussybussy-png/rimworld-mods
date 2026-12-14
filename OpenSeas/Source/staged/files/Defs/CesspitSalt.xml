@@ -61,4 +61,103 @@
     <pathCost>14</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 343: the SaltStalagmites's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltStalagmitesLit</defName>
+    <label>salt stalagmites, candle stubs at their feet</label>
+    <description>Salt cones in the old workings at night, with the miners' candle stubs stood at their feet: a miner going off shift sticks the last of a candle in the brine at the foot of a cone and leaves it, for whoever comes on next, and the salt takes the light into itself and glows white and rose from the inside up to the tip. The wax runs into the brine and sets in little white lids. Taken apart: a sack of rock salt.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltStalagmitesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>14</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltVotives</defName>
+    <label>votives</label>
+    <description>What the pilgrims leave at the feet of the salt pillars worn into people: little figures carved out of the salt themselves, white and rose, arms folded; candle ends burnt down into their pools of wax; prayers folded small and tucked in the cracks or left on the floor; now and then a coin. Nothing rots here. Some of the prayers are very old, and still say what they said.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltVotives</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WindowLight</defName>
+    <label>window light</label>
+    <description>The light coming up through the salt-glass of the window in the floor, rose and gold, as if there were a sun under the cathedral and this were its east window. The shadow of the leading lies across it in bars. Motes of salt hang in it and turn. Standing in it is warm, a little, through the boots.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WindowLight</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltHoppers</defName>
+    <label>hopper crystals</label>
+    <description>Hopper crystals of salt grown on the floor where the brine once stood and dried: cubes white and rose, each face stepped in like a staircase toward a hollow at its middle, standing together in a crust. They ring like glass when tapped, and break like sugar.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltHoppers</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 459: the SaltVotives's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltVotivesLit</defName>
+    <label>votives, candles lit</label>
+    <description>Votives at night: the pilgrims' candle ends at the feet of the salt pillars are lit after dark, each in its pool of wax, though nobody has been seen lighting them, and the little salt figures and the folded prayers stand warm in the light. Taken apart: a little silver, and wax.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltVotivesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 459: the WindowLight's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WindowLightLit</defName>
+    <label>window light, burning</label>
+    <description>Window light at night: after dark the light under the cathedral floor burns stronger and deeper, a rose red, as if whatever is down there had turned up its lamp, and the leading of the window stands out black in it. Standing in it is warm.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WindowLightLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,120,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XXIV (PitStratumLifeXXIV.cs, 13 Dec): one creature more by night for four more places of the cesspit. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SeaToad</defName>
+    <label>sea toad</label>
+    <description>A sea toad of the brine lake: a round anglerfish, pink going orange, furred with tiny spines, that walks the lake's shore on two fins like little hands and keeps a lure folded on its brow. Startled, it gulps the heavy brine and blows up to twice its size, and lets it go again in a cloud of salt.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SeaToad</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SeaSapphire</defName>
+    <label>sea sapphire</label>
+    <description>A sea sapphire of the prism: a copepod no bigger than a grain of rice, flat and oval, its back laid with plates of crystal so fine they split the light. As it turns it flashes blue, then gold, then violet, and at one angle sends no light back at all and is gone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SeaSapphire</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>3.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SeaFirefly</defName>
+    <label>sea firefly</label>
+    <description>A sea firefly of starfall: a little seed-shrimp in a shell like the two halves of a bean, with feelers out of the crack of it, that squirts a puff of blue light behind it as it swims, and another, so that a cloud of them draws falling lines of blue through the water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SeaFirefly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>2.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Flounder</defName>
+    <label>peacock flounder</label>
+    <description>A peacock flounder of the hollow: a flat fish lying on the moonlit sand with both its eyes on top on little turrets, its sandy skin dappled all over with pale blue rings exactly like the moonlight on the sand round it. It can lie there all night and not be seen.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Flounder</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>

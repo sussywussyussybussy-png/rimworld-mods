@@ -148,6 +148,61 @@ namespace OpenSeas
                     if (c.InBounds(p.map) && G_Room(p, cairn, c, 1) && G_Joined(p, c, 60)) { Put(p, cairn, c.x, c.z); break; }
                 }
             }
+            // (round 361) the dark outside the cross was bare: beds of brittle stars on the silt, packed disc to disc with
+            // their arms up in the current for what drifts down out of the church, one or two beds to a patch; never in
+            // the cross, never crowding a sponge
+            ThingDef brittle = F("BrittleStarBed");
+            for (int z = 10; brittle != null && z < p.H - 10; z += 10)
+                for (int x = 10; x < p.W - 10; x += 10)
+                {
+                    if (!Chance(0.55f)) continue;
+                    IntVec3 at0 = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    int nb = Chance(0.35f) ? 2 : 1;
+                    for (int b = 0; b < nb; b++)
+                    {
+                        IntVec3 c = b == 0 ? at0 : at0 + new IntVec3(Rand.RangeInclusive(-3, 3), 0, Rand.RangeInclusive(-3, 3));
+                        if (!p.In(c) || p.Middle(c) || p.Solid(c) || F_InCross(p, c, west + 3, east + 3, arm + 3)) continue;
+                        bool ok = true;
+                        for (int dx = -2; dx <= 2 && ok; dx++)
+                            for (int dz = -2; dz <= 2 && ok; dz++)
+                            {
+                                IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                                if (!q.InBounds(p.map)) { ok = false; continue; }
+                                Building ed = q.GetEdifice(p.map);
+                                if (ed != null && ed.def != brittle) ok = false;
+                                if (ed != null && ed.def == brittle && Mathf.Abs(dx) <= 1 && Mathf.Abs(dz) <= 1) ok = false;
+                            }
+                        if (!ok || !G_Room(p, brittle, c, 0) || !G_Joined(p, c, 60)) continue;
+                        Put(p, brittle, c.x, c.z);
+                    }
+                }
+            // (round 438) the dark outside the church was still a fifth bare silt: drifts of the glass needles the dead
+            // sponges fall apart into, and here and there one of the fallen flower baskets with its two shrimp shut in;
+            // never in the cross or the crossing, clear of the middle and of anything standing
+            ThingDef matsDef = F("SpiculeMats"), basketsDef = F("WeddingBaskets");
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f) || F_InCross(p, c, west + 3, east + 3, arm + 3)) continue;
+                    TerrainDef under = c.GetTerrain(p.map);
+                    if (under == p.hi) continue;
+                    ThingDef what = null;
+                    float roll = Rand.Value;
+                    if (roll < 0.11f) what = basketsDef;
+                    else if (roll < 0.47f) what = matsDef;
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
         static bool F_InCross(PitPlan p, IntVec3 c, int west, int east, int arm)
         {
@@ -319,6 +374,42 @@ namespace OpenSeas
                 Put(p, cones, c.x, c.z);
                 coneAt.Add(p.V(c));
             }
+
+            // Round 458: the floor between. At the feet of the pillars, what the pilgrims leave: little figures carved out of
+            // the salt, candle ends, prayers folded small. On the window in the floor, the light coming up through the
+            // salt-glass with the dark of the leading across it. Everywhere else, hopper crystals grown where the brine stood.
+            // After the rim, so the rim is as it was; never near the middle or crowding what is up
+            ThingDef votD = F("SaltVotives"), lightD = F("WindowLight"), hopD = F("SaltHoppers");
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    bool byPillar = false;
+                    for (int dx = -3; dx <= 3 && !byPillar; dx++)
+                        for (int dz = -3; dz <= 3 && !byPillar; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (q.InBounds(p.map) && q.GetEdifice(p.map) != null && q.GetEdifice(p.map).def == pillar) byPillar = true;
+                        }
+                    TerrainDef t = c.GetTerrain(p.map);
+                    bool glass = (t == p.hi || t == p.lo) && (c.InHorDistOf(p.mid, 22f) || (Mathf.Abs(c.x - mx) <= 3 && c.z > mz - south && c.z < mz + north - 4));
+                    ThingDef what = null;
+                    if (glass) { if (Chance(0.55f)) what = lightD; }
+                    else if (byPillar) { if (Chance(0.45f)) what = votD; }
+                    else if (Chance(0.3f)) what = hopD;
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- THE BONE CHOIR
@@ -466,6 +557,64 @@ namespace OpenSeas
                     knitAt.Add(p.V(c)); nk--;
                 }
             }
+            // (round 356) the open bone sand was bare between the outcrops: the listeners bolted brass plates flat on pegs out
+            // there, two or three in a row tuned apart, and strewed sand on them for the hum to shake into its figures; never
+            // in the choir, clear of the shells and the knitbone
+            ThingDef plateD = F("SoundingPlate");
+            for (int z = 12; plateD != null && z < p.H - 12; z += 13)
+                for (int x = 12; x < p.W - 12; x += 13)
+                {
+                    if (!Chance(0.55f)) continue;
+                    IntVec3 at0 = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    bool rowX = Chance(0.5f);
+                    int nPl = Rand.RangeInclusive(2, 3);
+                    for (int i = 0; i < nPl; i++)
+                    {
+                        IntVec3 c = at0 + (rowX ? new IntVec3(i * 2, 0, 0) : new IntVec3(0, 0, i * 2));
+                        if (!c.InBounds(p.map) || !p.In(c) || p.Solid(c) || p.Middle(c)) break;
+                        if (Mathf.Abs(c.x - mx) < 36 && Mathf.Abs(c.z - mz) < half + 8) break;
+                        bool crowd = false;
+                        for (int dx = -2; dx <= 2 && !crowd; dx++)
+                            for (int dz = -2; dz <= 2 && !crowd; dz++)
+                            {
+                                IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                                if (!q.InBounds(p.map)) { crowd = true; continue; }
+                                Building ed = q.GetEdifice(p.map);
+                                if (ed != null && ed.def != plateD) crowd = true;
+                            }
+                        foreach (Vector3 o in shellAt) if ((o - p.V(c)).magnitude < 4f) crowd = true;
+                        foreach (Vector3 o in knitAt) if ((o - p.V(c)).magnitude < 2.5f) crowd = true;
+                        if (crowd || !G_Room(p, plateD, c, 0) || !G_Joined(p, c, 60)) break;
+                        Put(p, plateD, c.x, c.z);
+                    }
+                }
+            // (round 424) the open bone sand was still bare between the plates and the outcrops: out on the sand, rings the hum
+            // has combed round a chip of bone; on the silt, drifts of the ear bones of the great dead. Never in the choir,
+            // nor by the hole, nor beside anything standing
+            ThingDef ringsD = F("HumRings"), ossD = F("Ossicles");
+            for (int sx = 7; ringsD != null && ossD != null && sx < p.W - 7; sx += 6)
+                for (int sz = 7; sz < p.H - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    if (Mathf.Abs(c.x - mx) < 36 && Mathf.Abs(c.z - mz) < half + 8) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    ThingDef what;
+                    if (tf == p.main) { if (!Chance(0.4f)) continue; what = ringsD; }
+                    else if (tf == p.hi) { if (!Chance(0.42f)) continue; what = ossD; }
+                    else continue;
+                    bool ok = true;
+                    foreach (Vector3 o in shellAt) if ((o - p.V(c)).magnitude < 4f) ok = false;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- THE DROWNED GARDEN
@@ -535,6 +684,32 @@ namespace OpenSeas
             Unshut(p);
             p.Rim(4f);
             G_Tidy(p, 4);           // (round 247) a speck the rim leaves against the garden wall: filled
+            // (round 416) still bare: the silt of the quarters, where the clippings lie under the clipped weed as if somebody had
+            // been round with the shears; and the weedbeds in and out of the wall, silvered with snail trails. Never on the
+            // walks or by the pond, nor beside anything standing
+            ThingDef clipD = F("Clippings"), trailD = F("SnailTrail");
+            for (int sx = 7; clipD != null && trailD != null && sx < p.W - 7; sx += 6)
+                for (int sz = 7; sz < p.H - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, 18f)) continue;
+                    bool inside = g.ContractedBy(2).Contains(c);
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    ThingDef what;
+                    if (tf == p.main) { if (!Chance(inside ? 0.45f : 0.25f)) continue; what = inside ? clipD : trailD; }
+                    else if (tf == p.hi) { if (!Chance(0.35f)) continue; what = trailD; }
+                    else continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         static void F_Parterre(PitPlan p, CellRect q)
@@ -687,6 +862,30 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 394) inside the ring walk between the petal beds, glass flowers gone to seed; out on the sand beyond
+            // it, panes the glasshouses lost, carried off and dropped. Only on the plain glass sand, off every bed and path.
+            {
+                ThingDef seeds = F("GlassSeedheads"), panes = F("FallenPanes");
+                for (int gx = 4; gx < p.map.Size.x - 4; gx += 6)
+                    for (int gz = 4; gz < p.map.Size.z - 4; gz += 6)
+                    {
+                        IntVec3 c = new IntVec3(gx + Rand.RangeInclusive(-2, 2), 0, gz + Rand.RangeInclusive(-2, 2));
+                        if (!p.In(c) || p.Solid(c) || c.GetEdifice(p.map) != null || p.Middle(c) || c.GetTerrain(p.map) != p.main) continue;
+                        float r = (p.V(c) - p.MidV).magnitude;
+                        if (r < 17f || (r > ring - 5f && r < ring + 6f)) continue;                       // the heart, the ring walk
+                        bool inBed = false;
+                        for (int k = 0; k < 8 && !inBed; k++)
+                        {
+                            Vector3 dir = Vector3Utility.FromAngleFlat(a0 + k * 45f), side = new Vector3(dir.z, 0f, -dir.x), d = p.V(c) - (p.MidV + dir * petalAt);
+                            float u = F_Dot(d, dir) / (len + 2f), v = F_Dot(d, side) / (wid + 2f);
+                            if (u * u + v * v <= 1f) inBed = true;                                       // a petal bed and its midrib
+                        }
+                        if (inBed) continue;
+                        ThingDef t = r < ring ? seeds : panes;
+                        if (t == null || !Chance(r < ring ? 0.7f : 0.5f) || !G_Room(p, t, c, 1) || !G_Joined(p, c, 60)) continue;
+                        Put(p, t, c.x, c.z);
+                    }
+            }
         }
     }
 }

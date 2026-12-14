@@ -1,0 +1,280 @@
+# The cesspit's leviathans
+
+The Devil Whale, the Feeder and the Beachcomber are the sea's great bosses up top. The cesspit gets bosses of its own:
+**leviathan-class creatures**, one to a layer, each far bigger and harder than anything else that lives there.
+Each one comes for a reason the player can learn, read the signs of, and so choose to meet or avoid. They are
+minibosses, not world bosses: a well-armed dive team can kill one, a careless one loses a diver.
+
+They follow the same rules as the big bosses up top:
+
+- **Every attack is told in advance.** A mark is drawn on the floor (a ring where something will burst up, a lane
+  where something will charge, a closing circle) for one to three seconds before it lands. A diver who is watching
+  can always step out of it.
+- **It comes for a reason, and with an omen.** Nothing simply spawns. Each leviathan has a cause (light, noise,
+  hunger, a season, something taken), a build-up the layer shows, an omen message at the turn, and then the arrival,
+  out of sight, from the layer's edge.
+- **It has a life of its own on the layer.** Before it is fought it does what it came to do: it hunts lights,
+  grazes the vents, bores through wrecks. Some of them can be left alone.
+- **It is driven off once.** The first time it is brought low it flees, badly hurt, and a letter says so. The next time
+  it comes it is scarred, angrier and fights to the death.
+- **It is worth it.** It leaves meat that only it has, a trophy that does something, and dishes that exist nowhere
+  else, which are the best things the sushi bars can serve.
+
+## The framework (PitLeviathans.cs)
+
+- A `PitLeviathans` GameComponent keeps one saved record per leviathan: its state (asleep, building, omen, here, gone,
+  driven off, slain), the build-up, when it last came, how often it was driven off, and the pawn while it is here.
+- Each leviathan is an ordinary cesspit creature (an item `Fish_Pit_<Name>` that FishKinds turns into an animal), very
+  large (body size 6 to 9). It carries the hediff **OS_PitLeviathanHide**: it takes a third of the damage, feels no
+  pain and bleeds slowly, so it is not downed by a lucky shot. Its health is shown as a bar over it while it fights.
+- A `PitLeviathanMarks` MapComponent draws the warnings: rings, discs and lanes that fill as the blow comes.
+- Phases: below half health it is **enraged**: faster moves, shorter warnings, one extra move. At a fifth (the first
+  time) it is **driven off**.
+- Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
+  a visit.
+- The Pit Log lists each leviathan once met: how it was met, driven off and slain.
+
+## The roster
+
+### 1. The Grotto Bull — the ice grotto (layer 1, winter)
+
+A bull walrus the size of a boat, with tusks like ice spears and a hide crusted with frost. It keeps the grotto's
+breathing holes.
+
+- **Why it comes:** the breathing holes are its own. Fishing at them, or taking from the grotto's ice, rouses it.
+  Each catch or take adds to the build-up. It comes in winter only.
+- **Omen:** the ice groans; the breathing holes slop over; "something heavy is coming under the ice".
+- **On the layer:** it hauls out by the holes and **warns first**: a bellow and a tusk-slam on the ice (a ring) that
+  hurts nobody. If the divers back off past twelve cells it does not fight, and after an hour it goes. If they stay or
+  strike, it charges. This is the leviathan that teaches the rules.
+- **Moves:** *Tusk charge* (a lane), *Ice slam* (a ring that knocks down and chills), *Haul under* (it dives into a hole
+  and bursts up under a diver at another, telegraphed by the water there).
+- **Leaves:** walrus-ivory tusks (a trophy for the bar), blubber, meat.
+- **Dishes:** *grotto bull tartare* (raw) and *ice-hole stew* (cooked, warming: no cold for a day).
+
+### 2. The Ironfoot — the brine vents (layer 4)
+
+A snail as big as a house, its foot plated with scales of iron sulphide, its shell black and smoking. It grazes the
+bacterial mats on the vent chimneys.
+
+- **Why it comes:** it keeps a round. Every few days (colony time) it comes to graze the vents, and a dive in that
+  window meets it. Taking things from the vents near it (salvaging chimneys and crust) provokes it.
+- **Omen:** the vents' flow falters; the water tastes of iron; a slow scraping comes through the floor.
+- **On the layer:** it grazes from chimney to chimney, slowly, ignoring the divers. Its shell turns most blows:
+  only the soft foot takes full damage, and the foot shows only when it **rears**.
+- **Moves:** *Shell slam* (it rears, foot bare for two seconds, then drops: a ring that stuns), *Vent call* (it
+  presses down and the floor bursts with scalding water under the divers, rings), *Scale shed* (a cone of iron
+  scales flung out like shrapnel).
+- **Leaves:** a heap of iron scales (steel, and a scale-plate armour material), its operculum (a trophy), meat.
+- **Dishes:** *ironfoot escargot* (cooked, a lot of iron: blood loss heals faster) and *vent-smoked foot* (cooked).
+
+### 3. The Lantern Thief — the pressing dark (layer 5)
+
+A gulper the size of a whale, nearly all mouth, black on black, with one blue light on a long rod over its jaws. It
+eats lights, and what carries them.
+
+- **Why it comes:** light. Every diver's lit lamp and every light the colony builds on the layer adds glare. When the
+  glare has built up far enough, it has seen it.
+- **Omen:** far off in the dark, a blue light that is not yours; the creatures of the layer go quiet.
+- **On the layer:** it stalks the brightest lamp, out at the edge of the light. If every lamp goes dark for an hour
+  it loses them and goes.
+- **Moves:** *Lure* (its light swings out and a diver who is not drafted may walk towards it), *Gulp* (a lane: it
+  lunges and swallows the first diver in it whole; hurt it enough, or wait, and it spits them out, half digested),
+  *Snuff* (a closing ring: every lamp in it goes out and the divers are dazzled).
+- **Leaves:** its lure (a lamp that burns without fuel; at a sushi bar it draws diners after dark), meat.
+- **Dishes:** *thief's lantern nigiri* (raw: the glowing throat, which still glows on the plate) and
+  *black broth* (cooked: night vision for a night).
+
+### 4. The Amber Sleeper — the amber trench (layer 3)
+
+Something caught in a block of amber the size of a hill, a very long time ago. It is not dead.
+
+- **Why it comes:** it is woken. Every amber stone cracked open on the trench (PitAmberWake) stirs it; the third crack
+  in a visit wakes it.
+- **Omen:** the amber hums; the shapes in the stones turn their heads.
+- **On the layer:** it pulls itself out of the trench wall, half free, slow, still crusted in resin. Below half health it
+  is wholly free and fast.
+- **Moves:** *Resin spit* (a ring: those caught are set in amber, stuck until the others chip them out or it wears
+  off), *Sticky floor* (lanes of fresh resin that slow), *Old breath* (a cone of air from before the seas: dizzy).
+- **Leaves:** living amber (a trophy that ages a room's mood well), meat from before the seas.
+- **Dishes:** *amber-cured sashimi* (raw, cured for a hundred million years) and *first-sea soup* (cooked).
+
+### 5. The Wreck-Borer — the ship graveyard (layer 6)
+
+A shipworm grown long enough to bore through a ship's keel end to end, with two shell-blades on its head like a
+plough.
+
+- **Why it comes:** noise. Every wreck piece taken apart on the layer is heard. When enough has been heard, it comes to
+  see what is eating its wrecks.
+- **Omen:** the wrecks creak and settle; sawdust drifts up out of the silt.
+- **On the layer:** it travels under the silt (a moving mound), surfaces in wrecks and eats through them (they come
+  apart, and what was in them spills out). It can only be hurt while it is up.
+- **Moves:** *Burst* (a ring under a diver), *Bore* (a lane: it ploughs through, throwing wreck and silt aside),
+  *Tube* (it leaves a wall of chalky tube behind it that crumbles in an hour).
+- **Leaves:** its two shell-blades (a trophy, or a pair of heavy blades), what it had swallowed (steel, components,
+  silver), meat.
+- **Dishes:** *borer sashimi* (raw, long white ribbons) and *keel-smoked borer* (cooked over old ship's timber).
+- **Built (13 Dec, cloud):** `WreckBorer` in `PitLeviathans.cs`. Every piece taken apart on the ship graveyard is heard
+  (`WreckBorer.Heard` from `CompPitSalvage`, 1 each; omen at 6, at 4 once driven off; it forgets 0.004 every 250
+  ticks). Omen: creaking and sawdust on the layer's pieces, then it comes an hour later, provoked. Under the silt it has
+  `OS_PitBorerUnder` (takes a tenth of the harm, moves quicker) and throws up silt as it goes; it surfaces when it
+  strikes and stays up 1100 ticks. Burst: a 2.2 ring under a diver, then it is there (blunt, stun). Bore: a lane 14
+  long, then it is at the far end (cut, stun), every piece in the lane that can be taken apart comes apart and spills
+  its salvage, and chalk tube (`OS_PitBorerTube`, impassable, `Building_BorerTube`) lines both sides of the lane and
+  crumbles after 2500 ticks. It leaves if no diver is within 24 for 3000 ticks, and is driven off at 30%. Slain: its
+  shell-blades (`OS_PitBorerBlades`, a trophy), 40-80 steel, 3-6 components and 60-160 silver spilled where it died.
+  Art `tools/cesspit-art/art_wreckborer.py`. Dishes (13 Dec): borer sashimi gives `OS_PitBorerGrind` (mining
+  ×1.3 for a day); keel-smoked borer (two logs besides the meat; counter or stove) gives `OS_PitShipwrightHands`
+  (construction ×1.25 for a day); the shell-blades in a bar's reach make every tip ×1.15 (`PitLeviathanDishes.cs`).
+
+### 6. The Lash Viper — the open eye (layer 9, the Eye stratum)
+
+The first leviathan below the unbottom. An eyelash viper grown as long as a river barge, yellow as the eye's iris,
+freckled black, with crests of stiff scales over its eyes like lashes and heat pits that feel a diver through any
+suit. It lives coiled among the open eye's lash fans and cannot be told from them until it moves.
+
+- **Why it comes:** its lashes are disturbed. Every lash cut down on the open eye counts 1, every stye lanced 1.5,
+  anything else of the eye taken apart 0.5 (`LashViper.Disturbed` from `CompPitSalvage`). It forgets 0.004 every 250
+  ticks. Omen at 6 (4 once driven off).
+- **Omen:** the lashes twitch one fan after another all along the lids, and something yellow shows among them. It
+  comes an hour later, out of a lash fan away from the divers.
+- **On the layer:** while it is within 2.2 of a lash and not striking it is hidden among them (`OS_PitViperHidden`,
+  takes three tenths of the harm). Out on the open white of the eye it is bare: the fight is about drawing it out.
+- **Moves:** *Strike* (a narrow lane 9 long, warned 110: stab 14-20 and toxic buildup +0.12, and it ends at the far
+  end), *Coil* (when two divers or more are within 3: a ring round itself, 2.6, warned 150: blunt 8-12, stun 220),
+  *The Blink* (when its diver stands on the eye's own floor, now and then: the eye blinks, a band 36 long and 2.4 either
+  side through that diver, warned 260; everyone under it is knocked flat, blunt 5-9 and stun 240, and the viper too if
+  it is caught, blunt 30). Moves every 820 ticks or so (480 enraged), warnings three fifths as long enraged.
+- **Leaves:** its head (`OS_PitViperHead`, a trophy), its venom (`OS_PitViperVenom`, 2-4 vials), and the eye's tears
+  (sea salt 20-40). It leaves if no diver is within 24 for 3000 ticks, and is driven off at 30% the first time.
+- **Dishes (13 Dec):** *lash viper sashimi* (raw: the pale gold flesh cut thin and laid in a coil, a bead of its venom
+  touched to every slice) gives `OS_PitViperQuick` for a day (melee hit +4, dodge +8); *lash viper hotpot* (one vial of
+  its venom cooked down with the meat until only the numbness is left; counter or stove) gives `OS_PitVenomNumb` for a
+  day (pain ×0.5). Its head in a bar's reach: the seated diners stare at it longer than they mean to, and wait ×1.25
+  as long (`PitLeviathanDishes.ViperStare`, in `PatienceAt`). Art `tools/cesspit-art/art_viperdishes.py`.
+- **Built (13 Dec, cloud):** `LashViper` in `PitLashViper.cs`. Art `tools/cesspit-art/art_lashviper.py`.
+
+### 7. The Steeple Crab — the sunken city (layer 2)
+
+A hermit crab as big as a house that carries the drowned town's church steeple on its back as its shell: the whole
+tower, slates, weathercock and a clock stopped at a quarter to something, with the bell still in the belfry, ringing
+when it walks. A claw as long as a cart, banded red and cream; legs like the town's lamp posts.
+
+- **Why it comes:** the city is being taken apart. Every piece of the sunken city taken apart is a shell it might have
+  moved into (+1, `SteepleCrab.Taken` from `CompPitSalvage`). It forgets 0.004 every 250 ticks. Omen at 7 (5 once
+  driven off).
+- **Omen:** the bell rings once by itself somewhere out in the streets, and every doorway in the city creaks. It comes
+  an hour later, out of the streets away from the divers.
+- **The shell:** when it has lost 15% of its health since it last came out, it pulls itself up into the steeple
+  (`OS_PitSteepleWithdrawn`, takes 15% of the harm) for 600 ticks, and the first thing it does when it comes out is
+  toll the bell. Burst it down or wait it out.
+- **Moves:** *Claw* (a lane 5 long, warned 120: cut 16-24, stun 40, and it steps to the end of it), *Toll* (a ring of
+  5 round itself, warned 180, when a diver is within 5 or when it comes out of the steeple: blunt 3-6 and a long stun
+  of 200, deafened), *Settle* (a disc of 2.4 on a diver 6 to 14 cells off, warned 200: it heaves the steeple up and
+  comes down there, blunt 14-22, stun 120, and stays where it lands). Moves every 860 ticks or so (500 enraged),
+  warnings three fifths as long enraged.
+- **Leaves:** the bell out of its belfry (`OS_PitSteepleBell`, a trophy), the steeple's dressed stone (sandstone blocks
+  40-80) and the church plate still in the tower (gold 10-30). It leaves if no diver is within 24 for 3000 ticks, and
+  is driven off at 30% the first time.
+- **Dishes (13 Dec):** *steeple crab nigiri* (raw: its leg meat tied to rice with seaweed, in a row on a slate off its
+  spire, a line of roe beside) gives `OS_PitHouseOnBack` for a day (carrying capacity +40); *bell-copper claw* (a
+  length of the great claw boiled with two sea salt and cracked at the table; counter or stove) gives `OS_PitBellVoice`
+  for a day (social impact +0.3, negotiation +0.15). Its bell in a bar's reach is rung for every dish of any leviathan
+  served there: +0.3 stars and the bar's name +0.25 each time, and the review says so (in `PitLeviathanDishes.Review`).
+  Art `tools/cesspit-art/art_steepledishes.py`.
+- **Built (13 Dec, cloud):** `SteepleCrab` in `PitSteepleCrab.cs`. Art `tools/cesspit-art/art_steeplecrab.py`.
+
+### 8. The Old Jaw — the fossil bed (layer 7)
+
+A placoderm as long as a boat, from the seas before the seas, of the kind pressed into half the slabs of the fossil
+bed. The front third of it is a helmet of bone plates, dark bronze and grey, riveted together at the seams, with a
+small pale eye in a ring of bone. It has no teeth, but two blades of bone for jaws that close like shears.
+
+- **Why it comes:** blood. Every creature that dies on the fossil bed is blood in the water: +1, or +2 for one of body
+  size 1 or more. It smells fresh bodies (`OldJaw.Smell`, in its build-up) and forgets 0.003 every 250 ticks. The
+  omen comes at 8 (6 once driven off).
+- **Omen:** a slab out on the bed splits from end to end with a crack like a gunshot, and the shape pressed into it is
+  gone. It comes an hour later, from the dark at the layer's edge.
+- **The helmet:** blows from in front (within 60 degrees of its facing) do a quarter of the harm (`OldJaw.Armour`,
+  from `FishPawn.PreApplyDamage`). Blows from the side or behind land on soft hide. So flank it.
+- **Moves:**
+  - *Shear:* a diver close in front of it (within 4) gets a lane 3.5 long, warned only 80 ticks: cut 20-30, stun 30.
+  - *Lunge:* a diver 5 to 12 cells off gets a lane to just past them, warned 160: blunt 10-16, stun 60. It ends at
+    the far end and hangs winded for 240 ticks with its flank open, and side and back blows do half as much again.
+  - *Thrash:* a diver close beside or behind it (within 4, outside its front arc) gets a ring of 4 round it, warned
+    140: blunt 6-10, stun 80. It then turns to face them.
+  - It moves every 700 ticks or so (420 enraged), with warnings three fifths as long when enraged.
+- **Leaves:** its helmet (`OS_PitOldJawHelm`, a trophy) and the gizzard stones it ground its food with, polished green
+  (jade 10-20). It leaves if no diver is within 24 for 3000 ticks, and is driven off at 30% the first time.
+- **Built (13 Dec, cloud):** `OldJaw` in `PitOldJaw.cs`. Art: `tools/cesspit-art/art_oldjaw.py`.
+- **Dishes (13 Dec):**
+  - *Old jaw usuzukuri* (raw): its flesh cut paper-thin and laid in an ammonite's coil on a slab of
+    the fossil bed. It gives `OS_PitDeepTime` for a day (learning +0.25).
+  - *Plate-roasted Old Jaw* (a piece of the flank roasted in a plate of its own helmet with one sea salt; counter or
+    stove). It gives `OS_PitBoneHide` for a day (sharp and blunt armour +0.12).
+  - Both count as its own in `PitLeviathanDishes`. Art: `tools/cesspit-art/art_oldjawdishes.py`.
+- **Its helmet at a bar (13 Dec):** people stand in front of it and go quiet. Every diner thinks 0.2 stars better of
+  the place, and a critic or a reviewer from the papers, who came to find fault, cannot give less than three stars
+  (`PitLeviathanDishes.Helm`, after the other trophies in the review chain).
+
+### 9. The Listener — the hollow moon (layer 8)
+
+A blind wyrm as long as a barge, moon-pale and soft as a caecilian, ringed like an earthworm and pitted down its length
+like the craters it lives under. It has no eyes: on its blunt head, above a round mouth ringed with small teeth, stand
+two great fans of ears, thin as sails and veined pink, that it holds up and turns. The hollow moon is the quietest
+place in the pit, and the Listener has been listening to that quiet for a very long time. Layer 8 had no leviathan
+before it. The leviathan's road was not given one, because it already has its own great passing creature.
+
+- **Why it comes:** noise. Every 250 ticks each colonist on the hollow moon adds what they are doing (`Listener.Noise`):
+  firing a gun 0.6, fighting hand to hand 0.4, mining 0.5, building, taking down or smoothing 0.3, running 0.1. The
+  noise fades by 0.02 every 250 ticks. At 4 short of the mark the dust at the loudest diver's feet shivers (a mote).
+  The omen comes at 12 (9 once driven off).
+- **Omen:** a ring of dust lifts off the floor somewhere 10-18 cells from the loudest diver and settles again, the way
+  it does when something under the dust turns its head. It comes an hour later, out of the dust at the layer's edge.
+- **It hunts by sound:** it is not manhunting. It goes for whichever diver it last heard (a noise within 360 ticks,
+  within 45 cells). A diver who stands still or walks is nothing to it. If nobody makes a sound it holds still and
+  listens, and after 2000 quiet ticks it sinks back into the dust and is gone. A party can wait it out, or fight it.
+- **Its ears:** a shot from more than 10 cells off has one chance in three of missing it altogether ("it heard that
+  one coming"; `Listener.Armour`, from `FishPawn.PreApplyDamage`), except while it is dazed.
+- **Moves:**
+  - *Burrow:* the diver it hears is 6 to 22 cells off. It pours itself into the dust, and a disc of 2.5 under that
+    diver trembles, warned 200. Walk out of it: running is a noise. It bursts up there (blunt 12-18, stun 90) and is
+    then dazed for 220 ticks with dust in its ears. Blows do half as much again, and it cannot hear shots coming.
+  - *Bite:* the diver it hears is within 3.5: a short lane, warned 70: cut 16-24, stun 30.
+  - *Boom:* three or more divers within 7 of it, or it is enraged and the diver it hears is within 7: a ring of 7,
+    warned 130. It opens its throat and the water itself thumps: blunt 2-4, stun 150.
+  - It moves every 650 ticks or so (400 enraged), with warnings three fifths as long when enraged.
+- **Leaves:** one of its ears (`OS_PitListenerEar`, a trophy stretched on driftwood like a sail) and the beads of
+  silver in its gizzard (silver 40-80). It is driven off at 30% the first time.
+- **Built (13 Dec, cloud):** `Listener` in `PitListener.cs`. Art: `tools/cesspit-art/art_listener.py`.
+- **Dishes (13 Dec):**
+  - *Listener ika-somen* (raw): its white flesh cut into threads as fine as noodles, piled in a grey stoneware bowl
+    shaped like a crater, a raw yolk in the middle for the moon. It gives `OS_PitHushed` for a day: a Listener cannot
+    hear the eater make a sound (`Listener.Noise` returns nothing for them), and their aim is steadier (+0.03). So a
+    diver who has eaten it can mine or shoot on the hollow moon without the noise building, and without being heard
+    once it is up.
+  - *Ear crisp* (a fan of its ear fried into a crackling pink crisp with one sea salt; counter or stove). It gives
+    `OS_PitGoodListener` for a day: social impact +0.15, trade prices +0.06.
+  - Both count as its own in `PitLeviathanDishes`. Art: `tools/cesspit-art/art_listenerdishes.py`.
+- **Its ear at a bar (13 Dec):** the room goes quieter round it. While the musician plays, the ear carries every note to
+  every seat: the music's patience is half as much again (`PitLeviathanDishes.EarMusicPct`, in `MusicPct`). While
+  nobody plays, the room is so still that the diners put their own ears to it and hear the hollow moon: +0.3 stars
+  (`PitLeviathanDishes.Ear`). So it is worth having whether or not the bar keeps a musician.
+
+## At the sushi bars
+
+- Each leviathan's dishes are made at both sushi counters, from its meat only, by a cook of skill 10 or more.
+- They are signature dishes: the most valuable plates in the mod after the great bosses' own.
+- A diner served one writes it up: a better review, a line naming the leviathan, and the bar's name rises.
+- The trophies can stand at a bar: each does something there (the Lantern Thief's lure brings diners after dark; the
+  Grotto Bull's tusks make the wealthy pay more; and so on).
+- A "leviathan night": the first evening a bar serves a new leviathan's dish, word goes round and the bar fills.
+
+## Order of work
+
+1. The framework and the Lantern Thief.
+2. Its dishes and lure at the bars.
+3. The Grotto Bull, the Ironfoot, the Amber Sleeper, the Wreck-Borer in turn, each with its dishes.
+4. Later: leviathans for the strata below the unbottom. The first is the Lash Viper of the open eye (13 Dec).
+5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
+   fossil bed (13 Dec); the eighth's is still to come.

@@ -132,4 +132,113 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassSeedheads</defName>
+    <label>glass seedheads</label>
+    <description>Glass flowers that have gone over: the cup fallen, the little light in it long since drunk, and in its place a round head of glass seeds on fine glass threads, clear as water, like a dandelion clock blown out of a furnace. They chime very faintly. When the water moves hard a few of the seeds let go and drift off, and wherever they come down another glass flower comes up. Taken apart: the silver wire the stems were drawn on.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassSeedheads</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallenPanes</defName>
+    <label>fallen panes</label>
+    <description>Panes the glasshouses lost when their frames came down, carried off by the water and dropped on the sand: a whole sheet lying flat, green at its edges, with the sky of the last place it saw still in it; one stood on edge and half sunk, cracked from corner to corner; a stack of three slid apart like dealt cards, still in a scrap of their iron glazing bars. Walk round, not over. Taken apart: the glazing bars.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallenPanes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 395: the GlassSeedheads's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassSeedheadsLit</defName>
+    <label>glass seedheads, sparking</label>
+    <description>Glass flowers gone to seed, at night: the light the flower drank was not lost after all, but went into the seeds, and in the dark every clear bead on its thread holds a gold pinpoint, so each clock stands over the sand like a ball of sparks. The seeds that drift off go on glowing where they land. Taken apart: the silver wire the stems were drawn on, and the little lights go out one by one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassSeedheadsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,222,140,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 399: the FallenPanes's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallenPanesLit</defName>
+    <label>fallen panes, holding the light</label>
+    <description>The fallen glass panes at night: they took in the garden's light all day and give it back now, cold blue-green, brightest along the streaks and the cracks, so each pane lies on the sand like a window onto somewhere lit. Taken apart: the steel of the frames, and the glass goes dark in the hand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallenPanesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(170,235,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 416: clippings and snail trails in the drowned garden (PitPlacesF.cs, GardenLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Clippings</defName>
+    <label>clippings</label>
+    <description>A little heap of clipped weed on the silt: sprigs cut square at one end, leaves still green, as if somebody had been round with the shears this morning and meant to come back with a barrow. The topiary is kept. Nobody has seen who keeps it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Clippings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SnailTrail</defName>
+    <label>snail trail</label>
+    <description>A silver trail wandering over the weed, wet and catching the light, where a garden snail has gone across in the night, and sometimes the snail itself at the end of it, a brown banded shell and two stalked eyes, going on. They eat the lettuces, as snails do in any garden.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SnailTrail</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 419: the SnailTrail's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SnailTrailLit</defName>
+    <label>snail trail, glowing</label>
+    <description>A snail trail at night: the silver slime has a faint green glow to it, so you can see the whole wandering way the snail has been across the weed, all the way to the snail itself at the end of it, dark, still going. In the morning it is only silver again. Taken apart: nothing worth keeping.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SnailTrailLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(160,255,170,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

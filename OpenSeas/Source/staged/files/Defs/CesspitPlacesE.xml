@@ -383,4 +383,64 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 414: bell prints, sounding leads and air seeps on the bell field (PitPlacesE.cs, BellFieldLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BellPrint</defName>
+    <label>bell print</label>
+    <description>A ring pressed into the silt where a diving bell sat on the bottom a long while and was hauled up again: a raised lip all round, the floor inside it pressed flat and stained with rust where the iron rim rested, the rivet heads printed in a ring. Sometimes the groove where it was dragged before it lifted. The bell itself is gone up, wherever up is.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BellPrint</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SoundingLead</defName>
+    <label>sounding lead</label>
+    <description>A sounding lead lying where it came down ahead of the bells, on its line: a long cone of lead with a hollow in its base, filled with tallow, so that whatever the bottom is sticks to it and comes up to be looked at. The line is marked at every fathom, a strip of leather, a rag of white, of red, of blue, so the leadsman could tell the depth in the dark by feel. Whoever let it down never pulled it back.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SoundingLead</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AirSeep</defName>
+    <label>air seep</label>
+    <description>A hole in the soft black floor with a string of bubbles coming up out of it, wobbling up and away, slow and steady: air. A bell went down into the silt here, mouth first, and the air it held is still finding its way out, a little at a time. Put an ear near it and it tick-tick-ticks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AirSeep</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 415: the AirSeep's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AirSeepLit</defName>
+    <label>air seep, sparkling</label>
+    <description>An air seep at night: each bubble that comes up out of the hole carries a little green sparkle with it, stirred out of the silt where something small and lit lives, so the string of them wobbling up and away is a string of green lights. Put an ear near it and it still tick-tick-ticks. Taken apart: nothing. It is a hole.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AirSeepLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(140,255,190,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

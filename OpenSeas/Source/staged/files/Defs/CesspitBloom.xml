@@ -79,4 +79,112 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MoonJellies</defName>
+    <label>sunk moon jellies</label>
+    <description>Moon jellies that have stopped pulsing and sunk out of the bloom, lying flat on the silt where the slow current let them down: clear bells gone milky at the middle, the four pink rings showing through, the frilled margins settled flat. Some have gone slack and spread, and one or two have a bite out of them. There will be more by tomorrow; there are always more. Taken apart: the jelly, scooped up, and not much of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MoonJellies</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 372: the bloom's nursery, polyps on old shells and stones (PitPlacesG.BloomLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PolypBed</defName>
+    <label>polyp bed</label>
+    <description>Where the bloom comes from: an old cockle shell or a flat stone lying on the pink silt, furred all over with the jellies' polyps, each a little pale cup with a ring of threads, too small to see one alone. In the cold some of them grow up into stacks of saucers, and the top saucer peels off and swims away pulsing, an eight-armed star the size of a fingernail, and in a season it is a jellyfish. Every jelly in the bloom began on a shell like this one. Taken apart: a scraping of the polyps off the shell, which is jelly.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PolypBed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 375: the PolypBed's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PolypBedLit</defName>
+    <label>polyp bed, glowing</label>
+    <description>A polyp bed at night, glowing: the little cups light up pink one after another when the current touches them, and the stacks of saucers glow brightest, and every baby jelly that peels off the top swims away lit, so the shell sits in a soft pink haze of its own making with sparks going up out of it. The bloom overhead began like this. Taken apart: a scraping of the polyps off the shell, which is jelly.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PolypBedLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,150,190,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StingerSkeins</defName>
+    <label>stinger skein</label>
+    <description>The stinging threads the bloom sheds as it turns, drifted together on the pale silt of the arms into a loose tangled skein, lilac and pink, like a hank of silk somebody dropped: fine as hair, beaded here and there with the little white knots that sting. They go on stinging for days after the jelly is gone. Do not pick it up. Taken apart: welts.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StingerSkeins</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SalpChains</defName>
+    <label>salp chain</label>
+    <description>Chains of salps come down out of the bloom onto the pink silt: clear little barrels of jelly linked end to end, each ringed with bands of muscle and with an orange spot of gut in it, lying in broken loops like a glass-bead necklace dropped. Each one is a whole animal; the chain is a family, cloned one from the next, and still holding on. Taken apart: a handful of cold beads that will not stay in the hand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SalpChains</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 443: the SalpChains's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SalpChainsLit</defName>
+    <label>salp chain, lit</label>
+    <description>A salp chain at night: each clear barrel of the chain lights up in its turn, a soft cold blue-green along the walls round the little orange gut, so that the chain seems to breathe light from one end to the other. Taken apart: a handful of cold jelly that goes dark.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SalpChainsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(110,255,220,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 447: the StingerSkeins's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StingerSkeinsLit</defName>
+    <label>stinger skein, lit</label>
+    <description>A stinger skein at night: every one of the stinging threads in the tangle lights violet-blue when anything brushes it, and in the dark the current is always brushing it, so the whole skein flickers, thread after thread. It is prettiest just before it stings you. Taken apart: a tangle of dead threads, carefully.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StingerSkeinsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(170,120,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

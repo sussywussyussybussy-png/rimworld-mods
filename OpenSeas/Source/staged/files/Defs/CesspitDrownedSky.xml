@@ -161,4 +161,83 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 358: thistledown drifts on the drowned sky's pale blue (PitPlacesH.cs DrownedSkyLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ThistledownDrift</defName>
+    <label>thistledown drift</label>
+    <description>A long soft drift of thistledown, the white silk parachutes of thistle seed the wind takes up off every waste field and roadside in the world and carries off, and lets fall here: thousands of them heaped loose along the line the wind blew, each a fan of fine hairs with a seed at its foot, banked deepest in the lee of the clouds. Every breath lifts a few and sets them sailing again. Now and then a spent thistle head lies in one, purple gone to silver, still shedding. Taken apart: a sack of down, which will stuff a pillow.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ThistledownDrift</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 359: the ThistledownDrift's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ThistledownDriftLit</defName>
+    <label>thistledown drift, fireflies in it</label>
+    <description>A drift of thistledown with fireflies come down into it for the night, dozens of them, green-gold, lighting and going out among the white silk; now and then one lifts off and sails a little way and settles again, and a few parachutes go up with it. Taken apart: a sack of down, which will stuff a pillow.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ThistledownDriftLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(200,240,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 430: the pale blue was still bare between the banks and the drifts (PitPlacesH.cs, the end of DrownedSkyLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Gossamer</defName>
+    <label>gossamer</label>
+    <description>Where ballooning spiders came down: the little spiders of the world above that climb a grass stem on a warm day and let out a thread and are taken up by the air, and go where it goes. These went a very long way. Their silk lies over the floor in loose sheets and skeins so fine that it is not there at all until it catches the light, and then it shimmers every colour at once; and the spiders that rode it are still on it, waiting for a wind that does not come. Taken apart: a pinch of silk, too fine to work.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Gossamer</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StormLeaves</defName>
+    <label>storm leaves</label>
+    <description>Leaves the storms took up off forests a very long way away and let fall here: oak and maple and birch and beech, red and gold and orange and brown, curling as they dry, and now and then a twig torn off with two leaves still on it. There are no trees anywhere in the drowned sky. There never were. Taken apart: nothing. They crumble.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StormLeaves</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 431: the Gossamer's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GossamerLit</defName>
+    <label>gossamer, dewed</label>
+    <description>Gossamer at night: the dew has come down on the ballooning spiders' silk, a bead at every hair's breadth, and every bead holds what light there is, so the whole tangle that was not there by day shines silver-blue on the floor like frost on a web, and the spiders sit in it, beaded too. Taken apart: a pinch of wet silk, too fine to work.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GossamerLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(200,220,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

@@ -95,6 +95,37 @@ namespace OpenSeas
             ClearDoors(p);
             p.Rim(4f);
             Unshut(p);
+            // (round 477) the bottoms of the pools were bare pale tile, and the front: on the floors of the pools, full of air,
+            // what was lost in the water when there was water, rings and goggles and sandals and pennies; on the terrace
+            // round the pools, towels dropped and never picked up; and out on the front past the wall, wrack, weed and
+            // shells blown up off the beach. After the rim, so the rim is as it was. Never near the middle, under the
+            // boards, or crowding what is down
+            ThingDef lostD = F("LostInPool"), towelD = F("DroppedTowels"), wrackD = F("WrackLine");
+            CellRect[] pools = { P, learn, paddle };
+            for (int z = 8; z < p.H - 8; z += 5)
+                for (int x = 8; x < p.W - 8; x += 5)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    TerrainDef t = c.GetTerrain(p.map);
+                    bool byPool = false;
+                    for (int i = 0; i < pools.Length && !byPool; i++) if (pools[i].Width > 2 && pools[i].ExpandedBy(6).Contains(c) && !pools[i].ExpandedBy(1).Contains(c)) byPool = true;
+                    ThingDef what = null;
+                    if (air != null && t == air) { if (c.x > P.minX + 3 && Chance(0.5f)) what = lostD; }       // not under the boards
+                    else if (b.Contains(c) && byPool && t == p.hi) { if (Chance(0.4f)) what = towelD; }
+                    else if (c.z < b.minZ - 1 && c.z >= b.minZ - 16 && !b.Contains(c)) { if (Chance(0.45f)) what = wrackD; }      // the front, not the town behind it
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
     }
 }

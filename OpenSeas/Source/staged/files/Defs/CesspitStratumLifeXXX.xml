@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XXX (PitStratumLifeXXX.cs, 14 Dec): four creatures by night. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BubbleEye</defName>
+    <label>bubble-eye</label>
+    <description>A bubble-eye of the drowned bathhouse: a fancy goldfish, red-gold and white, with no fin on its back and a long double tail. Its eyes are turned up for good to the ceiling, and under each one hangs a great soft sac of water that wobbles as it swims, so that it bumps into the tiles and does not seem to mind.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BubbleEye</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PyjamaShark</defName>
+    <label>pyjama shark</label>
+    <description>A pyjama shark of the drowned nursery: a slim little catshark, grey-cream, striped from nose to tail in long dark stripes like a child's pyjamas. It comes out at night and curls up in the empty cots, and when it is looked at it puts its tail over its eyes.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PyjamaShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Seamoth</defName>
+    <label>seamoth</label>
+    <description>A seamoth of the drowned planetarium: a little flat fish in armour of brown and gold plates, with a long snout like a horn and two great wing fins that it folds away to walk along the floor on, and spreads out flat when it rises into the dark under the dome.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Seamoth</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>4.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BiscuitStar</defName>
+    <label>biscuit star</label>
+    <description>A biscuit star of the drowned bakery: a thick, stiff, five-sided sea star with short round arms, the very colour and shape of a biscuit, with a crust of pale plates round its edge and a dusting of white granules like sugar. It creeps into the bread ovens at night where the brick is still warm.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BiscuitStar</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>4.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Pegasus</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw Pegasus fly</label>
+        <description>Under the dome of the drowned planetarium a little armoured fish rose into the dark and spread its wings just where the winged horse is drawn in the stars. For a moment the constellation had a body. I stood with my head back until it came down.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

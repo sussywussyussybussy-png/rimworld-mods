@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events, XII (PitSpeciesEventsXII.cs, 13 Dec): the dusk dance, the spine, the pearl, the vanishing. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ChimaeraSpine</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>pricked by a chimaera</label>
+        <description>A pale fish with green eyes turned away from me and its spine went into my hand. It was not even attacking. It still throbs.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LookdownVanish</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw a lookdown vanish</label>
+        <description>A silver fish turned edge-on in my lamp and was gone, and turned back and was there. Again and again. I could not stop watching.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

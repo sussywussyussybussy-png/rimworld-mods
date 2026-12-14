@@ -314,4 +314,63 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 369: tarry tracks walking away from the pit edges (PitPlacesG.TarLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TarTracks</defName>
+    <label>tarry tracks</label>
+    <description>A trail of black prints going away from the pit across the dry ground, where something came up out of the pitch, or went in to the knees and got out again, and walked it off on its feet: the three-toed prints of something heavy, a skimmer's boots with a dog beside them, the arrow prints of a wading bird. They start from a smear and go fainter at each step until the ground has the last of it. The skimmers read them every morning. Taken apart: a scraping of the pitch, which burns.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TarTracks</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 371: the TarTracks's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TarTracksLit</defName>
+    <label>tarry tracks, a lantern by them</label>
+    <description>Tarry tracks with a skimmer's lantern set down beside them: the skimmers go out after dark and follow the night's new prints back to see what came up out of the pitch, and leave the lantern standing where the trail goes cold so the others can find it. In its light the prints shine wet and brown. Taken apart: a scraping of the pitch, which burns.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TarTracksLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 437: tar balls on the shingle and pitch seeps on the dark silt (PitPlacesG.cs TarLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TarBalls</defName>
+    <label>tar balls</label>
+    <description>Pitch that oozed up through the shingle and was rolled about by the water until it set into balls, the size of a walnut or a plum, black and glossy, with pebbles and bits of shell stuck into them all over where they rolled. They are soft in the middle still, and take a boot print. Taken apart: a few lumps of pitch, good for caulking if warmed.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TarBalls</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PitchSeeps</defName>
+    <label>pitch seeps</label>
+    <description>A place on the dark silt where the pitch is still weeping up out of a crack in the ground: a wet black puddle, never quite still, with an oily rainbow sheen sliding over it, and now and then a bubble pushing up from underneath, holding a moment, and going back down with a sound like a kiss. A new pit, in a few hundred years. Taken apart: nothing, only black hands.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PitchSeeps</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

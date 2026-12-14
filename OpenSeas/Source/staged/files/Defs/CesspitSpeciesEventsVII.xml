@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events VII (PitSpeciesEventsVII.cs, 13 Dec). -->
+<Defs>
+
+  <!-- a pistol shrimp snapped beside a diver (PitSpeciesEventsVII.Snap) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_PistolSnap</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a pistol shrimp's crack</label>
+        <description>Something went off like a gun at my feet and the whole glass forest rang with it, and it was a shrimp. A shrimp the size of my thumb. I nearly died of fright, and then I could not stop laughing.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- a parrotfish made sand (PitSpeciesEventsVII.Sand) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ParrotSand</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a parrotfish making sand</label>
+        <description>A parrotfish bit a lump off a crystal, ground it up, and white sand came out of the other end of it. That is where beaches come from. I will never lie on one the same way again.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- two pilotfish escorted a diver (PitSpeciesEventsVII.Escort) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_PilotEscort</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>escorted by pilotfish</label>
+        <description>Two pilotfish left whatever great thing they were following and led me along the road instead, the way they would lead a shark. For a little while I was somebody worth leading.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- a torpedo ray jolted a diver (PitSpeciesEventsVII.Jolt) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_TorpedoJolt</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>jolted by a torpedo ray</label>
+        <description>I put my hand on something soft in the dark and it bit me with lightning. My hair is still standing up. It is funny now. Mostly.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

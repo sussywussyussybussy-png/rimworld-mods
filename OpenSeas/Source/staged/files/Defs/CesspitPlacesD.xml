@@ -311,4 +311,167 @@
     </graphicData>
     <fillPercent>0.5</fillPercent>
   </ThingDef>
+  <!-- Round 392: the mill yard's leavings and its weeds. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpentMillstones</defName>
+    <label>spent millstones</label>
+    <description>Millstones that wore out, thrown down in the yard grass when the new pair came and never taken away: a runner lying flat with its harp of furrows worn smooth in the middle where the grinding was and the iron still rusting in its eye; two of them, one leaning up against the other where somebody meant to come back with a cart; one broken clean in two along its eye, the halves pulled apart. Moss has come up round their rims, and nettles round that. Taken apart: the stone, cut into blocks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpentMillstones</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.7,1.7)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MillMeadow</defName>
+    <label>corn weeds</label>
+    <description>The weeds of the corn, that came to the mill in the farmers' sacks with the grain and were shaken out in the yard and came up there: poppies, red as anything down here, and cornflowers bluer; corncockle in magenta and ox-eye daisies; and where a sack split, the spilled wheat itself come up in a green tuft, half of it gone gold, with a poppy or two in it. Taken apart: an armful of hay.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MillMeadow</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 395: the MillMeadow's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MillMeadowLit</defName>
+    <label>corn weeds, with glow-worms</label>
+    <description>The corn weeds at night: the poppies and the cornflowers have gone to grey, and up every stem and along every ear of the spilled wheat climb glow-worms, each with its tail lit green-gold, waiting, and the whole tuft is pricked with them. They came to the mill in the sacks with everything else. Taken apart: an armful of hay, and the glow-worms climb down off it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MillMeadowLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(170,255,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 446: the ropewalk's open ground (PitPlacesD.cs, the end of RopewalkLayout); the tar house also gets TarSpills. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RopeOffcuts</defName>
+    <label>rope offcuts</label>
+    <description>The cut ends of new rope, thrown down wherever a rope was trimmed to length: short pieces of three-strand hemp, some tarred brown and some still pale, one end frayed out into yarns where the knife went through, the other whipped tight with tarred twine. The ropemakers' children made skipping ropes of the long ones. Taken apart: a little cloth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RopeOffcuts</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TowDrifts</defName>
+    <label>tow drift</label>
+    <description>A drift of tow, the short tangled fibre the hacklers combed out of the hemp on their boards of steel teeth before it could be spun: pale gold and soft as a fleece, blown out of the hackling house door and banked up against whatever stopped it, with broken bits of stem in it. It was sold for caulking and for stuffing mattresses. Taken apart: a handful of cloth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TowDrifts</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Wasters</defName>
+    <label>waster heap</label>
+    <description>A heap of wasters outside the drowned pottery's bottle kiln: the pots that came out of the firing wrong and were thrown down here, slumped, cracked, bloated with blisters in the glaze, two fused together where they touched, and the little three-armed clay stilts they stood on, broken. Every pottery has one. The potters used to say you could tell a good kiln-master by how small it was.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Wasters</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PotSherds</defName>
+    <label>pot sherds</label>
+    <description>Sherds of pots broken underfoot in the drowned pottery's yard, curved pieces of rim and wall, unfired and biscuit, the pale clay showing at every break. On a round base that has survived whole there is a name scratched into the foot, the name of whoever the pot was made for.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PotSherds</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SlipSplashes</defName>
+    <label>slip splashes</label>
+    <description>Splashes of slip on the drowned pottery's cobbles, slopped from the buckets carried across the yard from the slip house, dried pale grey and crazed all over like old glaze, with the track of a barrow wheel run through the middle.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SlipSplashes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- round 480: the clay pit, the throwing house, the fields and the yard round the hole -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ClayDiggings</defName>
+    <label>clay diggings</label>
+    <description>The floor of the drowned pottery's clay pit, where the face was cut back in steps by the spade a spit at a time, the marks of the blade still in the clay like the scoops of a spoon in butter, and grey water lying in the bottom cut. In one, a spade left standing with its handle broken off short; whoever broke it went for another and never came back for this one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ClayDiggings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TrimmingCurls</defName>
+    <label>clay trimmings</label>
+    <description>Curls of red clay on the floor of the drowned throwing house, under the wheels, turned off the feet of the pots when they were leather-hard and let fall, as a carpenter lets the shavings fall. A sponge dropped among them, gone hard, and a cutting wire with a wooden toggle at each end for taking the pots off the wheel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TrimmingCurls</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Molehills</defName>
+    <label>molehills</label>
+    <description>Molehills in the fields round the drowned pottery, the dark crumbled earth thrown up in heaps, as fresh as if the moles had been at it last night, though nothing has dug here for a long time. In one a sherd of red ware has come up with the earth: the potters' rubbish went out on the fields with the muck.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Molehills</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ClayFootprints</defName>
+    <label>clay footprints</label>
+    <description>Boot prints in red clay walked across the cobbles of the drowned pottery's yard, from the gate by the clay pit towards the kiln, fainter as the clay wore off the boots; in one place a long smear where whoever it was slipped, and caught themselves, and went on. Nobody ever swept them up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ClayFootprints</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

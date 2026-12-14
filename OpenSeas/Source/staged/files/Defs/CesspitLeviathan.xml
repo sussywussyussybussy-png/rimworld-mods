@@ -99,4 +99,80 @@
     <passability>Standable</passability>
     <pathCost>20</pathCost>
   </ThingDef>
+  <!-- Round 362: sea pig herds out on the abyss beside the leviathan's road (PitPlacesH.cs LeviathanLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SeaPigHerd</defName>
+    <label>sea pig herd</label>
+    <description>A herd of sea pigs out on the abyss: plump pink sea cucumbers the length of a hand, so clear the gut shows through, walking on fat stubby tube legs with two pairs of feelers held up at the front like ears. They all face the same way, into the current, so the smell of food comes to them, and graze the ooze the leviathan stirs up as it passes, leaving tracks behind them two by two. When the road shakes they stop, and wait, and walk on. Taken apart: a little of the jelly they are made of, and nothing else.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SeaPigHerd</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 363: the SeaPigHerd's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SeaPigHerdLit</defName>
+    <label>sea pig herd, lit from within</label>
+    <description>A herd of sea pigs at night, glowing: in the dark each one is lit from inside, a soft pink-gold, the gut a darker shadow through the jelly, so the herd looks like a row of paper lanterns walking slowly into the current on their stubby legs. When the leviathan passes they go out all together, and come back on one by one. Taken apart: a little of the jelly they are made of, which goes on glowing in the hand for an hour.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SeaPigHerdLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,170,190,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 433: whale barnacles shed off the leviathan's hide, and bone-eating worms on the bone sand (PitPlacesH.cs LeviathanLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SloughedBarnacles</defName>
+    <label>sloughed barnacles</label>
+    <description>Whale barnacles the leviathan scraped off its hide as it went by: white crowns each the size of a fist, six-ribbed, hollow in the middle where the animal sat, a few still set in a strip of grey skin they grew into and tore away with them. They lie thickest near the road and thin out away from it, like crumbs from a cart. Nothing that size grows barnacles that size unless it has been alive a very long time. Taken apart: chalky shell, good for nothing but grinding.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SloughedBarnacles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SnotFlowers</defName>
+    <label>snot flowers</label>
+    <description>A broken length of rib lying in the bone sand, furred red with bone-eating worms: each a feathery plume the size of a fingernail, no mouth and no gut, its roots grown down into the bone and dissolving it from inside. Where they have been longest the bone has gone soft as cake. They are the last thing to eat anything the leviathan leaves, and they take years about it. Taken apart: crumbling bone and a red smear, and the worms go on waving on the bits.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SnotFlowers</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 435: the SnotFlowers's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SnotFlowersLit</defName>
+    <label>snot flowers, glowing</label>
+    <description>Snot flowers at night: the bone worms' plumes are full of the bacteria they live by, and in the dark they glow a faint coral-pink, a red haze furred over the broken rib like a coal blown on, waving. Taken apart: crumbling bone and a red smear that glows on the fingers for a while.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SnotFlowersLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,120,140,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

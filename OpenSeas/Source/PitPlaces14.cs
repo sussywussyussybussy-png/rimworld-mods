@@ -190,6 +190,54 @@ namespace OpenSeas
                     n--;
                 }
             }
+            // (round 357) the open plain between the wells was bare: hawthorns that grew by the wells above, hung with the
+            // clouties, the rags people tie on for a wish, came down with the well-sides and stand out on the coins where
+            // they came to rest; never in a well's rings, clear of the keepsakes, the windlasses and the ferns
+            ThingDef thorn = F("ClootieThorn");
+            for (int z = 12; thorn != null && z < p.H - 12; z += 12)
+                for (int x = 12; x < p.W - 12; x += 12)
+                {
+                    if (!Chance(0.5f)) continue;
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Solid(c) || p.Middle(c)) continue;
+                    Vector3 v = p.V(c);
+                    bool ok = true;
+                    foreach (Vector3 o in wells) if ((o - v).magnitude < 9f) { ok = false; break; }
+                    foreach (Vector3 o in lost) if ((o - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in fallen) if ((o - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in ferns) if ((o - v).magnitude < 5f) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, thorn, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, thorn, c.x, c.z);
+                }
+            // (round 421) the open coin floor between the wells was still bare: the coins drifted into ripples by the current,
+            // the new brass catching the light on every crest; and here and there a wish that wasn't a coin, a note folded
+            // small and weighted with a pebble. Only on the coins, never by a well or the hole, nor beside anything standing
+            ThingDef ripD = F("CoinRipple"), noteD = F("WishNotes");
+            for (int sx = 7; ripD != null && noteD != null && sx < p.W - 7; sx += 6)
+                for (int sz = 7; sz < p.H - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, 14f) || c.GetTerrain(p.map) != p.main || !Chance(0.38f)) continue;
+                    Vector3 v = p.V(c);
+                    bool ok = true;
+                    foreach (Vector3 o in wells) if ((o - v).magnitude < 10f) { ok = false; break; }
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    ThingDef what = Chance(0.65f) ? ripD : noteD;
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // One well's bottom: the bucket on its rope in the middle (on the coins, never on silt), the coins heaped round,

@@ -243,6 +243,22 @@ namespace OpenSeas
             return false;
         }
 
+        // A line written straight into the book (KEPT FOR NEXT YEAR), the oldest unsigned page dropped past Most.
+        public static void Note(string line)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || line.NullOrEmpty()) return;
+            if (w.guestBook == null) w.guestBook = new List<string>();
+            w.guestBook.Add(line);
+            if (w.firstPage.NullOrEmpty()) w.firstPage = w.guestBook[0];
+            while (w.guestBook.Count > Most)
+            {
+                int oldest = 0;
+                for (int i = 0; i < w.guestBook.Count; i++) if (!Signed(w.guestBook[i])) { oldest = i; break; }
+                w.guestBook.RemoveAt(oldest);
+            }
+        }
+
         // Yesterday's best, if there was one, goes into the book.
         public static void Flush()
         {

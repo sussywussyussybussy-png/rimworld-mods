@@ -43,4 +43,103 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 344: what falls out of a clock this size (PitPlaces2.cs, ClockLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShearedTeeth</defName>
+    <label>sheared teeth</label>
+    <description>Teeth sheared off one of the great wheels turning overhead, each the size of a footstool, lying where they came down with a little puddle of black oil under them. Now and then a wheel meets a fault in the next one's teeth and something gives, and there is a sound like a church door slammed, and a little later another tooth comes down out of the dark. The wheel goes on turning without it. Taken apart: the brass, heavy and soft.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShearedTeeth</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>12</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallenJewel</defName>
+    <label>fallen jewel</label>
+    <description>A jewel bearing fallen out of one of the plates high up, where the arbors turn in holes bored through red stones the size of a fist so they will not wear: the stone still in its brass setting with the two screws that held it, or knocked out of it and lying a little way off, catching the light. Somewhere above, a pivot is turning in bare brass and wearing, and one day that wheel will come down too. Taken apart: the setting, gilt brass, and the stone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallenJewel</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WindingKey</defName>
+    <label>winding key</label>
+    <description>The key that winds the clock, laid down on the floor by the spring room: a crank as long as a cart, the square socket at one end big enough to put a head in, a shaft of iron banded with brass, and the wooden grip of the handle worn pale and smooth by hands. It takes a team to turn it. The weights have nearly come down, and nobody has wound the clock in a very long time, and still it goes. Taken apart: a great deal of iron, and the wooden grip.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WindingKey</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(3.4,3.4)</drawSize>
+    </graphicData>
+    <size>(3,1)</size>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <!-- Round 347: the WindingKey's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WindingKeyLit</defName>
+    <label>winding key, a lantern on its crank</label>
+    <description>The clock's winding key at night, a lantern hung on the grip of its crank where the winders left it when they last went off: the light catches the brass bands on the shaft and lies across the floor of the spring room, and the springs tick faintly in their rows in the dark. Taken apart: a great deal of iron, and the wooden grip.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WindingKeyLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(3.4,3.4)</drawSize>
+    </graphicData>
+    <size>(3,1)</size>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 456: the clockworks' plate between (PitPlaces2.cs, the end of ClockLayout; art_clockplate.py). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PivotOil</defName>
+    <label>pivot oil</label>
+    <description>Clock oil dripped off the pivots of the great wheels turning overhead in the drowned clockworks: a black puddle on the brass plate with its splashes round it and a sheen of colours on it, and every so often another drop. Somebody kept these pivots oiled once. Somebody still might.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PivotOil</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BrassFilings</defName>
+    <label>brass filings</label>
+    <description>Filings and curled shavings of brass on the clockworks' plate, where a tooth was trued or a pivot turned down and the swarf never swept up: bright dust, curls like a girl's hair, and in among them, always, a small lost screw.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BrassFilings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Hairsprings</defName>
+    <label>hairsprings</label>
+    <description>A hairspring sprung out of a balance wheel somewhere in the drowned clockworks: a tangle of fine blue steel wire as thin as a hair, still trying to coil, and sometimes the little brass balance it came out of. A clock this size has a great many of them, and they go.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Hairsprings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

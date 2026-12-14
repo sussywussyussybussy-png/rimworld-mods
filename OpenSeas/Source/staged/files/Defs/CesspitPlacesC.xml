@@ -504,4 +504,210 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LawnBowls</defName>
+    <label>lawn bowls</label>
+    <description>The woods of a game of bowls nobody finished, lying on the green where they stopped round the little white jack: one chalked to show it touched, one still on the rubber mat at the end of the rink, the brass measure lying with its tape run out between two that were too close to call. Whoever was to bowl next put the wood down to go and look, and did not come back for it. Taken apart: lignum, hard and heavy, and a little brass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LawnBowls</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PicnicRug</defName>
+    <label>picnic rug</label>
+    <description>A picnic left out on the grass: a tartan rug spread flat with its fringe in the lawn, the wicker hamper, cups with a ring of cold tea in the bottom, a plate with the corner of a sandwich, a bottle on its side, and once a straw hat with a ribbon, put down to keep the sun off the butter. The band played on the other side of the trees and nobody packed up. Taken apart: the wool, the wicker, and the crockery, of no use to anybody.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PicnicRug</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 351: the PicnicRug's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PicnicRugLit</defName>
+    <label>picnic rug, a lantern on it</label>
+    <description>A picnic kept on after dark, a lantern stood on the rug among the plates so nobody need go home yet: the tartan and the hamper and the cups in its little round of light, and the band heard faintly through the trees. Whoever lit it did not come back to put it out, and it burns on. Taken apart: the wool, the wicker, and the crockery, of no use to anybody.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PicnicRugLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 355: the LawnBowls's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LawnBowlsLit</defName>
+    <label>lawn bowls, a lantern at the rink's end</label>
+    <description>The unfinished game of bowls with a lantern set down at the end of the rink, as if the players meant to play on into the dark and only went to fetch another: the woods throw long shadows over the green towards the jack, and the brass measure catches the light. Taken apart: lignum, hard and heavy, and a little brass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LawnBowlsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 398: lost property by the avenues and lugworm casts on the open lawns (BandstandLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LostProperty</defName>
+    <label>lost property</label>
+    <description>Something the audience dropped on the grass beside the avenue on the way to the band and never came back for: a straw boater with a striped ribbon, a parasol with one spoke sprung, a child's red ball, a single white glove, a little beaded purse with the clasp still shut. The grass has grown up round it. Taken apart: the cloth, and whatever was in the purse.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LostProperty</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WormCasts</defName>
+    <label>worm casts</label>
+    <description>Out on the open lawn, where nobody walks, the lugworms have come up through the turf: little coiled heaps of silt like squeezed-out rope, a hollow beside each where the worm draws the water down, in rows across the mower's stripes. Here and there a jelly bag of their eggs lies anchored by a thread. The park keeper would have had something to say about it. Taken apart: now and then a bag of eggs.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WormCasts</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FairyRings</defName>
+    <label>fairy ring</label>
+    <description>A fairy ring in the headland turf: a circle of darker, lusher grass where the fungus spreading out underneath feeds it, a band of pale starved grass just inside, and the tan toadstools of the fairy ring champignon standing round the edge like people at a dance. It has been getting wider by a hand a year since long before the station was built. It is bad luck to step inside. Taken apart: a handful of toadstools, good fried.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FairyRings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BlownCharts</defName>
+    <label>blown weather charts</label>
+    <description>Weather charts blown out of the station office and across the headland: a sheet or two of printed chart with the coast on it, the isobars drawn round a low in pencil, a cold front with its blue teeth coming in from the west, crumpled and soaked and held down by a stone somebody put on them. The forecast on them was right. Nobody read it out. Taken apart: pulp.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BlownCharts</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 443: the FairyRings's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FairyRingsLit</defName>
+    <label>fairy ring, foxfire</label>
+    <description>A fairy ring at night: the mushrooms of the ring glow with foxfire, a pale green ring of little lamps in the dark turf of the headland, exactly where the old stories said you should not step. Taken apart: a few soft caps and a glow on the fingers that fades.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FairyRingsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(160,255,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 478: the bandstand's park (PitPlacesC.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ModelYachts</defName>
+    <label>model yachts</label>
+    <description>Model yachts on the bed of the boating lake, keeled over on the mud where the water left them: a white one with a red sail still set, a blue one with its mast broken, each with a name painted on its stern in a child's careful letters. Somebody was going to come back for them with a long stick. Taken apart: a little wood and sailcloth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ModelYachts</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 478: the bandstand's park (PitPlacesC.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DryLilies</defName>
+    <label>dried water lilies</label>
+    <description>Water lilies dried flat on the cracked mud of the boating lake: the round pads gone brown and papery with their notch still in them, a white flower pressed among them like a flower in a book. Taken apart: dry leaves.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DryLilies</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 478: the bandstand's park (PitPlacesC.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RoseBeds</defName>
+    <label>roses run wild</label>
+    <description>The roses in the rose garden's beds, gone wild: long briars arching over the edge of the bed, hips where the flowers were, and still, here and there, a rose open, dark red, with no scent at all down here. Taken apart: briars, and a handful of rose hips.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RoseBeds</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 478: the bandstand's park (PitPlacesC.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RakedLeaves</defName>
+    <label>raked leaves</label>
+    <description>Leaves raked into heaps on the grass by the park keeper's hut and never carted off: plane and chestnut and lime, brown and gold, a rake left leaning on one heap and a barrow tipped by another. The keeper meant to burn them on a still day. Taken apart: dry leaves.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RakedLeaves</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 479: the RakedLeaves's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RakedLeavesLit</defName>
+    <label>raked leaves, foxfire in them</label>
+    <description>The raked leaves at night: foxfire has taken in the bottom of the heaps, where they rot, a cold blue-green flecked leaf by leaf through them. The keeper would have burned them. Taken apart: some dry leaves, and the glow goes out of them in the air.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RakedLeavesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,255,210,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

@@ -158,6 +158,8 @@ namespace OpenSeas
         public static void Ate(Pawn p, Thing eaten)
         {
             if (p == null || p.Dead || eaten == null) return;
+            try { PitLeviathanDishes.Ate(p, eaten); }       // THE LEVIATHANS AT THE BARS: black broth (PitLeviathanDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's dish eaten: " + e, 81241068); }
             try { PitGlow.Ate(p, eaten); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a glowing dish eaten: " + e, 81224008); }
             try { PitSalt.Cracked(p, eaten); }

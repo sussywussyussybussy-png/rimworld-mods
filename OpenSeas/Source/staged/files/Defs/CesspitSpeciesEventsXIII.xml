@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events, XIII (PitSpeciesEventsXIII.cs, 13 Dec). -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SugarCrust</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>old sugar</label>
+        <description>The sugarfish left a jar of old sugar on a shelf in the drowned kitchen, set to a crust. I broke a corner off. It was sweet, still, and it tasted of somebody's kitchen a long time ago.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

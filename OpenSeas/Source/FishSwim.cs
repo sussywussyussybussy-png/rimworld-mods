@@ -241,6 +241,8 @@ namespace OpenSeas
             Pawn netBy; ThingWithComps netOf;
             if (!absorbed && NetMelee.ByNet(dinfo, out netBy, out netOf)) { NetMelee.Struck(this, netBy, netOf); absorbed = true; return; }     // the hand net never hurts a fish (NetMelee.cs)
             if (!absorbed) PitWays.Before(this, ref dinfo);       // the redesign's ways (PitWays.cs): shut up in its shell
+            if (!absorbed) OldJaw.Armour(this, ref dinfo);       // the Old Jaw's helmet (PitOldJaw.cs)
+            if (!absorbed) Listener.Armour(this, ref dinfo);     // the Listener's ears (PitListener.cs)
             if (!absorbed && PitBubble.Takes(this, dinfo)) { absorbed = true; return; }     // the bubble carp's bubble, once (PitBubble.cs)
             if (absorbed || Fish == null || Fish.defName != "Fish_Pit_StoneCarp" || !Spawned || pather == null || pather.Moving) return;
             absorbed = true;
@@ -269,6 +271,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] an ambusher killed: " + e, 81223973); }
             try { PitBounty b = PitBounty.Get; if (b != null) b.Killed(this, dinfo); }     // BANK'S BOUNTIES (PitBounty.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] Bank's bounty on a kill: " + e, 81223983); }
+            try { if (Faction == null && MapHeld != null && Fish != null && !PitLeviathan.Is(Fish.defName)) GrottoBull.Taken(MapHeld, GrottoBull.KillBuild); }      // the Grotto Bull's grotto (PitLeviathans.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Grotto Bull's grotto: " + e, 81241076); }
             try { PitGrudge.Killed(this); }                         // the grudge ends with her (PitGrudge.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the leviathan's grudge ended: " + e, 81224469); }
             try { PitKettleClutch.Killed(this, dinfo); }           // her eggs go cold (PitKettleClutch.cs)

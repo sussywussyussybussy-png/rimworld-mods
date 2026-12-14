@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layer four's new life (PitLayerFourLife.cs, 13 Dec): one creature more for each of the fourth layer's seasons. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SarcasticFringehead</defName>
+    <label>sarcastic fringehead</label>
+    <description>A fish no longer than a finger, mottled brown, with a long fin down its back marked with two blue eyespots ringed in gold and a fringe of little horns over each red eye. It lives in an empty shell by the brine vents and will not have anybody near it: it comes out at whatever does with its mouth open, and the mouth opens into a fan wider than its whole body, frilled red at the rim and bright yellow inside, and bites. Two of them settle a quarrel by pressing their open mouths together to see whose is bigger.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SarcasticFringehead</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MarineIguana</defName>
+    <label>marine iguana</label>
+    <description>A black lizard as long as an arm, the colour of the cooled lava it basks on, mottled dusky red and green, with a crest of spines down its back and a short blunt face. It warms itself on the lava gardens' hot rock and dives for the weed that grows on it, and the weed is salty: the iguana sneezes the salt out of its nose, and its head is crusted white with it. The salt it leaves on the rock is good salt.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MarineIguana</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Hagfish</defName>
+    <label>hagfish</label>
+    <description>A pink-grey thing like an eel, with no jaws, no proper eyes and no fins but a paddle at the tail, and a ring of feelers round a mouth that rasps with a tongue of horny teeth. It lives among the bones round the tar and eats the dead from the inside out. Whatever bites it gets a mouthful of slime from the row of pores down its sides, enough to fill a bucket in a moment and choke a shark; then it ties itself in a knot and slides out of the mess.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Hagfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TorpedoRay</defName>
+    <label>torpedo ray</label>
+    <description>A round soft ray as wide as a cartwheel, the colour of sulphur mud, that lies buried in the mud of the sulphur springs at night with only its eyes showing. Either side of its head, under the skin, are two great kidney-shaped organs like honeycomb that make electricity: it wraps its wings round its prey and shocks it still. Whatever hunts over it is shocked, and a diver who steps beside it gets a jolt through the boots.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TorpedoRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XVII (PitStratumLifeXVII.cs, 13 Dec): one creature more by day for four more places of the cesspit. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WeddellSeal</defName>
+    <label>Weddell seal</label>
+    <description>A Weddell seal of the brinicle field: plump and dark grey, dappled silver all over, with a small round head and a short face that seems to smile, and long pale whiskers. Weddell seals live further south than any other mammal, under ice that never melts, and keep their breathing holes open all winter by sawing at the ice with their teeth, until by the end of their lives they have worn them down. Under the ice they sing: long trills that fall away into the dark like something dropped down a well.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WeddellSeal</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>40.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_EagleRay</defName>
+    <label>spotted eagle ray</label>
+    <description>A spotted eagle ray of the pearl beds: broad pointed wings, inky blue rung with little white circles, a domed head and a snout like a duck's bill, and a whip of a tail with a barb at its root. It comes down on the open sand and beats its wings on the bottom until the sand lifts off whatever is buried, then digs the clams out with its snout and crushes them in plates of teeth. The pearl farmers hate it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EagleRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_OrangeRoughy</defName>
+    <label>orange roughy</label>
+    <description>An orange roughy of the twilight shelf: deep-bodied and brick red, with a great bony head all ridges and pits full of slime, huge dark eyes and spiny fins. Roughies grow so slowly in the cold that a fish this size may be a hundred and fifty years old; they hang almost still in the dark, using no more of themselves than they have to, and live longer than anything around them by doing so.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OrangeRoughy</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SpongeCrab</defName>
+    <label>sponge crab</label>
+    <description>A sponge crab of the sponge cathedral: a small round crab, brown and hairy, that has cut a lump of glass sponge to fit its back and wears it there like a hat, held on with its last two pairs of legs, which are short and turned up for the purpose. When anything comes close it sits down and pulls the sponge over itself and is a lump of sponge.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SpongeCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_WeddellTrill</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard a seal sing under the ice</label>
+        <description>A Weddell seal sang under the ice near me: long trills that started high and fell away into the dark, and I felt them through my suit. I keep hearing them.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

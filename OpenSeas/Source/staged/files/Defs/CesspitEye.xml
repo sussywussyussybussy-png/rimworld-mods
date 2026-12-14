@@ -34,4 +34,148 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_EyeFloaters</defName>
+    <label>floaters</label>
+    <description>Faint threads drifting slowly over the white and the coloured part, knotted here and there with little rings and beads, pale and nearly clear: the floaters, the same as anyone sees against a bright sky and cannot look straight at, for they slide away. Here they lie on the floor and can be looked at, and they are bigger than they ought to be. They do not stay where they were. Taken apart: a few strands of something like jelly, and they will not keep.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/EyeFloaters</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TearBeads</defName>
+    <label>tear beads</label>
+    <description>Beads of tear standing on the wet floor along the inside of the lower lid, clear as glass, the biggest the size of a footstool: each has the light caught in a bright point at its top, and the white seen through it bent and swollen. Now and then two touch and run together into one, and the eye shifts, and one goes over the lid and away. Taken apart: salt water, a little of it caught in a pot.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TearBeads</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 387: styes on the bare skin of the lids. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LidStyes</defName>
+    <label>styes</label>
+    <description>Red swollen lumps come up on the bare skin of the lids, each the size of a cart wheel, hot to stand near, with a flush of angry red spread out round it and the skin over it stretched so tight it shines. Most have a yellow head of pus risen at the top and waiting; one here and there has burst on its own, and crusted, and wept down the lid in a glaze. The fine lid hairs round them lie flat. The eye does not blink while anyone is on them, which is somehow worse. Taken apart: lanced, and the grease from the gland that blocked rendered down for fuel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LidStyes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 412: the open eye's capillaries and goosebumps (PitPlacesH.cs, EyeLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Capillaries</defName>
+    <label>capillaries</label>
+    <description>Fine vessels in the white of the eye, red going to purple, wandering and branching and finer at every branch until they are too fine to follow, with a faint flush round them where the eye is tired. They come and go. An eye this size must be very tired indeed, and it has not closed.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Capillaries</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Goosebumps</defName>
+    <label>goosebumps</label>
+    <description>A patch of the lid's skin come up in goosebumps, each a raised pale bump with a fine dark hair standing straight up out of it, as tall as a finger. They rise where something has walked on the skin, and go down again slowly after, so a diver's way across the lid can be read behind them for an hour.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Goosebumps</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 415: the Capillaries's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CapillariesLit</defName>
+    <label>capillaries, glowing</label>
+    <description>The eye's capillaries at night: the vessels in the white are lit red from within, like a lamp held behind a hand, every branch of them down to the finest, and the white round them dim. Something behind the eye is awake. Taken apart: nothing. It is the eye.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CapillariesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,90,90,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 465: the open eye's iris, its crypts, its freckles and the light caught in it (PitPlacesH.cs, EyeLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IrisCrypts</defName>
+    <label>iris crypts</label>
+    <description>Almond hollows in the brown of the iris, rimmed with gold and going down dark, so deep a lamp shone in finds no bottom, with a fine pale thread of the iris here and there still bridging one across. They widen when the pupil narrows, and narrow again when it opens. Something lives down them; the threads are worn smooth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IrisCrypts</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IrisFreckles</defName>
+    <label>iris freckles</label>
+    <description>Freckles on the outer band of the iris, flat spots of chestnut and dark brown and a little gold, one bigger than the rest and speckled darker. They are not on the surface but under it, a hand's depth down in the wet, and a diver who kneels to scrape one gets only a little stain on the blade.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IrisFreckles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CatchLights</defName>
+    <label>catch light</label>
+    <description>The light caught in the wet of the eye close by the pupil: the bright reflection of a window, four panes or an arch, glowing, with a small round glint beside it. There is no window anywhere in the cesspit. Divers have stood where it would have to be and found nothing, and the reflection does not show them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CatchLights</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 467: the CatchLights's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CatchLightsLit</defName>
+    <label>catch light, lit</label>
+    <description>A catch light at night: the window reflected in the wet of the eye has a lamp lit behind it now, warm yellow, the panes glowing and the little round glint beside them. There is still no window anywhere in the cesspit, and now there is someone at home in it. Taken apart: a sliver of glass, and the lamp goes out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CatchLightsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,206,130,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

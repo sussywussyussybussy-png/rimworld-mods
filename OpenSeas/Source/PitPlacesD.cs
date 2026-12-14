@@ -140,6 +140,52 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 392) the mill yard round the buildings, kept clear by the country: the millstones that wore out, thrown
+            // down in the grass, and the weeds of the corn come up where the sacks were shaken out
+            ThingDef spent = F("SpentMillstones"), weeds = F("MillMeadow");
+            CellRect yardAll = Span(wx - 24, mill.minZ - 12, gran.maxX + 4, Mathf.Max(gran.maxZ, pondZ + 32) + 3);
+            CellRect[] built = { mill.ExpandedBy(2), house.ExpandedBy(2), gran.ExpandedBy(2), stable.ExpandedBy(2), veg.ExpandedBy(1), office };
+            for (int gx = 4; gx < p.map.Size.x - 4; gx += 6)
+                for (int gz = 4; gz < p.map.Size.z - 4; gz += 6)
+                {
+                    IntVec3 c = new IntVec3(gx + Rand.RangeInclusive(-2, 2), 0, gz + Rand.RangeInclusive(-2, 2));
+                    if (!yardAll.Contains(c) || !p.In(c) || p.Solid(c) || c.GetEdifice(p.map) != null || p.Middle(c)) continue;
+                    bool inside = false;
+                    for (int k = 0; k < built.Length; k++) if (built[k].Contains(c)) { inside = true; break; }
+                    if (inside || (p.V(c) - pond).magnitude < 19f || Mathf.Abs(c.x - tx) <= 4 && c.z < mill.minZ || Mathf.Abs(c.x - wx) <= 3 || c.z <= river[c.x] + 10) continue;
+                    ThingDef d = Chance(0.22f) ? spent : weeds;
+                    if (d == null || !Chance(d == spent ? 0.9f : 0.6f)) continue;
+                    if (!G_Room(p, d, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, d, c.x, c.z);
+                }
+            // (round 469) the dry millpond, its leat and the miller's garden were bare, kept clear of the yard's scatter:
+            // on the bed of the pond the swan mussels left when it went; in the leat and down the headrace the miller's
+            // wicker eel traps, left where they were set; in the garden's rows the cabbages and leeks gone to seed. Never
+            // by the hole or beside anything standing
+            ThingDef musD = F("PondMussels"), trapD = F("EelTraps"), seedD = F("GoneToSeed");
+            CellRect leat = Span(0, pondZ + 4, wx, pondZ + 24);
+            for (int sx = 8; musD != null && trapD != null && seedD != null && sx < p.map.Size.x - 7; sx += 6)
+                for (int sz = 8; sz < p.map.Size.z - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    float pd = (p.V(c) - pond).magnitude;
+                    ThingDef what;
+                    if (pd < 13.5f) { what = musD; if (!Chance(0.6f)) continue; }
+                    else if (pd > 18f && (leat.Contains(c) || Mathf.Abs(c.x - wx) <= 1 && c.z > mill.maxZ + 14 && c.z < pondZ)) { what = trapD; if (!Chance(0.5f)) continue; }
+                    else if (veg.Contains(c)) { what = seedD; if (!Chance(0.6f)) continue; }
+                    else continue;
+                    bool ok = true;
+                    for (int ox = -1; ox <= 1 && ok; ox++)
+                        for (int oz = -1; oz <= 1 && ok; oz++)
+                        {
+                            IntVec3 q = c + new IntVec3(ox, 0, oz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // THE DROWNED POTTERY. "A country pottery sunk whole: a great bottle kiln, cold, its door bricked up for a firing
@@ -253,6 +299,93 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 449) the cobbled yard was still a sixth bare: round the bottle kiln the waster heaps, pots that came out
+            // wrong and were thrown down outside it; by the slip house and the clay store, slip slopped from the buckets
+            // carried across and dried crazed, a barrow's track through it; and all over the yard, sherds broken underfoot.
+            // After the rim, so the rim is as it was. Only in the yard, never in the houses or the kiln, near the middle,
+            // or crowding what is down
+            ThingDef wastersD = F("Wasters"), sherdsD = F("PotSherds"), slipD = F("SlipSplashes");
+            CellRect yard = works.ContractedBy(1);
+            CellRect[] houses = { thr, dry, slip, store, ware, sag, gate };
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    if (!works.Contains(c))
+                    {
+                        // out in the lanes and fields, where the yard's sweepings were carted and spread: a sherd here and there
+                        if (c.GetTerrain(p.map) != p.main || !Chance(0.14f)) continue;
+                        bool clear = true;
+                        for (int dx = -1; dx <= 1 && clear; dx++)
+                            for (int dz = -1; dz <= 1 && clear; dz++)
+                            {
+                                IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                                if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) clear = false;
+                            }
+                        if (clear && G_Room(p, sherdsD, c, 0) && G_Joined(p, c, 60)) Put(p, sherdsD, c.x, c.z);
+                        continue;
+                    }
+                    if (!yard.Contains(c) || c.GetTerrain(p.map) != p.hi) continue;
+                    float dk = (p.V(c) - k).magnitude;
+                    if (dk < 18.5f) continue;                                                     // the hovel and its saggars
+                    bool inside = false;
+                    for (int h = 0; h < houses.Length && !inside; h++) if (houses[h].ExpandedBy(1).Contains(c)) inside = true;
+                    if (inside) continue;
+                    bool bySlip = slip.ExpandedBy(14).Contains(c) || store.ExpandedBy(14).Contains(c);
+                    ThingDef what = null;
+                    if (dk < 30f && Chance(0.5f)) what = wastersD;
+                    else if (bySlip && Chance(0.45f)) what = slipD;
+                    else if (Chance(0.24f)) what = sherdsD;
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
+            // (round 480) still a tenth bare: the clay pit's floor, the throwing house between the wheels, the fields
+            // round about and the yard round the hole. In the clay pit the face cut back in steps by the spade, water
+            // lying in the cuts; under the wheels the curls of clay turned off the pots; molehills in the fields; and
+            // across the yard round the hole, boot prints in red clay walked from the pit to the kiln
+            ThingDef digD = F("ClayDiggings"), curlsD = F("TrimmingCurls"), moleD = F("Molehills"), printsD = F("ClayFootprints");
+            CellRect wheels = thr.ContractedBy(2);
+            for (int z = 9; z < p.H - 8; z += 5)
+                for (int x = 9; x < p.W - 8; x += 5)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    TerrainDef t = c.GetTerrain(p.map);
+                    ThingDef what = null;
+                    if (!works.Contains(c))
+                    {
+                        if (c.z > works.maxZ + 6 && t == p.lo) { if (Chance(0.5f)) what = digD; }
+                        else if (t == p.main && Chance(0.16f)) what = moleD;
+                    }
+                    else if (wheels.Contains(c)) { if (t == p.main && Chance(0.55f)) what = curlsD; }
+                    else if (yard.Contains(c) && t == p.hi)
+                    {
+                        bool inside = false;
+                        for (int h = 0; h < houses.Length && !inside; h++) if (houses[h].ExpandedBy(1).Contains(c)) inside = true;
+                        if (!inside && c.InHorDistOf(p.mid, p.keep + 20f) && Chance(0.55f)) what = printsD;
+                    }
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // THE DROWNED ROPEWALK. "The long low shed running away into the dark a quarter of a mile, the big spinning wheel
@@ -333,6 +466,68 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 446) the open ground was still a sixth bare: the cut ends of new rope thrown down wherever a rope was
+            // trimmed, out on the ground and on the shed floor between the walks; drifts of combed-out tow blown round the
+            // hackling house; and tar spilt round the tar house where the yarns were carried out dripping. Not on the
+            // walks, inside the houses and cottages, in the middle or crowding anything. Laid after the rim, so that the rim
+            // falls as it did (drawn before it, it shifted the rim and once closed both ends of the shed)
+            ThingDef cutsD = F("RopeOffcuts"), towD = F("TowDrifts"), tarD = F("TarSpills");
+            Vector3 tarAt = p.V(tar.CenterCell), hackAt = p.V(hack.CenterCell);
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f) || c.GetTerrain(p.map) != p.main) continue;
+                    if (tar.ExpandedBy(1).Contains(c) || hack.ExpandedBy(1).Contains(c) || ropes.ExpandedBy(1).Contains(c) || count.ExpandedBy(1).Contains(c)) continue;
+                    if (c.z > lz + 1) continue;                                                    // the cottages and fields behind the lane keep their own
+                    float dTar = (p.V(c) - tarAt).magnitude, dHack = (p.V(c) - hackAt).magnitude;
+                    ThingDef what = null;
+                    if (dTar < 22f && Chance(0.5f)) what = tarD;
+                    else if (dHack < 24f && Chance(0.5f)) what = towD;
+                    else if (Chance(0.26f)) what = cutsD;
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
+            // (round 473) the yard round the hole and the ground at either end of it are paved with the high floor, which the
+            // scatter above leaves alone, and were bare (with worn patches of the main floor the scatter above only thinly
+            // covers); and so was the ground past the last of the cottage gardens. On the
+            // yard, the apprentices' practice knots dropped where they were shown; out at its ends, the old laying tops
+            // thrown aside; past the gardens, hemp gone wild from the seed the carts dropped. After the rim, never by the
+            // hole or beside anything standing
+            ThingDef knotD = F("PracticeKnots"), topD = F("LayingTops"), hempD = F("WildHemp");
+            int lastG = x0 + 20;
+            while (lastG + 26 < x1 - 15) lastG += 26;
+            for (int sx = 8; knotD != null && topD != null && hempD != null && sx < p.map.Size.x - 7; sx += 6)
+                for (int sz = 8; sz < p.map.Size.z - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    bool yardBand = c.z >= oz + 3 && c.z <= shed.minZ - 3;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f) || (c.GetTerrain(p.map) == p.main && !yardBand)) continue;   // on the yard, its worn patches too
+                    ThingDef what;
+                    if (yardBand && Mathf.Abs(c.x - cx) <= 34) { what = knotD; if (!Chance(0.5f)) continue; }
+                    else if (yardBand) { what = topD; if (!Chance(0.4f)) continue; }
+                    else if (c.z > lz + 2 && (c.x > lastG + 9 || c.x < x0 + 12)) { what = hempD; if (!Chance(0.4f)) continue; }
+                    else continue;
+                    bool ok = true;
+                    for (int ox = -1; ox <= 1 && ok; ox++)
+                        for (int oz2 = -1; oz2 <= 1 && ok; oz2++)
+                        {
+                            IntVec3 q = c + new IntVec3(ox, 0, oz2);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // THE DROWNED APIARY. "A cottage apiary sunk whole: a walled garden with lime trees, a row of straw skeps and white
@@ -420,6 +615,33 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 470) the flower beds, the floor of the lime grove and the field by the south lane were bare: in the beds
+            // what was sown for the bees, lavender, borage, clover, still in flower; under the limes the fallen bracts and
+            // the bumblebees that fell drunk on the nectar; out by the lane the straw skeps blown off their stands. After
+            // the rim, never by the hole or beside anything standing
+            ThingDef flowD = F("BeeFlowers"), bractD = F("LimeBracts"), blownD = F("BlownSkeps");
+            CellRect beds = Span(g.minX + 7, cot.maxZ + 3, cx - 4, cz - 4), grove = Span(cx + 5, shed.maxZ + 2, g.maxX - 4, cz - 4);
+            for (int sx = 8; flowD != null && bractD != null && blownD != null && sx < p.map.Size.x - 7; sx += 6)
+                for (int sz = 8; sz < p.map.Size.z - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    ThingDef what;
+                    if (beds.Contains(c)) { what = flowD; if (!Chance(0.6f)) continue; }
+                    else if (grove.Contains(c)) { what = bractD; if (!Chance(0.5f)) continue; }
+                    else if (!g.ExpandedBy(3).Contains(c) && c.z < g.minZ && Mathf.Abs(c.x - cx) <= 30) { what = blownD; if (!Chance(0.45f)) continue; }
+                    else continue;
+                    bool ok = true;
+                    for (int ox = -1; ox <= 1 && ok; ox++)
+                        for (int oz = -1; oz <= 1 && ok; oz++)
+                        {
+                            IntVec3 q = c + new IntVec3(ox, 0, oz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // THE DROWNED CANAL LOCK. "A lock-keeper's cottage and a flight of locks sunk whole: the stone chambers with their

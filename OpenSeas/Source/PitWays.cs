@@ -417,6 +417,164 @@ namespace OpenSeas
             { "Fish_Pit_KelpSeal", Curious },                // comes to look at a diver, nose to mask
             { "Fish_Pit_Helicoprion", Grip },                // the whorl rolls a thing in
             { "Fish_Pit_Garibaldi", Alarm },                 // thumps at a diver on its patch, and the others go
+            { "Fish_Pit_HairyFrogfish", Grip },              // layer one's new life: what it gets its mouth round stays there
+            { "Fish_Pit_SunflowerStar", Shed },              // it leaves an arm and runs on the other twenty-three
+            { "Fish_Pit_Lumpsucker", ShellUp },              // it clamps itself flat to the floor
+            { "Fish_Pit_PistolShrimp", Shy },                // layer two's new life: back into its burrow under a glass root
+            { "Fish_Pit_GiantIsopod", ShellUp },             // it rolls up into a ball of plates
+            { "Fish_Pit_EmperorPenguin", Alarm },            // one is hurt and they are all gone, flying
+            { "Fish_Pit_DumboOctopus", Shy },                // layer three's new life: it flaps off into the dark
+            { "Fish_Pit_BlanketOctopus", Spines },           // the jelly threads she carries sting the hand that grabs her
+            { "Fish_Pit_Placodus", Grip },                   // the cobble teeth shut and hold
+            { "Fish_Pit_Narwhal", Alarm },                   // one is hurt and the pod is gone
+            { "Fish_Pit_SarcasticFringehead", Grip },        // layer four's new life: it hangs on by the mouth
+            { "Fish_Pit_MarineIguana", Shy },                // it slips off the rock into the water
+            { "Fish_Pit_Hagfish", Ink },                     // a cloud of slime in place of ink
+            { "Fish_Pit_TorpedoRay", Spines },               // the shock goes up the arm that grabs it
+            { "Fish_Pit_Daggertooth", Grip },                // layer five's new life: the dagger goes in and holds
+            { "Fish_Pit_Atolla", Dazzle },                   // its alarm goes off in the face of whatever hurt it
+            { "Fish_Pit_Coffinfish", Shy },                  // it walks off along the shore
+            { "Fish_Pit_Pyrosome", Shed },                   // a piece breaks off, and is a colony of its own
+            { "Fish_Pit_BlackDrum", Alarm },                 // layer six's new life: it drums, and the others are gone
+            { "Fish_Pit_Wreckfish", Grip },                  // the great jaw shuts and holds
+            { "Fish_Pit_Cockeye", Ink | Dazzle },            // every light at once, then the ink
+            { "Fish_Pit_PeaCrab", ShellUp },                 // back into its clam
+            { "Fish_Pit_Moony", Shy | Alarm },               // layer seven's new life: a shoal of mirrors that turns away all at once
+            { "Fish_Pit_CleanerWrasse", Curious },           // it comes to see if a diver needs cleaning
+            { "Fish_Pit_TullyMonster", Shy },                // it has kept out of sight for three hundred million years
+            { "Fish_Pit_Stargazer", Zap },                   // the electric organ behind its eyes
+            { "Fish_Pit_TorchUsher", Shy | Dazzle },         // the stratum's new life: it turns its torches full on and is gone
+            { "Fish_Pit_Weatherfish", Shy },                 // into the meal
+            { "Fish_Pit_Ponyfish", Alarm },                  // the flash that warns the others
+            { "Fish_Pit_GlassCatfish", Shy | Alarm },        // the whole shoal turns at once
+            { "Fish_Pit_BarberShrimp", Shy },                // the stratum's new life, II: back under the chair
+            { "Fish_Pit_SeaSquirt", Ink },                   // squirts: it shoots its water out at whatever grabs it
+            { "Fish_Pit_PaperNautilus", Shy | Ink },         // an octopus, ink and all
+            { "Fish_Pit_Drumfish", Alarm },                  // the drumming goes fast, and the others hear it
+            { "Fish_Pit_RinkSkate", Shy },                   // the stratum's new life, III: away round the curve
+            { "Fish_Pit_ProvingPuffer", Spines },            // it rises all at once, crust and spines
+            { "Fish_Pit_EscapementCrab", ShellUp },          // it stops, mid-tick, and shuts
+            { "Fish_Pit_ValveClam", ShellUp },               // it shuts, and the beat goes on without it
+            { "Fish_Pit_ShantyMidshipman", Alarm },          // the stratum's new life, IV: the hum goes up to a grunt, and they all hear it
+            { "Fish_Pit_RoseShrimp", Shy },                  // the cloud of them comes apart and drifts off
+            { "Fish_Pit_WheelOctopus", Shy | Ink },          // an octopus: a cloud of grey slip, and gone
+            { "Fish_Pit_ShagreenDogfish", Curious },         // a catshark comes nosing at what is new
+            { "Fish_Pit_SpiceDragonet", Shy | Venom },       // the stratum's new life, V: a dragonet, slimed and bitter, slips off under a stove
+            { "Fish_Pit_VigilPinecone", ShellUp },           // it tucks into its armour and its lights go out
+            { "Fish_Pit_SemaphoreCuttle", Shy | Ink },       // a cuttle: the signal drops, a cloud of ink, and gone
+            { "Fish_Pit_LengthsMackerel", Alarm },           // the shoal turns all at once, a flash of silver, and the rest know
+            { "Fish_Pit_BellSpider", Shy },                  // the stratum's new life, VI: back into its bubble, and the bubble up into the bell
+            { "Fish_Pit_OrchardArcher", Alarm },             // a shoal: one spits a warning and they all scatter
+            { "Fish_Pit_WardLeech", Shy },                   // it lets go and curls up small under a bed
+            { "Fish_Pit_HoneyguideGoby", Shy | Alarm },      // it chatters the alarm and darts into a broken hive
+            { "Fish_Pit_DoctorFish", Shy },                  // the stratum's new life, VII: the whole shoal down a drain grating at once
+            { "Fish_Pit_CellarOlm", Shy },                   // back into the dark between two casks
+            { "Fish_Pit_CourtingSeahorse", Shy },            // the pair grip a chair leg with their tails and go brown
+            { "Fish_Pit_NeonGoby", Shy | Alarm },            // into the drum of a machine, blue stripe and all
+            { "Fish_Pit_CanalCrayfish", Shy },               // the stratum's new life, VIII: backwards into its chink, claws up
+            { "Fish_Pit_Milkfish", Shy | Alarm },            // a flash of silver and the whole dairy knows
+            { "Fish_Pit_OperatorOctopus", Shy | Ink },       // a puff of ink over the board and it is under the stool
+            { "Fish_Pit_DivingBeetle", Shy },                // down into the inspection pit on its bubble
+            { "Fish_Pit_BottleOctopus", Shy | Ink },         // the stratum's new life, IX: a puff of ink and it is all the way down its bottle
+            { "Fish_Pit_StarryFlounder", Shy },              // it flips sand over itself and the stars go out
+            { "Fish_Pit_LeafSlug", Shy },                    // it folds its wings over its back and is a leaf
+            { "Fish_Pit_PumpCucumber", Shy },                // it squirts itself backwards out of reach
+            { "Fish_Pit_CushionStar", Shy },                 // the stratum's new life, X: it goes flat and hard as a hassock
+            { "Fish_Pit_SeaPen", Shy },                      // it pulls itself down into the floor, quill and all
+            { "Fish_Pit_Ropefish", Shy },                    // into the coils, and there is no telling it from the rope
+            { "Fish_Pit_DecoratorCrab", Shy },               // it sits tight and is a heap of pawned things
+            { "Fish_Pit_Archerfish", Shy },                  // the stratum's new life, XI: a spit in the eye, and gone
+            { "Fish_Pit_HarlequinShrimp", Shy },             // into the wings
+            { "Fish_Pit_BalloonPuffer", Shy },               // it blows up round and spiny and nothing will bite it
+            { "Fish_Pit_CandyCrab", Shy },                   // back under the glass among the tubs
+            { "Fish_Pit_StargazerSquid", Shy },              // the stratum's new life, XII: all its lights out at once
+            { "Fish_Pit_BroodSeahorse", Shy },               // tail round a cradle rail, holding on
+            { "Fish_Pit_RulerFish", Shy },                   // straight as a ruler down the corridor
+            { "Fish_Pit_FlyingGurnard", Shy },               // wings flashed blue, and away along the floor
+            { "Fish_Pit_Pinfish", Shy },                     // the stratum's new life, XIII: scattered like pins
+            { "Fish_Pit_ThimbleHermit", Shy },               // all of it back inside the thimble
+            { "Fish_Pit_PerformingWalrus", Shy },            // back into its cage, and the door pulled to
+            { "Fish_Pit_WindowLobster", Shy },
+            { "Fish_Pit_LensSnail", Shy },                   // the stratum's new life, XIV: drawn in under the lens
+            { "Fish_Pit_Weathercock", Shy },                 // up the spindle and round to face away
+            { "Fish_Pit_ModellerOctopus", Shy },             // in among the wax heads, one more face
+            { "Fish_Pit_PincushionUrchin", Shy },            // sits tight on the cutting table, all pins
+            { "Fish_Pit_ClockworkTurtle", Shy },             // the stratum's new life, XV: pulls in its tin head and runs down
+            { "Fish_Pit_PortraitPuffer", Shy },              // puffs up harder
+            { "Fish_Pit_Bonnethead", Shy },                  // off under the benches
+            { "Fish_Pit_WishKoi", Shy },                     // down among the coins
+            { "Fish_Pit_Velella", Shy },                     // the stratum's new life, XVI: blown off, sail and all
+            { "Fish_Pit_MurmurSprat", Shy },                 // into the ball of the shoal
+            { "Fish_Pit_Clingfish", Shy },                   // stuck flat under a holdfast
+            { "Fish_Pit_EiderDuck", Shy },                   // back to the nests
+            { "Fish_Pit_WeddellSeal", Shy },                 // the stratum's new life, XVII: up its breathing hole
+            { "Fish_Pit_EagleRay", Shy },                    // off over the sand in two wingbeats
+            { "Fish_Pit_OrangeRoughy", Shy },                // slowly, into the dark below the shelf
+            { "Fish_Pit_SpongeCrab", Shy },                  // sits down under its sponge
+            { "Fish_Pit_BobtailSquid", Shy },                // the stratum's new life, XVIII: into the sand, light and all
+            { "Fish_Pit_BasketStar", Shy },                  // curls up into a fist
+            { "Fish_Pit_Hammerhead", Curious },              // swings round to look, an eye at each end
+            { "Fish_Pit_WreckLobster", Shy },                // backs into its hole in the hull, claws up
+            { "Fish_Pit_PolarCod", Shy },                    // the stratum's new life, XIX: back into the cracks
+            { "Fish_Pit_BoneFlower", Shy },                  // the plumes drawn down into the bone
+            { "Fish_Pit_PetroleumFly", Shy },                // off over the tar
+            { "Fish_Pit_GiantTubeworm", Shy },               // the plumes drawn back into the tubes
+            { "Fish_Pit_SeaButterfly", Shy },                // the stratum's new life, XX: wings folded, it sinks
+            { "Fish_Pit_QueueLobster", Shy },                // the queue goes round, in good order
+            { "Fish_Pit_SalpChain", Shy },                   // the chain drifts on, pulsing
+            { "Fish_Pit_HorseshoeCrab", Shy },               // down into the sand, tail and all
+            { "Fish_Pit_SandDollar", Shy },                  // the stratum's new life, XXI: lies down flat, under the sand
+            { "Fish_Pit_Cutlassfish", Curious },             // turns its blade of a body to look, head up
+            { "Fish_Pit_Bristlemouth", Shy },                // the shoal goes off, all of it
+            { "Fish_Pit_FrilledShark", Curious },            // comes slowly round, mouth open
+            { "Fish_Pit_VentShrimp", Shy },                  // the swarm parts round a diver and closes again
+            { "Fish_Pit_BigfinSquid", Shy },                 // it hangs at the edge of the lamp, and is gone
+            { "Fish_Pit_GiantAmphipod", Curious },           // it comes to anything that stops moving
+            { "Fish_Pit_SuckerOctopus", Shy },               // it closes its hand of lights and drifts off
+            { "Fish_Pit_WhaleLouse", Curious },              // it hooks on to a diver's suit, as it would a whale
+            { "Fish_Pit_FlyingFish", Shy },                  // the shoal takes off and glides away
+            { "Fish_Pit_HeartUrchin", Shy },                 // it burrows back into the red floor
+            { "Fish_Pit_Stonefish", Shy },                   // it shuffles off on its fins, slow, like stone moving
+            { "Fish_Pit_SeaToad", Shy },                     // it blows itself up and waddles off on its hand-fins
+            { "Fish_Pit_SeaSapphire", Shy },                 // it turns edge on, and is not there
+            { "Fish_Pit_SeaFirefly", Shy },                  // the cloud puffs out blue and is somewhere else
+            { "Fish_Pit_Flounder", Shy },                    // it lifts off the sand in a ripple and settles again further off
+            { "Fish_Pit_Midshipman", Shy },                  // it stops humming and backs in under its bell
+            { "Fish_Pit_SeaMouse", Shy },                    // it hunches up and lies still, a mitten again
+            { "Fish_Pit_FlashlightFish", Curious },          // it follows a diver with its light
+            { "Fish_Pit_Wentletrap", Shy },                  // it draws into its shell and is a turned part
+            { "Fish_Pit_PelicanEel", Curious },              // it comes gaping out at a lamp, and keeps coming
+            { "Fish_Pit_TelescopeOctopus", Shy },            // it turns its eyes up from the page and drifts off the shelf
+            { "Fish_Pit_CockatooSquid", Shy },               // it pulls its head down into its mantle and is a glass ball
+            { "Fish_Pit_Bloodbelly", Shy },                  // it beats its combs and drifts off among the eggs
+            { "Fish_Pit_Lanternshark", Shy },                // it puts its lights out and is gone round the next turn of the stairs
+            { "Fish_Pit_Needlefish", Shy },                  // it skims off across the pool in a line of little leaps
+            { "Fish_Pit_WatchmanGoby", Curious },            // it goes ahead of a diver along the row, an usherette
+            { "Fish_Pit_Cowfish", Shy },                     // it paddles off behind the toys, slowly, a toy wound down
+            { "Fish_Pit_Butterfish", Shy },                  // it slips away along the cold stoves, flat to the iron
+            { "Fish_Pit_Cardinalfish", Shy },                // the row breaks and closes again further off, still facing the light
+            { "Fish_Pit_Goldfish", Curious },                // it comes over to see whether a diver has a coin
+            { "Fish_Pit_Axolotl", Shy },                     // it walks off on its little hands, unhurried, smiling
+            { "Fish_Pit_Opah", Shy },                        // it turns its edge to a diver and is gone, a new moon
+            { "Fish_Pit_CarrierShell", Shy },                // it pulls in under its parcel and waits to be delivered
+            { "Fish_Pit_Lionfish", Curious },                // it drifts up to the glass, spines fanned, to be looked at
+            { "Fish_Pit_Pipefish", Shy },                    // the pair turn away across the floor, still in step
+            { "Fish_Pit_BubbleEye", Curious },               // it bumps along towards a diver, looking at the ceiling
+            { "Fish_Pit_PyjamaShark", Shy },                 // it curls up tighter and puts its tail over its eyes
+            { "Fish_Pit_Seamoth", Shy },                     // it folds its wings and walks off on its fins
+            { "Fish_Pit_BiscuitStar", Shy },                 // it creeps on, very slowly, into the dark of an oven
+            { "Fish_Pit_Croaker", Curious },                 // it comes croaking up to whoever is on the line
+            { "Fish_Pit_ConeSnail", Shy },                   // it draws in its harpoon and slides off under the counter
+            { "Fish_Pit_SeaHare", Shy },                     // it lets out its ink and is gone in the cloud
+            { "Fish_Pit_Firefish", Shy },                    // it drops down the nearest hole, spine first
+            { "Fish_Pit_SleeperSkate", Shy },                // it lifts off the rails and slides away down the line
+            { "Fish_Pit_VioletSnail", Shy },                 // it lets go its dye and drifts off under its raft
+            { "Fish_Pit_Schoolmaster", Curious },            // it comes to see who is out of their seat
+            { "Fish_Pit_SeaGooseberry", Shy },               // it draws in its threads and sinks away among the vines
+            { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
+            { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
+            { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
+            { "Fish_Pit_Mouthbrooder", Brood },              // a mouth full of eggs
             { "Fish_Pit_KelpDragon", Shy },                  // goes back into the kelp
             { "Fish_Pit_WolfEel", Mend },                    // wolf eels pair for life and tend each other
             { "Fish_Pit_HornShark", Spines },                // the horns on its fins

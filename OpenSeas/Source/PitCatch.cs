@@ -15,6 +15,9 @@
 //    3x3 area. Ten seconds later the sub comes in, takes every downed fish in the area alive into its hold, and goes
 //    back up. The hold has no limit. Five minutes between strikes, per sub-hauler. On the surface the sub-hauler can
 //    let its catch out into cages.
+//  - THE GRAB ARM (13 Dec). A crewed sub-hauler on a layer takes every body (a corpse of anything, not forbidden) and
+//    every downed wild fish within ArmReach cells into its hold as it goes, every 250 ticks; a strike takes the bodies
+//    in its mark too. Bodies weigh nothing in the hold; "Put the bodies out" sets them down beside it.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -475,6 +478,7 @@ namespace OpenSeas
             {
                 Pawn s = all[i];
                 if (!Is(s) || Crew(s) == 0) continue;
+                try { GrabArm(s); } catch (Exception e) { Log.ErrorOnce("[Open Seas] the sub-hauler's grab arm: " + e, 81241067); }
                 Burn(s, FuelPerDay * 250f / 60000f);
                 try { Startle(s); } catch (Exception) { }
                 float f = Fuel(s);
@@ -489,6 +493,68 @@ namespace OpenSeas
                 if (disembark != null) disembark.Invoke(s, null);
                 Messages.Message("The " + s.LabelShort + " has run out of fuel: its air is gone, and everyone aboard has had to get out into the water.", s, MessageTypeDefOf.ThreatSmall, false);
             }
+        }
+
+        // THE GRAB ARM (the user, 13 Dec: "subhaulers ignore bodies and dont pick them up"). A crewed sub-hauler on a
+        // layer reaches out with its grab arm every 250 ticks and takes into its hold every body (a corpse, of anything)
+        // and every downed wild fish (alive, as a strike takes them) within ArmReach cells of it, unless it is forbidden.
+        // Bodies in the hold weigh nothing (StatPart_SubHold). "Put the bodies out" sets them down beside it again.
+        public const float ArmReach = 2.9f;
+        static void GrabArm(Pawn sub)
+        {
+            Map map = sub.Map;
+            if (map == null) return;
+            int bodies = 0, live = 0;
+            var take = new List<Thing>();
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(sub.Position, ArmReach, true))
+            {
+                if (!c.InBounds(map)) continue;
+                List<Thing> here = c.GetThingList(map);
+                for (int k = 0; k < here.Count; k++)
+                {
+                    Thing t = here[k];
+                    if (t is Corpse && !t.IsForbidden(Faction.OfPlayer) && !take.Contains(t)) take.Add(t);
+                    FishPawn f = t as FishPawn;
+                    if (f != null && !f.Dead && f.Downed && f.Faction == null && !PitCatch.Lassoed(f) && PitLeviathan.Of(f) == null && !take.Contains(f)) take.Add(f);
+                }
+            }
+            for (int i = 0; i < take.Count; i++)
+            {
+                Thing t = take[i];
+                if (t.Destroyed || !t.Spawned) continue;
+                Vector3 at = t.DrawPos;
+                if (t is Corpse) { t.DeSpawn(); Take(sub, t); bodies++; }
+                else
+                {
+                    Thing l = PitCatch.LiveFrom((Pawn)t);
+                    if (l == null) continue;
+                    t.Destroy(DestroyMode.Vanish);
+                    Take(sub, l);
+                    live++;
+                }
+                FleckMaker.ThrowDustPuffThick(at, map, 1.4f, new Color(0.55f, 0.6f, 0.5f, 0.8f));
+            }
+            if (bodies + live > 0)
+                MoteMaker.ThrowText(sub.DrawPos + new Vector3(0f, 0f, 1f), map, "grab arm: " + (bodies > 0 ? bodies + (bodies == 1 ? " body" : " bodies") : "") + (bodies > 0 && live > 0 ? ", " : "") + (live > 0 ? live + " alive" : ""), 3f);
+        }
+
+        public static int Bodies(Pawn sub)
+        {
+            int n = 0;
+            if (sub == null || sub.inventory == null) return 0;
+            ThingOwner<Thing> h = sub.inventory.innerContainer;
+            for (int i = 0; i < h.Count; i++) if (h[i] is Corpse) n++;
+            return n;
+        }
+
+        static void PutBodiesOut(Pawn sub)
+        {
+            if (sub == null || !sub.Spawned || sub.inventory == null) return;
+            ThingOwner<Thing> h = sub.inventory.innerContainer;
+            var out1 = new List<Thing>();
+            for (int i = 0; i < h.Count; i++) if (h[i] is Corpse) out1.Add(h[i]);
+            Thing dropped;
+            for (int i = 0; i < out1.Count; i++) h.TryDrop(out1[i], sub.Position, sub.Map, ThingPlaceMode.Near, out dropped);
         }
 
         // Small fish keep away from a crewed sub's lamps: those close by dart off the other way.
@@ -560,6 +626,15 @@ namespace OpenSeas
         public static IEnumerable<Gizmo> Buttons(Pawn sub)
         {
             if (!Is(sub) || sub.Faction != Faction.OfPlayer || !sub.Spawned) yield break;
+            int nb = Bodies(sub);
+            if (nb > 0)
+                yield return new Command_Action
+                {
+                    defaultLabel = "Put the bodies out (" + nb + ")",
+                    defaultDesc = "Set down beside the sub-hauler every body its grab arm has taken into the hold.",
+                    icon = ContentFinder<Texture2D>.Get("OpenSeas/LiveFish/SubmarineIcon", false) ?? BaseContent.BadTex,
+                    action = delegate { PutBodiesOut(sub); },
+                };
             int n = Held(sub);
             if (n > 0)
                 yield return new Command_Action
@@ -711,7 +786,7 @@ namespace OpenSeas
         public override void TransformValue(StatRequest req, ref float val)
         {
             Thing t = req.Thing;
-            if (t == null || !LiveFish.IsLive(t.def)) return;
+            if (t == null || (!LiveFish.IsLive(t.def) && !(t is Corpse))) return;      // live fish, and (the grab arm) bodies
             Pawn_InventoryTracker inv = t.ParentHolder as Pawn_InventoryTracker;
             if (inv != null && PitSub.Is(inv.pawn)) val = 0f;
         }
@@ -722,7 +797,7 @@ namespace OpenSeas
     // A strike under way in a layer: the mark, the sub coming in, the catch, the sub going back up.
     public class PitStrikeMap : MapComponent
     {
-        class Strike { public IntVec3 at; public int start; public Pawn sub; public bool taken; public int got; }
+        class Strike { public IntVec3 at; public int start; public Pawn sub; public bool taken; public int got, bodies; }
 
         const int Arrive = 600, Reach = 780, Leave = 900, End = 1080;
         readonly List<Strike> strikes = new List<Strike>();
@@ -758,8 +833,8 @@ namespace OpenSeas
                     catch (Exception) { }
                     try { s.got = Collect(s); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the submarine strike: " + e, 81237032); }
-                    string what = s.got == 0 ? "found nothing down in the marked water" : "took " + s.got + " fish alive";
-                    Messages.Message("The sub-hauler " + what + ".", new TargetInfo(s.at, map), s.got > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+                    string what = s.got == 0 && s.bodies == 0 ? "found nothing down in the marked water" : "took " + (s.got > 0 ? s.got + " fish alive" : "") + (s.got > 0 && s.bodies > 0 ? " and " : "") + (s.bodies > 0 ? s.bodies + (s.bodies == 1 ? " body" : " bodies") : "");
+                    Messages.Message("The sub-hauler " + what + ".", new TargetInfo(s.at, map), s.got + s.bodies > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
                 }
                 if (t < Arrive && t % 60 == 0)        // a countdown over the marked water
                     MoteMaker.ThrowText(s.at.ToVector3Shifted() + new Vector3(0f, 0f, 1.4f), map, ((Arrive - t) / 60).ToString(), new Color(1f, 0.85f, 0.35f), 0.9f);
@@ -776,6 +851,7 @@ namespace OpenSeas
         {
             int n = 0;
             var found = new List<Pawn>();
+            var bodies = new List<Corpse>();
             foreach (IntVec3 c in GenAdj.CellsOccupiedBy(s.at, Rot4.North, new IntVec2(3, 3)))
             {
                 if (!c.InBounds(map)) continue;
@@ -783,8 +859,17 @@ namespace OpenSeas
                 for (int k = 0; k < here.Count; k++)
                 {
                     FishPawn f = here[k] as FishPawn;
-                    if (f != null && !f.Dead && f.Downed && !PitCatch.Lassoed(f) && !found.Contains(f)) found.Add(f);
+                    if (f != null && !f.Dead && f.Downed && !PitCatch.Lassoed(f) && PitLeviathan.Of(f) == null && !found.Contains(f)) found.Add(f);
+                    Corpse body = here[k] as Corpse;
+                    if (body != null && !bodies.Contains(body)) bodies.Add(body);         // THE GRAB ARM: the dead too
                 }
+            }
+            for (int i = 0; i < bodies.Count; i++)
+            {
+                if (bodies[i].Destroyed || !bodies[i].Spawned) continue;
+                bodies[i].DeSpawn();
+                PitSub.Take(s.sub, bodies[i]);
+                s.bodies++;
             }
             for (int i = 0; i < found.Count; i++)
             {

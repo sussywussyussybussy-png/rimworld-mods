@@ -196,10 +196,102 @@ namespace OpenSeas
                 foreach (IntVec3 c in bg.ExpandedBy(1).EdgeCells) if (!(c.z == bg.maxZ + 1 && Mathf.Abs(c.x - bg.CenterCell.x) <= 1)) Put(p, F("BoxHedge"), c.x, c.z);
                 foreach (IntVec3 c in bg.ExpandedBy(3).EdgeCells) if (!p.Solid(c)) p.Floor(c, gravel);
                 for (int x = bg.minX + 2; x <= bg.maxX - 2; x += 6) Most(p, F("Bench"), x, bg.maxZ + 4, 0.85f);
+                // (round 348) the last game on the green, never finished: down each rink a head of woods round the jack,
+                // a mat at the end with a wood still on it, the measure run out
+                ThingDef bowlsD = F("LawnBowls");
+                if (bowlsD != null)
+                    for (int x = bg.minX + 3; x <= bg.maxX - 3; x += 6)
+                    {
+                        if (Chance(0.8f)) Put(p, bowlsD, x + Rand.RangeInclusive(-1, 1), bg.CenterCell.z + Rand.RangeInclusive(2, 12));
+                        if (Chance(0.55f)) Put(p, bowlsD, x + Rand.RangeInclusive(-1, 1), bg.minZ + Rand.RangeInclusive(3, 8));
+                    }
             }
+            // (round 348 of the perfect cesspit: the open lawns between the avenues were bare) picnics left out on the
+            // grass, well away from the paths and the beds, now and then two together
+            ThingDef rugD = F("PicnicRug");
+            if (rugD != null)
+                for (int z = park.minZ + 8; z <= park.maxZ - 8; z += 10)
+                    for (int x = park.minX + 8; x <= park.maxX - 8; x += 10)
+                    {
+                        IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                        if (!c.InBounds(p.map) || p.Solid(c) || p.Middle(c) || c.GetTerrain(p.map) != p.main || bg.ExpandedBy(4).Contains(c)) continue;
+                        bool near = false;
+                        for (int dx = -4; dx <= 4 && !near; dx++)
+                            for (int dz = -4; dz <= 4 && !near; dz++)
+                            {
+                                IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                                if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null || q.GetTerrain(p.map) == p.hi) near = true;
+                            }
+                        if (near || !Chance(0.4f)) continue;
+                        Put(p, rugD, c.x, c.z);
+                        if (Chance(0.25f))
+                        {
+                            IntVec3 d = new IntVec3(c.x + (Rand.Bool ? 3 : -3), 0, c.z + Rand.RangeInclusive(-1, 1));
+                            if (d.InBounds(p.map) && !p.Solid(d) && d.GetTerrain(p.map) == p.main) Put(p, rugD, d.x, d.z);
+                        }
+                    }
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 398) beside the avenues, on the grass's edge, what the audience dropped and never came back for: a
+            // straw boater, a parasol, a child's ball, a glove, a purse; out on the open lawns, where nobody walks, the
+            // lugworms' casts, coiled heaps of silt in rows across the mower's stripes
+            {
+                ThingDef lost = F("LostProperty"), casts = F("WormCasts");
+                for (int gx = 4; gx < p.map.Size.x - 4; gx += 6)
+                    for (int gz = 4; gz < p.map.Size.z - 4; gz += 6)
+                    {
+                        IntVec3 c = new IntVec3(gx + Rand.RangeInclusive(-2, 2), 0, gz + Rand.RangeInclusive(-2, 2));
+                        if (!p.In(c) || p.Solid(c) || c.GetEdifice(p.map) != null || p.Middle(c)) continue;
+                        TerrainDef tt = c.GetTerrain(p.map);
+                        if (tt != p.main && tt != p.lo) continue;
+                        float path = 99f; bool crowded = false;
+                        foreach (IntVec3 o in GenRadial.RadialCellsAround(c, 5f, true))
+                        {
+                            if (!o.InBounds(p.map)) continue;
+                            float dd = Mathf.Sqrt((o.x - c.x) * (o.x - c.x) + (o.z - c.z) * (o.z - c.z));
+                            if (o.GetTerrain(p.map) == p.hi && dd < path) path = dd;
+                            if (dd <= 2f && o.GetEdifice(p.map) != null) crowded = true;
+                        }
+                        if (crowded) continue;
+                        ThingDef t = path >= 1.5f && path <= 3f && tt == p.main ? lost : path > 5f ? casts : null;
+                        if (t == null || !Chance(t == lost ? 0.45f : 0.35f) || !G_Room(p, t, c, 1) || !G_Joined(p, c, 60)) continue;
+                        Put(p, t, c.x, c.z);
+                    }
+            }
+            // (round 478) still bare: the bed of the boating lake, the rose garden's beds and the slope by the keeper's
+            // hut, and patches of the open lawns. On the lake bed, the model yachts the children sailed, keeled over where the water left them, and the
+            // lilies dried flat on the mud; in the rose garden's beds, the roses run wild; and round the hut, the leaves
+            // the keeper raked into heaps and never carted. Never near the middle or crowding what is down
+            {
+                ThingDef yachtD = F("ModelYachts"), lilyD = F("DryLilies"), roseD = F("RoseBeds"), leafD = F("RakedLeaves"), dandD = F("Dandelions");
+                Vector3 isle = L + new Vector3(-4f, 0f, -2f), hutV = new Vector3(hut.CenterCell.x, 0f, hut.CenterCell.z);
+                bool roses = park.Contains(rg.ToIntVec3()) && rg.x - 16f > park.minX && rg.z + 16f < park.maxZ;
+                for (int z = 8; z < p.H - 8; z += 5)
+                    for (int x = 8; x < p.W - 8; x += 5)
+                    {
+                        IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                        if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                        if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                        Vector3 v = p.V(c);
+                        TerrainDef tt = c.GetTerrain(p.map);
+                        ThingDef what = null;
+                        if (wet(v) && tt == p.lo && (v - isle).magnitude > 5f) what = Chance(0.3f) ? yachtD : Chance(0.55f) ? lilyD : null;
+                        else if (roses && tt == p.lo && (v - rg).magnitude < 12f) { if (Chance(0.7f)) what = roseD; }
+                        else if ((v - hutV).magnitude < 26f && !hut.ExpandedBy(2).Contains(c) && (tt == p.main || tt == p.lo)) { if (Chance(0.5f)) what = leafD; }
+                        else if (tt == p.main && Chance(0.09f)) what = dandD;                         // and on the open lawns, the dandelions the mowers missed
+                        if (what == null) continue;
+                        bool ok = true;
+                        for (int dx = -1; dx <= 1 && ok; dx++)
+                            for (int dz = -1; dz <= 1 && ok; dz++)
+                            {
+                                IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                                if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                            }
+                        if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                        Put(p, what, c.x, c.z);
+                    }
+            }
         }
 
         // a line of wax figures on their plinths against a wall at z (dz: into the room), a velvet rope in front of them,
@@ -539,6 +631,33 @@ namespace OpenSeas
             Walls(p, look, boards); Gap(p, new IntVec3(cx + 20, 0, look.maxZ), true, 3);
             Put(p, F("LookoutGlass"), cx + 20, look.minZ + 1); Put(p, F("LedgerDesk"), look.minX + 2, look.CenterCell.z);
             R3_WeatherCountry(p, cx, cz, cliff, down);                                         // the headland round it (PitPlaces4.cs)
+            // (round 441) the headland was still a sixth bare: fairy rings in the turf, the dark lush ring with its tan
+            // toadstools; and on the rough ground the station's charts blown out of the office, held down by a stone, more
+            // of them the nearer the house. Clear of the yard, the buildings, the paths and anything standing
+            ThingDef ringsDef = F("FairyRings"), chartsDef = F("BlownCharts");
+            CellRect yardK = yard.ExpandedBy(3), houseK = house.ExpandedBy(3), shedK = shed.ExpandedBy(3), lookK = look.ExpandedBy(3);
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f) || yardK.Contains(c) || houseK.Contains(c) || shedK.Contains(c) || lookK.Contains(c)) continue;
+                    TerrainDef under = c.GetTerrain(p.map);
+                    float fromHouse = (p.V(c) - p.V(house.CenterCell)).magnitude;
+                    ThingDef what = null;
+                    if (under == p.lo) { if (Chance(fromHouse < 60f ? 0.42f : 0.26f)) what = chartsDef; }
+                    else if (under == turf) { if (Chance(0.3f)) what = ringsDef; else if (fromHouse < 45f && Chance(0.12f)) what = chartsDef; }
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null || q.GetTerrain(p.map) == gravel) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
@@ -700,6 +819,36 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 468) the square, the garage and the open ground past the shops were bare: the newsagent's papers blown
+            // out across the square's cobbles; oil dropped from the sumps of cars that stood on the garage's concrete, its
+            // forecourt, workshop, back lane and yard; and out past the shops, hubcaps come off and rolled away. Never on
+            // the inspection pit, nor beside anything standing. After the rim, so the rim is drawn as it was before
+            ThingDef paperD = F("Newspapers"), oilD = F("OilStains"), capD = F("Hubcaps");
+            CellRect square = Span(mx - G(44), mz - G(44), mx + G(44), mz + G(42));
+            CellRect fore = Span(mx + G(8), mz + G(35), mx + G(60), mz + G(52)), lane = Span(mx + G(37), mz + G(27), mx + G(100), mz + G(34));
+            for (int sx = 8; paperD != null && oilD != null && capD != null && sx < p.map.Size.x - 7; sx += 6)
+                for (int sz = 8; sz < p.map.Size.z - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    TerrainDef t = c.GetTerrain(p.map);
+                    int dx = c.x - mx, dz = c.z - mz;
+                    ThingDef what;
+                    if (square.Contains(c) && t == cobbles) { what = paperD; if (!Chance(0.45f)) continue; }
+                    else if ((fore.Contains(c) || ws.Contains(c) || yard.Contains(c) || lane.Contains(c)) && (t == concrete || t == cobbles)) { what = oilD; if (!Chance(0.4f)) continue; }
+                    else if (Mathf.Abs(dx) > G(98) || dz > G(86) || dz < -G(90)) { what = capD; if (!Chance(0.22f)) continue; }
+                    else continue;
+                    bool ok = true;
+                    for (int ox = -1; ox <= 1 && ok; ox++)
+                        for (int oz = -1; oz <= 1 && ok; oz++)
+                        {
+                            IntVec3 q = c + new IntVec3(ox, 0, oz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
     }
 }

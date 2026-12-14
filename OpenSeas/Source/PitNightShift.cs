@@ -284,6 +284,111 @@ namespace OpenSeas
             new Shift("HopperSalt", "HopperSaltLit", 0.4f, false, null, null),                  // round 339: lamps floated out in the hollows of the hopper salt
             new Shift("Moonwort", "MoonwortLit", 0.5f, false, null, null),                      // round 339: moonwort spikes giving back the light
             new Shift("Thunderbolts", "ThunderboltsLit", 0.3f, false, null, null),              // round 339: a collector's lamp left on the scree
+            new Shift("BittenOars", "BittenOarsLit", 0.3f, false, null, null),                  // round 343: a boat lantern left by those looking for their own oars
+            new Shift("SaltStalagmites", "SaltStalagmitesLit", 0.4f, false, null, null),        // round 343: miners' candle stubs left at the foot of the cones
+            new Shift("AmberPineStump", "AmberPineStumpLit", 0.3f, false, null, null),          // round 343: a candle on the stump, the amber beads shining back
+            new Shift("DriveInCar", "DriveInCarLit", 0.4f, false, null, null),                  // round 347: a car at the drive-in with its headlamps on
+            new Shift("LobsterPots", "LobsterPotsLit", 0.3f, false, null, null),                // round 347: a lantern on the float that marks the string
+            new Shift("WindingKey", "WindingKeyLit", 0.5f, false, null, null),                  // round 347: a lantern left hung on the winding crank
+            new Shift("PicnicRug", "PicnicRugLit", 0.35f, false, null, null),                   // round 351: a picnic with a lantern on the rug
+            new Shift("SaltCairn", "SaltCairnLit", 0.5f, false, null, null),                    // round 351: a storm lantern hung on a salt cairn
+            new Shift("SpeakerPost", "SpeakerPostLit", 0.6f, false, null, null),                // round 351: a speaker post with its lamp lit
+            new Shift("CandleHeart", "CandleHeartLit", 0.6f, false, null, null),                // round 355: a candle heart with every stub alight
+            new Shift("BadAirBoard", "BadAirBoardLit", 0.4f, false, null, null),                // round 355: a red lantern hung on a bad air board
+            new Shift("LawnBowls", "LawnBowlsLit", 0.3f, false, null, null),                    // round 355: a lantern set down at the end of the bowls rink
+            new Shift("SoundingPlate", "SoundingPlateLit", 0.35f, false, null, null),           // round 359: a listener's lamp set down by a sounding plate
+            new Shift("ClootieThorn", "ClootieThornLit", 0.35f, false, null, null),             // round 359: jam-jar lights hung in a clootie thorn
+            new Shift("ThistledownDrift", "ThistledownDriftLit", 0.4f, false, null, null),      // round 359: fireflies settled in a thistledown drift
+            new Shift("SeaPigHerd", "SeaPigHerdLit", 0.4f, false, null, null),                  // round 363: the sea pigs lit from within
+            new Shift("BrittleStarBed", "BrittleStarBedLit", 0.4f, false, null, null),          // round 363: brittle stars flashing blue-green
+            new Shift("FrozenBubbles", "FrozenBubblesLit", 0.35f, false, null, null),           // round 363: a pocket of the trapped gas let out and lit
+            new Shift("BeadHalo", "BeadHaloLit", 0.35f, false, null, null),                     // round 367: a bead-picker's lamp set down by a vent
+            new Shift("SaltPolygon", "SaltPolygonLit", 0.35f, false, null, null),               // round 367: a salt lamp burning on the salt polygons
+            new Shift("BacterialMat", "BacterialMatLit", 0.4f, false, null, null),              // round 367: the bacterial mats glowing blue-green
+            new Shift("TarTracks", "TarTracksLit", 0.35f, false, null, null),                   // round 371: a skimmer's lantern set down by the night's tracks
+            new Shift("RainRings", "RainRingsLit", 0.4f, false, null, null),                    // round 371: the rain rings glowing with sea-light
+            new Shift("SulphurPool", "SulphurPoolLit", 0.4f, false, null, null),                // round 371: the sulphur pools burning blue
+            new Shift("PolypBed", "PolypBedLit", 0.4f, false, null, null),                      // round 375: the polyp beds glowing pink
+            new Shift("WatchersChart", "WatchersChartLit", 0.4f, false, null, null),            // round 375: the watchers' charts filled in with glowing silt
+            new Shift("ShedSuckerRings", "ShedSuckerRingsLit", 0.35f, false, null, null),       // round 375: scavengers glowing at the shed sucker rings
+            new Shift("SpiralTrails", "SpiralTrailsLit", 0.4f, false, null, null),              // round 379: the acorn worms' trails glowing green
+            new Shift("ShatterCones", "ShatterConesLit", 0.4f, false, null, null),              // round 379: star-dust shining in the shatter cones' grooves
+            new Shift("LavaRopes", "LavaRopesLit", 0.45f, false, null, null),                   // round 379: the lava ropes' folds red-hot in the dark
+            new Shift("SulphurDruses", "SulphurDrusesLit", 0.4f, false, null, null),            // round 383: the druses' sulphur burning blue
+            new Shift("SandCollars", "SandCollarsLit", 0.4f, false, null, null),                // round 383: sea fireflies at the sand collars' eggs
+            new Shift("Quicksilver", "QuicksilverLit", 0.4f, false, null, null),                // round 383: the hole's light lying in every bead of quicksilver
+            new Shift("GardenEels", "GardenEelsLit", 0.4f, false, null, null),                  // round 387: the plankton sparking round the swaying eels
+            new Shift("AnchorIce", "AnchorIceLit", 0.4f, false, null, null),                    // round 387: the anchor ice lit from within
+            new Shift("Xenophyophores", "XenophyophoresLit", 0.4f, false, null, null),          // round 387: the brittle stars out of the xenophyophores' holes
+            new Shift("Oarweed", "OarweedLit", 0.4f, false, null, null),                        // round 391: sea fireflies sparking in the oarweed
+            new Shift("RinkLeavings", "RinkLeavingsLit", 0.4f, false, null, null),              // round 391: the mirrorball's spots sliding over the rink's leavings
+            new Shift("LaneStrays", "LaneStraysLit", 0.4f, false, null, null),                  // round 391: cosmic bowling: the strays glowing under the blacklights
+            new Shift("MarqueeLetters", "MarqueeLettersLit", 0.4f, false, null, null),          // round 395: the bulbs left in the fallen letters come on
+            new Shift("GlassSeedheads", "GlassSeedheadsLit", 0.4f, false, null, null),          // round 395: the light the flowers drank comes back in their seeds
+            new Shift("MillMeadow", "MillMeadowLit", 0.4f, false, null, null),                  // round 395: glow-worms up the stems of the corn weeds
+            new Shift("FilmReels", "FilmReelsLit", 0.4f, false, null, null),                    // round 399: the spilled film lit silver from behind, still being shown
+            new Shift("FallenPanes", "FallenPanesLit", 0.4f, false, null, null),                // round 399: the fallen panes give back the garden's light
+            new Shift("SunkBuoys", "SunkBuoysLit", 0.4f, false, null, null),                    // round 399: the weed on the buoys' chains lit green, and the caged lamps on
+            new Shift("SunkHouses", "SunkHousesLit", 0.4f, false, null, null),                  // round 403: the larvaceans' houses glow blue-white
+            new Shift("FrostFlowers", "FrostFlowersLit", 0.4f, false, null, null),              // round 403: the frost flowers lit green, their tips burning green and rose
+            new Shift("ShedZooids", "ShedZooidsLit", 0.5f, false, null, null),                  // round 403: the fallen links pulse violet end to end
+            new Shift("FallingBubbles", "FallingBubblesLit", 0.45f, false, null, null),         // round 407: the falling bubbles carry the plankton's light down with them
+            new Shift("PulseRipples", "PulseRipplesLit", 0.45f, false, null, null),             // round 407: the pulse ripples glow red with each beat
+            new Shift("BilgeSlick", "BilgeSlickLit", 0.4f, false, null, null),                  // round 407: the ships' lanterns are caught in the bilge slicks
+            new Shift("BreathPores", "BreathPoresLit", 0.45f, false, null, null),               // round 411: the breath pores glow rose-red, as if a fire were far down
+            new Shift("Craterlets", "CraterletsLit", 0.4f, false, null, null),                  // round 411: the craterlets' splashes catch the earthshine
+            new Shift("SquidBeaks", "SquidBeaksLit", 0.4f, false, null, null),                  // round 411: the old ink under the kraken's spat beaks shines blue
+            new Shift("AirSeep", "AirSeepLit", 0.45f, false, null, null),                       // round 415: the bubbles of the air seeps carry a green sparkle up
+            new Shift("Capillaries", "CapillariesLit", 0.45f, false, null, null),               // round 415: the capillaries in the eye's white are lit red from within
+            new Shift("ShrimpBloom", "ShrimpBloomLit", 0.4f, false, null, null),                // round 415: the brine shrimp bloom sparkles blue-white where they row
+            new Shift("StressCracks", "StressCracksLit", 0.45f, false, null, null),             // round 419: the white in the slabs' cracks glows faint blue from inside the stone
+            new Shift("SnailTrail", "SnailTrailLit", 0.45f, false, null, null),                 // round 419: the snail trails glow faint green over the weed
+            new Shift("SiftedGrit", "SiftedGritLit", 0.4f, false, null, null),                  // round 419: the grit that sifts down is lit from the floor above
+            new Shift("VentSnow", "VentSnowLit", 0.45f, false, null, null),                     // round 423: the vent snow's bacteria glow faint blue-green
+            new Shift("CoinRipple", "CoinRippleLit", 0.45f, false, null, null),                 // round 423: the wishes on the coin ripples glow gold along the crests
+            new Shift("VentShrimp", "VentShrimpLit", 0.4f, false, null, null),                  // round 423: the vent shrimps' back patches shine pale gold
+            new Shift("SulphurFrost", "SulphurFrostLit", 0.45f, false, null, null),             // round 427: the sulphur frost burns blue along its fronds
+            new Shift("IronSpherules", "IronSpherulesLit", 0.4f, false, null, null),            // round 427: the bright iron beads glow ember red
+            new Shift("HumRings", "HumRingsLit", 0.45f, false, null, null),                     // round 427: the hum rings shimmer lilac with the night's hum
+            new Shift("SeaFans", "SeaFansLit", 0.45f, false, null, null),                       // round 431: the sea fans' polyps glow green at their tips
+            new Shift("Gossamer", "GossamerLit", 0.45f, false, null, null),                     // round 431: the dew on the gossamer shines silver-blue
+            new Shift("SmallAmmonites", "SmallAmmonitesLit", 0.45f, false, null, null),         // round 431: the small ammonites flash their nacre's fire
+            new Shift("SeaGlass", "SeaGlassLit", 0.45f, false, null, null),                     // round 435: the sea glass holds the mirror hall's faint light and glows
+            new Shift("PeleTears", "PeleTearsLit", 0.45f, false, null, null),                   // round 435: Pele's tears show an ember-red core
+            new Shift("SnotFlowers", "SnotFlowersLit", 0.45f, false, null, null),               // round 435: the bone worms' plumes glow coral-pink
+            new Shift("SpiculeMats", "SpiculeMatsLit", 0.45f, false, null, null),               // round 439: the spicule drifts carry the faint light along them and shine cold blue at the ends
+            new Shift("AshDrifts", "AshDriftsLit", 0.45f, false, null, null),                   // round 439: the cinders in the ash drifts are not all out, and glow
+            new Shift("LawnDaisies", "LawnDaisiesLit", 0.45f, false, null, null),               // round 439: glow-worms climb the shut daisies and light up
+            new Shift("SalpChains", "SalpChainsLit", 0.45f, false, null, null),                 // round 443: the salp chains light up barrel by barrel
+            new Shift("FairyRings", "FairyRingsLit", 0.45f, false, null, null),                 // round 443: the fairy-ring mushrooms glow with foxfire
+            new Shift("ClinkerHeaps", "ClinkerHeapsLit", 0.45f, false, null, null),             // round 443: the newest clinker is not cold yet, and glows red in its cracks
+            new Shift("StingerSkeins", "StingerSkeinsLit", 0.45f, false, null, null),           // round 447: the stinger skeins light violet-blue wherever the current brushes them
+            new Shift("WeddingBaskets", "WeddingBasketsLit", 0.45f, false, null, null),         // round 447: the wedding baskets carry a cold green light, and the pair inside glow pink
+            new Shift("NacreChips", "NacreChipsLit", 0.45f, false, null, null),                 // round 447: sea-fireflies spill blue light that pools in the nacre chips
+            new Shift("SealHoles", "SealHolesLit", 0.45f, false, null, null),                   // round 451: the sky's pale light comes down through the seal holes and lies in them, ice-blue
+            new Shift("MedicineBottles", "MedicineBottlesLit", 0.45f, false, null, null),       // round 451: the bottles the night ward's radium paint was mixed in glow green in the grass
+            new Shift("Buttercups", "ButtercupsLit", 0.45f, false, null, null),                 // round 451: glow-worms come up on the pasture's clover, tails lit yellow-green
+            new Shift("BrazierAsh", "BrazierAshLit", 0.45f, false, null, null),                 // round 455: what falls out of the lit braziers still burns, ember-red in the ash
+            new Shift("HallWreaths", "HallWreathsLit", 0.45f, false, null, null),               // round 455: whoever lays the wreaths sets candles in them after dark, lit
+            new Shift("MarineSnow", "MarineSnowLit", 0.45f, false, null, null),                 // round 455: the marine snow sparkles blue-green where the small glowing things in it are stirred
+            new Shift("SaltVotives", "SaltVotivesLit", 0.5f, false, null, null),                // round 459: the pilgrims' candle ends are lit after dark
+            new Shift("LensShards", "LensShardsLit", 0.5f, false, null, null),                  // round 459: the floor's stars are brighter, and every shard of lens catches one
+            new Shift("WindowLight", "WindowLightLit", 0.6f, false, null, null),                // round 459: the light under the floor burns stronger after dark, rose red
+            new Shift("BrinicleWebs", "BrinicleWebsLit", 0.5f, false, null, null),              // round 463: the brine channels in the ice light up pale blue from inside
+            new Shift("Portholes", "PortholesLit", 0.5f, false, null, null),                    // round 463: something living in the old glass lights it sea-green
+            new Shift("StreamGlass", "StreamGlassLit", 0.5f, false, null, null),                // round 463: every pebble of stream glass lit from within in its own colour
+            new Shift("CatchLights", "CatchLightsLit", 0.5f, false, null, null),                // round 467: the reflected window has a lamp lit behind it
+            new Shift("Spangles", "SpanglesLit", 0.5f, false, null, null),                      // round 467: the spangles catch the naphtha flares, gold sparks in the sawdust
+            new Shift("FrozenFish", "FrozenFishLit", 0.5f, false, null, null),                  // round 467: the frozen fish's belly lights are still on inside the ice
+            new Shift("Hubcaps", "HubcapsLit", 0.5f, false, null, null),                        // round 471: the chrome catches the pump globes' glow along one side
+            new Shift("PondMussels", "PondMusselsLit", 0.5f, false, null, null),                // round 471: the open mussels' nacre shines faint blue-pink
+            new Shift("BeeFlowers", "BeeFlowersLit", 0.5f, false, null, null),                  // round 471: the flowers show their nectar guides, violet, as bees see them
+            new Shift("CoalSpill", "CoalSpillLit", 0.5f, false, null, null),                    // round 475: a few lumps still alight, red in their cracks
+            new Shift("Dandelions", "DandelionsLit", 0.5f, false, null, null),                  // round 475: the clocks shine silver-blue, like little moons
+            new Shift("LimeBracts", "LimeBractsLit", 0.5f, false, null, null),                  // round 475: glow-worms have climbed onto the bracts, green-gold
+            new Shift("CrystalShards", "CrystalShardsLit", 0.5f, false, null, null),            // round 479: the shards give back the day's light, pale violet
+            new Shift("RakedLeaves", "RakedLeavesLit", 0.5f, false, null, null),                // round 479: foxfire has taken in the heaps, a cold blue-green
+            new Shift("WrackLine", "WrackLineLit", 0.5f, false, null, null),                    // round 479: sea-sparkle in the weed, blue specks
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

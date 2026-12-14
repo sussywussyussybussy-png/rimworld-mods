@@ -180,6 +180,130 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the basilosaurus at the tar: " + e, 81237760); }
             try { PitLightEater.Tick(map); }        // the light-eaters darken the garden (PitLightEater.cs, round 1140)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the light-eaters: " + e, 81224396); }
+            try { PitLayerOneLife.Tick(map); }        // the slug, the frogfish, the sunflower star, the lumpsucker (PitLayerOneLife.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] layer one's new life: " + e, 81241073); }
+            try { PitLayerTwoLife.Tick(map); }        // the pistol shrimp, the cleaner shrimp, the giant isopod, the emperor penguins (PitLayerTwoLife.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] layer two's new life: " + e, 81241080); }
+            try { PitLayerThreeLife.Tick(map); }      // the dumbo octopus, the blanket octopus, the placodus, the narwhals (PitLayerThreeLife.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] layer three's new life: " + e, 81241091); }
+            try { PitLayerFourLife.Tick(map); }       // the fringehead, the marine iguana, the hagfish, the torpedo ray (PitLayerFourLife.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] layer four's new life: " + e, 81241099); }
+            try { PitLayerFiveLife.Tick(map); }       // the daggertooth, the atolla, the coffinfish, the pyrosome (PitLayerFiveLife.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] layer five's new life: " + e, 81241105); }
+            try { PitLayerSixLife.Tick(map); }       // the black drum, the wreckfish, the cock-eyed squid, the pea crab (PitLayerSixLife.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] layer six's new life: " + e, 81241112); }
+            try { PitLayerSevenLife.Tick(map); }       // the silver moony, the cleaner wrasse, the Tully monster, the stargazer (PitLayerSevenLife.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] layer seven's new life: " + e, 81241116); }
+            try { PitLayerEightLife.Tick(map); }       // the snailfish, the basking shark, the circle puffer, the mouthbrooder (PitLayerEightLife.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] layer eight's new life: " + e, 81241122); }
+            try { PitStratumLife.Tick(map); }       // the usher, the weatherfish, the ponyfish, the glass catfish (PitStratumLife.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life: " + e, 81241127); }
+            try { PitStratumLifeII.Tick(map); }     // the barber shrimp, the sea squirts, the paper nautilus, the drumfish (PitStratumLifeII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, II: " + e, 81241132); }
+            try { PitStratumLifeIII.Tick(map); }    // the rink skate, the proving puffer, the escapement crab, the valve clam (PitStratumLifeIII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, III: " + e, 81241141); }
+            try { PitStratumLifeIV.Tick(map); }     // the shanty midshipman, the brine shrimp, the wheel octopus, the shagreen dogfish (PitStratumLifeIV.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, IV: " + e, 81241149); }
+            try { PitStratumLifeV.Tick(map); }      // the spice dragonet, the vigil pinecone, the semaphore cuttle, the lengths mackerel (PitStratumLifeV.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, V: " + e, 81241161); }
+            try { PitStratumLifeVI.Tick(map); }     // the bell spider, the orchard archerfish, the ward leech, the honeyguide goby (PitStratumLifeVI.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, VI: " + e, 81241168); }
+            try { PitStratumLifeVII.Tick(map); }    // the doctor fish, the cellar olm, the courting seahorses, the neon goby (PitStratumLifeVII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, VII: " + e, 81241174); }
+            try { PitStratumLifeVIII.Tick(map); }   // the canal crayfish, the milkfish, the operator octopus, the diving beetle (PitStratumLifeVIII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, VIII: " + e, 81241179); }
+            try { PitStratumLifeIX.Tick(map); }   // the bottle octopus, the starry flounder, the leaf slug, the pump cucumber (PitStratumLifeIX.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, IX: " + e, 81241182); }
+            try { PitStratumLifeX.Tick(map); }    // the cushion star, the sea pen, the ropefish, the decorator crab (PitStratumLifeX.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, X: " + e, 81241190); }
+            try { PitStratumLifeXI.Tick(map); }   // the archerfish, the harlequin shrimp, the balloon puffer, the candy crab (PitStratumLifeXI.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XI: " + e, 81241197); }
+            try { PitStratumLifeXII.Tick(map); }  // the stargazer squid, the brood seahorse, the ruler fish, the flying gurnard (PitStratumLifeXII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XII: " + e, 81241201); }
+            try { PitStratumLifeXIII.Tick(map); } // the pinfish, the thimble hermit, the performing walrus, the window lobster (PitStratumLifeXIII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XIII: " + e, 81241209); }
+            try { PitStratumLifeXIV.Tick(map); }  // the lens snail, the weathercock, the modeller octopus, the pincushion urchin (PitStratumLifeXIV.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XIV: " + e, 81241212); }
+            try { PitStratumLifeXV.Tick(map); }   // the clockwork turtle, the portrait puffer, the bonnethead, the wish koi (PitStratumLifeXV.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XV: " + e, 81241216); }
+            try { PitStratumLifeXVI.Tick(map); }  // the by-the-wind sailor, the murmur sprat, the clingfish, the eider (PitStratumLifeXVI.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XVI: " + e, 81241219); }
+            try { PitStratumLifeXVII.Tick(map); } // the Weddell seal, the eagle ray, the orange roughy, the sponge crab (PitStratumLifeXVII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XVII: " + e, 81241225); }
+            try { PitStratumLifeXVIII.Tick(map); } // the bobtail squid, the basket star, the hammerhead, the lobster (PitStratumLifeXVIII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XVIII: " + e, 81241229); }
+            try { PitStratumLifeXIX.Tick(map); } // the polar cod, the bone-eating worm, the petroleum fly, the giant tubeworm (PitStratumLifeXIX.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XIX: " + e, 81241235); }
+            try { PitStratumLifeXX.Tick(map); } // the sea butterfly, the spiny lobsters, the salp chain, the horseshoe crab (PitStratumLifeXX.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XX: " + e, 81241239); }
+            try { PitStratumLifeXXI.Tick(map); } // the sand dollar, the cutlassfish, the bristlemouth, the frilled shark (PitStratumLifeXXI.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XXI: " + e, 81241244); }
+            try { PitStratumLifeXXII.Tick(map); } // the vent shrimp, the bigfin squid, the supergiant amphipod, the glowing sucker octopus (PitStratumLifeXXII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XXII: " + e, 81241250); }
+            try { PitStratumLifeXXIII.Tick(map); } // the whale louse, the flying fish, the heart urchin, the stonefish (PitStratumLifeXXIII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XXIII: " + e, 81241256); }
+            try { PitStratumLifeXXIV.Tick(map); }  // the sea toad, the sea sapphire, the sea firefly, the peacock flounder (PitStratumLifeXXIV.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XXIV: " + e, 81241259); }
+            try { PitStratumLifeXXV.Tick(map); }   // the midshipman, the sea mouse, the flashlight fish, the wentletrap (PitStratumLifeXXV.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XXV: " + e, 81241264); }
+            try { PitStratumLifeXXVI.Tick(map); }  // the pelican eel, the telescope octopus, the cockatoo squid, the bloodbelly (PitStratumLifeXXVI.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XXVI: " + e, 81241268); }
+            try { PitStratumLifeXXVII.Tick(map); } // the lanternshark, the needlefish, the watchman goby, the cowfish (PitStratumLifeXXVII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XXVII: " + e, 81241275); }
+            try { PitStratumLifeXXVIII.Tick(map); } // the butterfish, the cardinalfish, the goldfish, the axolotl (PitStratumLifeXXVIII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XXVIII: " + e, 81241282); }
+            try { PitStratumLifeXXIX.Tick(map); }  // the opah, the carrier shell, the lionfish, the pipefish (PitStratumLifeXXIX.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XXIX: " + e, 81241287); }
+            try { PitStratumLifeXXX.Tick(map); }   // the bubble-eye, the pyjama shark, the seamoth, the biscuit star (PitStratumLifeXXX.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XXX: " + e, 81241292); }
+            try { PitStratumLifeXXXI.Tick(map); }  // the croaker, the cone snail, the sea hare, the firefish (PitStratumLifeXXXI.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XXXI: " + e, 81241297); }
+            try { PitStratumLifeXXXII.Tick(map); } // the sleeper skate, the violet snail, the schoolmaster, the sea gooseberry (PitStratumLifeXXXII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XXXII: " + e, 81241304); }
+            try { PitSpeciesEvents.Tick(map); }     // species events: the brood, the blanket, the tusking, the chorus (PitSpeciesEvents.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events: " + e, 81241156); }
+            try { PitSpeciesEventsII.Tick(map); }   // species events II: the punch, the bloom, the carrion herd, the offering, the cloak (PitSpeciesEventsII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events II: " + e, 81241166); }
+            try { PitSpeciesEventsIII.Tick(map); }  // species events III: the living fossil, the old harpoon, the walk, the old one (PitSpeciesEventsIII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events III: " + e, 81241172); }
+            try { PitSpeciesEventsIV.Tick(map); }   // species events IV: the king of herrings, the jaws, the old pair, the show (PitSpeciesEventsIV.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events IV: " + e, 81241176); }
+            try { PitSpeciesEventsV.Tick(map); }    // species events V: the shoal turns, the corkscrew, the breath, the grazing (PitSpeciesEventsV.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events V: " + e, 81241185); }
+            try { PitSpeciesEventsVI.Tick(map); }   // species events VI: the impressions, the scolding, the march, the boot (PitSpeciesEventsVI.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events VI: " + e, 81241193); }
+            try { PitSpeciesEventsVII.Tick(map); }  // species events VII: the snap, the sand, the escort, the jolt (PitSpeciesEventsVII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events VII: " + e, 81241205); }
+            try { PitSpeciesEventsVIII.Tick(map); } // species events VIII: the raft, the knot, the cleaning, the flash (PitSpeciesEventsVIII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events, VIII: " + e, 81241214); }
+            try { PitSpeciesEventsIX.Tick(map); }   // species events IX: the song, the nose, the flock, the old one (PitSpeciesEventsIX.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events IX: " + e, 81241222); }
+            try { PitSpeciesEventsX.Tick(map); }   // species events X: the click, the picking, the boom, the red flash (PitSpeciesEventsX.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events X: " + e, 81241231); }
+            try { PitSpeciesEventsXI.Tick(map); }   // species events XI: the look up, the bite that holds, the dance, the swallowing (PitSpeciesEventsXI.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events XI: " + e, 81241241); }
+            try { PitSpeciesEventsXII.Tick(map); }   // species events XII: the dusk dance, the spine, the pearl, the vanishing (PitSpeciesEventsXII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events XII: " + e, 81241246); }
+            try { PitSpeciesEventsXIII.Tick(map); }   // species events XIII: the timber, the silent wing, the sweet shelf, the ticking (PitSpeciesEventsXIII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events XIII: " + e, 81241252); }
+            try { PitSpeciesEventsXIV.Tick(map); }    // species events XIV: the righting, the queue, the doves, the trident tooth (PitSpeciesEventsXIV.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events XIV: " + e, 81241261); }
+            try { PitSpeciesEventsXV.Tick(map); }     // species events XV: the passing, the landing, the heartbeat, the stone that breathed (PitSpeciesEventsXV.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events XV: " + e, 81241270); }
+            try { PitSpeciesEventsXVI.Tick(map); }    // species events XVI: the sitting, the spectrum, the trail, the boot (PitSpeciesEventsXVI.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events XVI: " + e, 81241277); }
+            try { PitSpeciesEventsXVII.Tick(map); }   // species events XVII: the chord, the lining, the curtain call, the true spiral (PitSpeciesEventsXVII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events XVII: " + e, 81241280); }
+            try { PitSpeciesEventsXVIII.Tick(map); }  // species events XVIII: the gulp, the margin, the crest, the red lantern (PitSpeciesEventsXVIII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events XVIII: " + e, 81241285); }
+            try { PitSpeciesEventsXIX.Tick(map); }    // species events XIX: the lens, the guard of honour, the late show, the wind-down (PitSpeciesEventsXIX.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events XIX: " + e, 81241289); }
+            try { PitSpeciesEventsXX.Tick(map); }     // species events XX: the cutlery drawer, the brood let go, the one gold coin, the regrowth (PitSpeciesEventsXX.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events XX: " + e, 81241294); }
+            try { PitSpeciesEventsXXI.Tick(map); }    // species events XXI: the eclipse, the parcel, the herding, the last waltz (PitSpeciesEventsXXI.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events XXI: " + e, 81241299); }
+            try { PitSpeciesEventsXXII.Tick(map); }   // species events XXII: the hot spring, the bedtime story, the star chart, the kneading (PitSpeciesEventsXXII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events XXII: " + e, 81241302); }
             try { PitGaribaldi.Tick(map); }        // the garibaldi's patch (PitGaribaldi.cs, round 1137)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the garibaldi's patch: " + e, 81224393); }
             try { PitWhaleSong.Tick(map); }        // the mourning whale sings (PitWhaleSong.cs, round 1136)

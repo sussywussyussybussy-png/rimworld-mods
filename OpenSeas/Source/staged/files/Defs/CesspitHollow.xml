@@ -186,4 +186,125 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 364: old fire-fountain vents with their halos of glass beads, out on the dark seas (PitPlacesH.cs HollowLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BeadHalo</defName>
+    <label>glass bead halo</label>
+    <description>An old fire-fountain vent, long cold: a low cone of grey rock crusted orange, a black throat in the top of it, and all round it on the dust the glass it threw when it was alive, beads the size of a seed, orange and black, lying in a halo that thins outward until it is only grey again. Each bead is a drop of the lava that cooled in the air before it fell. Kick the dust anywhere near and it is orange underneath. Taken apart: a handful of the black beads, hard and green-black in the light, which work like jade.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BeadHalo</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.08</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 367: the BeadHalo's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BeadHaloLit</defName>
+    <label>glass bead halo, a lamp by it</label>
+    <description>A glass bead halo with a bead-picker's oil lamp set down on the dust beside the cone: they come out after dark to pick the black beads, because by lamplight the orange ones glint gold and the black ones show green-black and can be told apart, and they leave the lamp for whoever comes next. Taken apart: a handful of the black beads, hard and green-black in the light, which work like jade.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BeadHaloLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.08</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 410: the hollow moon's bootprints and craterlets (PitPlacesH.cs, HollowLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BootPrints</defName>
+    <label>bootprints</label>
+    <description>A line of prints in the grey dust, left and right and left: a deep ribbed sole and a heel, as crisp as the day they were made, because nothing here ever moves the dust. Here and there whoever made them stood a while and shuffled, and then went on. They are the size of a big diver's boots. None of them come back.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BootPrints</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Craterlets</defName>
+    <label>fresh craterlets</label>
+    <description>Little craters on the dark sea floor, none wider than a hand, each with a pale raised rim, a floor in shadow on one side, and a bright splash of rays thrown out round it, whiter and sharper than anything else on the moon: they are new. Something small comes down here, now and then, very fast, out of the black water overhead.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Craterlets</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 411: the Craterlets's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CraterletsLit</defName>
+    <label>fresh craterlets, earthshine-lit</label>
+    <description>The fresh craterlets at night: the beads of glass thrown out in each splash catch the earthshine from somewhere overhead, and every ray is lit a pale blue-white, so the dark seas are starred with little bright splashes. The older craters round them stay dark. Taken apart: nothing. A handful of grit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CraterletsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(170,210,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 464: the moonlit hollow's dust (PitPlacesH.cs, the end of HollowLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_OrangeSoil</defName>
+    <label>orange soil</label>
+    <description>A scuff in the grey dust of the hollow where a boot or a dragged sledge opened it, and under the grey, startling, orange: a soil of fine glass beads, orange and red and a few black, that came up out of a fire fountain when the hollow was young. The grey is pushed up in ridges round it and the bootprints go on past. Taken apart: a handful of the glass beads.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/OrangeSoil</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 464: the moonlit hollow's dust (PitPlacesH.cs, the end of HollowLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BasaltChunks</defName>
+    <label>basalt chunks</label>
+    <description>Lumps of the dark seas' basalt lying on the floor of the sea they came from: black, heavy, full of round gas holes where the lava frothed as it cooled, and here and there a green glint of olivine. Taken apart: stone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BasaltChunks</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 464: the moonlit hollow's dust (PitPlacesH.cs, the end of HollowLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Mementos</defName>
+    <label>left behind</label>
+    <description>Something the walkers left behind on the grey dust, among their bootprints: a golf ball and the divot it was hit from, and a second ball further off; or a family photograph in a clear plastic sleeve, face up, everybody in it smiling; or a hammer and a falcon's feather lying side by side, dropped together to see which would land first. Nobody will come back for them. Taken apart: whatever it is, to keep.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Mementos</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

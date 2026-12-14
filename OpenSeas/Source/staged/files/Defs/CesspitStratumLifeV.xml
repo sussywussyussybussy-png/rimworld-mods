@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, V (PitStratumLifeV.cs, 13 Dec): one creature more for each of four more places of the ninth layer. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SpiceDragonet</defName>
+    <label>spice dragonet</label>
+    <description>A mandarin dragonet no longer than a finger, patterned all over in swirls of orange and electric blue like the paper of a spice tin, with a tall spined fin it raises when it is cross. It picks along the cream tiles under the drowned kitchen's stoves, through the scraps of whatever is always cooking there, and is particular about it. A diver who watches what it takes and what it leaves learns something of seasoning. Its skin is slimed and bitter, and nothing eats it twice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SpiceDragonet</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_VigilPinecone</defName>
+    <label>vigil pinecone</label>
+    <description>A pinecone fish, round and stiff as a fir cone, armoured in heavy yellow plates each edged in black, with a little light at each corner of its jaw. In the drowned hall it hangs in the dark before the statues of the divers, one before each, still, its two small lights on the stone, as if keeping a vigil for them. A diver who stops with it a while comes away the better for it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_VigilPinecone</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SemaphoreCuttle</defName>
+    <label>semaphore cuttle</label>
+    <description>A cuttlefish of the drowned railway station that holds two of its arms up stiff like the arms of a signal, and drops them, and holds them up again. When something comes hunting along the platforms it puts on the passing cloud: bands of black and white that roll down its back one after another, over and over, and whatever is watching stops dead and stays stopped, as if the signal were at danger.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SemaphoreCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LengthsMackerel</defName>
+    <label>lengths mackerel</label>
+    <description>A shoal of mackerel, silver below and green-blue above, the backs barred across in wavy black like the lane ropes, that swims lengths of the drowned lido's empty pools all night: down the pool, a flash at the tiles, and back, and down again. A diver who falls in beside them keeps their pace for an hour after.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LengthsMackerel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- a diver stopped with the vigil pinecone (PitStratumLifeV.Vigil) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_KeptVigil</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>kept the vigil</label>
+        <description>In the drowned hall a little fish with two lights at its jaw was keeping watch before the statue of a diver. I stopped with it a while. Somebody still keeps watch for them down there, and that is something.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- a diver kept pace with the lengths mackerel (PitStratumLifeV.Lengths) -->
+  <HediffDef>
+    <defName>OS_PitLengths</defName>
+    <label>swimming lengths</label>
+    <description>They fell in beside a shoal of mackerel swimming lengths of the drowned lido's pools, and kept their pace. For a while they keep it still.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.85, 0.95)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.08</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

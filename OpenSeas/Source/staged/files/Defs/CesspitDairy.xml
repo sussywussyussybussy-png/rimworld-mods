@@ -90,4 +90,63 @@
     <fillPercent>0.25</fillPercent>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StrawWisps</defName>
+    <label>straw</label>
+    <description>Straw pulled off the hay cart and the barn's bales and trodden about the drowned farmyard, drifts of it banked against the cobbles and loose wisps blown about, pale gold, here and there a stalk with the ear still on. It smells of summer, down here. Taken up, it is good for bedding.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StrawWisps</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CowPats</defName>
+    <label>cow pats</label>
+    <description>Cow pats on the drowned pasture, dried and crusted and cracked, the grass coming up rank and dark round each one where the cows will not graze it. The herd still comes in at night. These are this morning's.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CowPats</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Buttercups</defName>
+    <label>buttercups and clover</label>
+    <description>A patch of buttercups and white clover among the tufts of the drowned pasture, the yellow cups open and glossy, as if there were a sun to open them to. Held under a chin, they still shine yellow.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Buttercups</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 451: the Buttercups's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ButtercupsLit</defName>
+    <label>buttercups and glow-worms</label>
+    <description>Buttercups and clover at night: the cups shut and grey, and glow-worms up on the clover, the females, each with her tail lit yellow-green to call the males down out of the dark. Taken apart: a handful of clover, and the lights go out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ButtercupsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(220,255,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

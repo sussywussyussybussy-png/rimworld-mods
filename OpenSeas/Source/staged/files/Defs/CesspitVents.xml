@@ -166,4 +166,103 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 368: pools of molten sulphur out on the silt plains beside the rift (PitPlacesG.cs VentsLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SulphurPool</defName>
+    <label>sulphur pool</label>
+    <description>A shallow pool of molten sulphur welled up through the silt from somewhere hot below: black and glossy in the middle where it is still liquid, a bubble rising now and then and bursting slow, and skinned over all round in a wrinkled yellow crust, cracked here and there to show the dark beneath, with a rim of lemon-bright crystals where it meets the silt. The crust will bear a careful foot. The smell is of struck matches. Taken apart: lumps of the yellow crust, which burn with a blue flame.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SulphurPool</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 371: the SulphurPool's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SulphurPoolLit</defName>
+    <label>sulphur pool, burning blue</label>
+    <description>A pool of molten sulphur at night, burning: the sulphur catches where it wells up hottest, and low blue flames stand over the black of the pool, ghostly, hardly giving any heat you can feel from a step away, and showing the yellow crust round it gone blue in their light. The fumes are worse at night. Taken apart: lumps of the yellow crust, which burn with a blue flame.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SulphurPoolLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(90,140,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 422: on the black silt either side of the rift (PitPlacesG.cs, the end of VentsLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_VentShrimp</defName>
+    <label>vent shrimp</label>
+    <description>A swarm of pale shrimp grazing the warm silt near the rift, packed so close they climb over one another, each with no eyes to speak of but a bright patch on its back that sees the faint glow of the chimneys, which nothing else down here can. They farm the bacteria that grow in their own gill chambers. Touch the swarm and it flows away from your hand like water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/VentShrimp</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_VentSnow</defName>
+    <label>vent snow</label>
+    <description>White flakes settled on the black silt like the first of a snowfall, drifting in the hot water still and landing: the rift's bacteria, blown up out of the chimneys in clouds when they breathe out, and coming down again everywhere. Brush it and it goes up again in a cloud and takes a long time to settle.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/VentSnow</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 423: the VentSnow's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_VentSnowLit</defName>
+    <label>vent snow, glowing</label>
+    <description>Vent snow at night: the white flakes glow, faint and blue-green, the light of the bacteria in them, so the drift on the black silt looks like frost under a lamp, and the flakes still coming down are little falling lights. Brush it and the cloud that goes up is lit. Taken apart: nothing. It is snow.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/VentSnowLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(140,255,220,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 423: the VentShrimp's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_VentShrimpLit</defName>
+    <label>vent shrimp, shining</label>
+    <description>Vent shrimp at night: the bright patches on their backs, that see the chimneys' glow, shine with it, each a little pale-gold point, and the swarm is a drift of them moving together over the silt like a slow shoal of stars. Taken apart: nothing worth keeping.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/VentShrimpLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,240,170,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

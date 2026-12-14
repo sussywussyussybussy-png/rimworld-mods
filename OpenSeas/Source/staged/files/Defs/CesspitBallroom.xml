@@ -121,4 +121,48 @@
     <fillPercent>1</fillPercent>
     <blockLight>true</blockLight>
   </ThingDef>
+  <!-- Round 436: daisies on the lawns and favours dropped on the ballroom floor (PitPlaces5.cs BallroomLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LawnDaisies</defName>
+    <label>lawn daisies</label>
+    <description>A patch of the drowned lawn gone to weeds since the last garden party: daisies with pink-tipped petals and yellow eyes, clover low between them, a few buttercups, the grass round them long and seeding. Nobody has mown here for a very long time. The daisies' faces are all turned the same way, towards the ballroom's windows, as if the light still came from there. Taken apart: a handful of flowers, which will make a chain if anyone has the patience.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LawnDaisies</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DroppedFavours</defName>
+    <label>dropped favours</label>
+    <description>Things dropped on the ballroom floor on the last night and never picked up: a lace fan half open with a pink ribbon on its edge, a long white kid glove slipped off and left with its pearl buttons done up, a dance card on its silk cord with the little pencil still tied to it and names written against most of the dances, and rose petals fallen from somebody's corsage, still red. Every dance on the card is taken. Taken apart: a few scraps of lace and kid and card, too fine to be any use.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DroppedFavours</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 439: the LawnDaisies's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LawnDaisiesLit</defName>
+    <label>lawn daisies, glow-worms</label>
+    <description>Lawn daisies at night: the daisies have shut, and the glow-worms have climbed the grass stems among them and lit up, little green-gold lamps in the clover, the way they did on the lawns above on a summer night before the ballroom went down. Taken apart: a handful of grass and a few cross worms.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LawnDaisiesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(190,255,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

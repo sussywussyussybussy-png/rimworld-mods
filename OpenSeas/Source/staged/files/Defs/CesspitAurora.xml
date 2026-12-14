@@ -224,4 +224,86 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 373: the watchers' charts scratched into the silt (PitPlacesG.AuroraLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WatchersChart</defName>
+    <label>watchers' chart</label>
+    <description>The lights drawn in the silt. When the curtains have gone out the watchers scratch the shape of the night into the dark floor with a stick, while they still remember it: the line of each curtain's hem, the folds hatched in under it, or the crown on the nights the lights came straight overhead and ran out from one point. Pebbles of slate are set along the lines to keep them, and a row of notches beside counts the nights. Nobody walks across one. Taken apart: the slate pebbles off the lines.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WatchersChart</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 375: the WatchersChart's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WatchersChartLit</defName>
+    <label>watchers' chart, filled with light</label>
+    <description>A watchers' chart at night, filled in with light: on a night the curtains do not come, the watchers carry handfuls of the glowing silt from under the old hems and press it into the grooves of a chart, so that the lights of some other night shine up green out of the dark floor in their place. Taken apart: the slate pebbles off the lines.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WatchersChartLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,245,170,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 402: frost flowers in the dark hollows and the belugas' rubbing beds on the dark silt (PitPlacesG.AuroraLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FrostFlowers</defName>
+    <label>frost flowers</label>
+    <description>Rosettes of feathery ice grown up out of the black grit in the shelf's hollows, where the coldest water lies still and nothing stirs it: each a star of fronds as fine as frost on a window, barbed all down their length, and the tips of them holding the curtains' green and rose long after the curtain has moved on. They break at a touch and grow back by the next night. Taken apart: nothing but cold water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FrostFlowers</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BelugaRubbings</defName>
+    <label>beluga rubbings</label>
+    <description>Beds of gravel out on the dark silt that the belugas come to every summer, to drag themselves over the stones on their backs and their bellies and rub their old skin off: long lanes scraped clear through the gravel, and the skin left lying in pale curled sheets, thin as paper, the whales going away whiter than they came. Divers who come on a bed while the belugas are at it say they sing the whole time. Taken apart: a scrap of the skin, tough as hide.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BelugaRubbings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <pathCost>6</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 403: the FrostFlowers's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FrostFlowersLit</defName>
+    <label>frost flowers, lit</label>
+    <description>The frost flowers in the dark hollows at night, under the curtains: every frond lit pale green from inside, as if the ice had drunk the light all day, and the tips of them burning green and rose, so each rosette is a little fire of cold colours on the black grit. They go out one by one as the curtains move off. Taken apart: nothing but cold water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FrostFlowersLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(150,255,190,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

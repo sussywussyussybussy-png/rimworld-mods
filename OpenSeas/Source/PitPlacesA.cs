@@ -229,6 +229,36 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 472) the concourse floor, the ground past the ends of the train shed and north of the last platform, and
+            // the approach road were bare: on the concourse the tickets dropped on the way to the barriers; out at the ends
+            // of the shed and along the goods yard the coal shaken off the tenders; down the approach between the lamps the
+            // plane trees' leaves blown in off the streets. After the rim, never by the hole or beside anything standing
+            ThingDef tickD = F("DroppedTickets"), coalD = F("CoalSpill"), leafD = F("PlaneLeaves");
+            CellRect[] rooms = { booking.ExpandedBy(1), luggage.ExpandedBy(1), waiting.ExpandedBy(1), tea.ExpandedBy(1) };
+            int lastTrack = tracks[tracks.Count - 1];
+            for (int sx = 8; tickD != null && coalD != null && leafD != null && sx < p.map.Size.x - 7; sx += 6)
+                for (int sz = 8; sz < p.map.Size.z - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    bool inRoom = false;
+                    for (int k = 0; k < rooms.Length; k++) if (rooms[k].Contains(c)) { inRoom = true; break; }
+                    ThingDef what;
+                    if (con.ContractedBy(2).Contains(c) && !inRoom) { what = tickD; if (!Chance(0.5f)) continue; }
+                    else if (c.z >= plats[0] - 1 && (c.x < sx0 - 6 || c.x > sx1 + 6 || c.z > lastTrack + 10)) { what = coalD; if (!Chance(0.35f)) continue; }
+                    else if (Mathf.Abs(c.x - cx) <= 9 && c.z < con.minZ - 12) { what = leafD; if (!Chance(0.55f)) continue; }
+                    else continue;
+                    bool ok = true;
+                    for (int ox = -1; ox <= 1 && ok; ox++)
+                        for (int oz = -1; oz <= 1 && ok; oz++)
+                        {
+                            IntVec3 q = c + new IntVec3(ox, 0, oz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // THE DROWNED LIGHTHOUSE. "A lighthouse, drowned whole and standing on its rock ... and it is upside down: its door
@@ -440,10 +470,93 @@ namespace OpenSeas
                     buoys.Add(p.V(c));
                 }
             }
+            // (round 345) what the light did not save: on the seaward side of some of the stacks, the ribs of a boat that
+            // struck there, now and then her figurehead lying by them; and the keepers' lobster pots, laid in strings on the
+            // sea floor off the island's shore, a few strides apart, each string running out to sea
+            ThingDef ribs = F("HullRibs"), head = F("Figurehead"), pots = F("LobsterPots");
+            if (ribs != null)
+                foreach (Vector3 st in stacks)
+                {
+                    if (!Chance(0.5f)) continue;
+                    Vector3 o = st - p.MidV; o.y = 0f;
+                    float a0 = Rand.Range(-50f, 50f);
+                    for (int k = 0; k < 2; k++)
+                    {
+                        IntVec3 c = (st + Vector3Utility.FromAngleFlat(Mathf.Atan2(o.x, o.z) * Mathf.Rad2Deg + a0 + k * 24f) * Rand.Range(4f, 6f)).ToIntVec3();
+                        if (!p.In(c) || p.Solid(c) || c.GetTerrain(p.map) != p.lo || !G_Room(p, ribs, c, 1) || !G_Joined(p, c, 60)) continue;
+                        Put(p, k == 1 && head != null && Chance(0.4f) ? head : ribs, c.x, c.z);
+                    }
+                }
+            if (pots != null)
+            {
+                int strings = Mathf.RoundToInt(p.Reach / 10f), made = 0;
+                for (int t = 0; t < strings * 30 && made < strings; t++)
+                {
+                    float a = Rand.Range(0f, 360f);
+                    if (Mathf.Abs(Mathf.DeltaAngle(a, Mathf.Atan2(jetty.x - p.MidV.x, jetty.z - p.MidV.z) * Mathf.Rad2Deg)) < 25f) continue;   // keep off the buoyed channel
+                    Vector3 dir = Vector3Utility.FromAngleFlat(a);
+                    Vector3 start = p.MidV + dir * (isle + 6f);
+                    while ((start - p.MidV).magnitude < isle + 30f && p.In(start.ToIntVec3()) && (p.Solid(start.ToIntVec3()) || start.ToIntVec3().GetTerrain(p.map) != p.lo)) start += dir;
+                    int laid = 0;
+                    Vector3 at = start;
+                    for (int k = 0; k < 6; k++, at += Vector3Utility.FromAngleFlat(a + Rand.Range(-15f, 15f)) * 4.5f)
+                    {
+                        IntVec3 c = at.ToIntVec3();
+                        if (!p.In(c) || p.Solid(c) || c.GetTerrain(p.map) != p.lo || !G_Room(p, pots, c, 1) || !G_Joined(p, c, 60)) break;
+                        bool clash = false;
+                        foreach (Vector3 q in buoys) if ((q - p.V(c)).magnitude < 5f) clash = true;
+                        if (clash) break;
+                        Put(p, pots, c.x, c.z);
+                        laid++;
+                    }
+                    if (laid >= 2) made++;
+                }
+            }
+            // and further out, where nobody could see the light any more, the older wrecks, one here and one there
+            if (ribs != null)
+                for (int t = 0, n = 0; t < 400 && n < Mathf.RoundToInt(p.Reach / 14f); t++)
+                {
+                    IntVec3 c = A_At(p.MidV, Rand.Range(0f, 360f), Rand.Range(isle + 24f, p.Reach * 1.3f));
+                    if (!p.In(c) || p.Solid(c) || c.GetTerrain(p.map) != p.lo || !G_Room(p, ribs, c, 2) || !G_Joined(p, c, 60)) continue;
+                    bool clash = false;
+                    foreach (Vector3 q in buoys) if ((q - p.V(c)).magnitude < 8f) clash = true;
+                    if (clash) continue;
+                    Put(p, ribs, c.x, c.z);
+                    IntVec3 c2 = c + new IntVec3(Rand.RangeInclusive(-3, 3), 0, Rand.RangeInclusive(2, 3) * (Chance(0.5f) ? 1 : -1));
+                    if (head != null && Chance(0.3f) && p.In(c2) && !p.Solid(c2) && c2.GetTerrain(p.map) == p.lo && G_Room(p, head, c2, 1)) Put(p, head, c2.x, c2.z);
+                    else if (pots != null && Chance(0.3f) && p.In(c2) && !p.Solid(c2) && c2.GetTerrain(p.map) == p.lo && G_Room(p, pots, c2, 1)) Put(p, pots, c2.x, c2.z);     // a pot set by the wreck, where the lobsters live
+                    n++;
+                }
             ClearDoors(p);
             Unshut(p);
             A_ShorePockets(p, 160);
             p.Rim(4f);
+            // (round 390) the island's own turf round the tower: thrift cushions, gulls' nests, lichened boulders; and out on
+            // the sea floor off the shore the oarweed, thick near the island and thinning further out, off the buoyed channel
+            ThingDef turf = F("IslandThrift"), weed = F("Oarweed");
+            for (int gx = 5; gx < p.map.Size.x - 5; gx += 7)
+                for (int gz = 5; gz < p.map.Size.z - 5; gz += 7)
+                {
+                    IntVec3 c = new IntVec3(gx + Rand.RangeInclusive(-2, 2), 0, gz + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || p.Solid(c) || c.GetEdifice(p.map) != null || p.Middle(c)) continue;
+                    float dm = (p.V(c) - p.MidV).magnitude;
+                    if (c.GetTerrain(p.map) == p.lo)
+                    {
+                        if (weed == null || !Chance(dm < isle + 40f ? 0.5f : 0.25f)) continue;
+                        bool near = false;
+                        foreach (Vector3 q in buoys) if ((q - p.V(c)).magnitude < 5f) { near = true; break; }
+                        if (near || Mathf.Abs(c.x - (int)jetty.x) < 10 && c.z < jetty.z + 4f) continue;          // off the buoyed channel and the jetty
+                        if (!G_Room(p, weed, c, 1) || !G_Joined(p, c, 60)) continue;
+                        Put(p, weed, c.x, c.z);
+                    }
+                    else
+                    {
+                        if (turf == null || dm < R + 7f || !Chance(0.55f)) continue;
+                        if (yard.ExpandedBy(3).Contains(c) || fog.ExpandedBy(3).Contains(c) || oil.ExpandedBy(3).Contains(c)) continue;
+                        if (!G_Room(p, turf, c, 1) || !G_Joined(p, c, 60)) continue;
+                        Put(p, turf, c.x, c.z);
+                    }
+                }
         }
 
         // THE DROWNED DEPARTMENT STORE. "A great department store, sunk whole: six floors of it standing in the dark with the

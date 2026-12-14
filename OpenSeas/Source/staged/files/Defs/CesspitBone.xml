@@ -91,4 +91,83 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 356: the listeners' sounding plates out on the bone sand (PitPlacesF.cs BoneLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SoundingPlate</defName>
+    <label>sounding plate</label>
+    <description>A plate of thin brass bolted flat by its middle to an iron peg driven into the bone sand, with a pinch of the sand strewn on it: the listeners set them out in rows of two and three, each cut a little bigger than the last, and the hum shakes the sand on each into its own figure of fine lines, stars and rings and crossed petals, and holds it there. Breathe on one and the figure shivers and comes back. Somebody left a horsehair bow by one, from trying to make it sing a note of its own. Taken apart: the brass of the plate and the iron peg.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SoundingPlate</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 359: the SoundingPlate's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SoundingPlateLit</defName>
+    <label>sounding plate, a lamp by it</label>
+    <description>A sounding plate with a listener's oil lamp set down on the sand beside it: they come out after dark, when the choir hums loudest, to watch the figures change, and leave the lamp burning for the next one. In its light the brass shines gold and the lines of sand stand up sharp as wire, shivering now and then and settling again. Taken apart: the brass of the plate and the iron peg.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SoundingPlateLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 424: the open bone sand was bare between the plates and the outcrops (PitPlacesF.cs, the end of BoneLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HumRings</defName>
+    <label>hum rings</label>
+    <description>The bone sand combed into rings, three or four or five low ridges one inside the next round a chip of bone, as if somebody had raked it with great care: the hum from the choir does it, shaking the sand a hair at a time until it lies in the shape of the sound. Scuff it flat and by the next day the rings are back, the same size, round the same chip.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HumRings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Ossicles</defName>
+    <label>ossicles</label>
+    <description>A little drift of the ear bones of the great dead, washed together in the silt: hammers, anvils and stirrups, ivory, each the size of a thumb joint, the bones that did the hearing in skulls as big as a cart. The listeners say that if you hold one to your own ear you can hear the choir in it from anywhere in the pit, and some of them carry one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Ossicles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 427: the HumRings's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HumRingsLit</defName>
+    <label>hum rings, shimmering</label>
+    <description>Hum rings at night, when the choir hums loudest: the crests of the rings shimmer a pale lilac as the sand shivers in them, brightest round the chip of bone in the middle, so the bone sand is strewn with faint rings of light like the ripples round a dropped stone, holding still. Taken apart: nothing. It is sand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HumRingsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(210,180,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

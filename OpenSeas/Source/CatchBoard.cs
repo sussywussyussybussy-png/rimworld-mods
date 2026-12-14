@@ -191,13 +191,40 @@ namespace OpenSeas
         }
     }
 
+    // THE ONE THAT GOT AWAY (backlog 71, cloud bar round, 13 Dec). Now and then a skilled fisher (Animals 8 or more, the
+    // skill fishing goes by here) had something better on the line before what they landed, and lost it: one landing in
+    // twenty-five at 8, a half more in a hundred for every level past it. A mote, a memory (OS_TheOneThatGotAway), and
+    // for the rest of the day the catch board carries the near miss. Not saved: a load forgets it, as the board's ticks.
+    public static class GotAway
+    {
+        public const int MinSkill = 8;
+        static int day = -1;
+        static string line;
+        public static void Catch(Pawn who, List<Thing> got)
+        {
+            if (who == null || got == null || got.Count == 0 || got[0] == null || who.skills == null) return;
+            int lvl = who.skills.GetSkill(SkillDefOf.Animals).Level;
+            if (lvl < MinSkill || !Rand.Chance(0.04f + 0.005f * (lvl - MinSkill))) return;
+            string what = got[0].def.label;
+            if (who.Spawned) MoteMaker.ThrowText(who.DrawPos, who.Map, "The one that got away", new Color(0.75f, 0.9f, 1f), 5f);
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_TheOneThatGotAway");
+            if (t != null && who.needs != null && who.needs.mood != null) who.needs.mood.thoughts.memories.TryGainMemory(t);
+            day = GenDate.DaysPassed;
+            line = "NEAR MISS: " + who.LabelShortCap + " had something on the line far bigger than the " + what + " they landed, and lost it at the last. They have told everyone how big.";
+        }
+        public static string Line() { return day == GenDate.DaysPassed ? line : null; }
+    }
+
     public class Building_CatchBoard : Building
     {
         static Texture2D readIcon;
         public bool alert;                                      // send a letter when a new fish is wanted
         public bool dawnPrep;                                   // PREP AT DAWN: press Prep list by itself each morning at five
+        public bool prepSeason;                                 // SEASON BOX ON THE PREP LIST: its bills ticked "fish in season only"
+        int seasonTicked; List<string> seasonWait = new List<string>();     // this press: bills ticked, and plates waiting on a fish (not saved)
         int dawnDay = -1;
         public bool cookAlert;                                  // COOK ALERT: a letter when a new line is on the "to cook" list
+        int lowDay = -1;                                        // RUNNING LOW: the day the sides were last looked over
         List<string> cookSeen = new List<string>();             // that list's lines (less their numbers) at the last look
         Dictionary<string, int> toldAt = new Dictionary<string, int>();         // MET IN TIME: lines the letter told, and when (not saved)
         Dictionary<string, string> toldLine = new Dictionary<string, string>();  // ...and each as told
@@ -210,7 +237,9 @@ namespace OpenSeas
             base.ExposeData();
             Scribe_Values.Look(ref alert, "osBoardAlert", false);
             Scribe_Values.Look(ref cookAlert, "osBoardCookAlert", false);
+            Scribe_Values.Look(ref lowDay, "osBoardLowDay", -1);
             Scribe_Values.Look(ref dawnPrep, "osBoardDawnPrep", false);
+            Scribe_Values.Look(ref prepSeason, "osBoardPrepSeason", false);
             Scribe_Values.Look(ref dawnDay, "osBoardDawnDay", -1);
             Scribe_Collections.Look(ref cookSeen, "osBoardCookSeen", LookMode.Value);
             Scribe_Collections.Look(ref alertSeen, "osBoardAlertSeen", LookMode.Value);
@@ -252,7 +281,35 @@ namespace OpenSeas
             int at = table.billStack.IndexOf(bill);
             if (at > 0) table.billStack.Reorder(bill, -at);
             prepBills.Add(bill);
+            try { SeasonBox(bill); }       // SEASON BOX ON THE PREP LIST
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the prep list's season box: " + e, 81241024); }
             return true;
+        }
+
+        // SEASON BOX ON THE PREP LIST (cloud bar round, 13 Dec; prepSeason, saved). A tick box beside Prep list. With it on,
+        // every dish bill the prep list writes on a map with seasons is ticked "fish in season only" (SeasonBills) as it is
+        // written, and the press's message says so, and names the plates that will wait for a fish to come into season:
+        // those for which no fish lying on the map is allowed (in season and fit for the recipe).
+        void SeasonBox(Bill bill)
+        {
+            if (!prepSeason || bill == null || bill.recipe == null || bill.recipe.defName == null || !bill.recipe.defName.StartsWith("OS_")) return;
+            if (BarProgress.SeasonIndex(Map) < 0) return;
+            SeasonBills.Set(bill, true);
+            seasonTicked++;
+            bool fish = false, any = false;
+            foreach (Thing t in Map.listerThings.ThingsInGroup(ThingRequestGroup.HaulableEver))
+            {
+                if (t == null || !t.Spawned || FishTiers.BestSeason(t.def) < 0) continue;
+                if (!bill.recipe.IsIngredient(t.def)) continue;
+                any = true;
+                if (bill.IsFixedOrAllowedIngredient(t)) { fish = true; break; }
+            }
+            if (any && !fish)
+            {
+                ThingDef made = bill.recipe.ProducedThingDef;
+                string n = made != null ? made.label : bill.recipe.label;
+                if (!seasonWait.Contains(n)) seasonWait.Add(n);
+            }
         }
 
         // PREP AT DAWN: plates of our dishes lying on the map that are in no bar's stock ring yet (cooked, not
@@ -310,6 +367,7 @@ namespace OpenSeas
                 return;
             }
             int plates = 0, cannot = 0, waiting = 0, sentUp = 0;
+            seasonTicked = 0; if (seasonWait == null) seasonWait = new List<string>(); seasonWait.Clear();
             try
             {
                 // PREP AT DAWN: what is cooked and not yet carried up is not ordered again
@@ -376,6 +434,8 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the prep list: " + e, 81223462); }
             string carried = sentUp > 0 ? " " + sentUp + (sentUp == 1 ? " plate is" : " plates are") + " being carried up now." : "";
+            if (seasonTicked > 0)
+                Messages.Message("The prep list's " + (seasonTicked == 1 ? "bill is" : seasonTicked + " bills are") + " ticked \"fish in season only\"." + (seasonWait.Count > 0 ? " Waiting for a fish to come into season, with none in season on the map: " + string.Join(", ", seasonWait.ToArray()) + "." : ""), new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
             if (only != null)
             {
                 if (plates > 0 || sentUp > 0) Messages.Message("The banquet at " + only.Label + " is booked, and the board has not waited for dawn: " + (plates > 0 ? plates + (plates == 1 ? " plate" : " plates") + " of its courses are on the bills" : "nothing more needs cooking") + (waiting > 0 ? " (" + waiting + " already cooked and waiting)" : "") + (cannot > 0 ? " (" + cannot + " of the courses no counter or stove here can make)" : "") + "." + carried, new LookTargets(this), MessageTypeDefOf.TaskCompletion, false);
@@ -479,6 +539,42 @@ namespace OpenSeas
             base.DeSpawn(mode);
         }
 
+        // RUNNING LOW (cloud bar round, 13 Dec; lowDay). While the board alert is ticked, once a day (after the morning's
+        // prep, from 6h) the first such board on the map looks over the sides every bar on it sets out, in its stock ring:
+        // the condiment set, the garnishes, matcha and pickles. Any down to its last three (one to three left) is named in
+        // a message, bar by bar, so it can be made before it runs out. None at all is not "low", and is not told.
+        static readonly string[] lowSides = { "OS_CondimentSet", "OS_Garnish_Radish", "OS_Garnish_Citron", "OS_Garnish_Scallion", "OS_Matcha", "OS_Pickles" };
+        void RunningLow()
+        {
+            int day = GenDate.DaysPassed;
+            if (day == lowDay || GenLocalDate.HourOfDay(Map) < 6) return;
+            foreach (Building_CatchBoard other in Map.listerBuildings.AllBuildingsColonistOfClass<Building_CatchBoard>())
+            {
+                if (other == this) break;
+                if (other != null && other.Spawned && other.alert) return;
+            }
+            lowDay = day;
+            var lines = new List<string>();
+            foreach (Building b in Map.listerBuildings.allBuildingsColonist)
+            {
+                Building_SushiBar bar = b as Building_SushiBar;
+                if (bar == null || !bar.Spawned) continue;
+                var low = new List<string>();
+                foreach (string dn in lowSides)
+                {
+                    ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(dn);
+                    if (d == null) continue;
+                    int n = 0;
+                    foreach (Thing t in Map.listerThings.ThingsOfDef(d))
+                        if (t.Spawned && !t.IsForbidden(Faction.OfPlayer) && t.Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) n += t.stackCount;
+                    if (n >= 1 && n <= 3) low.Add(d.label + " (" + n + ")");
+                }
+                if (low.Count > 0) lines.Add(bar.Label + ": " + string.Join(", ", low.ToArray()));
+            }
+            if (lines.Count > 0)
+                Messages.Message("Running low, from the board: " + string.Join("; ", lines.ToArray()) + ". Make more before they run out.", new LookTargets(this), MessageTypeDefOf.CautionInput, false);
+        }
+
         public override void TickRare()
         {
             base.TickRare();
@@ -499,6 +595,8 @@ namespace OpenSeas
             try { if (cookAlert && Spawned && Faction == Faction.OfPlayer) CookAlert(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the board's cook alert: " + e, 81223579); }
             if (!alert || !Spawned || Faction != Faction.OfPlayer) return;
+            try { RunningLow(); }       // RUNNING LOW
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the board's running low: " + e, 81241022); }
             try
             {
                 if (alertSeen == null) alertSeen = new List<string>();
@@ -868,6 +966,10 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the waters on the board: " + e, 81223578); }
             try { string ticked = TickOff.Line(map); if (ticked != null) lines.Add(ticked); }      // TICK IT OFF
             catch (Exception e) { Log.ErrorOnce("[Open Seas] ticked off the board: " + e, 81223904); }
+            try { string miss = GotAway.Line(); if (miss != null) lines.Add(miss); }      // THE ONE THAT GOT AWAY
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the near miss on the board: " + e, 81241054); }
+            try { string news = Regulars.NewsLine(); if (news != null) lines.Add(news); }      // THE RUNNER'S NEWS (BarProgress.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the runner's news on the board: " + e, 81241147); }
             ThingDef today = BarProgress.FishOfDay;
             if (today != null)
             {
@@ -917,6 +1019,28 @@ namespace OpenSeas
                         else if (served > 0) lines.Add("Every fish of the season has had its first plate served.");
                     }
                     if (poor.Count > 0) lines.Add("Poor this season (a step worse): " + Some(poor) + ".");
+                    // NEXT SEASON'S NOTICE (cloud bar round, 13 Dec): three days before the season turns, what comes in with it
+                    int soon = BarProgress.DaysToNextSeason(map);
+                    if (soon > 0)
+                    {
+                        int nx = (idx + 1) % 4;
+                        int[] styleOf = { Diners.Grilled, Diners.Raw, Diners.Fried, Diners.Stew };
+                        var coming = new List<string>();
+                        for (int i = 0; i < kinds.Count; i++)
+                            if (kinds[i] != null && FishTiers.InSeason(kinds[i], nx) > 0 && FishTiers.InSeason(kinds[i], idx) <= 0) coming.Add(kinds[i].label);
+                        lines.Add("Coming " + (soon == 1 ? "tomorrow" : "in " + soon + " days") + ", with " + new[] { "spring", "summer", "autumn", "winter" }[nx] + ": " + Diners.TasteLabel(styleOf[nx]) + " into fashion" + (coming.Count > 0 ? ", and at their best: " + Some(coming) : "") + ".");
+                        // FAREWELL ON THE BOARD (backlog 29, cloud bar round, 13 Dec): the season's best that go out with it, and how
+                        // many of each are in store; a plate of one now is LAST OF THE SEASON, half a star more
+                        var going = new List<string>();
+                        for (int i = 0; i < kinds.Count; i++)
+                        {
+                            if (kinds[i] == null || FishTiers.InSeason(kinds[i], idx) <= 0 || FishTiers.InSeason(kinds[i], nx) > 0) continue;
+                            int gl;
+                            int gn = Count(map, kinds[i], out gl);
+                            going.Add(kinds[i].label + (gn > 0 ? " (" + gn + " in store)" : " (none in store)"));
+                        }
+                        if (going.Count > 0) lines.Add("Last of the season (half a star more on a plate of one till the season turns): " + string.Join(", ", going.ToArray()) + ".");
+                    }
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the season's fish: " + e, 81223416); }
@@ -1205,6 +1329,14 @@ namespace OpenSeas
             };
             yield return new Command_Toggle
             {
+                defaultLabel = "Season box",
+                defaultDesc = "Bills the prep list writes are ticked \"fish in season only\" as they are written (on a map with seasons). When it presses, the board says which plates will wait for a fish to come into season, with none in season lying on the map.",
+                icon = prepIcon,
+                isActive = () => prepSeason,
+                toggleAction = delegate { prepSeason = !prepSeason; }
+            };
+            yield return new Command_Toggle
+            {
                 defaultLabel = "Alert",
                 defaultDesc = "When a fish comes onto the board's \"to dive for\" list (a new fish of the day with none in store, or a fish a banquet's magnate asked for), a letter names it and says where it swims. A fish already on the list is not told twice.",
                 icon = readIcon,
@@ -1226,6 +1358,9 @@ namespace OpenSeas
     // button at its top right: the four seasons side by side, each with the dish style in fashion then and every
     // fish at its best in it, with the fish that are poor then in grey beneath. The season the map is in is
     // marked. It is the same for every map and every year, so a year of menus can be planned from it.
+    // IN STORE ON THE CALENDAR (cloud bar round, 13 Dec): in the season the map is in, each fish at its best shows how
+    // many lie on the map (not forbidden) beside its name, and those with none are marked "none in store" in orange,
+    // so the fishers know what to go for.
     public class Dialog_CatchBoard : Window
     {
         bool calendar;
@@ -1260,8 +1395,19 @@ namespace OpenSeas
                 {
                     if (kinds[i] == null || FishTiers.InSeason(kinds[i], s) <= 0) continue;
                     string name = "  " + kinds[i].LabelCap;
+                    int have = -1;
+                    if (s == nowSeason && board != null && board.Spawned)
+                    {
+                        // IN STORE ON THE CALENDAR (cloud bar round, 13 Dec): this season's best, with how many are on the map
+                        have = 0;
+                        List<Thing> got = board.Map.listerThings.ThingsOfDef(kinds[i]);
+                        for (int k = 0; k < got.Count; k++) if (got[k] != null && got[k].Spawned && !got[k].IsForbidden(Faction.OfPlayer)) have += got[k].stackCount;
+                        name += have > 0 ? " (" + have + " in store)" : " (none in store)";
+                    }
                     float h = Text.CalcHeight(name, w);
+                    if (have == 0) GUI.color = new Color(1f, 0.7f, 0.45f);
                     Widgets.Label(new Rect(x, y, w, h), name);
+                    GUI.color = Color.white;
                     y += h;
                 }
                 y += 8f;

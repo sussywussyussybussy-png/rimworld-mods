@@ -148,4 +148,188 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 378: lava ropes on the black glass (PitPlacesG.LavaLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LavaRopes</defName>
+    <label>lava ropes</label>
+    <description>Where a flow's skin cooled while the lava under it was still moving, the skin was dragged along and wrinkled into folds like coiled rope, every fold bowed the way the flow went. It is black glass now, with a silver sheen along each rope, and deep in the creases it has never quite stopped glowing. It crunches underfoot. Taken apart: a few shards of the glassy skin.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LavaRopes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 379: the LavaRopes's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LavaRopesLit</defName>
+    <label>lava ropes, red-hot underneath</label>
+    <description>Lava ropes at night: in the dark it shows that the black skin is only a crust, and every fold of the ropes is still glowing orange underneath, so a lobe of them lies on the glass like a coil of hot wire. Do not step on one barefoot. Taken apart: a shard of the black glass skin.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LavaRopesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,130,60,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 434: Pele's tears on the black glass and ash drifts in the hollows (PitPlacesG.cs LavaLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PeleTears</defName>
+    <label>Pele's tears</label>
+    <description>Drops of lava flung up in the fountain that froze in the air before they came down and fell as glass: black teardrops the size of a fingertip, glossy, with a green-gold sheen when the light catches them, each drawn to a little point behind where it was pulled out of the spray. A few still have a whisker of golden glass hair on them. They lie on the black glass where they fell, a handful at a time. Taken apart: the drops themselves, which crack in two with a ping if you squeeze them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PeleTears</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AshDrifts</defName>
+    <label>ash drifts</label>
+    <description>Grey volcanic ash, fine as flour, that settled out of the water after an eruption and drifted into the hollows of the lava field: soft lumpy mounds rippled crosswise by the current, darker in the troughs, a few red-black cinders lying on top. A foot put in it goes in to the ankle and comes out grey. Taken apart: nothing but ash, which makes a good lye and a poor floor.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AshDrifts</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 435: the PeleTears's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PeleTearsLit</defName>
+    <label>Pele's tears, still warm</label>
+    <description>Pele's tears at night: the drops are black glass all through by day, but in the dark each one shows a dull ember-red core where the lava in it never quite cooled, so the black glass is scattered with little coals, warm to the touch. Taken apart: the drops themselves, which crack with a ping and go cold.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PeleTearsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,110,40,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 439: the AshDrifts's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AshDriftsLit</defName>
+    <label>ash drift, smouldering</label>
+    <description>An ash drift at night: the cinders in it are not all out, and in the dark each shows a dull red coal, and a faint red runs in the deepest cracks of the ripples where the ash is thinnest over something still warm. Do not sit on it. Taken apart: grey ash and a burnt hand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AshDriftsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,90,30,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Bar 337: Pele's tears taken from the lava field; a dish of them on a bar's counter (PitPeleTears.cs). -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PeleTears</defName>
+    <label>Pele's tears</label>
+    <description>Drops of black volcanic glass from the cesspit's lava field, each no bigger than a pea, with a fine glass thread trailing from it where it was spun out of the fountaining lava. In the dark each shows a dull red ember at its core that has never quite gone out, and they are warm in the hand. A dish of them on a bar's counter is a small light of its own at night, and diners ask about them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PeleTearsItem</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>6</MarketValue>
+      <Mass>0.2</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,110,40,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Bar 336: ash from the lava field's ash drifts, and a celadon glaze made of it (PitAshGlaze.cs). -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitAsh</defName>
+    <label>pit ash</label>
+    <description>A bag of fine grey ash from the drifts on the cesspit's lava field, the ripples of it scooped up with a cinder or two in it. Wood ash and stone ash are what the old potters made their glazes of; this is both, and something else. Ten bags make a jar of celadon glaze at a crafting spot.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitAshItem</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>1.5</MarketValue>
+      <Mass>0.4</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_AshGlaze</defName>
+    <label>celadon ash glaze</label>
+    <description>A stoneware jar of glaze made of the cesspit's lava-field ash ground fine and slaked: thick and grey-green, and where a run of it was fired down the side of the jar it set pale jade, the colour of deep water. At a tea ceremony in the jade set, with a jar of it in the bar's reach, the host glazes the cups with it: the set rises a quality, once, and the review always says the green came from the pit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/AshGlazeItem</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>45</MarketValue>
+      <Mass>1</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+      <WorkToMake>800</WorkToMake>
+    </statBases>
+    <costList>
+      <OS_PitAsh>10</OS_PitAsh>
+    </costList>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Cook</effectWorking>
+      <soundWorking>Recipe_CookMeal</soundWorking>
+      <recipeUsers>
+        <li>CraftingSpot</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
 </Defs>

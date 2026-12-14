@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XXVI (PitStratumLifeXXVI.cs, 13 Dec): one creature more by night for four more places of the cesspit. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PelicanEel</defName>
+    <label>pelican eel</label>
+    <description>A pelican eel of the black maw: a thin black eel that is nearly all mouth, a long loose jaw with a pouch slung under it as big as a sack, a tiny eye at the very tip of the snout, and behind all that only a whip of a tail with a pink light at its end. It comes gaping out from between the maw's teeth at a lamp.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PelicanEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TelescopeOctopus</defName>
+    <label>telescope octopus</label>
+    <description>A telescope octopus of the drowned library: a little octopus of clear jelly with a web between its arms, its gut a gold spindle inside it, and its two eyes up on tubes like a pair of opera glasses. In the library it sits on the open books and turns its eyes along the lines, and turns the pages.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TelescopeOctopus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CockatooSquid</defName>
+    <label>cockatoo squid</label>
+    <description>A cockatoo squid of the glass garden: a squid like a clear glass barrel, dotted all over rust-red, with two little round fins at its tail and its arms raised over its head in a crest like a cockatoo's. When it is looked at its spots darken and spread, a blush through glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CockatooSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Bloodbelly</defName>
+    <label>bloodbelly comb jelly</label>
+    <description>A bloodbelly comb jelly of the egg orchard: a lobed helmet of clear jelly with a gut as red as blood inside it, so that whatever it has swallowed does not show through, and eight rows of little combs beating down its sides, each beat throwing a rainbow. It hangs among the eggs and is taken for one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Bloodbelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ReadAlong</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>read over a shoulder</label>
+        <description>A little clear octopus in the drowned library was reading, turning its eyes along the lines on their tubes, and turning the pages, and I read over its shoulder. I could not read a word of it. It was the best hour I have had in a while.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events V (PitSpeciesEventsV.cs, 13 Dec): what the divers remember of them. -->
+<Defs>
+
+  <!-- the coinfish shoal turned and left a coin (PitSpeciesEventsV.Shoal) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_CoinShoal</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the coinfish turning</label>
+        <description>A whole shoal of little gold fish turned at once over the wishing floor and flashed like money thrown in the air, and afterwards there was a real coin on the floor. Somebody's wish, I suppose.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- the horn shark screwed its egg into the rock (PitSpeciesEventsV.Corkscrew) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_HornCorkscrew</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the horn shark's corkscrew</label>
+        <description>A little shark screwed its egg into a crack in the rock like a cork into a bottle, so nothing could get it out. Careful. I didn't know sharks were careful.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- the muskrat family took turns at the air (PitSpeciesEventsV.Breath) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_MuskratBreath</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the muskrats taking turns</label>
+        <description>A family of muskrats under the ice took turns at one little pocket of air, the young ones first and the old one last. Nobody pushed.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- the sea cow grazed and was calm (PitSpeciesEventsV.Grazing) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SeaCowCalm</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the sea cow grazing</label>
+        <description>A sea cow as big as a boat grazed the kelp in front of me, slowly, as if nothing in the world could hurt it, though the world above ate every one of them. Some of that calm is still in me.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

@@ -92,4 +92,163 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TrailCanes</defName>
+    <label>route cane</label>
+    <description>A bamboo cane pushed into the salt with a rag of black cloth tied to the top, one of a line of them set every few steps to mark a safe road across the flat, the way polar parties mark theirs so the ones coming after can follow it in a white-out: where the canes go the ice has been tried and it holds. A little drift of salt has piled up on the windward side. Some lean now, the flags torn to rags, and some are down. Taken apart: the cane, and the rag.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TrailCanes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>8</pathCost>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltCairn</defName>
+    <label>salt cairn</label>
+    <description>Blocks of salt cut out of the flat with a saw and piled into a cairn as high as a man's waist, a flagged cane stuck in the top so it can be seen a long way off: a mark where a road of canes sets out, or where it comes in under shelter. A tin box of notes is sometimes wedged in at the foot, the pencil inside it gone soft and the notes stuck together into one lump. Some have tumbled. Taken apart: the salt, which is good salt, and the cane.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltCairn</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+  </ThingDef>
+  <!-- Round 351: the SaltCairn's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltCairnLit</defName>
+    <label>salt cairn, a storm lantern on its cane</label>
+    <description>A cairn of salt blocks with a storm lantern hung on its cane, or stood at its foot where the cane is down, lit to bring the road in at night: from the last cairn you can see the next one's light out on the flat, and walk to it, and so on home. Somebody keeps them filled. Taken apart: the salt, which is good salt, and the cane.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltCairnLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 360: frozen bubbles in the brinicle field's flat (PitPlacesG.cs BrinicleLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FrozenBubbles</defName>
+    <label>frozen bubbles</label>
+    <description>A window of black new ice in the salt flat, clear enough to see down into, where the brine froze still: the marsh gas that rises out of the old mud under the flat was caught in it as it froze, bubble on bubble, and hangs there in white discs stacked in columns, the deep ones small and faint and the near ones big and bright as coins. When the flat creaks, the near ones shiver. The rim is frosted where it meets the salt. Taken apart: a few blocks of the clear ice, the bubbles let go.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FrozenBubbles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 363: the FrozenBubbles's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FrozenBubblesLit</defName>
+    <label>frozen bubbles, one lit</label>
+    <description>Frozen bubbles with a hole cut through the ice over one pocket of them, and the gas let out and lit: a little flame burns there on the ice, blue at the root and gold at the tip, and will burn all night on what is trapped below. The bubbles nearest it show up gold in the ice, stacked like coins. Taken apart: blocks of the ice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FrozenBubblesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 384: anchor ice growing on the shingle (PitPlacesG.cs BrinicleLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AnchorIce</defName>
+    <label>anchor ice</label>
+    <description>Where the water is colder than freezing, ice grows on the floor itself: rosettes of thin clear platelets on the stones of the shingle, each one no thicker than a fingernail, standing out every way like the petals of something. They build up and up until the ice is lighter than the stone it is holding, and then it lets go of the floor and floats up out of the brinicle field, stone and all, with whatever was living on the stone caught in it: an urchin, a sea star, a sponge. A diver can hear it ticking as it grows. Taken apart: a block of clear ice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AnchorIce</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 387: the AnchorIce's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AnchorIceLit</defName>
+    <label>anchor ice, lit from within</label>
+    <description>Anchor ice at night: the brine still caught in the channels between the platelets is thick with bacteria that glow, and in the dark every rosette on the shingle is lit from inside, pale green-blue, brightest along the seams where platelet meets platelet, while the stones round it are black. Now and then a speck of the light comes loose and drifts up out of the ice. It still ticks as it grows. Taken apart: a block of clear ice, and the light goes out of it as it melts.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AnchorIceLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,235,220,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 444: the open flat and the white ice (PitPlacesG.cs, the end of BrinicleLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PancakeIce</defName>
+    <label>pancake ice</label>
+    <description>A raft of pancake ice frozen into the salt flat: round plates of grey-white ice a stride across, jostled together, each with a raised white rim where it knocked against its neighbours in the swell while the slush was still setting, and the slush frozen grey in the gaps between them. They are set fast now. Taken apart: blocks of the ice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PancakeIce</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SealHoles</defName>
+    <label>seal's breathing hole</label>
+    <description>A breathing hole in the white ice, kept open all winter by a seal that saws at the rim with its teeth every time it freezes over: a round of black water in a low mound of chipped ice, the chips lying about where it threw them, and the tooth marks scored into the rim. Now and then a grey whiskered nose comes up in it, takes a breath that clouds in the cold, looks at you and goes down again. Seals that keep holes like this wear their teeth down to the gums. Taken apart: a few chips of ice, and the seal will only make another.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SealHoles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 451: the SealHoles's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SealHolesLit</defName>
+    <label>seal hole, lit</label>
+    <description>A seal's breathing hole at night: the pale light of the sky over the ice comes down through it and lies in the hole, ice-blue, the only light on the flat, and the chips round it glint. Now and then it goes dark as a seal comes up into it to breathe. Taken apart: chips of ice, and the hole freezes over.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SealHolesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(170,225,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

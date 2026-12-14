@@ -159,4 +159,85 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 382: quicksilver sweated up through the mirror floor (PitPlacesH.cs MirrorLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Quicksilver</defName>
+    <label>quicksilver beads</label>
+    <description>The old looking-glasses were backed with tin and quicksilver, and so is this floor. Where the backing has sweated up through a crack, the quicksilver lies out on the glass in beads and pools. Each one is a little round mirror of its own with the dark water above in it, and they shiver together when anyone walks near. Some run along a crack in a string, the biggest at the low end. Some well up out of a star of cracks with beads thrown out along every arm. Whatever beads on one side of the seam beads on the other, drop for drop. Taken apart: the quicksilver, rolled up off the glass with a card, carries enough silver to be worth taking.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Quicksilver</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 383: the Quicksilver's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_QuicksilverLit</defName>
+    <label>quicksilver beads, starlit</label>
+    <description>Quicksilver beads at night: what little light comes down the hole lies in every bead and pool as a cold white star, so that the mirror floor is spotted with them, and every star has its twin across the seam. They shiver together when anyone walks near. Taken apart: the quicksilver, rolled up off the glass with a card, carries enough silver to be worth taking.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/QuicksilverLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(210,225,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 432: the glass sand and the oval past the ripples were still bare (PitPlacesH.cs, the end of MirrorLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SeaGlass</defName>
+    <label>sea glass</label>
+    <description>Sea glass on the glass sand: pebbles of broken bottle, worn round and frosted milky by the sand going over them for longer than anyone can say, bottle green mostly, and brown, and here and there the white and the rare blue; a stopper among them, and the lip of a bottle. Every piece has its twin lying across the seam, worn the same. Taken apart: nothing worth the carrying, though somebody always pockets a blue one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SeaGlass</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PalmPrints</defName>
+    <label>hand prints</label>
+    <description>Hand prints on the mirror floor, two or three hands together, palms and spread fingers, the whorls of the fingertips clear in them, misted round the edges the way glass mists round a breath. They are not on the glass. They are on the other side of it, pressed up against it from underneath, and wiping does nothing. Across the seam the same hands are pressed against the glass the other way round. One of them has been dragged a little way down. Taken apart: nothing. There is nothing to take.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PalmPrints</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 435: the SeaGlass's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SeaGlassLit</defName>
+    <label>sea glass, glowing</label>
+    <description>Sea glass at night: each frosted piece has caught what faint light there is in the hall of mirrors, and holds it, and glows softly from inside in its own colour, bottle green and brown and the rare blue, a little lamp of glass in the sand, and its pair across the seam glows just the same. Taken apart: the pieces themselves, which go dull in the hand by morning.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SeaGlassLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(150,255,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

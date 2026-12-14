@@ -43,4 +43,106 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 397: the spilled cargo close under the wrecks, and the sunk buoys out in the open silt (GraveyardLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpilledCargo</defName>
+    <label>spilled cargo</label>
+    <description>What a wreck was carrying when she went down, spilled out of her side across the silt: crates burst open at the corners, a barrel staved in with its hoops sprung, and what was in them gone soft and grey. A bolt of cloth has unrolled a little way over the silt, and the crabs have been through the rest. Taken apart: the staves and planks, and what cloth can still be rinsed out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpilledCargo</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SunkBuoys</defName>
+    <label>sunk buoy</label>
+    <description>A mooring buoy, iron, once painted in red and white bands, that marked where a ship went down until its own chain rusted through and it followed her. It lies on its side in the open silt, half sunk, the paint gone to flakes and rust, with the stub of its chain trailing off and the weed grown up it. Taken apart: the iron of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SunkBuoys</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 399: the SunkBuoys's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SunkBuoysLit</defName>
+    <label>sunk buoy, lit</label>
+    <description>A sunk buoy at night: the weed up its chain is grown over with little animals that light green when the current touches them, so the chain shows as a trail of green sparks off into the silt; and on the caged ones the lamp comes on again, yellow, as it did when it marked the wreck, though nobody has filled it in years. Taken apart: the iron of it, and the lights go out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SunkBuoysLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(140,255,170,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 461: the graveyard's silt (PitPlacesE.cs, the end of GraveyardLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WeedTangles</defName>
+    <label>weed tangle</label>
+    <description>What the weed beds catch as they grow: torn wrack and kelp balled up round a length of old rope, the bladders still on it, and in the middle whatever else drifted down into the graveyard, a cork float with the red worn off it or a gull's feather from a sky a long way up. Taken apart: the rope, still good for something.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WeedTangles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 461: the graveyard's silt (PitPlacesE.cs, the end of GraveyardLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Portholes</defName>
+    <label>fallen portholes</label>
+    <description>Brass portholes fallen out of a hull as the wood round them rotted, lying a little way off from the wreck they came from. Green and brown with the sea, the glass still in some and starred across in others, and the bolts that held them lying by. Taken apart: the brass, and the glass if it held.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Portholes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 461: the graveyard's silt (PitPlacesE.cs, the end of GraveyardLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Ballast</defName>
+    <label>spilled ballast</label>
+    <description>Ballast stones spilled from a hold as the ship broke up: round grey river stones carried a long way to keep her upright, worn smooth, lying half sunk in the silt with the weed starting on the tops of them. Taken apart: stone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Ballast</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 463: the Portholes's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PortholesLit</defName>
+    <label>fallen portholes, lit</label>
+    <description>Fallen portholes at night: something living in the old glass, in the scratches and the film on it, lights up after dark, so each porthole lies on the silt like a sea-green window looking into a lit cabin that is not there, and the brass rims catch it. Taken apart: the brass, and the glass goes dark.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PortholesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,245,190,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

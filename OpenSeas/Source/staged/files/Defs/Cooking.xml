@@ -1202,6 +1202,7 @@
     <label>paper lantern</label>
     <description>A red paper lantern on a short post, with a candle that never seems to need tending. Filled with the Devil Whale's rendered oil, it burns a cold blue-green all season.</description>
     <thingClass>OpenSeas.Building_BarLantern</thingClass>
+    <tickerType>Rare</tickerType>
     <graphicData>
       <texPath>OpenSeas/Cooking/BarLantern</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -1329,6 +1330,38 @@
     <size>(1,1)</size>
     <rotatable>false</rotatable>
     <fillPercent>0.15</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+
+  <!-- THE RIVAL'S SIGN (Source/RivalSign.cs): not buildable, sent with the purse by a rival seen off. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_RivalSign</defName>
+    <label>rival's signboard</label>
+    <description>A rival bar's signboard, taken down off its door and sent over packed in straw with the purse when the feud was lost: a long board of dark lacquered wood with the bar's name brushed on it in gold and its own sign painted at the end, the paper lantern that hung beside it tied on with string. It is a good board, and whoever hangs it up is saying something by it.</description>
+    <thingClass>OpenSeas.Building_RivalSign</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/RivalSign</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>12</Beauty>
+      <Mass>6</Mass>
+      <MarketValue>150</MarketValue>
+      <WorkToBuild>200</WorkToBuild>
+    </statBases>
+    <size>(2,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
     <pathCost>30</pathCost>
     <passability>PassThroughOnly</passability>
     <minifiedDef>MinifiedThing</minifiedDef>
@@ -3893,6 +3926,34 @@
     </comps>
   </ThingDef>
 
+  <!-- A CHIPPED CUP (backlog 40, SushiBar.ChipCup): the host chipped a cup of a legendary, named jade set -->
+  <ThoughtDef>
+    <defName>OS_Bar_ChippedNamedSet</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>chipped a named tea set</label>
+        <description>A cup of the legendary set, the one with a name, the one on the fame scroll, and I put it down too hard. There is a chip in the rim now that will be there for good. I keep running my thumb over it.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- THE STEADY HAND'S CUP (backlog 325, SushiBar.ShowPour): a steady host finished the apprentice's shaking pour -->
+  <ThoughtDef>
+    <defName>OS_Bar_ShownThePour</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>shown the pour</label>
+        <description>I poured at the ceremony and my hand shook, and the host put their hand over mine without a word and finished it, and the cup went down without a sound. I think I felt how it is done.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <RecipeDef>
     <defName>OS_CarveTeaSet</defName>
     <label>carve a jade tea set</label>
@@ -4366,6 +4427,40 @@
       <!-- CHALKED SPECIALS (TankCount.cs) -->
       <li>
         <compClass>OpenSeas.CompMenuStand</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- THE SLATE ON THE WALL (backlog 59; BarProgress.TabSlateNear, CompTabSlate; SushiBar.cs, SlateTick and the tip): the running tabs chalked up by name. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_TabSlate</defName>
+    <label>tab slate</label>
+    <description>A chalk slate in a wooden frame on a little easel by the bar, with the running tabs chalked up on it by name and the sums against them, the biggest at the top and underlined. Guests who read it tip a little more, not wanting to see their own name there; and a regular whose name has stood at the top of it for a whole season hears about it, and comes to settle, red in the face.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/TabSlate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <WoodLog>20</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>350</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>1</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <comps>
+      <li>
+        <compClass>OpenSeas.CompTabSlate</compClass>
       </li>
     </comps>
   </ThingDef>
@@ -5804,6 +5899,34 @@
     </stages>
   </ThoughtDef>
 
+  <!-- A TOAST TO THE COOK (Building_SushiBar.Toast): a round at the bar was drunk to the cook of the month. -->
+  <ThoughtDef>
+    <defName>OS_BarToastedCook</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>drunk to at the bar</label>
+        <description>Somebody stood the whole bar a round tonight and the host raised a cup to me, by name, for the plate I made them. I was not even there. I heard about it after.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- A BOTTLE FOR THE HOST (Building_SushiBar.BottleForHost): a magnate bought the host a bottle. -->
+  <ThoughtDef>
+    <defName>OS_BarHostBottle</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>bought a bottle by a guest</label>
+        <description>A guest with more money than they know what to do with liked their supper so much they bought me a bottle of sake, for myself, and said so to the whole bar. I did not know where to look.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <ThoughtDef>
     <defName>OS_ToastedWith</defName>
     <thoughtClass>Thought_MemorySocial</thoughtClass>
@@ -5813,6 +5936,74 @@
       <li>
         <label>raised a cup together</label>
         <baseOpinionOffset>3</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- THANKED NEXT VISIT (ThankedNextVisit in SushiBar.cs): a bottle bought in return for a round, thanked for at the bar. -->
+  <ThoughtDef>
+    <defName>OS_BarThankedForBottle</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>30</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>a bottle bought and thanked for</label>
+        <baseOpinionOffset>8</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- NAME OVER THE DOOR (Building_SushiBar.NameKitchen): a loyal cook's name over the bar's kitchen door, and taken down. -->
+  <ThoughtDef>
+    <defName>OS_KitchenNamed</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my name over the kitchen door</label>
+        <description>They have put my name over the kitchen door. Everyone who eats at the bar knows whose kitchen it is.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_KitchenNameTaken</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my name taken down</label>
+        <description>They took my name down off the kitchen door and put somebody else's up. After everything.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- READY FOR THE VISIT (Building_SushiBar.ReadyForVisit): the bar spotless on the inspection's eve. -->
+  <ThoughtDef>
+    <defName>OS_BarReadyForVisit</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ready for the inspector</label>
+        <description>Not a speck on the floor and nothing going off. Let them come and look.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ASKED TO STAY (Rival.KeepCook in BarProgress.cs): the poached cook kept for good. -->
+  <ThoughtDef>
+    <defName>OS_BarAskedToStay</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>asked to stay</label>
+        <description>They wanted me enough to pay for it. This kitchen is mine now as much as anybody's.</description>
+        <baseMoodEffect>6</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
@@ -5875,6 +6066,52 @@
     <passability>PassThroughOnly</passability>
     <designationCategory>Furniture</designationCategory>
   </ThingDef>
+
+  <!-- THE SLOP PAIL (BarSlopPail.cs): food going off in a bar's ring is tipped into it, and tame animals eat from it. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_SlopPail</defName>
+    <label>slop pail</label>
+    <description>A dented tin pail on a wire handle, to stand by the sushi bar's back door. Within twelve cells of a bar, the food going off in the bar's ring is tipped into it when the ring is cleared and at closing up, instead of being carried to a stockpile. The colony's tame animals that eat meat come to it when they are hungry: the bar cat, the dogs, the pigs if their pen reaches. The slop sours away slowly, and the flies know where it is.</description>
+    <thingClass>OpenSeas.Building_SlopPail</thingClass>
+    <drawerType>RealtimeOnly</drawerType>
+    <tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SlopPail</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8,0.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <Steel>15</Steel>
+    </costList>
+    <statBases>
+      <WorkToBuild>250</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>-3</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>14</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+  </ThingDef>
+
+  <JobDef>
+    <defName>OS_TipSlop</defName>
+    <driverClass>OpenSeas.JobDriver_TipSlop</driverClass>
+    <reportString>tipping TargetA into the slop pail.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <!-- THE APPRENTICE'S BUCKET (BarApprenticeMop.cs): an idle apprentice mops round the bar by themselves. -->
+  <JobDef>
+    <defName>OS_ApprenticeMop</defName>
+    <driverClass>OpenSeas.JobDriver_ApprenticeMop</driverClass>
+    <reportString>mopping round the bar.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
 
   <!-- WATCHING THE FIREWORKS (SushiBar.cs, WatchFireworks): out of doors near the bar when the fireworks went up. -->
   <ThoughtDef>
@@ -6142,6 +6379,122 @@
     </products>
     <recipeUsers>
       <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <!-- THE WARMING POT (Building_SushiBar.WarmingPot; backlog 51): warms the sake on any cold day, without a fire in the ring. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_SakeWarmingPot</defName>
+    <label>sake warming pot</label>
+    <description>A small three-legged iron stand with a little wood fire in its belly and a copper bowl of hot water on top, the sake flasks standing in it to their necks, steaming. Kept within the bar's reach, it warms the sake on any cold day, winter or not, without a fire in the ring: waits seem shorter with a warm cup in hand, and nobody makes a scene. It burns a couple of logs a day.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SakeWarmingPot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>false</castEdgeShadows>
+    <costList>
+      <Steel>25</Steel>
+    </costList>
+    <statBases>
+      <WorkToBuild>700</WorkToBuild>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>2</Beauty>
+      <Mass>8</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <fillPercent>0.25</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <rotatable>false</rotatable>
+    <designationCategory>Furniture</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>2.0</fuelConsumptionRate>
+        <fuelCapacity>12.0</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>WoodLog</li>
+          </thingDefs>
+        </fuelFilter>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,150,80,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- SYRUP ON THE ICE (Building_SushiBar.SyrupName; backlog 53): a jar beside the ice turns a summer cup red, sold to every purse at double. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_BerrySyrup</defName>
+    <label>berry syrup</label>
+    <description>A little stoppered jar of berries boiled down until they are thick and dark red. Poured over a cup of shaved ice it turns the whole cup red, and it sells for twice the price; even the well-off will have one on a summer evening.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/BerrySyrup</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Rare</tickerType>
+    <stackLimit>25</stackLimit>
+    <statBases>
+      <MarketValue>4.0</MarketValue>
+      <Mass>0.2</Mass>
+      <Flammability>0.2</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>15</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_BoilBerrySyrup</defName>
+    <label>boil berry syrup</label>
+    <description>Boil berries down slowly until they are thick and dark red, and jar the syrup. Ten berries make four jars, enough to turn four cups of shaved ice red.</description>
+    <jobString>Boiling berry syrup.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>450</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawBerries</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>RawBerries</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_BerrySyrup>4</OS_BerrySyrup>
+    </products>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+      <li>Campfire</li>
     </recipeUsers>
   </RecipeDef>
 
@@ -8373,4 +8726,231 @@
   </ThingDef>
 
 
+  <!-- THE DIVER'S TALE (PitBar.DiverTale): a diver told the pit bar's diners about the layer they came up from. -->
+  <ThoughtDef>
+    <defName>OS_ToldTheTale</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>told the tale of the deep</label>
+        <description>I came up out of the whirlpool and they put down their chopsticks to hear where I had been. I may have made it a little deeper than it was.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- KEPT FOR NEXT YEAR (Building_SushiBar.KeptForNextYear): a regular served their seasonal usual on its first day, a year on. -->
+  <ThoughtDef>
+    <defName>OS_KeptForNextYear</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>kept for next year</label>
+        <description>A whole year I waited for that plate, and it was just as I remembered. Some things in the world can be counted on.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ADMIRING THE TROPHY (Building_SushiBar.AdmiresTrophy): a diner in the queue asked who caught the fish. -->
+  <ThoughtDef>
+    <defName>OS_TrophyAskedAbout</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>asked about my trophy</label>
+        <description>Somebody waiting at the bar looked at the fish on the board and asked who caught it. I did.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- THE ONE THAT GOT AWAY (GotAway, CatchBoard.cs): a skilled fisher lost something bigger. -->
+  <ThoughtDef>
+    <defName>OS_TheOneThatGotAway</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the one that got away</label>
+        <description>It was this big. Bigger. I had it right to the edge, and then the line went slack. Nobody believes me, and I will get it next time.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- THE COOK'S CUP (Building_SushiBar.CooksCup): the cook with a cup of their own, at opening. -->
+  <ThoughtDef>
+    <defName>OS_CooksCup</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my own cup</label>
+        <description>My cup was on its hook and the tea was hot. A good way to start a shift.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_CooksCupMissed</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>no tea for my cup</label>
+        <description>My cup was on its hook and there was no tea to put in it. Nobody thought.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- THE CHILDREN'S FIREWORKS (Building_SushiBar.WatchFireworks; BarWorld.KidSaw): a child of the colony watched them. -->
+  <ThoughtDef>
+    <defName>OS_WatchedFireworksChild</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw the fireworks!</label>
+        <description>Green ones and gold ones and one that went bang and then crackled all the way down. I could see them with my eyes shut after. I want to see them again.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- SWEETS FOR THE CHILDREN (Building_SushiBar, Finished): a visiting child given a matcha sweet for nothing. -->
+  <ThoughtDef>
+    <defName>OS_GivenASweet</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>given a sweet</label>
+        <description>The person at the bar gave me a green sweet and did not even ask for anything. It was soft inside. I am going to go there again.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- FIREWORKS TO ORDER (backlog 32, SushiBar.cs): a crate of fireworks in the bar's stock lets them go up at four stars. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_FireworksCrate</defName>
+    <label>crate of fireworks</label>
+    <description>A small slatted crate packed in straw with a dozen paper rockets standing up in it, red and gold and white and blue, each on its stick with its fuse twisted at the top, and a red burst stencilled on the side. Kept in a sushi bar's stock, it goes up over the bar at the end of a festival or a wedding night that was good, if not quite perfect: four stars will do in place of four and a half. Keep it away from fire.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/FireworksCrate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <MarketValue>45</MarketValue>
+      <Mass>3</Mass>
+      <Flammability>1.5</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_FireworksCrate_Make</defName>
+    <label>make a crate of fireworks</label>
+    <description>Roll paper rockets, pack them with chemfuel powder, set them on sticks and crate them in straw.</description>
+    <jobString>Making fireworks.</jobString>
+    <workAmount>1800</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Cloth</li>
+          </thingDefs>
+        </filter>
+        <count>5</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>WoodLog</li>
+          </thingDefs>
+        </filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Chemfuel</li>
+        <li>Cloth</li>
+        <li>WoodLog</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_FireworksCrate>1</OS_FireworksCrate>
+    </products>
+    <recipeUsers>
+      <li>CraftingSpot</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <!-- THE WEDDING PHOTOGRAPH (BarWeddingPhoto.cs): left by a couple after a wedding at the bar under fireworks -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_WeddingPhotograph</defName>
+    <label>wedding photograph</label>
+    <description>A photograph of a wedding at the sushi bar, in a small frame of black lacquer on a stand: the couple at the counter with their families round them, everybody looking up, and over the bar the fireworks caught white and gold in the moment the shutter opened. Somebody has written the names and the day on the back. The couple left it for the bar; put it where they will see it when they come back.</description>
+    <thingClass>OpenSeas.Building_WeddingPhotograph</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/WeddingPhotograph</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>8</pathCost>
+    <fillPercent>0.1</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>10</Beauty>
+      <Mass>1</Mass>
+      <MarketValue>60</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- THE POT FOR A GUEST (BarPotForGuest.cs, backlog 311, 13 Dec). -->
+  <ThoughtDef>
+    <defName>OS_Bar_PotForAGuest</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the first flask on a cold night</label>
+        <description>I came in out of the frost and they sat me nearest the warming pot and gave me the first flask out of it, before anyone. I will think of that bar on every cold night.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

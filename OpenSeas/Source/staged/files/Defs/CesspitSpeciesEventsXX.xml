@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XX (PitSpeciesEventsXX.cs, 14 Dec). -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_BroodLetGo</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the brood let go</label>
+        <description>In the salt cathedral the little red fathers all opened their mouths at once and their young went up out of them into the dark like incense, thousands, and I was standing in the middle of it. I have been carrying something about with me ever since, and it is not heavy.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

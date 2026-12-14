@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XVII (PitSpeciesEventsXVII.cs, 14 Dec). -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_BellChord</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the field rang one chord</label>
+        <description>The midshipmen in the field of bells all hummed at once, each on its own note, and the bells took them up until the whole field was one long chord. I can still feel it in my teeth.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_CurtainCall</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>took a curtain call</label>
+        <description>Every flashlight fish in the drowned theatre turned its lamps on me and flicked them on and off like a house clapping. So I bowed. I have never been clapped for before.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

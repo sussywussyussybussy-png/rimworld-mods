@@ -94,4 +94,68 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 474: the allotment ground (PitPlaces12.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Moult</defName>
+    <label>the moult</label>
+    <description>Feathers in the grass below a loft: grey and slate and chequer, the little curled down from under the wing, and one long primary from a bird that came in too fast onto the landing board. The fancier would have picked out the best of them for his hat band. Taken apart: a handful of dry grass and feathers.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Moult</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
+  <!-- Round 474: the allotment ground (PitPlaces12.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpiltCorn</defName>
+    <label>spilt corn</label>
+    <description>Corn on the cinder path, spilt from the scoop on the way from the bin to the loft: maize and peas and tares, the birds' mixture, drowned and gone pale but still whole. Nobody fed the pigeons here for a long time before the water came. Taken apart: some corn that is still worth having.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpiltCorn</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
+  <!-- Round 474: the allotment ground (PitPlaces12.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Dandelions</defName>
+    <label>dandelions</label>
+    <description>Dandelions in the allotment grass, most of them gone to clocks, the seeds still on their stalks because there was no wind down here to blow them off. The allotment holders dug them out every spring and every spring they came back. Taken apart: a handful of leaves and stalks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Dandelions</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 475: the Dandelions's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DandelionsLit</defName>
+    <label>dandelion clocks, like moons</label>
+    <description>Dandelions at night: the clocks hold the light like little moons, pale silver-blue, and the leaves and the closed yellow heads have gone dark round them. Nobody ever blew these ones to tell the time. Taken apart: a handful of leaves and stalks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DandelionsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(214,224,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

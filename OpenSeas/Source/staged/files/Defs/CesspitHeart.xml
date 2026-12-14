@@ -184,4 +184,83 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CandleHeart</defName>
+    <label>candle heart</label>
+    <description>A heart laid out on the warm floor in stubs of candle, red and white by turns, with rose petals strewn inside it: the pilgrims who come down to the great heart make them where they kneel, and light them, and go on. Some have a little tin heart set in the middle; some have burnt down to nothing, the stubs knocked over by somebody passing in the dark. The floor beats under them all the while, and the flames lean with it. Taken apart: the petals, and the wax, which is no use to anyone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CandleHeart</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 355: the CandleHeart's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CandleHeartLit</defName>
+    <label>candle heart, alight</label>
+    <description>A heart of candle stubs laid on the warm floor by the pilgrims, every stub alight and the petals dark inside it: they light them at what passes for night down here and kneel a while, and go on, and leave them burning. The flames all lean together, and straighten, and lean again, in time with the beat coming up through the floor. Taken apart: the petals, and the wax, which is no use to anyone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CandleHeartLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 401: clots beside the veins and pulse ripples out on the open flesh (PitPlacesH.HeartLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Clots</defName>
+    <label>clots</label>
+    <description>Blood that seeped up through the floor where a vein runs close under it and set there: dark glossy lumps of it, almost black, in a web of pale threads, soft to the touch and warm. Where something dragged through one it has smeared out in a long dark streak. They come up a little at every beat, and the floor takes most of them back. Taken apart: a handful of something like jelly.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Clots</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <pathCost>6</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PulseRipples</defName>
+    <label>pulse ripples</label>
+    <description>Rings in the warm red floor, one inside another round a small dimple, like the rings on a pond after a stone: the beat comes up through the flesh in these places, and the floor holds the shape of it a moment too long before it settles. Stand in the middle and the beat comes up through your feet. They move a little if you watch them; most people stop watching.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PulseRipples</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 407: the PulseRipples's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PulseRipplesLit</defName>
+    <label>pulse ripples, glowing</label>
+    <description>The pulse ripples at night: with each beat that comes up through the floor the raised rings glow a dull red, brightest along the crests, and fade before the next, so the open flesh is lit in slow throbs, ring inside ring, as if the heart were showing where it is. Taken apart: nothing. It is the floor.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PulseRipplesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,95,90,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

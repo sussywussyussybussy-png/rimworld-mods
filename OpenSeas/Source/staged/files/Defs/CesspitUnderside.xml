@@ -172,4 +172,106 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 370: rain on the far side of the surface (PitPlacesH.UndersideLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RainRings</defName>
+    <label>rain rings</label>
+    <description>It is raining up there, on the far side of the sea, wherever that is: every drop that strikes the surface comes through it as a set of rings spreading out across the bright floor, a crest of light and a shadow inside it and a fainter ring behind, and a little dimple where the drop went in, and then another beside it, and another. Under a squall the floor is all rings, crossing. The divers stand under it with their heads back. Taken apart: the drops still caught in the middle, which are fresh and not salt, and now and then one that struck harder than rain, a bead of glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RainRings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 371: the RainRings's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RainRingsLit</defName>
+    <label>rain rings, glowing</label>
+    <description>Rain on the far side of the surface at night: every drop that strikes it sets the sea-light going, and the rings come spreading across the floor glowing blue-white, crossing and fading and striking again, so the whole squall shows as a drift of cold light going over. The divers turn their lamps off to watch it. Taken apart: the drops still caught in the middle, which are fresh and not salt, and now and then one that struck harder than rain, a bead of glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RainRingsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(140,225,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- round 405: the calm beside the ships, and the open surface -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BilgeSlick</defName>
+    <label>bilge slick</label>
+    <description>What the ships' pumps put over the side, spread out thin on the calm beside them and seen from underneath: a sheen of every colour there is, in bands, violet into green into gold, round a darker brown heart where it lies thickest, and ragged at its edges where the swell has pulled it about. The light coming through it is the colour of a pigeon's neck. Taken apart: a skim of it that will burn.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BilgeSlick</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallingBubbles</defName>
+    <label>falling bubbles</label>
+    <description>In this sea the bubbles fall. They gather on the underside of the surface, clinging, the big ones first, and then come loose one after another and go away from the bright floor into the dark, smaller and smaller, each with a little crescent of light on it, until they are gone. Where they go nobody has followed far enough to say. Taken apart: nothing. They burst.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallingBubbles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
+  <!-- Round 407: the FallingBubbles's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallingBubblesLit</defName>
+    <label>falling bubbles, glowing</label>
+    <description>The falling bubbles at night: each one carries a little of the sea's own light down with it, the plankton caught in its skin lit blue-green, so every trail that comes loose from the surface is a string of glowing beads going away into the dark, smaller and dimmer, until the last of them is only a spark and then nothing. Taken apart: nothing. They burst, and the light runs out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallingBubblesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(140,240,220,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 407: the BilgeSlick's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BilgeSlickLit</defName>
+    <label>bilge slick, lantern-lit</label>
+    <description>A bilge slick at night: the ships' stern lanterns are lit up there on the far side of the surface, and the sheen catches them and throws their gold down through it in broken streaks that shiver when the swell moves, so the calm beside each ship is laced with lantern light. Taken apart: a skim of it that will burn.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BilgeSlickLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,200,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

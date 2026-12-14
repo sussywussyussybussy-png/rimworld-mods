@@ -86,4 +86,82 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 345: the keepers' lobster pots off the island (PitPlacesA.cs, LighthouseLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LobsterPots</defName>
+    <label>lobster pots</label>
+    <description>The keepers' lobster pots, set in strings on the sea floor off the island: domed willow creels with a funnel in the top, a stone in each to keep it down, and a rope from one to the next to a cork float painted red and white like the tower. The keepers lifted them every morning after they put out the light, and some of the pots still have something in them, walking round and round inside. Taken apart: the willow and the rope.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LobsterPots</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.25</fillPercent>
+    <pathCost>14</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 347: the LobsterPots's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LobsterPotsLit</defName>
+    <label>lobster pots, a lantern on the float</label>
+    <description>The keepers' lobster pots at night, a storm lantern stood on the float at the end of the string so the boat could find it in the dark and nobody would run over the line: the keepers lifted at first light and set again at dusk, and the lanterns burned all night on the water, a little row of them going out from the island like a second, smaller light. Taken apart: the willow and the rope.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LobsterPotsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.25</fillPercent>
+    <pathCost>14</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 390: the island's turf and the sea floor round it. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IslandThrift</defName>
+    <label>island turf</label>
+    <description>What grows and nests on a rock in the sea where nobody walks but the keepers: a cushion of sea thrift, tight dark green grass in a dome and pink pompoms standing up all over it on wiry stalks; a gull's nest, a rough ring of wrack and dry grass and a feather or two with three olive eggs speckled brown in the hollow, still warm somehow; a boulder dropped by the ice long ago, crusted orange and grey-green with lichen in rosettes, a white gull's feather caught against its foot. Taken apart: the eggs, carefully, and the rest left for the gulls.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IslandThrift</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Oarweed</defName>
+    <label>oarweed</label>
+    <description>Oarweed on the sea floor off the shore: a holdfast of brown rooty claws gripping a stone, a stiff stalk out of it, and the blade split into long flat fingers as broad as a hand, lying over all one way in the current and lifting a little when it turns. In among the roots there is always something: a purple sea urchin wedged in, a red starfish lying across. The lobsters like it. Taken apart: the weed, for the pot or the garden.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Oarweed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 391: the Oarweed's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_OarweedLit</defName>
+    <label>oarweed, full of sea fireflies</label>
+    <description>Oarweed at night: the sea fireflies have come up out of the sand, little seed-shrimps no bigger than a grain of rice, and swarm in the weed, and wherever a frond moves they spark blue, so every finger of the blade is edged with light and a blue haze hangs over the bed and shifts when the current turns. Put a hand in and it comes out glittering. Taken apart: the weed, for the pot or the garden, and the light runs off it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/OarweedLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(90,170,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

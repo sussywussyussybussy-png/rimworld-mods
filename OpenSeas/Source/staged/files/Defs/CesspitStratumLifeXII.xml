@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XII (PitStratumLifeXII.cs, 13 Dec): one creature more for each of four more places of the ninth layer. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_StargazerSquid</defName>
+    <label>stargazer squid</label>
+    <description>A firefly squid no longer than a finger, deep violet-blue, studded all over its mantle and arms in rows of little blue lights, with three brighter ones at the tip of each of its two longest arms. In the sea above, they rise to the surface in their millions on spring nights and the bays glow blue. In the drowned observatory there is one, or a few, and they hang over the lit floor and switch their lights on and off in the patterns of the stars set in the slate under them, one sky after another, as though they were learning them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StargazerSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BroodSeahorse</defName>
+    <label>brood seahorse</label>
+    <description>A seahorse father: ochre with pale saddles, a coronet on his head, his brood pouch round and full as a plum. Among seahorses it is the father who carries the eggs, and gives birth. In the drowned nursery he hooks his tail over the rail of one of the empty cradles and rocks, and when his time comes the pouch opens and his children come out of it in a spill of fry, a hundred at once, each a thread with two dots for eyes, and drift up past the painted ducks on the ceiling.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BroodSeahorse</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RulerFish</defName>
+    <label>ruler fish</label>
+    <description>A cornetfish as straight as a ruler: long and thin and grey-green, with a tube of a snout as long as its head and a whip of a filament trailing from its tail, and blue dashes down its sides. This one's back is marked off in little even ticks, short, short, long, like a ruler's edge. In the drowned school it lies along the front desks of the classrooms, perfectly still, for hours at a time, and a plank laid against it can be marked off by it, and every mark comes out true.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RulerFish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FlyingGurnard</defName>
+    <label>flying gurnard</label>
+    <description>A flying gurnard: a blunt armoured head, a brown mottled body, and two great wing fins folded at its sides that it spreads, all at once, brown and spotted bright blue with a blue rim, when it is startled, like a pigeon showing off. It does not fly. It walks the bottom on the little feelers under its chin, turning over the grit. In the drowned pigeon loft it walks the floor of the shed at night, and now and then turns up a race ring off one of the birds that never came home.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FlyingGurnard</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SeahorseBrood</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw a seahorse brood</label>
+        <description>A seahorse father gave birth among the empty cradles, a hundred fry at once, drifting up past the painted ducks. Something in that nursery was born after all.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

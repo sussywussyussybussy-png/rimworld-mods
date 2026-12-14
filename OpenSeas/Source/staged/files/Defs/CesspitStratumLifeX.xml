@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, X (PitStratumLifeX.cs, 13 Dec): one creature more for each of four more places of the ninth layer. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CushionStar</defName>
+    <label>cushion star</label>
+    <description>A pin-cushion sea star, so plump it has hardly any arms at all, only five soft corners: orange-red under a fine pale net, and as soft to lean on as the hotel's own pillows were. It lies about the lobby carpet and the corridors, eating the film off the floor, and does not mind being leaned on.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CushionStar</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SeaPen</defName>
+    <label>sea pen</label>
+    <description>A sea pen: not one animal but a colony of them, standing up out of the floor of the printworks like a quill in an inkwell, a stalk and two rows of feathery leaves. Touch it, or let the water touch it, and the leaves light blue-green one after another down its length, like a line being written in the dark, and it goes on writing a long time after.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SeaPen</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Ropefish</defName>
+    <label>ropefish</label>
+    <description>A ropefish, a reedfish: long and thin as a length of old rope and olive-brown like one, with a little row of finlets down its back and a snout for picking. It lives in the rotten coils along the drowned ropewalk, picking the rope apart for the worms in it, and leaves the good fibre behind in hanks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Ropefish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DecoratorCrab</defName>
+    <label>decorator crab</label>
+    <description>A decorator crab, the kind that dresses its shell in whatever it finds to hide under, and in a pawnshop it finds rings, bits of chain, a medal, watch-cases, a pair of spectacles. It sits on the counter among the unredeemed things looking like one of them, and now and then something drops off it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DecoratorCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>

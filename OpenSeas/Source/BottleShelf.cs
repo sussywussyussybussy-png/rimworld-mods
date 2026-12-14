@@ -10,6 +10,11 @@
 // pours, counted down as its keeper drinks (it used to be one chance in eight of being the last). The shelf's
 // inspect pane names each bottle's keeper and the pours left in it, and a bottle with two pours or fewer left
 // is drawn leaning. A bottle kept before the pours were counted is taken to be half full.
+//
+// THE HOUSE BOTTLE ON THE SHELF (HouseBar; BarMap.DrawHouseBottle). While a bar within six cells has a bottle set
+// aside as the house's own (SushiBar.cs, houseCups), that bottle stands at the front of the shelf: bigger than the
+// regulars', clear glass, a paper seal over the stopper tied with red cord, and the sake in it drawn to the level of
+// the cups left, falling a tenth with each cup poured. When the last cup goes it is gone from the shelf.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -27,6 +32,16 @@ namespace OpenSeas
         public const string DefName = "OS_BottleShelf";
 
         public static int Shown() { return Mathf.Min(Most, Regulars.Bottles()); }
+
+        // The bar in reach of this shelf whose own bottle stands on it, if any (the first found).
+        public static Building_SushiBar HouseBar(Thing shelf)
+        {
+            if (shelf == null || shelf.Map == null) return null;
+            foreach (Building_SushiBar bar in shelf.Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                if (bar != null && bar.Spawned && bar.houseCups > 0 && bar.Position.InHorDistOf(shelf.Position, BarProgress.DecorRadius))
+                    return bar;
+            return null;
+        }
 
         public override string GetInspectString()
         {
@@ -59,7 +74,7 @@ namespace OpenSeas
                 // THE HOUSE BOTTLE (SushiBar.cs): the bars in reach that keep one
                 foreach (Building_SushiBar bar in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
                     if (bar != null && bar.Spawned && bar.houseCups > 0 && bar.Position.InHorDistOf(Position, BarProgress.DecorRadius))
-                        sb.AppendLine("The house's own bottle of " + bar.Label + ": " + bar.houseCups + (bar.houseCups == 1 ? " cup" : " cups") + " left.");
+                        sb.AppendLine("The house's own " + (bar.houseAged ? "aged " : "") + "bottle of " + bar.Label + ": " + bar.houseCups + (bar.houseCups == 1 ? " cup" : " cups") + " left.");
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the house bottle on the shelf: " + e, 81223597); }
             return sb.ToString().TrimEndNewlines();

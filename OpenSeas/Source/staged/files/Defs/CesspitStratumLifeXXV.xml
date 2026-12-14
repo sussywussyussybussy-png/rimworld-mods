@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XXV (PitStratumLifeXXV.cs, 13 Dec): one creature more by day for four more places of the cesspit. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Midshipman</defName>
+    <label>midshipman</label>
+    <description>A midshipman of the field of bells: a toadfish, broad-headed and brown, with rows of little lights down its belly and along its sides like the brass buttons on a uniform. It hums, all day, a drone felt in the teeth before it is heard; and in the field of bells the bells take the note up, one after another, until the whole field hums.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Midshipman</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SeaMouse</defName>
+    <label>sea mouse</label>
+    <description>A sea mouse of the lost property office: a fat bristle worm under a coat of grey felt, the size and shape of a lost mitten, its sides fringed with bristles that shine green and gold and blue like a beetle's back. It lies among the gloves on the shelves, and is taken for one until it moves.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SeaMouse</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>4.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FlashlightFish</defName>
+    <label>flashlight fish</label>
+    <description>A flashlight fish of the drowned theatre: a small dark fish with a big lamp of light-making bacteria under each eye, which it shutters on and off with a lid of skin. In the theatre they have taken over the spotlights, and follow whoever walks on the stage.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FlashlightFish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Wentletrap</defName>
+    <label>wentletrap</label>
+    <description>A wentletrap of the drowned clockworks: a little white sea snail whose tall shell winds up in a spiral with ribs across it as even as if it had been turned on a lathe by the clockmaker who made everything else down there. It lives among the mainsprings.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Wentletrap</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_HummingBells</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the bells hummed</label>
+        <description>A little fish was humming under a bell in the field of bells, and the bell took up the note, and the next, until the whole field was humming round me in the dark like an organ. I can still feel it in my teeth.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

@@ -305,9 +305,64 @@ namespace OpenSeas
                     IntVec3 c = new IntVec3(px + dx, 0, top - 10 - (dx % 2 == 0 ? 0 : 4));
                     if (!p.Middle(c) && !underWheel(p.V(c), 1f)) Put(p, weight, c.x, c.z);
                 }
+            // (round 344) what falls out of a clock this size: teeth sheared off the wheels overhead, lying about the open
+            // floor between the trains, now and then a jewel bearing come out of a plate; and the winding key, laid down
+            // by the spring room
+            ThingDef teethD = F("ShearedTeeth"), jewelD = F("FallenJewel"), keyD = F("WindingKey");
+            if (teethD != null)
+                for (int z = p.mid.z - (int)big; z <= p.mid.z + (int)big; z += 7)
+                    for (int x = p.mid.x - (int)big; x <= p.mid.x + (int)big; x += 7)
+                    {
+                        IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                        if (!c.InBounds(p.map) || p.Solid(c) || p.Middle(c) || !c.InHorDistOf(p.mid, big - 5f) || springs.Contains(c)) continue;
+                        bool near = false;
+                        for (int dx = -3; dx <= 3 && !near; dx++)
+                            for (int dz = -3; dz <= 3 && !near; dz++)
+                            {
+                                IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                                if (q.InBounds(p.map) && q.GetEdifice(p.map) != null) near = true;
+                            }
+                        if (near || !Chance(underWheel(p.V(c), 3f) ? 0.85f : 0.25f)) continue;       // they come down under the wheels
+                        Put(p, jewelD != null && Chance(0.08f) ? jewelD : teethD, c.x, c.z);
+                    }
+            if (keyD != null)
+                for (int k = 0; k < 8; k++)
+                {
+                    IntVec3 c = new IntVec3(springs.maxX + 3, 0, springs.CenterCell.z + (k % 2 == 0 ? k : -k) * 2);
+                    if (!c.InBounds(p.map) || !G_Room(p, keyD, c, 1)) continue;
+                    PutBig(p, keyD, c);
+                    if (c.GetEdifice(p.map) != null) break;
+                }
             ClearDoors(p);
             Unshut(p);
             p.Rim(3f);
+
+            // (round 456) the brass plate between was still bare: under the wheels, the black oil dripped off the pivots
+            // overhead, a puddle and its splashes with a sheen on it; out on the open plate, the filings and curled
+            // shavings of brass where something was trued and never swept, a lost screw in them; and now and then a
+            // hairspring sprung out of a balance, a tangle of fine blue steel. Never in the spring room, near the middle or
+            // crowding what is down
+            ThingDef oilD = F("PivotOil"), filingsD = F("BrassFilings"), hairD = F("Hairsprings");
+            for (int z = p.mid.z - (int)big; z <= p.mid.z + (int)big; z += 6)
+                for (int x = p.mid.x - (int)big; x <= p.mid.x + (int)big; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Solid(c) || p.Middle(c) || c.GetEdifice(p.map) != null) continue;
+                    if (!c.InHorDistOf(p.mid, big - 5f) || springs.Contains(c) || c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    ThingDef what = null;
+                    if (underWheel(p.V(c), 1f)) { if (Chance(0.4f)) what = oilD; }
+                    else { float roll = Rand.Value; if (roll < 0.2f) what = filingsD; else if (roll < 0.3f) what = hairD; }
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // THE DROWNED NURSERY. "A long low room with a painted ceiling of ducks and boats, and everywhere cradles, dozens of
@@ -451,7 +506,7 @@ namespace OpenSeas
             for (float a = 200f; a <= 340f; a += 12f) PutBig(p, stall, (p.V(wheel) + Vector3Utility.FromAngleFlat(a + 180f) * 24f).ToIntVec3());
             for (int x = wheel.x - 14; x <= wheel.x + 14; x += 3) if (Mathf.Abs(x - wheel.x) > 4) Most(p, bench, x, wheel.z - 16, 0.7f);
             // the dodgems
-            CellRect track = new CellRect(cx - 78, cz - 68, 56, 36);
+            CellRect track = new CellRect(Mathf.Max(cx - 78, area.minX + 4), Mathf.Max(cz - 68, area.minZ + 4), 56, 36);     // (round 417) kept inside the fence on a small map, where it used to shut a strip in against it
             Fill(p, track, p.lo);
             foreach (IntVec3 c in track.EdgeCells) p.Wall(c);
             Gap(p, new IntVec3(track.maxX, 0, track.CenterCell.z), false, 3); Gap(p, new IntVec3(track.CenterCell.x, 0, track.maxZ), true, 3);
@@ -529,6 +584,33 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 417) still bare: the open fairground between the rides, where the crowd went, has its litter, torn
+            // ticket stubs and spilled popcorn; and the grey silt patches have the balloons that got away, lying deflated on
+            // their strings. Never inside the dodgem track or the arcade tent, nor round the carousel, the wheel, the slide,
+            // or the hole, nor beside anything standing
+            ThingDef stubD = F("TicketStubs"), cornD = F("PopcornSpill"), loonD = F("LostBalloon");
+            for (int sx = 7; stubD != null && cornD != null && loonD != null && sx < p.W - 7; sx += 6)
+                for (int sz = 7; sz < p.H - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, 14f) || track.ExpandedBy(1).Contains(c) || tent.ExpandedBy(1).Contains(c)) continue;
+                    if (c.InHorDistOf(car.ToIntVec3(), 18f) || c.InHorDistOf(wheel, 12f) || c.InHorDistOf(hs.ToIntVec3(), 14f)) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    ThingDef what;
+                    if (tf == p.main) { if (!Chance(0.36f)) continue; what = Chance(0.6f) ? stubD : cornD; }
+                    else if (tf == p.lo) { if (!Chance(0.3f)) continue; what = loonD; }
+                    else continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // THE DROWNED MENAGERIE. "A travelling menagerie, sunk with all its wagons: iron cages on great wooden wheels
@@ -602,6 +684,66 @@ namespace OpenSeas
             V_Around(p, new List<CellRect> { Span(p.mid.x - 93, gz - 2, p.mid.x + 71, p.mid.z + 61) }, new List<CellRect> { Span(p.mid.x - 2, 4, p.mid.x + 2, gz) });
             ClearDoors(p);
             Unshut(p);
+            // (round 406) the common was bare between the cages and the vans and out to the hedges: the crowd's litter
+            // where it stood to look, between the benches and the cages and round the showmen's cook fire; and out on the
+            // common beyond the cages, and thickest in the paddock's trodden ground, the elephant's tracks, walked to the ring
+            // and back; on the common's own floor only, never in the feed store or on the paddock's rail, nor beside
+            // anything standing; laid last, so nothing moves
+            ThingDef shells = F("PeanutShells"), prints = F("ElephantTracks");
+            CellRect common = Span(p.mid.x - 93, gz - 2, p.mid.x + 71, p.mid.z + 61);
+            for (int z = common.minZ + 2; z < common.maxZ - 1; z += 5)
+                for (int x = common.minX + 2; x < common.maxX - 1; x += 5)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null || store.ExpandedBy(1).Contains(c)) continue;
+                    bool inPad = pad.Contains(c);
+                    if (!inPad && pad.ExpandedBy(1).Contains(c)) continue;                                // not on the rail
+                    TerrainDef t = c.GetTerrain(p.map);
+                    if (t != p.main && t != p.hi && t != p.lo) continue;
+                    float r = (p.V(c) - p.MidV).magnitude;
+                    if (r < 27f) continue;
+                    bool crowd = !inPad && (r < R - 2f || c.InHorDistOf(camp, 7f));
+                    if (!crowd && r < R + 6f) continue;                                                  // under the cages and their flares
+                    if (crowd && t == p.lo) continue;
+                    ThingDef what = crowd ? shells : prints;
+                    if (what == null || !Chance(crowd ? 0.55f : inPad ? 0.5f : 0.38f)) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 n = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!p.In(n) || n.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
+            // (round 466) still bare: the ring itself, round the middle, where the riders went round and shook the spangles
+            // off their costumes into the sawdust; the way in, south of the common, where the crowd coming in dropped the
+            // show's handbills; and the lane east of the tethering line, where the muck was forked out from under the
+            // beasts. Never beside anything standing
+            ThingDef billD = F("Handbills"), muckD = F("MuckHeaps"), spangD = F("Spangles");
+            for (int sx = 8; billD != null && muckD != null && spangD != null && sx < p.map.Size.x - 7; sx += 6)
+                for (int sz = 8; sz < p.map.Size.z - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    float r = (p.V(c) - p.MidV).magnitude;
+                    ThingDef what;
+                    if (r < 17f) { what = spangD; if (!Chance(0.7f)) continue; }                                    // the ring
+                    else if (c.z < gz - 3 && Mathf.Abs(c.x - p.mid.x) <= 24) { what = billD; if (!Chance(0.45f)) continue; }   // the way in
+                    else if (c.x > p.mid.x + 71 && c.x < p.mid.x + 92 && c.z > gz && c.z < p.mid.z + 62) { what = muckD; if (!Chance(0.45f)) continue; }   // the east lane
+                    else continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
             p.Rim(4f);
         }
     }

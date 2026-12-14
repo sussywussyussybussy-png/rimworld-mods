@@ -974,6 +974,11 @@
 // BarMap.DrawTrophies). See there: a mounted legendary fish within six cells adds a tenth of a point of
 // reputation for every plate of four stars or better, and is drawn on its board in the colours of its look.
 //
+// THE FRIEND BRINGS A GUEST (backlog 56; houseGuest, houseGuestDish, houseGuestSeason, houseGuestsWon saved as
+// osHouseGuest...; HouseFriendSeated after GoldSeated, HouseGuestDone from Regulars where regulars are made). Once a
+// season a bar, a friend of the house who sits down with somebody new in their party has them put first in the queue;
+// seated, they order the friend's usual; four stars and they are a regular at once. See there.
+//
 // A FRIEND'S FIRST ORDER (goldFriend, goldFriendDish; set in GoldSeated, read where the order is picked;
 // FriendOrdered, called from Regulars where a regular is made). The friend of means a gold-card regular brings
 // orders whatever that regular's usual is, if it is in stock, with a mote saying so. If that plate is worth
@@ -1016,6 +1021,31 @@
 // THE REMINDER (Regulars.ReminderLine, SendReminder, in BarProgress.cs; a button in the ledger under the
 // regulars). See there: a polite note to a regular ten days into an unpaid tab, ten silver for the runner.
 //
+// WORD OF THE LAPSED (backlog 66; Regulars.WordOfLapsed in BarProgress.cs, called in Finished once the stars are
+// settled). A lapsed regular the cook's note brought back who gives four stars tells another lapsed regular, who comes
+// hungry and curious too.
+//
+// THE TWO OF THEM TOGETHER (backlog 319; Regulars.Together in BarProgress.cs, after the lapsed regulars' return). A
+// lapsed regular told about the bar by another who is served while the one who told them is about takes the stool
+// beside them: half a star each, the teller's at any bar that day. ErrorOnce 81241295.
+//
+// INTEREST WAIVED (backlog 60; Regulars.Waive, Waived, ThankWaived in BarProgress.cs; a button in the ledger under the
+// reminder; the thanks in Finished). Where tabs carry, one regular may be let off a season's interest: they come back
+// sooner that season and say so in their next review.
+//
+// THE SLATE ON THE WALL (backlog 59; OS_TabSlate, CompTabSlate and Regulars.TopTabs in BarProgress.cs; SlateTick and
+// the tip here). A chalk slate by the bar lists the running tabs by name: guests who are not regulars tip a little more
+// for reading it, and a regular whose name stands at the top for a season settles the lot, embarrassed.
+//
+// THE RUNNER'S NEWS (backlog 57; Regulars.RunnerNews, NewsTaste, NewsLine in BarProgress.cs; Diners.Taste; the catch
+// board; newsTaste and newsDay saved on BarWorld). The runner who takes the note brings back word of what the town is
+// hungry for: the next day the diners who would eat anything want that, and the catch board says so a day ahead.
+//
+// PAID BY POST (backlog 58; Regulars.Posting, PostFor in BarProgress.cs; PostTick from the bar's tick; postPaid and
+// postSilver saved as osPostPaid and osPostSilver). A regular sent the note who does not come in its five days sends
+// the silver by the next trader of their people within ten days more: the tab is settled at nine tenths, with a
+// message, and is not written off meanwhile. See there.
+//
 // MAKING IT RIGHT (Regulars.MakingRight, HouseFriend, in BarProgress.cs; called in Finished where a regular who
 // pays in advance is charged, and at the tip). See there: three five-star visits running, an offer to pay back
 // the written-off tab, and the player's choice between the silver and a friend of the house.
@@ -1027,10 +1057,27 @@
 // temper too: a star lost to a long wait comes back, or the half lost to a wait. The review says so. Not at a
 // feast, and never for the rival's diner.
 //
+// SYRUP ON THE ICE (backlog 53; OS_BerrySyrup, OS_BoilBerrySyrup; SyrupName, syrupCups saved as osSyrupCups; in
+// the shaved ice in Finished; a line in the pane and the ledger). Berries boiled down with a little sugar of their
+// own at a stove or the counter: ten berries make four jars, which keep a season. With a jar in the bar's reach
+// beside the ice, a summer cup goes out red: it is offered to every purse, not only plain tastes, and sells for
+// twice the price; one jar to a cup. The review says it was red with syrup; the pane says when there is syrup.
+//
+// THE ICE SELLER'S BELL (backlog 54; IceBell, from BarTick; iceBellSold and iceBellSilver saved as osIceBellSold and
+// osIceBellSilver; a line in the pane). With the festival stall in the yard and shaved ice in reach, on a summer
+// afternoon (noon to six) while the bar is open, the stall rings its bell and sells a cup to somebody passing, one an
+// hour, at the bar's price; red with syrup, at twice that, if there is a jar in reach. No seat, no review. Not on a
+// festival night, at a banquet or a wedding.
+//
 // HOT SAKE (HotSake; in Finished at the wait and at the pour). In winter, a bar with a lit campfire or a stove
 // that is burning or powered within its stock ring warms its sake. While it pours sake and has a bottle in
 // reach, a diner's wait counts a quarter shorter (the warm cup comes out first), the review says the sake was
 // warmed, and nobody who drinks it makes a scene. The bar's pane says when the sake is being warmed.
+//
+// THE WARMING POT (backlog 51; OS_SakeWarmingPot, WarmingPotName, WarmingPot; in HotSake). A small iron pot stand for
+// the counter, a bowl of hot water over a little wood fire with the flasks standing in it. It warms the sake without a
+// fire in the ring, and not only in winter: on any cold day (out of doors under WarmingPotCold, five degrees). It burns
+// two logs a day and holds twelve. The pane says when it is the pot that is warming the sake. ErrorOnce 81241133.
 //
 // RATTLED (rattledDay, rattledUsed, rattledWhy; Rattle in BarTick; Rattled; in Finished). The opposite of
 // collected. A host who that day was drafted, was bleeding, or got into a social fight is rattled for the
@@ -1084,6 +1131,31 @@
 // is made with it the name is written on the fame scroll with the bar and the host. A set carved before this
 // round counts as normal.
 //
+// A CHIPPED CUP (backlog 40, cloud bar round, 13 Dec; ChipCup, in Finished with the ceremony; cupsChipped saved). A
+// ceremony made in the jade set by a host whose Artistic is under ChipArt, or whose mood is under FoulMood, may chip a
+// cup: ChipChance for each point of Artistic short of ChipArt (a third of it a point), and ChipFoul more in a foul mood.
+// The set drops a quality (not below awful), with a message. A legendary set chipped loses its name with its
+// quality (the fame scroll keeps it), and the host takes it hard (OS_Bar_ChippedNamedSet, -8, five days). Counted
+// in the inspect pane.
+//
+// THE STEADY HAND (backlog 304, cloud bar round, 13 Dec; SteadyCount, Steady, in ChipCup; steadyIds, steadyRuns and
+// steadyHands saved). Every ceremony made in the jade set counts toward the host's run, and a chipped cup starts it
+// again. A host who reaches SteadyAt (50) running has a steady hand for good: ChipCup never chips for them again, a
+// message says so, and the inspect pane names the steady hands on the map.
+//
+// THEIR OWN CUP (backlog 41, cloud bar round, 13 Dec; in Finished, ownCups saved). A regular who has been given the
+// ceremony (Regulars.TeaHonoured) has a cup of their own in the jade set from then on. On each later visit, if there
+// is tea in reach and a jade set to pour into, and they have not their own bottle, the host pours them tea unasked
+// in their own cup: half a star more (OwnCupStars) on top of what the tea is worth. The regulars' list marks them
+// ("own cup"), and the inspect pane counts the cups poured.
+//
+// TEA FOR THE APPRENTICE (backlog 48, cloud bar round, 13 Dec; ApprenticeTea from CookTea; apprenticeTeaDay,
+// apprenticeTaughtDay, apprenticeTeas and apprenticeTeaPending saved). In the hour before opening, once the host has
+// had their cup and the day's cook theirs, a third cup in the ring is the apprentice's: they are sent for it, and
+// once it has them calm they learn from the host half as fast again for the evening (ApprenticeTeaLearn on the
+// Social they take from every plate the host serves). An apprentice who is the day's cook drinks once and has both.
+// Not while the apprentice is standing in. A message, a note over them ("All ears"), and the inspect line.
+//
 // SPRING AND AUTUMN (FestivalDate, FestivalStyle, FestivalName, FestivalColour; BarMap.DrawFestivalLights;
 // FestivalGlow.png). Two more festival nights, so every season has one: the spring thaw on the 8th day of the
 // year, whose dish is raw fish, and the harvest on the 38th, whose dish is fried. They run exactly as midsummer
@@ -1109,6 +1181,11 @@
 // the way a good festival does: ten bursts over the bar at closing, but in white and gold. The letter says so.
 // If the couple became the bar's regulars that night they remember it: on their anniversary visits the tip is
 // two and a half times in place of double, and the review says they still talk about the fireworks.
+//
+// FIREWORKS TO ORDER (backlog 32; CrateForFireworks, UseCrate; OS_FireworksCrate, made at the crafting spot). With a
+// crate of fireworks in the bar's reach the fireworks after a festival or a wedding go up at four stars in place of
+// four and a half, and one crate is used; at four and a half the crate is not needed and is kept. The letter says
+// which it was, and the inspect text says when one is in stock.
 //
 // LAST OF THE SEASON (in Finished before the tip; BarProgress.SeasonEnding, Regulars.SetUsual). In the last three
 // days of a season, a dish of a fish that is at its best now and about to go out is a farewell plate: half a
@@ -1140,6 +1217,10 @@
 // other, to a stockpile cell outside the ring that accepts it (the nearest such cell to the stack). Nothing is
 // forbidden and nothing is thrown away. Stacks no outside stockpile will take are left, and the message says how
 // many, so the player knows what is still to be dealt with by hand.
+//
+// THE SLOP PAIL (BarSlopPail.cs; cloud bar round, 13 Dec). With a slop pail within twelve cells, Clear the ring tips
+// what the pail has room for into it in place of a stockpile, and whoever closes up does the same with the night's
+// food going off, unasked. Tame animals that eat meat come to the pail and eat from it.
 //
 // TEN CLEAN BILLS (Building_BarCertificate.GiltAt; in Inspection and BarMap.DrawCertificates; CertificateGilt.png).
 // At a bar's tenth clean bill a letter says so and the certificate by it changes: a gilt frame is drawn over the
@@ -1176,6 +1257,9 @@
 // can set one bottle of sake from its stock aside as the house's own: ten cups. A diner who gives five
 // stars is poured a cup from it, with the host's compliments, and tips a fifth more. When the ten cups are
 // gone the order comes back and another bottle can be set aside. The inspect pane counts the cups left.
+// AGED FOR THE HOUSE (houseAged; cloud bar round, 13 Dec). With a bottle of aged sake (OS_AgedSake, from the sake
+// rack) in the stock, that is the one set aside, before a plain one: fifteen cups (HouseCupsAged), and the diner it
+// is poured for tips a quarter more instead of a fifth. It stands on the shelf darker, the colour of old sake.
 //
 // TEN THOUSAND PLATES (milestoneTold, MilestoneAt, Milestone in Finished; StatPart_FameScroll; Regulars.MostNow).
 // A bar keeps count of the plates it has served, and four numbers matter: 100, 500, 1000 and 5000. Passing
@@ -1738,6 +1822,12 @@
 // in five (STAFF OUTING) comes back with nothing: no fish, no fish of the day, only a story of the one that got away,
 // and it gets bigger every time it is told. For seven days after, a diner served while the host is at the post tips
 // a tenth more for hearing it, and one review in four says they were told it. The inspect pane counts the days.
+//
+// BACK IN AN HOUR (MoreComing, MoreComingWord; in ClosedWhy, PatienceAt and QueueTidy). A bar sold out (nothing
+// left in its stock ring) while a cook is at work on its bills at a bench in the ring (THE KNIFE ON THE TICKET)
+// does not chalk "sold out" under its name but "more coming", and the inspect pane says so. Seated diners and
+// those queueing wait half as long again before they give up. When the cook stops and the ring is still empty it
+// goes back to "sold out".
 //
 // BACK IN FIVE MINUTES (BackInFive; BarMap.DrawBackInFive; in the diner's wait). While the host is away rushing an
 // order (RUSH THE ORDER) with nobody to cover for them, a little chalk slate with a clock on it hangs on the counter
@@ -2749,6 +2839,11 @@ namespace OpenSeas
         // THE CLOSED SIGN: why nobody is being served just now, in a word or two; null if somebody could be.
         string closedWhy;
         int closedWhyAt = -9999;
+        // BACK IN AN HOUR: sold out, but a cook is at work on the next plates.
+        public const string MoreComingWord = "more coming";
+        public const float MoreComingPatience = 1.5f;
+        public bool MoreComing { get { return ClosedWhy() == MoreComingWord; } }
+
         public string ClosedWhy()
         {
             int now = Find.TickManager.TicksGame;
@@ -2761,7 +2856,12 @@ namespace OpenSeas
             else if (!Hours) closedWhy = "opens at " + openHour + "h";
             else if (apologyHost != null && host == null) closedWhy = "host away";
             else if (host == null) closedWhy = "no host";
-            else if (Stock().Count == 0) closedWhy = "sold out";
+            else if (Stock().Count == 0)
+            {
+                closedWhy = "sold out";
+                try { if (CookAtWork) closedWhy = MoreComingWord; }        // BACK IN AN HOUR
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] back in an hour: " + e, 81241058); }
+            }
             return closedWhy;
         }
 
@@ -3496,6 +3596,9 @@ namespace OpenSeas
         public int annivYear = -1;                  // the year whose anniversary has been announced
         public bool annivCalled;                    // and its visitors sent for
         public int roundsPoured;                    // rounds a regular has stood the bar from a kept bottle
+        public int toastsDrunk;                     // TOASTS REMEMBERED: rounds the host has drunk with
+        public string toastHost;                    // the host who drank the tenth, and has the title
+        public const int ToastTitleAt = 10;
         public int icedTeas;                        // pots of tea poured over ice in summer
         // A HOST IN THEIR OWN RIGHT: whose plates are counted, how many they have served alone, and who has made it
         public Pawn soloFor, journeyman;
@@ -3735,8 +3838,14 @@ namespace OpenSeas
         public List<int> dayCookN = new List<int>();           // and the plates of each that were eaten here
         public int dayCooksOf = -1;                 // the day (days passed) those are counted for
         public string topCook;                      // who made most of yesterday's
+        // THE COOK'S CUP (backlog 47): whose cup it is, the run of days they were collected, the last opening looked at
+        public string cookCup, cupStreakName;
+        public int cupStreak, cupStreakDay = -1, cookCupDay = -1;
+        public bool cookCupMissed;
         public int cookTeaDay = -1, steadyDay = -1; // the day the cook was last sent for tea; the day they are collected for
         public Pawn cookTeaPending, steadyCook;     // sent and not yet calm; collected
+        public Pawn apprenticeTeaPending;           // TEA FOR THE APPRENTICE (backlog 48): sent and not yet calm
+        public int apprenticeTeaDay = -1, apprenticeTaughtDay = -1, apprenticeTeas;   // the day sent; the day they learn the faster; how many
         public bool steadyUsed;                     // their one sure dish is made
         public int teaBreakDay = -1;                // the day the host was last sent for a cup before opening
         public bool teaPending;                     // sent, and not yet seen to have drunk it
@@ -3761,6 +3870,9 @@ namespace OpenSeas
         Pawn apologyHost;                           // AN APOLOGY IN PERSON: the host who has gone to town, and until when
         int apologyUntil;
         int specimenDay = -1;                       // SPECIMEN OF THE DAY: the day one was last served
+        // CHALKED ON THE SIGN (backlog 75): a specimen of the day is in store and a signboard stands by: a star by the price
+        public bool specimenChalked;
+        HashSet<int> starDrawn = new HashSet<int>();
         Pawn goldFriend;                            // A FRIEND'S FIRST ORDER: the friend brought, and what they will have
         ThingDef goldFriendDish;
         public bool carryTabs;                      // TABS THAT CARRY: settle only what is past half the limit
@@ -3861,6 +3973,24 @@ namespace OpenSeas
             Pay(price);
             secondRounds++; secondRoundSilver += price;
             MoteMaker.ThrowText(diner.DrawPos, Map, (tea ? "Another pot of tea +" : "Another sake +") + price, new Color(0.95f, 0.9f, 0.7f), 3.5f);
+            return true;
+        }
+
+        // THE FIN RE-STEEPED (13 Dec, backlog 326; PitLeviathanDishes.Hirezake): a second hot pour over the same fin
+        // (tsugizake), at half what a sake with the snacks costs. False if there is no sake in reach, or the diner will not
+        // drink it.
+        public bool Tsugizake(Pawn diner, out int paid)
+        {
+            paid = 0;
+            if (!Spawned || diner == null || !diner.Spawned) return false;
+            Thing drink = Sake();
+            if (drink == null || !BarDrinks.WillDrink(diner, drink.def)) return false;
+            paid = Mathf.Max(1, Mathf.RoundToInt(drink.MarketValue));
+            UseNote(drink);
+            Thing poured = drink.stackCount > 1 ? drink.SplitOff(1) : drink;
+            if (!poured.Destroyed) poured.Destroy(DestroyMode.Vanish);
+            Pay(paid);
+            MoteMaker.ThrowText(diner.DrawPos, Map, "Tsugizake, over the same fin +" + paid, new Color(1f, 0.8f, 0.5f), 3.5f);
             return true;
         }
 
@@ -4458,6 +4588,17 @@ namespace OpenSeas
         public Pawn cat;
         public int catDay = -1, nextCat;
         public int nextInspection, cleanBills;
+        // THE CERTIFICATE TRAVELS (BarCertificate.cs): its own clean bills and half a travelled gilt certificate's
+        public int CleanBillsCounted
+        {
+            get
+            {
+                int b = 0;
+                try { b = Building_BarCertificate.Borrowed(this); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] borrowed clean bills: " + e, 81241075); }
+                return cleanBills + b;
+            }
+        }
         public int mopAt;                           // MOP AND BUCKET: the tick of the next pass with the mop
         public int wetUntil;                        // WET FLOOR (round 1500): the floor is wet until this tick (not saved)
         public const int WetFor = 2500;
@@ -4465,7 +4606,11 @@ namespace OpenSeas
         public bool Wet { get { return Spawned && wetUntil > Find.TickManager.TicksGame; } }
         public bool inspectorDue;                   // THE INSPECTOR EATS: a clean bill, and they have not eaten yet
         public int inspectorPlates;                 // lines the inspector has written on the certificate
+        public int usualKept;                       // inspections where the usual let a fault go
+        public int inspectorWordUntil, inspectorSentDay = -1, inspectorSent;   // WORD FROM THE INSPECTOR: until when, the day one last came, how many
+        public string inspectorUsual;               // THE INSPECTOR'S USUAL: the dish they ask for, from the third line (defName)
         public bool inspectionWarned, cleanNow;
+        public bool readyTold;                      // READY FOR THE VISIT: told on this inspection's eve
         public int cleanRun;                        // clean bills in a row (the certificate on the wall)
         public List<int> cleanTicks = new List<int>();      // THE SPOTLESS YEAR (round 1662): when each clean bill since the last fine came
         public bool spotless;                               // four of them inside a year: the house is patient-with until a fine
@@ -5471,6 +5616,13 @@ namespace OpenSeas
                 float t = room.Temperature;
                 float off = t < comfy.min ? comfy.min - t : t > comfy.max ? t - comfy.max : 0f;
                 if (off > 0f && t < comfy.min && room.PsychologicallyOutdoors && BrazierWarm) { off = 0f; why += ", warm by the brazier in the cold"; }      // BRAZIER WARMTH
+                if (off > 0f && t < comfy.min && room.PsychologicallyOutdoors)                                   // WARM STONES (backlog 312)
+                {
+                    bool stones = false;
+                    try { stones = BarWarmStones.Warm(this); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] warm stones: " + e, 81241257); }
+                    if (stones) { off = 0f; why += ", warm on hot stones wrapped in cloth"; }
+                }
                 if (off > 0f)
                 {
                     bool cold = t < comfy.min;
@@ -5805,6 +5957,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref annivYear, "annivYear", -1);
             Scribe_Values.Look(ref annivCalled, "annivCalled");
             Scribe_Values.Look(ref roundsPoured, "roundsPoured");
+            Scribe_Values.Look(ref toastsDrunk, "toastsDrunk");
+            Scribe_Values.Look(ref toastHost, "toastHost");
             Scribe_Values.Look(ref icedTeas, "icedTeas");
             Scribe_Values.Look(ref icedSakes, "icedSakes");
             Scribe_Values.Look(ref pauperPickles, "pauperPickles");
@@ -5824,6 +5978,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref garnishPicked, "garnishPicked", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit) GarnishFix();
             Scribe_Values.Look(ref iceCups, "iceCups");
+            Scribe_Values.Look(ref syrupCups, "osSyrupCups", 0);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (praiseNames == null) praiseNames = new List<string>();
@@ -5842,9 +5997,16 @@ namespace OpenSeas
             Scribe_Values.Look(ref noCandleDay, "osNoCandleDay", -1);
             Scribe_Values.Look(ref milestoneTold, "milestoneTold");
             Scribe_Values.Look(ref houseCups, "houseCups");
+            Scribe_Values.Look(ref houseAged, "houseAged", false);
+            Scribe_Values.Look(ref kitchenOf, "osKitchenOf");
             Scribe_Values.Look(ref inspectorDue, "inspectorDue");
             Scribe_Values.Look(ref mopAt, "mopAt");
             Scribe_Values.Look(ref inspectorPlates, "inspectorPlates");
+            Scribe_Values.Look(ref inspectorUsual, "osInspectorUsual");
+            Scribe_Values.Look(ref usualKept, "osUsualKept");
+            Scribe_Values.Look(ref inspectorWordUntil, "osInspectorWordUntil");
+            Scribe_Values.Look(ref inspectorSentDay, "osInspectorSentDay", -1);
+            Scribe_Values.Look(ref inspectorSent, "osInspectorSent");
             Scribe_Values.Look(ref soldStreak, "soldStreak");
             Scribe_Values.Look(ref tickets, "tickets");
             Scribe_Values.Look(ref releaseAtClose, "osReleaseAtClose");
@@ -5883,9 +6045,19 @@ namespace OpenSeas
             Scribe_Values.Look(ref dayCooksOf, "dayCooksOf", -1);
             Scribe_Values.Look(ref topCook, "topCook");
             Scribe_Values.Look(ref cookTeaDay, "cookTeaDay", -1);
+            Scribe_Values.Look(ref cookCup, "osCookCup");
+            Scribe_Values.Look(ref cupStreakName, "osCupStreakName");
+            Scribe_Values.Look(ref cupStreak, "osCupStreak", 0);
+            Scribe_Values.Look(ref cupStreakDay, "osCupStreakDay", -1);
+            Scribe_Values.Look(ref cookCupDay, "osCookCupDay", -1);
+            Scribe_Values.Look(ref cookCupMissed, "osCookCupMissed", false);
             Scribe_Values.Look(ref steadyDay, "steadyDay", -1);
             Scribe_Values.Look(ref steadyUsed, "steadyUsed");
             Scribe_References.Look(ref cookTeaPending, "cookTeaPending");
+            Scribe_References.Look(ref apprenticeTeaPending, "osApprenticeTeaPending");
+            Scribe_Values.Look(ref apprenticeTeaDay, "osApprenticeTeaDay", -1);
+            Scribe_Values.Look(ref apprenticeTaughtDay, "osApprenticeTaughtDay", -1);
+            Scribe_Values.Look(ref apprenticeTeas, "osApprenticeTeas", 0);
             Scribe_References.Look(ref steadyCook, "steadyCook");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
@@ -5914,6 +6086,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref cutRun, "cutRun");
             Scribe_Values.Look(ref priceDay, "priceDay", -1);
             Scribe_References.Look(ref goldFriend, "goldFriend");
+            Scribe_References.Look(ref houseGuest, "osHouseGuest");
+            Scribe_Defs.Look(ref houseGuestDish, "osHouseGuestDish");
+            Scribe_Values.Look(ref houseGuestSeason, "osHouseGuestSeason", -1);
+            Scribe_Values.Look(ref houseGuestsWon, "osHouseGuestsWon", 0);
             Scribe_Values.Look(ref specimenDay, "specimenDay", -1);
             Scribe_References.Look(ref apologyHost, "apologyHost");
             Scribe_Collections.Look(ref complaints, "complaints", LookMode.Value);
@@ -6090,6 +6266,7 @@ namespace OpenSeas
             Scribe_References.Look(ref tallyB, "tallyB");
             Scribe_Values.Look(ref catWelcome, "catWelcome", true);
             Scribe_Values.Look(ref nextInspection, "nextInspection");
+            Scribe_Values.Look(ref readyTold, "osReadyTold", false);
             Scribe_Values.Look(ref cleanBills, "cleanBills");
             Scribe_Values.Look(ref cleanRun, "cleanRun");
             Scribe_Collections.Look(ref cleanTicks, "cleanTicks", LookMode.Value);       // THE SPOTLESS YEAR (round 1662)
@@ -6143,6 +6320,51 @@ namespace OpenSeas
             Scribe_Values.Look(ref fireworks, "fireworks");
             Scribe_Values.Look(ref whiteWorks, "whiteWorks");
             Scribe_Values.Look(ref stallAt, "stallAt");
+            Scribe_Values.Look(ref marketSold, "marketSold", 0);
+            Scribe_Values.Look(ref iceBellSold, "osIceBellSold", 0);
+            Scribe_Values.Look(ref iceBellSilver, "osIceBellSilver", 0);
+            Scribe_Values.Look(ref postPaid, "osPostPaid", 0);
+            Scribe_Values.Look(ref postSilver, "osPostSilver", 0);
+            Scribe_Values.Look(ref slateTopId, "osSlateTopId", -1);
+            Scribe_Values.Look(ref slateTopSince, "osSlateTopSince", -1);
+            Scribe_Values.Look(ref slateShamed, "osSlateShamed", 0);
+            Scribe_Values.Look(ref slateSilver, "osSlateSilver", 0);
+            Scribe_Values.Look(ref slateTips, "osSlateTips", 0);
+            Scribe_Values.Look(ref sweetsGiven, "sweetsGiven", 0);
+            Scribe_Values.Look(ref boxesSold, "boxesSold", 0);
+            Scribe_Values.Look(ref cupsChipped, "cupsChipped", 0);
+            Scribe_Values.Look(ref poursShown, "osPoursShown", 0);
+            Scribe_Values.Look(ref boardsServed, "osBoardsServed", 0);              // THE BONES OF THE BOARD (backlog 322)                  // THE STEADY HAND'S CUP (backlog 325)
+            Scribe_Collections.Look(ref boardEaters, "osBoardEaters", LookMode.Reference);    // A CARD FOR THE JAR (backlog 333)
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (boardEaters == null) boardEaters = new List<Pawn>(); boardEaters.RemoveAll(q => q == null); }
+            Scribe_Collections.Look(ref keptFins, "osKeptFins", LookMode.Deep);    // THE FIN SAVED FOR A FRIEND (backlog 328)
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (keptFins == null) keptFins = new List<KeptFin>(); keptFins.RemoveAll(k => k == null || (k.back ? k.giver == null : k.friend == null)); }
+            Scribe_Collections.Look(ref steadyIds, "osSteadyIds", LookMode.Value);       // THE STEADY HAND
+            Scribe_Collections.Look(ref steadyRuns, "osSteadyRuns", LookMode.Value);
+            Scribe_Collections.Look(ref steadyHands, "osSteadyHands", LookMode.Value);
+            Scribe_Collections.Look(ref shownIds, "osShownIds", LookMode.Value);       // THE CUP HANDED ON (backlog 329)
+            Scribe_Collections.Look(ref shownBy, "osShownBy", LookMode.Value);
+            Scribe_Collections.Look(ref cupNames, "osCupNames", LookMode.Value);
+            Scribe_Collections.Look(ref firstAlone, "osFirstAlone", LookMode.Value);
+            ExposeFinCups();                                                       // THE FIN'S OWN CUP (backlog 335)
+            ExposeAshGlaze();                                                      // THE ASH GLAZE (backlog 336)
+            ExposeGoldMend();                                                      // MENDED WITH GOLD (backlog 303)
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (shownIds == null || shownBy == null || shownIds.Count != shownBy.Count) { shownIds = new List<int>(); shownBy = new List<string>(); }
+                if (cupNames == null) cupNames = new List<string>();
+                if (firstAlone == null) firstAlone = new List<int>();
+            }
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (steadyIds == null) steadyIds = new List<int>();
+                if (steadyRuns == null || steadyRuns.Count != steadyIds.Count) steadyRuns = new List<int>(new int[steadyIds.Count]);
+                if (steadyHands == null) steadyHands = new List<int>();
+            }
+            Scribe_Values.Look(ref ownCups, "ownCups", 0);
+            Scribe_Values.Look(ref chilledSakes, "chilledSakes", 0);
+            Scribe_Values.Look(ref boxSeason, "boxSeason", -1);
+            Scribe_Values.Look(ref marketSilver, "marketSilver", 0);
             Scribe_Values.Look(ref stallSold, "stallSold");
             Scribe_Values.Look(ref stallSilver, "stallSilver");
             Scribe_Values.Look(ref festivalStars, "festivalStars");
@@ -6412,6 +6634,10 @@ namespace OpenSeas
             catch (Exception) { }
             try { if (FollowedToday() != null) p = p * 5 / 4; }       // THE COOK'S FOLLOWING
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook's following: " + e, 81223742); }
+            try { if (MoreComing) p = Mathf.RoundToInt(p * MoreComingPatience); }        // BACK IN AN HOUR
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] back in an hour, seated: " + e, 81241059); }
+            try { p = Mathf.RoundToInt(p * PitLeviathanDishes.ViperStare(this)); }        // THE LASH VIPER'S HEAD (PitLeviathanDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Lash Viper's head: " + e, 81241110); }
             return p;
         }
 
@@ -6636,7 +6862,25 @@ namespace OpenSeas
             return n;
         }
 
-        Thing InReach(string defName)
+        // FIREWORKS TO ORDER (backlog 32, cloud bar round, 13 Dec; OS_FireworksCrate, made at the crafting spot). With a
+        // crate of fireworks in the bar's reach, the fireworks after a festival or a wedding go up at four stars in place
+        // of four and a half, and the crate is used. A night of four and a half needs no crate and leaves it alone.
+        public const string FireworksCrate = "OS_FireworksCrate";
+        public const float CrateFireworkStars = 4f;
+        Thing CrateForFireworks(float stars)
+        {
+            if (stars >= 4.5f || stars < CrateFireworkStars) return null;
+            return InReach(FireworksCrate);
+        }
+
+        static void UseCrate(Thing c)
+        {
+            if (c == null || c.Destroyed) return;
+            Thing one = c.stackCount > 1 ? c.SplitOff(1) : c;
+            if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+        }
+
+        public Thing InReach(string defName)
         {
             if (!Spawned) return null;
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
@@ -6728,7 +6972,7 @@ namespace OpenSeas
 
         public bool Hours
         {
-            get { if (devAllHours) return true; if (DayOffToday) return false; int h = GenLocalDate.HourOfDay(Map); return (h >= openHour && h < closeHour) || LateShiftNow; }
+            get { if (devAllHours) return true; if (DayOffToday) return false; int h = GenLocalDate.HourOfDay(Map); return (h >= openHour && h < closeHour) || LateShiftNow || BarNightOfTheDeep.Late(this); }
         }
 
         // ---- DEV ACTIONS (Debug actions menu > Open Seas > "Sushi bar: ..."): skip the waiting, to see the bar work.
@@ -7244,6 +7488,33 @@ namespace OpenSeas
         // SEASONAL REGULAR
         public List<Pawn> seasonRegs = new List<Pawn>();
         public List<int> seasonFrom = new List<int>();
+        // KEPT FOR NEXT YEAR (backlog 30, cloud bar round, 13 Dec). A regular whose usual is a dish of a seasonal fish, set in
+        // an earlier year (by the last of the season, say), who is served it on the first day of that fish's season comes
+        // back to it like an old promise: half a star, a strong good memory (OS_KeptForNextYear, +8 for six days), a line in
+        // the guest book in their own words, and a message. Once a year for each regular.
+        float KeptForNextYear(Pawn diner, ThingDef def, ThingDef fish, float stars, ref string why)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || Regulars.Usual(diner) != def || !BarProgress.FirstDayOfSeason(Map)) return stars;
+            int idx = BarProgress.SeasonIndex(Map), year = GenLocalDate.Year(Map);
+            if (idx < 0 || FishTiers.BestSeason(fish) < 0 || FishTiers.InSeason(fish, idx) <= 0) return stars;
+            int since = Regulars.UsualSince(diner);
+            if (since >= year) return stars;
+            if (w.keptYear == null) w.keptYear = new List<string>();
+            string key = diner.thingIDNumber + ":" + year;
+            if (w.keptYear.Contains(key)) return stars;
+            w.keptYear.Add(key);
+            while (w.keptYear.Count > 80) w.keptYear.RemoveAt(0);
+            string season = new[] { "spring", "summer", "autumn", "winter" }[idx];
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_KeptForNextYear");
+            if (t != null && diner.needs != null && diner.needs.mood != null) diner.needs.mood.thoughts.memories.TryGainMemory(t);
+            GuestBook.Note(diner.LabelShort + ", the first day of " + season + ", year " + year + ": \"I said I would be back for the first " + fish.label + " of the " + season + ", and here it is, the " + def.label + ", the same as I had it. Same time next year.\"");
+            if (diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "Same as last year", new Color(1f, 0.92f, 0.7f), 4f);
+            Messages.Message(diner.LabelShort + " came back to " + Label + " for the first " + fish.label + " of the " + season + ", a year on, and was served their usual " + def.label + ". They have written it in the guest book.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+            why += ", their usual " + def.label + " on the first day of the " + fish.label + "'s season, a year on";
+            return Mathf.Min(5f, stars + 0.5f);
+        }
+
         void NoteSeasonal(Pawn diner)
         {
             if (seasonRegs == null) seasonRegs = new List<Pawn>();
@@ -8248,6 +8519,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] staff eat the stragglers: " + e, 81223928); }
             try { if (releaseAtClose) ReleaseFading(); }      // RELEASE AT CLOSING
             catch (Exception e) { Log.ErrorOnce("[Open Seas] release at closing: " + e, 81223926); }
+            try { if (by != null && by.Spawned && !by.Dead) Building_SlopPail.Send(this, by, StaleInRing(), false); }      // THE SLOP PAIL: the night's food going off, tipped
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the slop pail at closing up: " + e, 81241084); }
             if (songDay == GenDate.DaysPassed && ringDay == songDay) Messages.Message(Label + " is closed up after a night on song: " + ringCount + " ringed plates went out.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);      // RING OF THE HOUSE
             var dirt = new List<Thing>();
             foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, StockRadius, true))
@@ -8580,6 +8853,8 @@ namespace OpenSeas
                 if (rank >= 0 && !Tuned) rank--;      // TUNED BY HAND: a grade worse out of tune
                 int pct = rank < 0 ? 15 : musicPcts[Mathf.Clamp(rank, 0, musicPcts.Length - 1)];
                 if (BarProgress.BatonNear(this)) pct += BarProgress.BatonPct;      // THE CHOIRMASTER'S BATON (round 1286)
+                try { pct = PitLeviathanDishes.EarMusicPct(this, pct); }      // THE LISTENER'S EAR (PitLeviathanDishes.cs)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the Listener's ear and the music: " + e, 81241135); }
                 return pct;
             }
         }
@@ -8969,7 +9244,10 @@ namespace OpenSeas
         {
             get
             {
-                if (!Spawned || BarProgress.SeasonIndex(Map) != 3) return false;
+                if (!Spawned) return false;
+                try { if (WarmingPot != null) return true; }                                         // THE WARMING POT (backlog 51)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the warming pot: " + e, 81241133); }
+                if (BarProgress.SeasonIndex(Map) != 3) return false;
                 for (int k = 0; k < sakeFires.Length; k++)
                 {
                     ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(sakeFires[k]);
@@ -8986,6 +9264,30 @@ namespace OpenSeas
                     }
                 }
                 return false;
+            }
+        }
+
+        // THE WARMING POT (backlog 51): a lit pot stand with wood in it, in the bar's reach, on a cold day (winter, or out
+        // of doors under 5 degrees, whatever the season). Null if there is none, or it is not cold.
+        public const string WarmingPotName = "OS_SakeWarmingPot";
+        public const float WarmingPotCold = 5f;
+        public Thing WarmingPot
+        {
+            get
+            {
+                if (!Spawned) return null;
+                if (BarProgress.SeasonIndex(Map) != 3 && Map.mapTemperature.OutdoorTemp >= WarmingPotCold) return null;
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(WarmingPotName);
+                if (def == null) return null;
+                List<Thing> all = Map.listerThings.ThingsOfDef(def);
+                for (int i = 0; i < all.Count; i++)
+                {
+                    Thing t = all[i];
+                    if (t == null || !t.Spawned || !t.Position.InHorDistOf(Position, StockRadius)) continue;
+                    CompRefuelable fuel = t.TryGetComp<CompRefuelable>();
+                    if (fuel == null || fuel.HasFuel) return t;
+                }
+                return null;
             }
         }
 
@@ -9087,10 +9389,90 @@ namespace OpenSeas
             dayCooksOf = today;
         }
 
+        // THE COOK'S CUP (backlog 47, cloud bar round, 13 Dec). A cook who has had their tea before opening five days
+        // running asks for a cup of their own. From then on, at each opening, if there is tea in the ring they are glad of
+        // it (OS_CooksCup, a day); the first opening there is none they mind (OS_CooksCupMissed), once until it is back.
+        // A new cook who makes their own run of five takes the cup over.
+        public const int CupStreakDays = 5;
+        void CupStreak(Pawn c, int today)
+        {
+            if (c == null) return;
+            string n = c.LabelShort;
+            if (cupStreakName == n && cupStreakDay == today) return;
+            cupStreak = cupStreakName == n && cupStreakDay == today - 1 ? cupStreak + 1 : 1;
+            cupStreakName = n; cupStreakDay = today;
+            if (cupStreak < CupStreakDays || cookCup == n) return;
+            cookCup = n; cookCupMissed = false;
+            Messages.Message(n + " has had tea before opening at " + Label + " " + CupStreakDays + " days running and has asked for a cup of their own. They will be glad of it at every opening with tea in the ring, and put out the first day there is none.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
+        }
+        void CooksCup(int today)
+        {
+            if (cookCup.NullOrEmpty() || cookCupDay == today || GenLocalDate.HourOfDay(Map) != openHour) return;
+            cookCupDay = today;
+            Pawn c = null;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                if (p != null && p.LabelShort == cookCup) { c = p; break; }
+            if (c == null || c.needs == null || c.needs.mood == null) return;
+            bool tea = InReachAll("OS_TeaCup").Count > 0;
+            ThoughtDef td = DefDatabase<ThoughtDef>.GetNamedSilentFail(tea ? "OS_CooksCup" : "OS_CooksCupMissed");
+            if (tea) { cookCupMissed = false; if (td != null) c.needs.mood.thoughts.memories.TryGainMemory(td); return; }
+            if (cookCupMissed) return;
+            cookCupMissed = true;
+            if (td != null) c.needs.mood.thoughts.memories.TryGainMemory(td);
+            Messages.Message(c.LabelShort + "'s cup is on its hook at " + Label + " and there is no tea in the ring this opening. They notice.", new LookTargets(c), MessageTypeDefOf.NegativeEvent, false);
+        }
+
+        // TEA FOR THE APPRENTICE (backlog 48, cloud bar round, 13 Dec). After the host's cup and the cook's, in the hour
+        // before opening, if a third cup is in the ring the apprentice is sent for it too, and once it has them calm they
+        // learn from the host half as fast again for the evening (ApprenticeTeaLearn, where the apprentice learns from
+        // every plate the host serves). An apprentice who is also the day's cook drinks once and has both. Not while the
+        // apprentice is standing in behind the bar. The inspect pane counts the cups.
+        public const float ApprenticeTeaLearn = 1.5f;
+        public bool ApprenticeTaught { get { return apprentice != null && apprenticeTaughtDay == GenDate.DaysPassed; } }
+        void ApprenticeTea(int today)
+        {
+            Pawn a = apprentice;
+            if (a == null) { apprenticeTeaPending = null; return; }
+            if (apprenticeTeaPending != null)
+            {
+                Pawn c = apprenticeTeaPending;
+                if (apprenticeTeaDay != today || c != a || c.Dead || !c.Spawned || c.Map != Map) { apprenticeTeaPending = null; return; }
+                HediffDef calm = DefDatabase<HediffDef>.GetNamedSilentFail("OS_TeaCalm");
+                if (calm != null && c.health != null && c.health.hediffSet.HasHediff(calm))
+                {
+                    apprenticeTeaPending = null;
+                    apprenticeTaughtDay = today; apprenticeTeas++;
+                    MoteMaker.ThrowText(c.DrawPos, Map, "All ears", new Color(0.8f, 1f, 0.8f), 3.5f);
+                    Messages.Message(c.LabelShort + ", the apprentice at " + Label + ", has had a cup of tea before opening too, from the third cup in the ring. Tonight they will learn from " + (host == null ? "the host" : host.LabelShort) + " half as fast again.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
+                }
+                return;
+            }
+            if (apprenticeTeaDay == today || covering || a == host) return;
+            if (GenLocalDate.HourOfDay(Map) != openHour - 1) return;
+            if (teaPending || cookTeaPending != null) return;                                         // the host's cup, then the cook's
+            if (cookTeaDay != today && !topCook.NullOrEmpty() && (host == null || topCook != host.LabelShort)) return;
+            if (!Fit(a, Map) || a.Drafted || a.Map != Map) return;
+            if (a.CurJob != null && (a.CurJob.playerForced || a.CurJob.def == JobDefOf.Ingest)) return;
+            Thing cup = null;
+            List<Thing> cups = InReachAll("OS_TeaCup");
+            for (int i = 0; i < cups.Count; i++)
+                if (!cups[i].IsForbidden(a) && a.CanReserveAndReach(cups[i], PathEndMode.Touch, Danger.Some, 10, 1)) { cup = cups[i]; break; }
+            if (cup == null) { apprenticeTeaDay = today; return; }
+            Job j = JobMaker.MakeJob(JobDefOf.Ingest, cup);
+            j.count = 1;
+            if (!a.jobs.TryTakeOrderedJob(j, JobTag.Misc)) return;
+            apprenticeTeaDay = today;
+            apprenticeTeaPending = a;
+        }
+
         void CookTea()
         {
             if (!open || !Spawned) return;
             int today = GenDate.DaysPassed;
+            try { CooksCup(today); }      // THE COOK'S CUP
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook's own cup: " + e, 81241048); }
+            try { ApprenticeTea(today); }      // TEA FOR THE APPRENTICE
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] tea for the apprentice: " + e, 81241123); }
             if (dayCooks == null) { dayCooks = new List<string>(); dayCookN = new List<int>(); }
             if (dayCooksOf != today) RollCooks(today);
             if (cookTeaPending != null)
@@ -9104,6 +9486,8 @@ namespace OpenSeas
                     steadyCook = c; steadyDay = today; steadyUsed = false;
                     MoteMaker.ThrowText(c.DrawPos, Map, "Collected", new Color(0.8f, 1f, 0.8f), 3.5f);
                     Messages.Message(c.LabelShort + ", who cooked most of yesterday's plates at " + Label + ", has had a cup of tea before opening. Their first dish today will not come out below good.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
+                    CupStreak(c, today);
+                    if (c == apprentice && apprenticeTaughtDay != today) { apprenticeTaughtDay = today; apprenticeTeaDay = today; apprenticeTeas++; }      // one cup serves for both
                 }
                 return;
             }
@@ -9116,7 +9500,7 @@ namespace OpenSeas
             if (cook == host)
             {
                 // host and cook in one: their own tea break serves for both
-                if (collectedDay == GenLocalDate.DayOfYear(Map)) { cookTeaDay = today; steadyCook = cook; steadyDay = today; steadyUsed = false; }
+                if (collectedDay == GenLocalDate.DayOfYear(Map)) { cookTeaDay = today; steadyCook = cook; steadyDay = today; steadyUsed = false; CupStreak(cook, today); }
                 return;
             }
             if (GenLocalDate.HourOfDay(Map) != openHour - 1) return;
@@ -9408,6 +9792,58 @@ namespace OpenSeas
         }
 
         // SCROLL IN THE QUEUE: the scrolls of names on this map with anything written on them, near the bar.
+        // ADMIRING THE TROPHY (backlog 73, cloud bar round, 13 Dec). Diners waiting in the queue within six cells and sight of
+        // a mounted trophy board pass the time looking at it: they wait a third as long again before giving up (not on top
+        // of the scroll). The first look each sitting, one in ten asks who caught it, and if that colonist is on the map
+        // they are pleased (OS_TrophyAskedAbout), once a day.
+        public const float TrophyPatience = 1.35f;
+        HashSet<int> trophySeen = new HashSet<int>();
+        int trophyAskedDay = -1;
+        List<Building_TrophyBoard> TrophiesInSight()
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Building_TrophyBoard.DefName);
+            if (def == null) return null;
+            List<Building_TrophyBoard> found = null;
+            List<Thing> all = Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                Building_TrophyBoard b = all[i] as Building_TrophyBoard;
+                if (b == null || !b.Spawned || !b.Mounted || !b.Position.InHorDistOf(Position, 20f)) continue;
+                if (found == null) found = new List<Building_TrophyBoard>();
+                found.Add(b);
+            }
+            return found;
+        }
+        bool AdmiresTrophy(Pawn p, List<Building_TrophyBoard> trophies)
+        {
+            if (p == null || !p.Spawned || trophies == null) return false;
+            if (trophySeen == null) trophySeen = new HashSet<int>();
+            for (int i = 0; i < trophies.Count; i++)
+            {
+                Building_TrophyBoard b = trophies[i];
+                if (!p.Position.InHorDistOf(b.Position, 6f) || !GenSight.LineOfSight(p.Position, b.Position, Map, true)) continue;
+                if (trophySeen.Add(p.thingIDNumber))
+                {
+                    MoteMaker.ThrowText(p.DrawPos, Map, "Admiring the " + b.fish.label, new Color(0.95f, 0.9f, 0.75f), 3.5f);
+                    if (!b.caughtBy.NullOrEmpty() && trophyAskedDay != GenDate.DaysPassed && Rand.Chance(0.1f))
+                    {
+                        Pawn by = null;
+                        foreach (Pawn c in Map.mapPawns.FreeColonistsSpawned) if (c.LabelShortCap == b.caughtBy) { by = c; break; }
+                        if (by != null && by.needs != null && by.needs.mood != null)
+                        {
+                            trophyAskedDay = GenDate.DaysPassed;
+                            ThoughtDef td = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_TrophyAskedAbout");
+                            if (td != null) by.needs.mood.thoughts.memories.TryGainMemory(td);
+                            MoteMaker.ThrowText(by.DrawPos, Map, "Asked who caught it", new Color(0.8f, 1f, 0.8f), 4f);
+                            Messages.Message(p.LabelShort + ", waiting for a seat at " + Label + ", asked who caught the " + b.fish.label + " on the board. Word got back to " + by.LabelShort + ".", new LookTargets(by), MessageTypeDefOf.PositiveEvent, false);
+                        }
+                    }
+                }
+                return true;
+            }
+            return false;
+        }
+
         List<Thing> ScrollsInSight()
         {
             BarWorld w = BarWorld.Get;
@@ -9815,6 +10251,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the rattled host: " + e, 81223621); }
             try { KindWord(); }      // A WORD FROM A REGULAR (round 1671)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a word from a regular: " + e, 81238130); }
+            try { if ((now / 250) % 4 == 0) specimenChalked = open && specimenDay != GenDate.DaysPassed && BarProgress.SignNear(this) && SpecimenOfDay() != null; }      // CHALKED ON THE SIGN
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the star chalked on the sign: " + e, 81241049); }
             try { RefreshDayInStock(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the sign of the day: " + e, 81223457); }
             Requests(now);
@@ -9824,6 +10262,14 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the clock strikes: " + e, 81237671); }
             try { Festival(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
+            try { MarketStall(now); }      // STALL ON MARKET DAY
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stall on market day: " + e, 81241041); }
+            try { IceBell(now); }          // THE ICE SELLER'S BELL
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the ice seller's bell: " + e, 81241142); }
+            try { PostTick(now); }         // PAID BY POST
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a tab paid by post: " + e, 81241143); }
+            try { SlateTick(now); }        // THE SLATE ON THE WALL
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the slate on the wall: " + e, 81241151); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
             try { WhaleTable(); }      // THE WHALE'S OWN TABLE
@@ -9970,6 +10416,8 @@ namespace OpenSeas
             if (BarProgress.ShelfBottlesNear(this) >= Building_BottleShelf.Following) chance *= 1.1f;
             if (FestivalNow) chance *= 2f;
             if (LeviathanSea.WatchedToday(Map)) chance *= 1.5f;     // WHALE WATCHERS (Leviathan.cs)
+            try { chance *= PitLeviathanDishes.Lure(this); }        // THE LANTERN THIEF'S LURE (PitLeviathanDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lantern thief's lure at a bar: " + e, 81241070); }
             bool missed = missLeft > 0 && missDay == GenLocalDate.DayOfYear(Map);
             if (missed) chance = 1f;        // the day after a day off
             try { QueueTidy(now); }
@@ -10065,6 +10513,8 @@ namespace OpenSeas
                         }
                         try { GoldSeated(first, now); }
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] the gold card's guest: " + e, 81223490); }
+                        try { HouseFriendSeated(first, now); }      // THE FRIEND BRINGS A GUEST
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] a friend of the house's guest: " + e, 81241144); }
                         continue;
                     }
                 }
@@ -10078,6 +10528,8 @@ namespace OpenSeas
                 Seat(guest, guestAt);
                 try { GoldSeated(guest, now); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the gold card's guest: " + e, 81223491); }
+                try { HouseFriendSeated(guest, now); }      // THE FRIEND BRINGS A GUEST
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a friend of the house's guest: " + e, 81241145); }
                 if (missed)
                 {
                     MoteMaker.ThrowText(guest.DrawPos, Map, "Missed the place", new Color(1f, 0.9f, 0.6f), 3.5f);
@@ -10245,6 +10697,48 @@ namespace OpenSeas
             return same;
         }
 
+        // THE FRIEND BRINGS A GUEST (backlog 56, cloud bar round, 13 Dec; houseGuest, houseGuestDish, houseGuestSeason,
+        // houseGuestsWon saved). Once a season at each bar, when a friend of the house (Regulars.HouseFriend: one who
+        // offered to make a written-off tab right) sits down with somebody new in their party, that somebody is their
+        // guest: put at the head of the queue, and when seated orders whatever the friend's usual is, if it is in stock
+        // ("whatever they're having"). If the guest gives four stars or more they are a regular at once, without the five
+        // stars and the toss of a coin anybody else needs (HouseGuestDone, called where regulars are made). One guest at
+        // a time a bar; not at a banquet, and never the gold card's own guest.
+        Pawn houseGuest;
+        ThingDef houseGuestDish;
+        public int houseGuestSeason = -1, houseGuestsWon;
+        void HouseFriendSeated(Pawn diner, int now)
+        {
+            if (BanquetOn || diner == null || !Regulars.HouseFriend(diner) || (houseGuest != null && houseGuest.Spawned)) return;
+            int season = GenLocalDate.Year(Map) * 4 + Mathf.Max(0, BarProgress.SeasonIndex(Map));
+            if (season == houseGuestSeason) return;
+            Lord lord = diner.GetLord();
+            if (lord == null) return;
+            Pawn guest = null;
+            for (int k = 0; k < lord.ownedPawns.Count; k++)
+            {
+                Pawn f = lord.ownedPawns[k];
+                if (f == null || f == diner || f == goldFriend || !f.Spawned || f.Downed || !f.RaceProps.Humanlike || !BarMap.IsGuest(f)) continue;
+                if (Regulars.Is(f) || Critic.Is(f) || f.jobs == null || f.jobs.curDriver is JobDriver_DineAtBar) continue;
+                guest = f;
+                break;
+            }
+            if (guest == null) return;
+            houseGuestSeason = season;
+            houseGuest = guest; houseGuestDish = Regulars.Usual(diner);
+            if (!queue.Contains(guest)) { queue.Insert(0, guest); queued.Insert(0, now); }
+            MoteMaker.ThrowText(guest.DrawPos, Map, "Brought by " + diner.LabelShort, new Color(0.85f, 1f, 0.75f), 3.5f);
+            Messages.Message(diner.LabelShort + ", a friend of the house at " + Label + ", has brought somebody new along: " + guest.LabelShort + ", who has the next seat" + (houseGuestDish == null ? "." : " and will have what " + diner.LabelShort + " has.") + " Treat them well, and they will be back.", new LookTargets(guest), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // the guest a friend of the house brought has finished: true if it was them (and they are forgotten either way)
+        public bool HouseGuestDone(Pawn diner)
+        {
+            if (diner == null || diner != houseGuest) return false;
+            houseGuest = null; houseGuestDish = null;
+            return true;
+        }
+
         void GoldSeated(Pawn diner, int now)
         {
             if (BanquetOn || !Regulars.Gold(diner)) return;
@@ -10305,6 +10799,52 @@ namespace OpenSeas
             return true;
         }
 
+        // FRIENDS AT THE DOOR (backlog 55, in part; cloud bar round, 13 Dec). A friend of the house (Regulars.HouseFriend:
+        // one whose tab was waved away) is never kept waiting behind strangers: at each tidy of the queue, a friend who has
+        // a stranger ahead of them is brought up to stand before the first stranger, behind any regulars already at the
+        // front. Once a visit (friendWaved, by the diner). Not the stool found for them in a full bar: that is to do.
+        HashSet<int> friendWaved = new HashSet<int>();
+        void FriendsFirst()
+        {
+            if (queue.Count < 2) return;
+            if (friendWaved == null) friendWaved = new HashSet<int>();
+            int firstStranger = -1;
+            for (int i = 0; i < queue.Count; i++)
+                if (queue[i] != null && !Regulars.Is(queue[i]) && !Regulars.HouseFriend(queue[i])) { firstStranger = i; break; }
+            if (firstStranger < 0) return;
+            for (int i = firstStranger + 1; i < queue.Count && i < queued.Count; i++)
+            {
+                Pawn p = queue[i];
+                if (p == null || friendWaved.Contains(p.thingIDNumber) || !Regulars.HouseFriend(p)) continue;
+                friendWaved.Add(p.thingIDNumber);
+                int since = queued[i];
+                queue.RemoveAt(i); queued.RemoveAt(i);
+                queue.Insert(firstStranger, p); queued.Insert(firstStranger, since);
+                if (p.Spawned) MoteMaker.ThrowText(p.DrawPos, Map, "A friend of the house: waved up the queue", new Color(0.8f, 1f, 0.75f), 3.5f);
+                return;
+            }
+        }
+
+        // CHALKED ON THE SIGN (backlog 75, cloud bar round, 13 Dec). While a specimen of the day is in store and not yet
+        // served, a signboard by the bar chalks a star beside the price (BarMap.MapComponentOnGUI). Wealthy guests and
+        // magnates are drawn by it: one of them waiting in the queue, not at its head, is brought to the front, once each
+        // diner, at most one at each tidy of the queue.
+        void StarDraws()
+        {
+            if (starDrawn == null) starDrawn = new HashSet<int>();
+            for (int i = 1; i < queue.Count && i < queued.Count; i++)
+            {
+                Pawn p = queue[i];
+                if (p == null || starDrawn.Contains(p.thingIDNumber) || Diners.Purse(p) < Diners.Wealthy) continue;
+                starDrawn.Add(p.thingIDNumber);
+                int since = queued[i];
+                queue.RemoveAt(i); queued.RemoveAt(i);
+                queue.Insert(0, p); queued.Insert(0, since);
+                if (p.Spawned) MoteMaker.ThrowText(p.DrawPos, Map, "Saw the star on the sign", new Color(1f, 0.85f, 0.4f), 3.5f);
+                return;
+            }
+        }
+
         // Did this diner watch a regular being met at the door? Then they want to be one.
         public bool SawGreeting(Pawn p)
         {
@@ -10316,6 +10856,10 @@ namespace OpenSeas
         void QueueTidy(int now)
         {
             while (queued.Count < queue.Count) queued.Add(now);
+            try { if (specimenChalked && specimenDay != GenDate.DaysPassed) StarDraws(); }      // CHALKED ON THE SIGN
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the star on the sign drawing the wealthy: " + e, 81241050); }
+            try { FriendsFirst(); }      // FRIENDS AT THE DOOR
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a friend of the house at the door: " + e, 81241052); }
             Thing bench = queue.Count > 0 ? BarProgress.BenchNear(this) : null;
             Thing bench2 = queue.Count > 3 && bench != null ? BarProgress.SecondBenchNear(this) : null;      // A LONGER BENCH (round 1654): the fourth and after wait at the other
             Thing menuStand = queue.Count > 0 ? BarProgress.MenuStand(this) : null;        // READING THE MENU
@@ -10326,6 +10870,13 @@ namespace OpenSeas
             List<Thing> scrolls = null;
             try { scrolls = queue.Count > 0 ? ScrollsInSight() : null; }       // SCROLL IN THE QUEUE
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the scroll in the queue: " + e, 81223925); }
+            List<Building_TrophyBoard> trophies = null;
+            try { trophies = queue.Count > 0 ? TrophiesInSight() : null; }       // ADMIRING THE TROPHY
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the trophy in the queue: " + e, 81241057); }
+            if (queue.Count == 0 && trophySeen.Count > 0) trophySeen.Clear();
+            float coming = 1f;
+            try { if (queue.Count > 0 && MoreComing) coming = MoreComingPatience; }       // BACK IN AN HOUR
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] back in an hour, queueing: " + e, 81241060); }
             bool bowl = false;
             try { bowl = queue.Count > 0 && !BanquetOn && HostAvailable && BarProgress.SnackBowlNear(this); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the snack bowl: " + e, 81223730); }
@@ -10377,7 +10928,8 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the snack bowl in the queue: " + e, 81223731); }
                 bool ticketed = tickets && bench != null && i >= 2;         // NUMBERED TICKETS
                 float reads = ReadsScroll(p, scrolls) ? 1.5f : 1f;         // SCROLL IN THE QUEUE: half as long again
-                if (now - queued[i] > QueueFor * (ticketed ? 3 : bench != null ? 2 : 1) * reads)
+                if (reads == 1f && AdmiresTrophy(p, trophies)) reads = TrophyPatience;      // ADMIRING THE TROPHY
+                if (now - queued[i] > QueueFor * (ticketed ? 3 : bench != null ? 2 : 1) * reads * coming)
                 {
                     queue.RemoveAt(i); queued.RemoveAt(i);
                     Building_SushiBar over = Sister;        // SISTER BARS
@@ -10511,6 +11063,7 @@ namespace OpenSeas
             float days = Mathf.Lerp(3.2f, 1.1f, reputation / 100f);
             try { BarWorld crowd = BarWorld.Get; if (crowd != null && crowd.CookOffOn) days *= 0.8f; }      // COOK-OFF CROWD: a fifth sooner
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook-off crowd: " + e, 81223917); }
+            if (now < inspectorWordUntil) days *= 0.67f;            // WORD FROM THE INSPECTOR: a third sooner
             nextDiners = now + Mathf.RoundToInt(days * Day * Rand.Range(0.8f, 1.3f));
             if (reputation < 5f && reviews < 3) return;         // nobody has heard of the place yet
             if (BarMap.Of(Map).GuestCount() > 0) return;       // there are people to feed already
@@ -10986,6 +11539,92 @@ namespace OpenSeas
             return set.TryGetQuality(out q) ? (int)q : (int)QualityCategory.Normal;
         }
 
+        // A CHIPPED CUP (backlog 40): an unsteady or foul-tempered host may chip the jade set, and it drops a quality
+        public const int ChipArt = 9;
+        public const float ChipChance = 0.12f, ChipFoul = 0.2f, FoulMood = 0.3f;
+        public const string ChippedNamedThought = "OS_Bar_ChippedNamedSet";
+        public int cupsChipped;
+        public int ownCups;                          // THEIR OWN CUP (backlog 41): tea poured unasked into a regular's own cup
+        public const float OwnCupStars = 0.5f;
+        // THE STEADY HAND (backlog 304): a host who has made SteadyAt ceremonies in the jade set running without chipping a
+        // cup has a steady hand for good, and never chips one again; kept per host in steadyIds/steadyRuns and steadyHands
+        public const int SteadyAt = 50;
+        public List<int> steadyIds = new List<int>(), steadyRuns = new List<int>(), steadyHands = new List<int>();
+
+        bool Steady(Pawn p) { return p != null && steadyHands != null && steadyHands.Contains(p.thingIDNumber); }
+
+        void SteadyCount(Pawn p, bool chipped)
+        {
+            if (p == null || Steady(p)) return;
+            if (steadyIds == null) steadyIds = new List<int>();
+            if (steadyRuns == null || steadyRuns.Count != steadyIds.Count) steadyRuns = new List<int>(new int[steadyIds.Count]);
+            int i = steadyIds.IndexOf(p.thingIDNumber);
+            if (i < 0) { steadyIds.Add(p.thingIDNumber); steadyRuns.Add(0); i = steadyIds.Count - 1; }
+            steadyRuns[i] = chipped ? 0 : steadyRuns[i] + 1;
+            if (steadyRuns[i] < SteadyAt) return;
+            if (steadyHands == null) steadyHands = new List<int>();
+            steadyHands.Add(p.thingIDNumber);
+            steadyIds.RemoveAt(i); steadyRuns.RemoveAt(i);
+            try { HandCupOn(p); }       // THE CUP HANDED ON (BarHandedCup.cs, backlog 329)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cup handed on: " + e, 81241207); }
+            Messages.Message(p.LabelShort + " has made " + SteadyAt + " tea ceremonies running in the jade set at " + LabelCap + " without chipping a cup, and has a steady hand for it now, for good. The regulars have noticed how still the cup is when it is set down.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        void ChipCup()
+        {
+            if (host == null || host.skills == null || host.Dead) return;
+            if (Steady(host)) return;                                                     // THE STEADY HAND: never again
+            Thing set = InReach(TeaSetName);
+            CompQuality cq = set == null ? null : set.TryGetComp<CompQuality>();
+            if (cq == null) return;
+            int art = host.skills.GetSkill(SkillDefOf.Artistic).Level;
+            bool foul = host.needs != null && host.needs.mood != null && host.needs.mood.CurLevel < FoulMood;
+            float chance = (art < ChipArt ? ChipChance * (ChipArt - art) / 3f : 0f) + (foul ? ChipFoul : 0f);
+            if (cq.Quality <= QualityCategory.Awful || chance <= 0f || !Rand.Chance(chance)) { SteadyCount(host, false); return; }
+            SteadyCount(host, true);
+            QualityCategory was = cq.Quality;
+            string title = was >= QualityCategory.Legendary ? SetTitle(set) : null;
+            cq.SetQuality(was - 1, ArtGenerationContext.Colony);
+            cupsChipped++;
+            RememberChip(set, was);                                                       // MENDED WITH GOLD (BarGoldMend.cs)
+            string how = foul ? "in a temper" : "with a hand not yet steady enough for it";
+            if (title != null)
+            {
+                ThoughtDef hard = DefDatabase<ThoughtDef>.GetNamedSilentFail(ChippedNamedThought);
+                if (hard != null && host.needs != null && host.needs.mood != null) host.needs.mood.thoughts.memories.TryGainMemory(hard);
+                Messages.Message(host.LabelShort + " set a cup of " + title + " down " + how + ", and chipped it. The set is " + cq.Quality.GetLabel() + " now and has no name of its own any more, though the fame scroll keeps it. " + host.LabelShort + " takes it hard.", new LookTargets(set), MessageTypeDefOf.NegativeEvent, false);
+            }
+            else Messages.Message(host.LabelShort + " set a cup of the jade tea set down " + how + ", and chipped it: the set is " + cq.Quality.GetLabel() + " now.", new LookTargets(set), MessageTypeDefOf.NegativeEvent, false);
+        }
+
+        // THE STEADY HAND'S CUP (backlog 325, 13 Dec): at a ceremony in the jade set made by a host with a steady hand, an
+        // apprentice on hand (within ApprenticeNear of the bar) who has not a steady hand of their own pours, and the host
+        // takes the shaking cup out of their hands and finishes the pour. The ceremony counts twice toward the apprentice's
+        // own run (SteadyCount), they learn Artistic (ShowPourXp) and they remember being shown (OS_Bar_ShownThePour).
+        public const float ApprenticeNear = 12f, ShowPourXp = 150f;
+        public const string ShownPourThought = "OS_Bar_ShownThePour";
+        public int poursShown;
+        public int boardsServed;                     // THE BONES OF THE BOARD (backlog 322): leviathan moriawase served here
+
+        bool ShowPour(ref string why)
+        {
+            if (host == null || !Steady(host) || apprentice == null || apprentice == host || apprentice.Dead || !apprentice.Spawned || apprentice.Map != Map) return false;
+            if (Steady(apprentice) || apprentice.Downed || !apprentice.Position.InHorDistOf(Position, ApprenticeNear)) return false;
+            ShownBy(apprentice, host);       // THE CUP HANDED ON (backlog 329): before the count, which may make them steady
+            SteadyCount(apprentice, false);
+            SteadyCount(apprentice, false);
+            if (apprentice.skills != null)
+            {
+                SkillRecord sk = apprentice.skills.GetSkill(SkillDefOf.Artistic);
+                if (sk != null && !sk.TotallyDisabled) sk.Learn(ShowPourXp, true);
+            }
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(ShownPourThought);
+            if (t != null && apprentice.needs != null && apprentice.needs.mood != null) apprentice.needs.mood.thoughts.memories.TryGainMemory(t);
+            poursShown++;
+            why += ", " + apprentice.LabelShort + " pouring, and " + host.LabelShort + " taking the shaking cup out of their hands to finish it without a sound";
+            return true;
+        }
+
         static readonly string[] setFirst = { "Green", "Still", "Morning", "Quiet", "Thin", "Winter", "Last", "River", "Moon", "Patient" };
         static readonly string[] setSecond = { "Hour", "Water", "Leaf", "Rain", "Mist", "Guest", "Shore", "Lantern", "Snow", "Tide" };
         // A legendary set's own name: the same every time for the same set.
@@ -11016,6 +11655,218 @@ namespace OpenSeas
             MoteMaker.ThrowText(stall.DrawPos, Map, what + " sold: " + silver + " silver", new Color(1f, 0.9f, 0.6f), 3.5f);
         }
 
+        // STALL ON MARKET DAY (backlog 36, cloud bar round, 13 Dec; marketAt not saved, marketSold and marketSilver saved).
+        // While a trade caravan is on the map, the festival stall in the yard sells to its people, festival or not: one
+        // ordinary plate an hour (the cheapest dish in the bar's stock that is not a grand one) at the bar's plain price,
+        // no festival quarter on it, while the bar is open and in its hours. Nobody is seated and nobody reviews it.
+        // Counted in the inspect pane. Not on a festival night (the stall is busy) or at a banquet or wedding.
+        HashSet<int> sweetParties = new HashSet<int>();      // SWEETS FOR THE CHILDREN: lords whose child was given one (not saved)
+        public int sweetsGiven;
+        // A BOX TO TAKE HOME (backlog 46, cloud bar round, 13 Dec; boxesSold, boxSeason saved). A magnate who has had a matcha
+        // sweet after their plate buys a box of BoxOf to take away, if the bar has that many more in reach: sold at the
+        // sweet's own price (the bar's price for a thing worth what it is, doubled) each, and the first box each season
+        // carries the bar's name back to the magnate's people: a point of reputation, with a message.
+        public const int BoxOf = 6;
+        public int boxesSold, boxSeason = -1;
+        string SweetBox(Pawn diner, ref float price)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SweetName);
+            if (def == null || !Spawned) return "";
+            List<Thing> have = new List<Thing>();
+            int n = 0;
+            foreach (Thing t in Map.listerThings.ThingsOfDef(def))
+                if (t != null && t.Spawned && !t.IsForbidden(Faction.OfPlayer) && t.Position.InHorDistOf(Position, StockRadius)) { have.Add(t); n += t.stackCount; }
+            if (n < BoxOf) return "";
+            float each = def.BaseMarketValue * 2f * (1.1f + 0.9f * reputation / 100f);
+            int left = BoxOf;
+            for (int i = 0; i < have.Count && left > 0; i++)
+            {
+                Thing t = have[i];
+                UseNote(t);
+                int take = Mathf.Min(left, t.stackCount);
+                Thing part = take < t.stackCount ? t.SplitOff(take) : t;
+                if (!part.Destroyed) part.Destroy(DestroyMode.Vanish);
+                left -= take;
+            }
+            price += each * BoxOf;
+            boxesSold++;
+            int season = GenLocalDate.Year(Map) * 4 + Mathf.Max(0, BarProgress.SeasonIndex(Map));
+            if (season != boxSeason)
+            {
+                boxSeason = season;
+                reputation = Mathf.Min(100f, reputation + 1f);
+                Messages.Message(diner.LabelShort + " bought a box of " + BoxOf + " matcha sweets at " + Label + " to take home, and will hand them round where it counts. The bar's name rises a point.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+            }
+            return ", and bought a box of " + BoxOf + " to take home";
+        }
+
+        // COLD SAKE IN SUMMER (backlog 52, cloud bar round, 13 Dec). In summer, a bar with an ice box in its reach that has
+        // a block of ice in it (BarProgress.Iced) serves its sake chilled (unless it went over ice for a hot day): the
+        // review says so, and a wealthy or a magnate diner tips a tenth more for it. Counted in the inspect pane.
+        Pawn chilledFor;                    // not saved: from the pour to the tip of the same plate
+        public int chilledSakes;
+        bool ChilledSake()
+        {
+            if (!Spawned || BarProgress.SeasonIndex(Map) != 1) return false;
+            ThingDef box = DefDatabase<ThingDef>.GetNamedSilentFail("OS_IceBox");
+            if (box == null) return false;
+            foreach (Thing b in Map.listerThings.ThingsOfDef(box))
+                if (b != null && b.Spawned && b.Position.InHorDistOf(Position, StockRadius) && BarProgress.Iced(b)) { chilledSakes++; return true; }
+            return false;
+        }
+
+        int marketAt;
+        public int marketSold, marketSilver;
+        void MarketStall(int now)
+        {
+            if (now < marketAt || !Spawned || !open || !Hours || FestivalNow || BanquetOn || WeddingNow) return;
+            marketAt = now + 2500;
+            Thing stall = BarProgress.StallNear(this);
+            if (stall == null) return;
+            bool traders = false;
+            foreach (Lord lord in Map.lordManager.lords)
+                if (lord != null && lord.LordJob is LordJob_TradeWithColony && lord.ownedPawns.Count > 0) { traders = true; break; }
+            if (!traders) return;
+            List<Thing> stock = Stock();
+            Thing plate = null;
+            for (int i = 0; i < stock.Count; i++)
+            {
+                Thing t = stock[i];
+                if (t == null || t.Destroyed || !Dishes.IsDish(t.def) || Diners.StyleOf(t.def) == Diners.Grand) continue;
+                if (plate == null || t.MarketValue < plate.MarketValue) plate = t;
+            }
+            if (plate == null) return;
+            int silver = Mathf.Max(1, Mathf.RoundToInt(plate.MarketValue * (1.1f + 0.9f * reputation / 100f)));
+            string what = plate.def.label;
+            UseNote(plate);
+            Thing one = plate.stackCount > 1 ? plate.SplitOff(1) : plate;
+            if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+            Pay(silver);
+            marketSold++; marketSilver += silver;
+            MoteMaker.ThrowText(stall.DrawPos, Map, "market day: " + what + ", " + silver + " silver", new Color(1f, 0.9f, 0.6f), 3.5f);
+        }
+
+        // THE ICE SELLER'S BELL (backlog 54, cloud bar round, 13 Dec; iceBellAt not saved, iceBellSold and iceBellSilver
+        // saved). On a summer afternoon (noon to six), with the festival stall in the yard and a cup of shaved ice in the
+        // bar's reach, the stall rings its little bell and sells a cup to somebody passing, one an hour, while the bar is
+        // open and in its hours: at the bar's price for a thing of its worth, and if there is berry syrup in reach the cup
+        // goes out red at twice that, using a jar, as at the counter. Nobody is seated and nobody reviews it. Not on a
+        // festival night, at a banquet or a wedding. Counted in the inspect pane.
+        int iceBellAt;
+        public int iceBellSold, iceBellSilver;
+        void IceBell(int now)
+        {
+            if (now < iceBellAt || !Spawned || !open || !Hours || FestivalNow || BanquetOn || WeddingNow) return;
+            iceBellAt = now + 2500;
+            if (BarProgress.SeasonIndex(Map) != 1) return;
+            int hour = GenLocalDate.HourOfDay(Map);
+            if (hour < 12 || hour >= 18) return;
+            Thing stall = BarProgress.StallNear(this);
+            if (stall == null) return;
+            Thing ice = InReach(IceName);
+            if (ice == null) return;
+            try { if (BarIceForChildren.Ring(this, stall)) return; }                              // THE ICE FOR THE CHILDREN (backlog 313)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the ice for the children: " + e, 81241262); }
+            ice = InReach(IceName);
+            if (ice == null) return;
+            Thing syrup = InReach(SyrupName);
+            int silver = Mathf.Max(1, Mathf.RoundToInt(ice.MarketValue * (1.1f + 0.9f * reputation / 100f) * (syrup != null ? 2f : 1f)));
+            UseNote(ice);
+            Thing oneIce = ice.stackCount > 1 ? ice.SplitOff(1) : ice;
+            if (!oneIce.Destroyed) oneIce.Destroy(DestroyMode.Vanish);
+            if (syrup != null)
+            {
+                UseNote(syrup);
+                Thing oneJar = syrup.stackCount > 1 ? syrup.SplitOff(1) : syrup;
+                if (!oneJar.Destroyed) oneJar.Destroy(DestroyMode.Vanish);
+                syrupCups++;
+            }
+            Pay(silver);
+            iceBellSold++; iceBellSilver += silver;
+            Sound("OS_Bar_Bell");
+            MoteMaker.ThrowText(stall.DrawPos, Map, "*ting* shaved ice" + (syrup != null ? ", red" : "") + ": " + silver + " silver", new Color(0.75f, 0.9f, 1f), 3.5f);
+        }
+
+        // PAID BY POST (backlog 58, cloud bar round, 13 Dec; postAt not saved, postPaid and postSilver saved; see
+        // Regulars.Posting in BarProgress.cs). Once an hour, while the bar is open, a regular who was sent the note and
+        // did not come may have sent the silver with a trader of their people now on the map: the tab is settled at nine
+        // tenths, paid into this bar, and a message says so. Counted in the inspect pane.
+        int postAt;
+        public int postPaid, postSilver;
+
+        // THE SLATE ON THE WALL (backlog 59, cloud bar round, 13 Dec; OS_TabSlate within the bar's six cells; Regulars.TopTabs;
+        // slateTopId, slateTopSince, slateShamed, slateSilver, slateTips saved as osSlate...). A guest who is not a regular
+        // reads the tabs chalked up by the bar and tips SlateTip times as much, not wanting to see their own name there. And
+        // a regular whose name has stood at the top of the slate for a whole season, unchanged, hears of it, and is
+        // embarrassed into settling: the whole tab is paid, wherever they are, with a message. Checked once an hour.
+        public const float SlateTip = 1.15f;
+        public int slateTopId = -1, slateTopSince = -1, slateShamed, slateSilver, slateTips;
+        int slateAt;
+        void SlateTick(int now)
+        {
+            if (now < slateAt || !Spawned) return;
+            slateAt = now + 2500;
+            if (!BarProgress.TabSlateNear(this)) { slateTopId = -1; return; }
+            List<Pawn> top = Regulars.TopTabs(1);
+            if (top.Count == 0) { slateTopId = -1; return; }
+            Pawn r = top[0];
+            if (r.thingIDNumber != slateTopId) { slateTopId = r.thingIDNumber; slateTopSince = now; return; }
+            if (now - slateTopSince < GenDate.TicksPerSeason) return;
+            slateTopId = -1;
+            int tab = Regulars.Tab(r);
+            if (tab <= 0) return;
+            Regulars.AddTab(r, -tab);
+            Pay(tab);
+            slateShamed++; slateSilver += tab;
+            Messages.Message(r.LabelShort + "'s name has been at the top of the slate by " + Label + " for a whole season, and word of it has reached them. Embarrassed, they have settled the lot: " + tab + " silver. The slate is wiped and chalked up again without them.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+        void PostTick(int now)
+        {
+            if (now < postAt || !Spawned || !open) return;
+            postAt = now + 2500;
+            Pawn r = Regulars.PostFor(Map);
+            if (r == null) return;
+            int tab = Regulars.Tab(r);
+            if (tab <= 0) return;
+            int silver = Mathf.Max(1, tab * 9 / 10);
+            Regulars.AddTab(r, -tab);
+            Pay(silver);
+            postPaid++; postSilver += silver;
+            Messages.Message(r.LabelShort + " could not come to " + Label + ", but has sent the " + tab + " silver they owed with a trader of their people: " + silver + " of it reaches the bar, a tenth kept for the carrying. The tab is settled.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // SOMEBODY AT THE STALL (backlog 35, cloud bar round, 13 Dec). On a festival night, an apprentice who is free (not
+        // covering for the host, awake, not drafted or downed, not on an order of the player's) is sent to stand at the
+        // stall. While they are within StallReach cells of it, the stall sells every twenty minutes in place of every half
+        // hour, and they learn StallSocial Social from each sale. Returns whether they are at the stall now.
+        public const int StallMannedEvery = 833;
+        public const float StallReach = 3f, StallSocial = 25f;
+        bool StallManned()
+        {
+            Pawn a = apprentice;
+            if (a == null || covering || !a.Spawned || a.Map != Map || a.Dead || a.Downed || a.Drafted || !a.Awake() || a.InMentalState) return false;
+            Thing stall = BarProgress.StallNear(this);
+            if (stall == null) return false;
+            if (a.Position.InHorDistOf(stall.Position, StallReach))
+            {
+                if (a.skills != null) a.skills.Learn(SkillDefOf.Social, StallSocial, true);
+                return true;
+            }
+            Job cur = a.CurJob;
+            if (cur != null && (cur.playerForced || cur.def == JobDefOf.LayDown || a.jobs.curDriver is JobDriver_DineAtBar)) return false;
+            IntVec3 spot = IntVec3.Invalid;
+            foreach (IntVec3 c in GenAdj.CellsAdjacent8Way(stall))
+                if (c.InBounds(Map) && c.Standable(Map) && c.GetFirstPawn(Map) == null && a.CanReach(c, PathEndMode.OnCell, Danger.Some)) { spot = c; break; }
+            if (!spot.IsValid) return false;
+            Job go = JobMaker.MakeJob(JobDefOf.Goto, spot);
+            go.expiryInterval = 1500;
+            a.jobs.StartJob(go, JobCondition.InterruptForced, null, true);
+            Job stand = JobMaker.MakeJob(JobDefOf.Wait, spot);
+            stand.expiryInterval = 1200;
+            a.jobs.jobQueue.EnqueueFirst(stand);
+            return false;
+        }
+
         // ---- watching the fireworks
         void WatchFireworks()
         {
@@ -11030,7 +11881,11 @@ namespace OpenSeas
                 if (p.Faction == null || p.HostileTo(Faction.OfPlayer) || p.Position.Roofed(Map)) continue;
                 if (!p.Position.InHorDistOf(Position, 30f)) continue;
                 saw++;
-                if (th != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th);
+                bool kid = p.Faction == Faction.OfPlayer && p.DevelopmentalStage == DevelopmentalStage.Child;      // THE CHILDREN'S FIREWORKS (BarProgress.cs)
+                ThoughtDef kidTh = kid ? DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_WatchedFireworksChild") : null;
+                if (kidTh != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(kidTh);
+                else if (th != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th);
+                if (kid) { try { if (BarWorld.Get != null) BarWorld.Get.KidSaw(p); } catch (Exception e) { Log.ErrorOnce("[Open Seas] a child at the fireworks: " + e, 81241038); } }
                 if (p.Faction != Faction.OfPlayer || p.Drafted || p.jobs == null) continue;
                 Job cur = p.CurJob;
                 if (cur != null && (cur.playerForced || cur.def == CloseDef || p.jobs.curDriver is JobDriver_DineAtBar)) continue;
@@ -11051,6 +11906,8 @@ namespace OpenSeas
         // MOP AND BUCKET: while the bar is open, one piece of filth in the ring goes every two hours.
         void Mop(int now)
         {
+            try { ApprenticeMop.Try(this, now); }        // THE APPRENTICE'S BUCKET (backlog 22)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the apprentice's bucket: " + e, 81241089); }
             if (now < mopAt) return;
             mopAt = now + 5000;
             if (!open || !BarProgress.MopBucketNear(this)) return;
@@ -11101,9 +11958,8 @@ namespace OpenSeas
 
         // ---- clear the ring
         // CLEAR THE RING: every stack going off in the ring is carried to a stockpile outside it.
-        void ClearRing()
+        List<Thing> StaleInRing()
         {
-            if (!Spawned) return;
             Map map = Map;
             var stale = new List<Thing>();
             foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, StockRadius, true))
@@ -11118,6 +11974,14 @@ namespace OpenSeas
                     if (rot != null && rot.Stage != RotStage.Fresh) stale.Add(t);
                 }
             }
+            return stale;
+        }
+
+        void ClearRing()
+        {
+            if (!Spawned) return;
+            Map map = Map;
+            var stale = StaleInRing();
             if (stale.Count == 0) { Messages.Message("Nothing in the ring of " + Label + " is going off.", new LookTargets(this), MessageTypeDefOf.RejectInput, false); return; }
             Pawn who = null; float best = 0f;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -11132,6 +11996,10 @@ namespace OpenSeas
             float ring = StockRadius * StockRadius + 0.01f;
             var used = new HashSet<IntVec3>();
             int sent = 0, left = 0;
+            // THE SLOP PAIL: what a pail by the bar has room for is tipped into it, not carried to a stockpile
+            int tipped = 0;
+            try { tipped = Building_SlopPail.Send(this, who, stale, true); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the slop pail, clearing the ring: " + e, 81241083); }
             for (int i = 0; i < stale.Count; i++)
             {
                 Thing t = stale[i];
@@ -11158,8 +12026,14 @@ namespace OpenSeas
                 Job j = HaulAIUtility.HaulToCellStorageJob(who, t, to, false);
                 if (j == null) { left++; continue; }
                 j.playerForced = true;
-                who.jobs.TryTakeOrderedJob(j, JobTag.Misc, sent > 0);
+                who.jobs.TryTakeOrderedJob(j, JobTag.Misc, sent + tipped > 0);
                 sent++;
+            }
+            if (tipped > 0)
+            {
+                Messages.Message(who.LabelShort + " is tipping " + tipped + (tipped == 1 ? " stack" : " stacks") + " of food going off out of the ring of " + Label + " into the slop pail"
+                    + (sent > 0 ? ", and carrying " + sent + " more to a stockpile" : "") + (left > 0 ? ". " + left + " more could not be placed or reached, and are still there." : "."), new LookTargets(who), MessageTypeDefOf.NeutralEvent, false);
+                return;
             }
             if (sent == 0) Messages.Message("No stockpile outside the ring of " + Label + " has a free cell that takes what is going off there (" + left + (left == 1 ? " stack" : " stacks") + "). It has to be dealt with by hand.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
             else Messages.Message(who.LabelShort + " is carrying " + sent + (sent == 1 ? " stack" : " stacks") + " of food going off out of the ring of " + Label + (left > 0 ? ". " + left + " more could not be placed or reached, and are still there." : "."), new LookTargets(who), MessageTypeDefOf.NeutralEvent, false);
@@ -11167,7 +12041,7 @@ namespace OpenSeas
 
         // ---- the inspector eats
         // THE INSPECTOR EATS: the quiet one at the end was the inspector. What the review adds.
-        string InspectorAte(Pawn diner, float stars)
+        string InspectorAte(Pawn diner, float stars, ThingDef dish)
         {
             inspectorDue = false;
             if (stars < 4f)
@@ -11176,8 +12050,17 @@ namespace OpenSeas
                 return "";
             }
             inspectorPlates++;
-            if (nextInspection > 0) nextInspection += 5 * Day;
+            if (nextInspection > 0) { nextInspection += 5 * Day; readyTold = false; }
             Messages.Message(diner.LabelShort + " at " + Label + " was the health inspector, staying for a plate after the clean bill. They have written a line on the certificate, and the next inspection is put back five days.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+            // WORD FROM THE INSPECTOR (cloud bar round, 13 Dec): they tell the next bar along, and for five days people come
+            // saying the inspector sent them (diners are called a third sooner; the first each day tips 15% more)
+            inspectorWordUntil = Find.TickManager.TicksGame + 5 * Day;
+            // THE INSPECTOR'S USUAL (cloud bar round, 13 Dec): from the third line, the dish they had is the one they ask for
+            if (inspectorPlates >= 3 && inspectorUsual.NullOrEmpty() && dish != null && OnTheMenu(dish))
+            {
+                inspectorUsual = dish.defName;
+                Messages.Message("The inspector has eaten at " + Label + " three times now, and has a usual: the " + dish.label + ". Have it in stock in the bar's ring on inspection day and they will let one fault go.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
             return " The inspector ate here and wrote it on the certificate.";
         }
 
@@ -11200,15 +12083,92 @@ namespace OpenSeas
             if (!kept.Destroyed) kept.Destroy(DestroyMode.Vanish);
             Regulars.KeepBottle(r, true);
             Pay(paid);
+            if (w.thanksOwed != null && w.thanksTo != null && w.thanksOwed.Count < 40) { w.thanksOwed.Add(r); w.thanksTo.Add(diner); }   // THANKED NEXT VISIT
             Messages.Message(diner.LabelShort + " has bought " + r.LabelShort + "'s next bottle at " + Label + ", in return for the round: it is on the shelf in their name, and " + paid + " silver is paid.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             return ", and bought " + r.LabelShort + "'s next bottle in return (" + paid + " silver)";
         }
 
+        // ---- name over the door
+        // NAME OVER THE DOOR (cloud bar round, 13 Dec; kitchenOf, saved; the gizmo). A cook loyal to the house (paid the bonus
+        // twice, BarWorld.loyalCooks) can have the bar's kitchen named for them: "Over the kitchen door: the kitchen of Okoro"
+        // in the inspect pane. Plates they cook for this bar are a quarter star better ("from the kitchen of Okoro"), and
+        // they are proud of it (OS_KitchenNamed, +5 for ten days). Another loyal cook can be named in their place, and the
+        // one whose name comes down takes it hard (OS_KitchenNameTaken, -6 for ten days).
+        public const float KitchenStars = 0.25f;
+        List<Pawn> LoyalCooks()
+        {
+            List<Pawn> l = new List<Pawn>();
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.loyalCooks == null || w.loyalCooks.Count == 0) return l;
+            foreach (Pawn c in PawnsFinder.AllMaps_FreeColonists)
+                if (c != null && !c.Dead && w.loyalCooks.Contains(c.thingIDNumber) && c.LabelShort != kitchenOf) l.Add(c);
+            return l;
+        }
+        void NameKitchen(Pawn cook)
+        {
+            if (cook == null) return;
+            string old = kitchenOf;
+            kitchenOf = cook.LabelShort;
+            ThoughtDef proud = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_KitchenNamed"), hurt = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_KitchenNameTaken");
+            if (proud != null && cook.needs != null && cook.needs.mood != null) cook.needs.mood.thoughts.memories.TryGainMemory(proud);
+            if (!old.NullOrEmpty() && hurt != null)
+                foreach (Pawn c in PawnsFinder.AllMaps_FreeColonists)
+                    if (c != null && c.LabelShort == old && c.needs != null && c.needs.mood != null) { c.needs.mood.thoughts.memories.TryGainMemory(hurt); break; }
+            Messages.Message("The kitchen of " + Label + " is named for " + cook.LabelShort + " now: the board over the kitchen door says so" + (old.NullOrEmpty() ? "." : ", and " + old + "'s name has come down.") + " Their plates here will be thought a little better of.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+        float KitchenNamed(string cookName, float stars, ref string why)
+        {
+            if (kitchenOf.NullOrEmpty() || cookName.NullOrEmpty() || cookName != kitchenOf) return stars;
+            why += ", from the kitchen of " + kitchenOf;
+            return stars + KitchenStars;
+        }
+
+        // ---- thanked next visit
+        // THANKED NEXT VISIT (cloud bar round, 13 Dec; BarWorld.thanksOwed and thanksTo): a regular whose next bottle was
+        // bought for them in return for a round thanks whoever bought it the first time both are at one of the colony's
+        // bars together, whichever of them finishes a plate first: OS_BarThankedForBottle both ways (a social memory, +8
+        // opinion for a month, a good start on a friendship), a "Thank you!" over the regular and a message. The ledger
+        // counts the thanks. What the review adds.
+        string ThankedNextVisit(Pawn diner)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.thanksOwed == null || w.thanksTo == null || diner == null) return "";
+            for (int i = 0; i < w.thanksOwed.Count && i < w.thanksTo.Count; i++)
+            {
+                Pawn owes = w.thanksOwed[i], to = w.thanksTo[i];
+                if (owes == null || to == null || owes.Dead || to.Dead) { w.thanksOwed.RemoveAt(i); w.thanksTo.RemoveAt(i); i--; continue; }
+                Pawn other = diner == owes ? to : diner == to ? owes : null;
+                if (other == null || !seats.Contains(other) || !other.Spawned || other.Map != diner.Map) continue;
+                w.thanksOwed.RemoveAt(i); w.thanksTo.RemoveAt(i);
+                w.thanksGiven++;
+                ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_BarThankedForBottle");
+                if (th != null)
+                {
+                    if (owes.needs != null && owes.needs.mood != null) owes.needs.mood.thoughts.memories.TryGainMemory(th, to);
+                    if (to.needs != null && to.needs.mood != null) to.needs.mood.thoughts.memories.TryGainMemory(th, owes);
+                }
+                if (owes.Spawned) MoteMaker.ThrowText(owes.DrawPos + new Vector3(0f, 0f, 0.6f), owes.Map, "Thank you!", 4f);
+                Messages.Message(owes.LabelShort + " has found " + to.LabelShort + " at " + Label + " and thanked them for the bottle bought in return for the round. The two of them are on good terms now.", new LookTargets(owes), MessageTypeDefOf.PositiveEvent, false);
+                return diner == owes ? ", and found " + to.LabelShort + " at the bar to thank for the bottle" : ", and was thanked by " + owes.LabelShort + " for the bottle bought them";
+            }
+            return "";
+        }
+
         // ---- the toast
         // THE TOAST: the host joins a round if they are at their post. True if they did.
-        bool Toast(Pawn pourer)
+        // A TOAST TO THE COOK (cloud bar round, 13 Dec): if the pourer's plate was cooked by the bar's cook of the month,
+        // the round is drunk to them, and the cook has OS_BarToastedCook (+4 for a day) wherever they are, on any map.
+        bool Toast(Pawn pourer, string plateCook, out string toastedCook)
         {
+            toastedCook = null;
             if (!HostAvailable || !HostAtPost || host == null || !host.Spawned) return false;
+            if (!plateCook.NullOrEmpty() && plateCook == cookOfMonth)
+            {
+                toastedCook = cookOfMonth;
+                ThoughtDef toCook = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_BarToastedCook");
+                foreach (Pawn c in PawnsFinder.AllMaps_FreeColonists)
+                    if (c != null && c.LabelShort == cookOfMonth && c.needs != null && c.needs.mood != null && toCook != null) { c.needs.mood.thoughts.memories.TryGainMemory(toCook); break; }
+            }
             ThoughtDef glad = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_BarToast");
             ThoughtDef with = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_ToastedWith");
             if (glad != null && host.needs != null && host.needs.mood != null) host.needs.mood.thoughts.memories.TryGainMemory(glad);
@@ -11219,24 +12179,64 @@ namespace OpenSeas
                     if (d == null || d == host || !d.Spawned || d.needs == null || d.needs.mood == null) continue;
                     d.needs.mood.thoughts.memories.TryGainMemory(with, host);
                 }
-            MoteMaker.ThrowText(host.DrawPos, Map, "A toast!", new Color(1f, 0.9f, 0.6f), 4f);
+            MoteMaker.ThrowText(host.DrawPos, Map, toastedCook == null ? "A toast!" : "To the cook!", new Color(1f, 0.9f, 0.6f), 4f);
+            // TOASTS REMEMBERED (cloud bar round, 13 Dec): the bar counts the toasts; at the tenth the host who drank it is
+            // known as a host who drinks with the house, on the bar's inspect pane and the ledger
+            toastsDrunk++;
+            if (toastsDrunk == ToastTitleAt)
+            {
+                toastHost = host.LabelShort;
+                Messages.Message("That is the tenth toast drunk at " + Label + ". " + host.LabelShort + " is known now as a host who drinks with the house.", new LookTargets(host), MessageTypeDefOf.PositiveEvent, false);
+            }
             return true;
+        }
+
+        // A BOTTLE FOR THE HOST (cloud bar round, 13 Dec). Now and then (HostBottleChance) a magnate who gives five stars
+        // buys the host a bottle of sake instead of tipping it all: they pay twice a bottle's worth for it on the bill, the
+        // host is pleased for three days (OS_BarHostBottle), and the bottle joins the house's own cups - a new house
+        // bottle if there is a shelf in reach and none set aside, ten cups more if there is one already. With no shelf
+        // in reach the host keeps it for themselves. What the review adds, or "".
+        public const float HostBottleChance = 0.15f;
+        string BottleForHost(Pawn diner)
+        {
+            if (host == null || !host.Spawned || host.Dead || !Rand.Chance(HostBottleChance)) return "";
+            ThingDef sakeDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Sake");
+            if (sakeDef == null) return "";
+            int paid = Mathf.Max(1, Mathf.RoundToInt(sakeDef.BaseMarketValue * 2f));
+            Pay(paid);
+            ThoughtDef glad = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_BarHostBottle");
+            if (glad != null && host.needs != null && host.needs.mood != null) host.needs.mood.thoughts.memories.TryGainMemory(glad);
+            string went;
+            if (houseCups > 0) { houseCups += HouseCupsFull; went = "it has gone into the house's own bottle, ten cups more"; }
+            else if (BarProgress.ShelfNear(this)) { houseCups = HouseCupsFull; houseAged = false; went = "it stands on the shelf as the house's own bottle"; }
+            else went = "the host is keeping it for themselves";
+            MoteMaker.ThrowText(host.DrawPos, Map, "A bottle for the host!", new Color(1f, 0.9f, 0.6f), 4f);
+            Messages.Message(diner.LabelShort + " was so pleased with " + Label + " that they bought " + host.LabelShort + " a bottle of sake (" + paid + " silver on the bill): " + went + ".", new LookTargets(host), MessageTypeDefOf.PositiveEvent, false);
+            return ", and bought the host a bottle";
         }
 
         // ---- the house bottle
         public int houseCups;                       // THE HOUSE BOTTLE: cups left in the bottle set aside (0: none)
         public const int HouseCupsFull = 10;
+        public const int HouseCupsAged = 15;        // AGED FOR THE HOUSE
+        public bool houseAged;                      // the bottle set aside is aged sake
+        public string kitchenOf;                    // NAME OVER THE DOOR: the loyal cook the bar's kitchen is named for
+        public int HouseFull { get { return houseAged ? HouseCupsAged : HouseCupsFull; } }
 
         void SetHouseBottle()
         {
             if (houseCups > 0) return;
-            Thing sake = InReach("OS_Sake");
+            Thing sake = InReach(Building_SakeRack.AgedSakeName);         // AGED FOR THE HOUSE: the aged bottle first
+            bool aged = sake != null;
+            if (sake == null) sake = InReach("OS_Sake");
             if (sake == null) { Messages.Message("There is no sake in " + Label + "'s stock to set aside.", new LookTargets(this), MessageTypeDefOf.RejectInput, false); return; }
             UseNote(sake);
             Thing one = sake.stackCount > 1 ? sake.SplitOff(1) : sake;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
-            houseCups = HouseCupsFull;
-            Messages.Message("A bottle of sake has been set aside at " + Label + " as the house's own: " + HouseCupsFull + " cups, for those who give five stars.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            houseAged = aged;
+            houseCups = HouseFull;
+            if (aged) Messages.Message("A bottle of aged sake has been set aside at " + Label + " as the house's own: " + HouseCupsAged + " cups of the good stuff, for those who give five stars, and they will tip a quarter more for it.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            else Messages.Message("A bottle of sake has been set aside at " + Label + " as the house's own: " + HouseCupsFull + " cups, for those who give five stars.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---- ten thousand plates
@@ -11890,6 +12890,8 @@ namespace OpenSeas
         }
         public const string SweetName = "OS_MatchaSweet";
         public const string IceName = "OS_ShavedIce";
+        public const string SyrupName = "OS_BerrySyrup";        // SYRUP ON THE ICE: one jar reddens one cup
+        public int syrupCups;                                   // cups of shaved ice gone out red, all told
         public bool lastMatcha;                     // the ceremony BeginCeremony last began was whisked from matcha (not saved)
         public bool CeremonyHost
         {
@@ -11984,7 +12986,7 @@ namespace OpenSeas
                 festivalDay = day;
                 if (!holdFestival || !open || host == null || reputation < 20f || banquetStage >= 2) return;
                 festivalStage = 1; festivalPlates = 0; festivalStars = 0f; stallSold = 0; stallSilver = 0;
-                Find.LetterStack.ReceiveLetter("Festival night", "Tonight is the " + FestivalName(day) + " festival, and " + Label + " is keeping it. From " + FestivalHour + "h to closing, parties of visitors will keep coming, seats fill twice as fast, and a paper lantern by the bar counts for a whole star.\n\nThe festival's dish is " + (day < 30 ? "anything grilled" : "a stew") + ": every plate of it sells a quarter dearer tonight and counts as two toward the fireworks.\n\nIf four plates or more are served and the evening's reviews average four and a half stars, there will be fireworks, and the bar's name will rise. Stock the ring well.", LetterDefOf.PositiveEvent, new LookTargets(this));
+                Find.LetterStack.ReceiveLetter("Festival night", "Tonight is the " + FestivalName(day) + " festival, and " + Label + " is keeping it. From " + FestivalHour + "h to closing, parties of visitors will keep coming, seats fill twice as fast, and a paper lantern by the bar counts for a whole star; every lantern within six cells will be lit in the night's colour, and the room is the finer for it until closing.\n\nThe festival's dish is " + (day < 30 ? "anything grilled" : "a stew") + ": every plate of it sells a quarter dearer tonight and counts as two toward the fireworks.\n\nIf four plates or more are served and the evening's reviews average four and a half stars, there will be fireworks, and the bar's name will rise. Stock the ring well.", LetterDefOf.PositiveEvent, new LookTargets(this));
                 return;
             }
             bool over = day != festivalDay || h >= closeHour;
@@ -11994,9 +12996,17 @@ namespace OpenSeas
                 nextFestivalCall = now + 5000;
                 Invite();
             }
+            if (festivalStage == 2 && !over)
+            {
+                try { FestiveLanterns(); }      // LIGHTS ON THE LANTERNS
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the lanterns on a festival night: " + e, 81241046); }
+            }
             if (festivalStage == 2 && !over && now >= stallAt)
             {
-                stallAt = now + 1250;
+                bool manned = false;
+                try { manned = StallManned(); }      // SOMEBODY AT THE STALL
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the apprentice at the stall: " + e, 81241040); }
+                stallAt = now + (manned ? StallMannedEvery : 1250);
                 try { Stall(); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival stall: " + e, 81223615); }
             }
@@ -12006,14 +13016,47 @@ namespace OpenSeas
             if (!held) return;
             if (stallSold > 0) Messages.Message("The stall outside " + Label + " sold " + stallSold + (stallSold == 1 ? " plate" : " plates") + " to passers-by tonight, for " + stallSilver + " silver.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             float avg = festivalPlates > 0 ? festivalStars / festivalPlates : 0f;
-            if (festivalPlates >= 4 && avg >= 4.5f)
+            Thing festCrate = null;
+            try { if (festivalPlates >= 4) festCrate = CrateForFireworks(avg); }      // FIREWORKS TO ORDER
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the crate of fireworks on a festival night: " + e, 81241106); }
+            if (festivalPlates >= 4 && (avg >= 4.5f || festCrate != null))
             {
+                if (festCrate != null) UseCrate(festCrate);
                 fireworks = 10; whiteWorks = false;
                 reputation = Mathf.Min(100f, reputation + 4f);
                 Sound("OS_Bar_Gong");
-                Find.LetterStack.ReceiveLetter("Fireworks over the bar", "The festival night at " + Label + " is over: " + festivalPlates + " plates, " + avg.ToString("0.0") + " stars on average. Somebody has brought fireworks, and the whole shore can see where the good evening was. The bar's name rises.", LetterDefOf.PositiveEvent, new LookTargets(this));
+                Find.LetterStack.ReceiveLetter("Fireworks over the bar", "The festival night at " + Label + " is over: " + festivalPlates + " plates, " + avg.ToString("0.0") + " stars on average. " + (festCrate != null ? "It was not quite a perfect night, but there was a crate of fireworks in the bar's stock, and up it went" : "Somebody has brought fireworks") + ", and the whole shore can see where the good evening was. The bar's name rises.", LetterDefOf.PositiveEvent, new LookTargets(this));
+                try { if (BarWorld.Get != null) BarWorld.Get.FestivalFireworks(Map, FestivalKind, this); }      // THE FESTIVAL YEAR (BarProgress.cs)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival year: " + e, 81241039); }
             }
-            else Messages.Message("The festival night at " + Label + " is over: " + festivalPlates + " plates" + (festivalPlates > 0 ? ", " + avg.ToString("0.0") + " stars on average" : "") + ". No fireworks this time (four plates and 4.5 stars are wanted).", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+            else Messages.Message("The festival night at " + Label + " is over: " + festivalPlates + " plates" + (festivalPlates > 0 ? ", " + avg.ToString("0.0") + " stars on average" : "") + ". No fireworks this time (four plates and 4.5 stars are wanted, or 4 stars with a crate of fireworks in the bar's stock).", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+            try { PitLeviathanDishes.JarAtFestival(this, fireworks > 0); }      // THE JAR AT THE FESTIVAL (PitLeviathanDishes.cs, backlog 330)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the jar at the festival: " + e, 81241198); }
+        }
+
+        // LIGHTS ON THE LANTERNS (backlog 37, cloud bar round, 13 Dec): every paper lantern within six cells takes the
+        // night's colour while the festival is on; the first time each night, a line says how many
+        int festiveLanternDay = -1;
+        public int FestiveLanterns()
+        {
+            if (!Spawned) return 0;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_BarLantern");
+            if (def == null) return 0;
+            List<Thing> all = Map.listerThings.ThingsOfDef(def);
+            int lit = 0;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Building_BarLantern l = all[i] as Building_BarLantern;
+                if (l == null || !l.Spawned || !l.Position.InHorDistOf(Position, Building_BarLantern.FestiveReach)) continue;
+                l.Festive(FestivalKind);
+                lit++;
+            }
+            if (lit > 0 && festiveLanternDay != festivalDay)
+            {
+                festiveLanternDay = festivalDay;
+                Messages.Message((lit == 1 ? "The paper lantern by " + Label + " has" : "The " + lit + " paper lanterns by " + Label + " have") + " been lit in the " + FestivalName(festivalDay) + " colour for the night: the room is the finer for " + (lit == 1 ? "it" : "them") + " until closing.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            return lit;
         }
 
         // ---- the health inspector
@@ -12038,26 +13081,58 @@ namespace OpenSeas
             if (filth > 0 && MouserOn) filth--;        // THE MOUSER
         }
 
+        // READY FOR THE VISIT (cloud bar round, 13 Dec; readyTold, saved). On the eve of an inspection (the last six hours),
+        // if the ring has no filth at all and nothing going off, a quiet message says so once, and the host goes into the
+        // day a little calmer (OS_BarReadyForVisit, +3 for a day).
+        void ReadyForVisit(int now)
+        {
+            if (readyTold || now < nextInspection - Day / 4 || now >= nextInspection) return;
+            int dirt, off;
+            Faults(out dirt, out off);
+            if (dirt > 0 || off > 0) return;
+            readyTold = true;
+            ThoughtDef calm = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_BarReadyForVisit");
+            if (calm != null && host != null && !host.Dead && host.needs != null && host.needs.mood != null) host.needs.mood.thoughts.memories.TryGainMemory(calm);
+            Messages.Message(Label + " is ready for the inspector: not a speck on the floor and nothing going off in the ring." + (host != null ? " " + host.LabelShort + " can sleep on it." : ""), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         void Inspection(int now)
         {
             if (nextInspection == 0) { nextInspection = now + Rand.Range(10 * Day, 15 * Day); return; }
             if (!open || reputation < 30f) { if (now > nextInspection - Day) nextInspection = now + Day; inspectionWarned = false; return; }
-            bool gilt = cleanBills >= Building_BarCertificate.GiltAt;      // TEN CLEAN BILLS: word a week ahead
+            bool gilt = CleanBillsCounted >= Building_BarCertificate.GiltAt;      // TEN CLEAN BILLS: word a week ahead (with a travelled certificate's half)
             if (!inspectionWarned && now >= nextInspection - (gilt ? 7 * Day : Day))
             {
                 inspectionWarned = true;
                 int warnDays = Mathf.Max(1, Mathf.RoundToInt((nextInspection - now) / (float)Day));
                 Find.LetterStack.ReceiveLetter(warnDays <= 1 ? "Inspector tomorrow" : "Inspector in " + warnDays + " days", (gilt ? "Ten clean bills earn a house some notice. " : "") + "The health inspector will look over " + Label + (warnDays <= 1 ? " in a day." : " in " + warnDays + " days.") + " What is counted, within the ring where its stock lies: filth on the floor (three pieces are forgiven) and food that has begun to go off." + HygieneWarn + " A clean bar earns a clean bill of health; faults are fined in silver.", LetterDefOf.NeutralEvent, new LookTargets(this));
             }
+            try { ReadyForVisit(now); }       // READY FOR THE VISIT
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] ready for the visit: " + e, 81241013); }
             if (now < nextInspection) return;
             nextInspection = now + Rand.Range(13 * Day, 17 * Day);
             inspectionWarned = false;
+            readyTold = false;
             int filth, spoiling;
             Faults(out filth, out spoiling);
             int over = Math.Max(0, filth - 3);
             int sick = 0;
             try { sick = HygieneFine(); }       // KITCHEN HYGIENE (BarMoney.cs): a dirty kitchen and diners taken ill
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the inspector and the kitchen: " + e, 81233010); }
+            try
+            {
+                // THE INSPECTOR'S USUAL (cloud bar round, 13 Dec): their dish in stock, and one fault is overlooked
+                ThingDef usual = inspectorUsual.NullOrEmpty() ? null : DefDatabase<ThingDef>.GetNamedSilentFail(inspectorUsual);
+                bool have = false;
+                if (usual != null && (over > 0 || spoiling > 0)) foreach (Thing t in Stock()) if (t.def == usual) { have = true; break; }
+                if (have)
+                {
+                    if (spoiling > 0) spoiling--; else over--;
+                    usualKept++;
+                    Messages.Message("The inspector had their usual " + usual.label + " at " + Label + " before starting, and let one fault go" + (over == 0 && spoiling == 0 && sick == 0 ? ", which made it a clean bill." : "."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the inspector's usual: " + e, 81241021); }
             if (over == 0 && spoiling == 0 && sick == 0)
             {
                 cleanBills++; cleanNow = true;
@@ -12276,17 +13351,29 @@ namespace OpenSeas
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the couple: " + e, 81223536); }
                 reputation = Mathf.Min(100f, reputation + 8f);
-                if (mean >= 4.5f)
+                Thing wedCrate = null;
+                try { wedCrate = CrateForFireworks(mean); }      // FIREWORKS TO ORDER
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the crate of fireworks at a wedding: " + e, 81241107); }
+                if (mean >= 4.5f || wedCrate != null)
                 {
                     // FIREWORKS FOR A WEDDING
+                    if (wedCrate != null) UseCrate(wedCrate);
                     fireworks = 10; whiteWorks = true;
-                    tally += " At " + mean.ToString("0.0") + " stars the families sent up fireworks over the bar, white and gold.";
+                    tally += wedCrate != null
+                        ? " At " + mean.ToString("0.0") + " stars the bar's own crate of fireworks went up for them, white and gold."
+                        : " At " + mean.ToString("0.0") + " stars the families sent up fireworks over the bar, white and gold.";
                     try
                     {
                         BarWorld fw = BarWorld.Get;
                         if (fw != null && newCouple) { fw.coupleFireworks = true; tally += " The couple will not forget them."; }
                     }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] fireworks for a wedding: " + e, 81223611); }
+                    try      // THE WEDDING PHOTOGRAPH (BarWeddingPhoto.cs)
+                    {
+                        BarWorld pw = BarWorld.Get;
+                        WeddingPhoto.Leave(this, newCouple && pw != null ? pw.coupleA : null, newCouple && pw != null ? pw.coupleB : null);
+                    }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the wedding photograph: " + e, 81241096); }
                 }
                 Find.LetterStack.ReceiveLetter("The wedding was a success", "At " + Label + ", " + tally + " The families have paid " + fee + " silver over the price of the plates, and half the county was there to see it.", LetterDefOf.PositiveEvent, new LookTargets(this));
             }
@@ -12970,6 +14057,7 @@ namespace OpenSeas
             {
                 if (!Dishes.IsDish(d)) continue;
                 if (Specialties.Is(d) && !Specialties.Stocked(d, Map)) continue;      // a creature's own dish, only if there is some of it here
+                if (!PitLeviathanDishes.Known(d)) continue;      // a cesspit leviathan's dish, only once one has been slain
                 CompProperties_Dish props = d.GetCompProperties<CompProperties_Dish>();
                 if (props != null && props.signature) signature.Add(d); else plain.Add(d);
             }
@@ -13155,6 +14243,12 @@ namespace OpenSeas
                 // A FRIEND'S FIRST ORDER: whatever the regular who brought them always has
                 for (int i = 0; i < stock.Count; i++) if (stock[i].def == goldFriendDish) { pick = stock[i]; break; }
                 if (pick != null && diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "\"I'll have what they have\"", new Color(1f, 0.88f, 0.4f), 3.5f);
+            }
+            if (pick == null && !BanquetOn && diner != null && diner == houseGuest && houseGuestDish != null)
+            {
+                // THE FRIEND BRINGS A GUEST: whatever the friend of the house always has
+                for (int i = 0; i < stock.Count; i++) if (stock[i].def == houseGuestDish) { pick = stock[i]; break; }
+                if (pick != null && diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "\"Whatever they're having\"", new Color(0.85f, 1f, 0.75f), 3.5f);
             }
             if (pick == null && !BanquetOn)
             {
@@ -13376,6 +14470,8 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the old plate goes cheap, served: " + e, 81237993); }
             value = pick.MarketValue;
+            try { PitLeviathanDishes.Served(diner, pick); }      // THE LEVIATHAN MORIAWASE: which leviathans are on the board
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan moriawase served: " + e, 81241162); }
             UseNote(pick);
             Thing one = pick.stackCount > 1 ? pick.SplitOff(1) : pick;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
@@ -13831,6 +14927,16 @@ namespace OpenSeas
                 stars += (jadeSet ? 1.5f : 1f) + (whisked ? 0.5f : 0f);
                 why += ", after " + (host != null ? host.LabelShort : "the host") + (whisked ? " had whisked matcha for them" : " had made tea for them") + (setTitle != null ? " in " + setTitle : jadeSet ? (setQuality >= (int)QualityCategory.Excellent ? " in a jade set of rare workmanship" : " in the jade set") : "");
                 if (jadeSet && host != null && host.skills != null) host.skills.Learn(SkillDefOf.Artistic, 300f);
+                try { if (jadeSet) stars += BarGoldMend.Ceremony(this, host, ref why); }      // MENDED WITH GOLD (BarGoldMend.cs, backlog 303): before the pour
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] mended with gold: " + e, 81241227); }
+                try { if (jadeSet) ChipCup(); }       // A CHIPPED CUP
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a chipped cup: " + e, 81241114); }
+                try { if (jadeSet) PitAshGlaze.Ceremony(this, host, ref why); }      // THE ASH GLAZE (PitAshGlaze.cs, backlog 336)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the ash glaze: " + e, 81241226); }
+                try { if (jadeSet) ShowPour(ref why); }       // THE STEADY HAND'S CUP (backlog 325)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the steady hand's cup: " + e, 81241186); }
+                try { if (jadeSet) stars += FirstAloneCeremony(ref why); }       // THE CUP HANDED ON (BarHandedCup.cs, backlog 329)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the first ceremony alone: " + e, 81241207); }
                 if (Rand.Chance(1f / 3f))
                 {
                     try
@@ -13849,7 +14955,10 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] a second dish after tea: " + e, 81223420); }
                 }
             }
-            bool tea = pot != null && !ownBottle && !hadCeremony && (purse == Diners.Pauper || (Sake() == null && BarDrinks.Pick(this, diner, Diners.StyleOf(def), purse) == null) || Rand.Chance(0.5f));
+            bool ownCup = false;
+            try { ownCup = pot != null && !ownBottle && !hadCeremony && regular && Regulars.TeaHonoured(diner) && InReach(TeaSetName) != null; }     // THEIR OWN CUP (backlog 41)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] their own cup: " + e, 81241117); }
+            bool tea = ownCup || pot != null && !ownBottle && !hadCeremony && (purse == Diners.Pauper || (Sake() == null && BarDrinks.Pick(this, diner, Diners.StyleOf(def), purse) == null) || Rand.Chance(0.5f));
             if (ownBottle)
             {
                 ThingDef sakeDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Sake");
@@ -13877,7 +14986,13 @@ namespace OpenSeas
                             roundsPoured++;
                             Regulars.KeepBottle(diner, false);
                             why += ", and poured a round for the bar from it (the bottle is finished)";
-                            try { if (Toast(diner)) why += ", the host raising a cup with them"; }
+                            try
+                            {
+                                JobDriver_DineAtBar toastDriver = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
+                                string toastedCook = null;
+                                if (Toast(diner, toastDriver == null ? null : toastDriver.cookName, out toastedCook))
+                                    why += toastedCook == null ? ", the host raising a cup with them" : ", the host raising a cup with them to " + toastedCook + ", the cook of the month";
+                            }
                             catch (Exception e) { Log.ErrorOnce("[Open Seas] the toast: " + e, 81223598); }
                             Sound("OS_Bar_Bell");
                             Messages.Message(diner.LabelShort + " has stood " + Label + " a round from their own bottle: " + poured + (poured == 1 ? " diner has" : " diners have") + " a cup in hand and will think the better of the evening. The bottle is finished.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
@@ -13955,6 +15070,12 @@ namespace OpenSeas
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the tea pairing: " + e, 81223866); }
                 why += iced ? ", with tea poured over ice" : ", with a pot of tea";
+                if (ownCup)
+                {
+                    stars += OwnCupStars;
+                    ownCups++;
+                    why += ", poured unasked into their own cup in the jade set";
+                }
                 if (!iced) warmWith = true;
             }
             else if (purse != Diners.Pauper || Rand.Chance(0.4f))
@@ -14022,13 +15143,22 @@ namespace OpenSeas
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] the sommelier: " + e, 81223867); }
                         if (Critic.Is(diner)) { stars += 0.5f; reputation = Mathf.Min(100f, reputation + 1f); why += " (the critic writes of the pairing)"; }
                     }
-                    else if (hotSake) { why += ", with sake warmed at the fire"; warmWith = true; }
+                    else if (hotSake)
+                    {
+                        why += ", with sake warmed at the fire"; warmWith = true;
+                        try { stars += PitLeviathanDishes.Hirezake(this, diner, ref why); }        // LEVIATHAN HIREZAKE (PitLeviathanDishes.cs, 13 Dec)
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] leviathan hirezake: " + e, 81241177); }
+                    }
                     else
                     {
                         bool overIce = false;
                         try { overIce = SakeOverIce(); }
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] ice for the drinks: " + e, 81223659); }
+                        bool chilled = false;
+                        if (!overIce) { try { chilled = ChilledSake(); } catch (Exception e) { Log.ErrorOnce("[Open Seas] cold sake in summer: " + e, 81241044); } }
                         if (overIce) { stars += 0.25f; why += ", with sake over ice on a hot day"; }
+                        else if (chilled) { chilledFor = diner; why += ", with the sake chilled in the ice box, the summer way"; }      // COLD SAKE IN SUMMER
+                        if (overIce || chilled) { try { stars += PitSpiculeGlass.Pour(this, diner, ref why); } catch (Exception e) { Log.ErrorOnce("[Open Seas] spicule glass: " + e, 81241223); } }     // SPICULE GLASS (backlog 340)
                         else why += ", with sake";
                     }
                     if (paired) { }
@@ -14384,6 +15514,8 @@ namespace OpenSeas
             else if (cutFrom == FishGrade.Trash) { stars -= 0.5f; why += ", of fish that had seen better days"; }
             try { if (BarProgress.ScrollNear(this)) { stars += 0.5f; why += ", in sight of the scroll of names"; } }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the scroll by the bar: " + e, 81223467); }
+            try { stars += PitPeleTears.Counter(this, diner, ref why); }    // PELE'S TEARS ON THE COUNTER (backlog 337)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] Pele's tears on the counter: " + e, 81241217); }
             try { stars += PitFeast.Judge(def, ref why); }        // THE PIT'S RARE ONES ON THE MENU (PitFeast.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a rare one of the pit, in a review: " + e, 81223990); }
             try { if (!feast) stars += PitFeast.Caviar(this, diner, ref why); }        // CAVIAR ON THE SIDE (PitFeast.cs, round 603)
@@ -14424,6 +15556,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] bread from the drowned bakery: " + e, 81224177); }
             try { if (!feast) stars += PitApiary.Drizzle(this, ref why); }        // HONEY AT THE BAR (PitApiary.cs, round 1526)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] honey from the drowned apiary: " + e, 81237411); }
+            try { if (!feast) stars += PitLeviathanDishes.Shave(this, def, diner, ref why); }        // LEVIATHAN BUSHI (PitLeviathanDishes.cs, 13 Dec)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] leviathan bushi at the bar: " + e, 81241169); }
             try { stars += PitStudio.Faces(this, ref why); }        // A FACE ON THE WALL (PitStudio.cs, round 848)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a face on the wall: " + e, 81224180); }
             try { stars += PitLaunderette.Suds(this, ref why); }        // A CLEAN KITCHEN (PitLaunderette.cs, round 788)
@@ -14611,6 +15745,7 @@ namespace OpenSeas
             price += drink + sides;
             price *= Diners.PriceFactor(purse) * charged;
             if (!feast) price *= HourPrice;
+            if (!feast) price *= PitBar.DepthFactor(this);          // THE PRICE OF THE DEEP (PitBar.cs)
             try
             {
                 // LAST OF THE SEASON
@@ -14623,27 +15758,125 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the last of the season: " + e, 81223610); }
+            try { if (!feast && regular && fish != null) stars = KeptForNextYear(diner, def, fish, stars, ref why); }      // KEPT FOR NEXT YEAR
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] kept for next year: " + e, 81241035); }
+            try { if (!feast) stars = PitWaterLanterns.Review(this, stars, ref why); }      // LANTERNS ON THE WATER (PitWaterLanterns.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lanterns on the pit bar's water: " + e, 81241004); }
+            try { if (!feast) stars = PitBar.RecordNight(this, stars, ref why); }      // RECORD NIGHT (PitBar.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the pit bar's record night: " + e, 81241007); }
+            try { if (!feast) stars = PitLeviathanDishes.Abroad(this, stars, ref why); }      // THE LEVIATHAN ABROAD (PitLeviathanDishes.cs, 13 Dec)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan abroad, at the pit bar: " + e, 81241170); }
+            try { if (!feast) stars = PitSlayer.Toast(this, stars, ref why); }      // THE SLAYER'S TOAST (PitSlayer.cs, backlog 342)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the slayer's toast: " + e, 81241236); }
+            try { if (!feast) stars = BarNightOfTheDeep.Seated(this, diner, stars, ref why); }      // THE NIGHT OF THE DEEP (BarNightOfTheDeep.cs, backlog 347)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the night of the deep, at the counter: " + e, 81241266); }
+            try { if (!feast) stars = PitBar.DiverSeen(this, diner, stars, ref why); }      // DIVERS IN SIGHT (PitBar.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] divers in sight of the pit bar: " + e, 81241009); }
+            try { PitBar.MenuServed(this, def); }      // THE DEEP'S MENU (PitBar.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the deep's menu at the pit bar: " + e, 81241042); }
+            try { if (!feast) stars = PitBar.TodaysDepth(this, def, stars, ref why); }      // TODAY'S DEPTH (PitBar.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] today's depth at the pit bar: " + e, 81241015); }
+            try { if (!feast) stars = PitBar.SurfaceSeen(this, stars, ref why); }      // UP OUT OF THE WHIRLPOOL (PitBar.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a diver seen surfacing from the pit bar: " + e, 81241019); }
+            try { if (!feast) stars = PitBar.WeatherSeen(this, diner, stars, ref why); }      // WEATHER ON THE WATER (PitBar.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the weather on the pit bar's water: " + e, 81241023); }
+            try { if (!feast) stars = PitBar.RecordHolder(this, diner, stars, ref why); }      // THE RECORD HOLDER AT THE BAR (PitBar.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the record holder at the pit bar: " + e, 81241011); }
+            try { if (!feast) stars = PitBar.DiverTale(this, diner, stars, ref why); }      // THE DIVER'S TALE (PitBar.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a diver's tale at the pit bar: " + e, 81241027); }
+            try { if (!feast) PitBar.CoinThrown(this, diner, stars); }      // A COIN FOR THE WATER (PitBar.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a coin for the pit bar's water: " + e, 81241031); }
+            try { if (!feast) stars = PitBar.DiverHost(this, stars, ref why); }      // A DIVER BEHIND THE COUNTER (PitBar.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a pit diver hosting the pit bar: " + e, 81241036); }
+            try { if (!feast) stars = PitBar.OnGlass(this, def, stars, ref why); }      // SERVED ON PIT GLASS (PitBar.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a plate on pit glass at the pit bar: " + e, 81241051); }
+            try { if (!feast) stars = PitBar.NapkinRing(this, diner, stars, ref why); }      // A RING FOR THE NAPKIN (PitBar.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a sucker ring for a napkin at the pit bar: " + e, 81241055); }
+            try { stars = PitLeviathanDishes.Review(this, def, stars, ref why); }      // THE LEVIATHANS AT THE BARS (PitLeviathanDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's dish reviewed: " + e, 81241069); }
+            try { stars = PitSlayer.Review(this, def, stars, ref why); }      // THE SLAYER AT THE COUNTER (PitSlayer.cs, backlog 341)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the slayer at the counter: " + e, 81241232); }
+            try { if (!feast) stars = BarTrophyNight.Review(this, diner, def, stars, ref why); }      // THE TROPHY'S NIGHT: a year to the day (BarTrophyNight.cs, backlog 350)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the trophy's night: " + e, 81241273); }
+            try { if (!feast) stars = BarNamedDish.Review(this, diner, def, stars, ref why); }      // NAMED ON THE BOARD (BarNamedDish.cs, backlog 352)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a dish named on the board: " + e, 81241278); }
+            try { if (!feast) stars = PitSlayer.Hunter(this, diner, stars, ref why); }      // A HUNTER OF THE DEEP (PitSlayer.cs, backlog 343)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a hunter of the deep at the bar: " + e, 81241237); }
+            try { stars = PitSlayer.PlaceLaid(this, def, stars, ref why); }      // THE PLACE LAID (PitSlayer.cs, backlog 344)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a place laid for the slayer: " + e, 81241242); }
+            try { if (!feast) stars = PitEyeInBrine.Watch(this, diner, stars, ref why); }      // THE EYE IN BRINE (PitEyeInBrine.cs, backlog 346)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the eye in brine at the pit bar: " + e, 81241248); }
+            try { if (!feast) stars = PitDeepBowl.Serve(this, diner, stars, ref why); }      // THE BOWL OF THE DEEP (PitDeepBowl.cs, backlog 348)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the bowl of the deep at the pit bar: " + e, 81241253); }
+            try { if (!feast) stars = BarPotForGuest.FirstFlask(this, diner, stars, ref why); }      // THE POT FOR A GUEST (BarPotForGuest.cs, backlog 311)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the first flask for a cold regular: " + e, 81241254); }
+            try { stars = PitLeviathanDishes.PlatterReview(this, diner, def, stars, ref why); }      // THE LEVIATHAN MORIAWASE (PitLeviathanDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan moriawase reviewed: " + e, 81241163); }
+            try { if (!feast) stars += PitLeviathanDishes.Jar(this, diner, ref why); }      // THE BONES OF THE BOARD (PitLeviathanDishes.cs, backlog 322)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the jar of stick cards at the bar: " + e, 81241188); }
+            try { stars += PitLeviathanDishes.FoundName(this, diner, ref why); }      // A CARD FOR THE JAR (PitCardInJar.cs, backlog 333)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a name found in the jar: " + e, 81241203); }
+            try { if (!feast) stars = PitLeviathanDishes.Tusks(this, stars, ref why); }      // THE GROTTO BULL'S TUSKS (PitLeviathanDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Grotto Bull's tusks over the counter: " + e, 81241078); }
+            try { if (!feast) stars = PitLeviathanDishes.Operculum(this, stars, ref why); }      // THE IRONFOOT'S OPERCULUM (PitLeviathanDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Ironfoot's operculum by the counter: " + e, 81241087); }
+            try { if (!feast) stars = PitLeviathanDishes.LivingAmber(this, stars, ref why); }      // THE AMBER SLEEPER'S LIVING AMBER (PitLeviathanDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the living amber by the counter: " + e, 81241095); }
+            try { if (!feast) stars = PitLeviathanDishes.Ear(this, stars, ref why); }      // THE LISTENER'S EAR (PitLeviathanDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Listener's ear by the counter: " + e, 81241136); }
+            try { if (!feast) stars = BarHallOfTheDeep.Review(this, stars, ref why); }      // THE HALL OF THE DEEP: three or more of their trophies (BarHallOfTheDeep.cs, backlog 349)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the hall of the deep: " + e, 81241271); }
+            try { if (!feast) stars = PitLeviathanDishes.Helm(this, diner, stars, ref why); }      // THE OLD JAW'S HELMET, after the others: a floor for critics (PitLeviathanDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Old Jaw's helmet by the counter: " + e, 81241137); }
+            try { if (!feast) PitBar.Wish(this, diner, stars); }      // A WISH ON THE BOARD (PitBar.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a wish chalked at the pit bar: " + e, 81241062); }
+            try { if (!feast && !rival) stars = Rival.OldStyle(def, stars, ref why); }       // THE RIVAL CHANGES ITS MENU (BarProgress.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival's old menu: " + e, 81241008); }
             try { if (stars >= 5f && !feast && !rival) why += Rival.StyleBeaten(def); }       // THE RIVAL'S MENU (BarProgress.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival's menu: " + e, 81223600); }
             try { if (setDriver != null && !setDriver.roundFrom.NullOrEmpty() && stars >= 5f && !feast) why += ReturnRound(diner, setDriver.roundFrom); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the round in return: " + e, 81223599); }
+            try { if (!feast) why += ThankedNextVisit(diner); }      // THANKED NEXT VISIT
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] thanked next visit: " + e, 81241006); }
+            try { if (!feast && !rival && setDriver != null) stars = KitchenNamed(setDriver.cookName, stars, ref why); }      // NAME OVER THE DOOR
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the kitchen's name: " + e, 81241012); }
+            try { if (!feast && !rival && setDriver != null) stars = Rival.OldRecipe(setDriver.cookName, def, stars, ref why); }      // THE COOK'S OLD RECIPE (BarProgress.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the guest cook's old recipe: " + e, 81241017); }
+            try { if (!feast && setDriver != null) why += Rival.Vouch(this, setDriver.cookName); }      // THE LOYAL COOK VOUCHES (BarProgress.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the loyal cook vouching: " + e, 81241020); }
             try { Poisoned(diner, def, ref stars, ref why); }       // FOOD POISONING (BarMoney.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] food poisoning at the bar: " + e, 81233007); }
-            try { if (inspectorDue && !feast && !rival && diner.Faction != Faction.OfPlayer && !Critic.Is(diner)) why += InspectorAte(diner, stars); }
+            try { if (inspectorDue && !feast && !rival && diner.Faction != Faction.OfPlayer && !Critic.Is(diner)) why += InspectorAte(diner, stars, def); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the inspector eats: " + e, 81223603); }
+            try { if (!feast && !rival) why += Rival.OwnerAte(this, diner, stars); }      // A RIVAL COMES TO EAT (BarProgress.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival's owner eats: " + e, 81241014); }
             try
             {
                 // SHAVED ICE
-                Thing ice = !feast && !rival && purse <= Diners.Ordinary && BarProgress.SeasonIndex(Map) == 1 ? InReach(IceName) : null;
+                // SYRUP ON THE ICE (backlog 53, cloud bar round, 13 Dec): with a jar of berry syrup in reach the ice goes out
+                // red, is offered to every purse, and sells for double; one jar to a cup.
+                bool summer = !feast && !rival && BarProgress.SeasonIndex(Map) == 1;
+                Thing syrup = summer ? InReach(SyrupName) : null;
+                Thing ice = summer && (purse <= Diners.Ordinary || syrup != null) ? InReach(IceName) : null;
+                if (ice == null) syrup = null;
                 if (ice != null)
                 {
-                    price += ice.MarketValue * (1.1f + 0.9f * reputation / 100f);
+                    price += ice.MarketValue * (1.1f + 0.9f * reputation / 100f) * (syrup != null ? 2f : 1f);
                     UseNote(ice);
                     Thing oneIce = ice.stackCount > 1 ? ice.SplitOff(1) : ice;
                     if (!oneIce.Destroyed) oneIce.Destroy(DestroyMode.Vanish);
+                    string cup = "a cup of shaved ice after";
+                    if (syrup != null)
+                    {
+                        UseNote(syrup);
+                        Thing oneJar = syrup.stackCount > 1 ? syrup.SplitOff(1) : syrup;
+                        if (!oneJar.Destroyed) oneJar.Destroy(DestroyMode.Vanish);
+                        syrupCups++;
+                        cup = "a cup of shaved ice after, red with berry syrup";
+                    }
                     float back = waited > 1200 ? 1f : waited > 600 ? 0.5f : 0f;
-                    if (back > 0f) { stars = Mathf.Min(5f, stars + back); why += ", and a cup of shaved ice after, which cooled their temper over the wait"; }
-                    else why += ", and a cup of shaved ice after";
+                    if (back > 0f) { stars = Mathf.Min(5f, stars + back); why += ", and " + cup + ", which cooled their temper over the wait"; }
+                    else why += ", and " + cup;
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the shaved ice: " + e, 81223624); }
@@ -14658,11 +15891,40 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a rare one of the pit, tipped for: " + e, 81223991); }
             bool slateDay = runTabs && regular && Regulars.SettlingDay(Map) && Regulars.Tab(diner) > 0 && !Regulars.CashOnly(diner);      // SETTLING UP DAY
             if (slateDay) tip *= 1.2f;
+            if (!feast && !rival && diner.Faction != Faction.OfPlayer && Find.TickManager.TicksGame < inspectorWordUntil && GenDate.DaysPassed != inspectorSentDay)
+            {
+                inspectorSentDay = GenDate.DaysPassed; inspectorSent++;                                       // WORD FROM THE INSPECTOR
+                tip += 0.15f; why += ", sent by the inspector, who had a word with them";
+            }
+            if (chilledFor == diner) { chilledFor = null; if (purse >= Diners.Wealthy && !feast) tip += 0.1f; }      // COLD SAKE IN SUMMER: the well-off know to tip for it
             if (regular && Regulars.CameBack(diner)) { tip += 0.25f; why += ", back after a season away on the strength of the cook's note, hungry and curious"; }      // LAPSED REGULARS
+            try { if (regular && !feast) stars = Mathf.Min(5f, stars + Regulars.Together(diner, Map, ref why)); }      // THE TWO OF THEM TOGETHER (backlog 319)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the two of them together: " + e, 81241295); }
+            try { if (regular && !feast && Regulars.ThankWaived(diner)) { stars += 0.25f; why += ", grateful to have been let off a season's interest on their tab"; } }      // INTEREST WAIVED
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] thanks for the interest waived: " + e, 81241154); }
             try
             {
+                // SWEETS FOR THE CHILDREN (backlog 45, cloud bar round, 13 Dec): a visiting child is given a matcha sweet
+                // for nothing, whatever the stars, and remembers it (OS_GivenASweet); the grown-ups of the same party tip a
+                // tenth more after. Which parties have had one is kept for the evening only.
+                bool child = !feast && !rival && diner.Faction != Faction.OfPlayer && diner.DevelopmentalStage == DevelopmentalStage.Child;
+                Lord party = diner.GetLord();
+                if (!child && party != null && sweetParties.Contains(party.loadID) && !feast) { tip += 0.1f; why += ", and their child was given a sweet"; }
+                Thing kidSweet = child ? InReach(SweetName) : null;
+                if (kidSweet != null)
+                {
+                    UseNote(kidSweet);
+                    Thing oneKid = kidSweet.stackCount > 1 ? kidSweet.SplitOff(1) : kidSweet;
+                    if (!oneKid.Destroyed) oneKid.Destroy(DestroyMode.Vanish);
+                    if (party != null) { if (sweetParties.Count > 40) sweetParties.Clear(); sweetParties.Add(party.loadID); }
+                    ThoughtDef given = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_GivenASweet");
+                    if (given != null && diner.needs != null && diner.needs.mood != null) diner.needs.mood.thoughts.memories.TryGainMemory(given);
+                    if (diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "a sweet for the child", new Color(0.8f, 1f, 0.75f), 3.5f);
+                    sweetsGiven++;
+                    why += ", and given a matcha sweet for nothing";
+                }
                 // MATCHA SWEETS
-                Thing sweet = stars >= 4f && !feast && !rival ? InReach(SweetName) : null;
+                Thing sweet = stars >= 4f && !feast && !rival && !child ? InReach(SweetName) : null;
                 if (sweet != null)
                 {
                     price += sweet.MarketValue * 2f * (1.1f + 0.9f * reputation / 100f);
@@ -14671,6 +15933,8 @@ namespace OpenSeas
                     if (!oneSweet.Destroyed) oneSweet.Destroy(DestroyMode.Vanish);
                     tip += 0.05f;
                     why += ", and a matcha sweet after";
+                    try { if (purse == Diners.Magnate) why += SweetBox(diner, ref price); }      // A BOX TO TAKE HOME
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] a box of sweets to take home: " + e, 81241043); }
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the matcha sweet: " + e, 81223619); }
@@ -14699,6 +15963,8 @@ namespace OpenSeas
             if (paired) tip = Mathf.Max(tip, 0.1f) * 2f;                       // PAIRING
             if (teaPaired) tip = Mathf.Max(tip, 0.1f) * 1.5f;                  // TEA PAIRING: half the pairing's bonus
             if (regular) tip *= 1.5f;
+            try { if (!feast && !regular && BarProgress.TabSlateNear(this)) { tip = Mathf.Max(tip, 0.1f) * SlateTip; slateTips++; } }      // THE SLATE ON THE WALL
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the slate on the wall's tip: " + e, 81241150); }
             if (pickledPauper) tip = Mathf.Max(tip, 0.1f) * 2f;
             if (!feast && lateOn && LateShiftNow && Diners.NightOwl(diner))
             {
@@ -14763,6 +16029,8 @@ namespace OpenSeas
                 bool lit = cfw != null && cfw.coupleFireworks;         // FIREWORKS FOR A WEDDING
                 tip = Mathf.Max(tip, 0.1f) * (lit ? 2.5f : 2f);
                 why += lit ? ", on their wedding anniversary (they still talk about the fireworks)" : ", on their wedding anniversary";
+                try { tip = WeddingPhoto.Tip(this, diner, tip, ref why); }      // THE WEDDING PHOTOGRAPH (BarWeddingPhoto.cs)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the wedding photograph, the tip: " + e, 81241097); }
             }
             try
             {
@@ -14773,6 +16041,8 @@ namespace OpenSeas
                     reputation = Mathf.Min(100f, reputation + 1f);
                     why += ", the first " + fish.label + " of the season";
                     Messages.Message(diner.LabelShort + " had the first " + fish.label + " of the season at " + Label + ". That is news: they tip triple, and the bar's name rises a point.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                    try { firstWorld.CheckAllFirsts(Map, this); }      // ALL THE FIRSTS (BarProgress.cs)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] all the firsts of the season: " + e, 81241029); }
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the first of the season: " + e, 81223483); }
@@ -14781,6 +16051,8 @@ namespace OpenSeas
             tip *= 1f + 0.1f * SocialPassion(host);
             try { tip *= TableTip(diner); }      // TABLE SERVICE (BarTables.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the waiter, in the tip: " + e, 81231013); }
+            try { tip = PitLeviathanDishes.Blades(this, tip, ref why); }      // THE WRECK-BORER'S SHELL-BLADES (PitLeviathanDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the shell-blades by the counter: " + e, 81241103); }
             dining = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
             if (dining != null && dining.envyMet) { tip = Mathf.Max(tip, 0.1f) * 1.25f; why += ", the same as their neighbour's"; }
             else if (dining != null && dining.envyMissed && !feast)      // THE ENVIED PLATE RUNS OUT
@@ -14880,11 +16152,15 @@ namespace OpenSeas
             {
                 // THE HOUSE BOTTLE
                 houseCups--;
-                tip *= 1.2f;
-                why += houseCups == 0 ? ", and was poured the last cup of the house's own bottle" : ", and was poured a cup from the house's own bottle";
+                tip *= houseAged ? 1.25f : 1.2f;            // AGED FOR THE HOUSE: a quarter more
+                string whose = houseAged ? "the house's own aged bottle" : "the house's own bottle";
+                why += houseCups == 0 ? ", and was poured the last cup of " + whose : ", and was poured a cup from " + whose;
+                if (houseCups == 0) houseAged = false;
                 try { Sound("OS_Bar_Pour"); } catch (Exception) { }
                 if (houseCups == 0) Messages.Message("The house's own bottle at " + Label + " is finished. Another can be set aside.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
             }
+            try { if (purse == Diners.Magnate && stars >= 5f && !feast && !rival) why += BottleForHost(diner); }      // A BOTTLE FOR THE HOST
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a bottle for the host: " + e, 81241005); }
             {
                 // COURSES ON THE TICKET
                 int courses = 1 + (dining != null ? dining.CoursesSoFar : 0) + (drank || tea ? 1 : 0) + (shaved ? 1 : 0);
@@ -14969,6 +16245,8 @@ namespace OpenSeas
                 Messages.Message(diner.LabelShort + " has eaten the " + markN + "th plate served at " + Label + ". The host tells them so, and it is on the house.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
             }
             if (request) silver += wantReward;
+            try { Regulars.WordOfLapsed(diner, stars, this); }      // WORD OF THE LAPSED (backlog 66)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] word of the lapsed: " + e, 81241157); }
             bool cashNow = runTabs && regular && !feast && !request && Regulars.CashOnly(diner);
             bool onTab = runTabs && regular && !feast && !request && !cashNow;
             if (cashNow) why += ", paid in advance, as they do now";
@@ -15015,7 +16293,7 @@ namespace OpenSeas
             try
             {
                 string pilgrim; int pilgrimTip = PitPilgrims.Tip(this, diner, silver, out pilgrim);      // PIT PILGRIMS (PitPilgrims.cs)
-                if (pilgrimTip > 0) { Pay(pilgrimTip); why += pilgrim; }
+                if (pilgrimTip > 0) { Pay(pilgrimTip); why += pilgrim; why += PitPilgrims.WordOfMouth(stars); }       // THE NAME DRAWS THEM
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a pit pilgrim's tip: " + e, 81224453); }
             try { MoneyPlate(diner, def, silver); }       // RUNNING COSTS (BarMoney.cs): the plate's bill against its cost
@@ -15204,6 +16482,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a kitten for a regular: " + e, 81223553); }
             try { Regulars.Reviewed(this, diner, stars, def); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's review: " + e, 81223382); }
+            try { Regulars.CardNote(diner, stars, silver); }       // THE CARD IN THE HAND (backlog 64)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's card: " + e, 81241158); }
             try
             {
                 if (known && stars >= 5f && host != null && Regulars.Is(diner))
@@ -15225,7 +16505,8 @@ namespace OpenSeas
             if (host != null && host.skills != null) host.skills.Learn(SkillDefOf.Social, secondHands ? 120f : 60f, false, false);
             try { SoloPlate(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a host in their own right: " + e, 81223668); }
-            if (apprentice != null && apprentice.Spawned && apprentice.Map == Map && apprentice.skills != null) apprentice.skills.Learn(SkillDefOf.Social, 25f, false, false);
+            if (apprentice != null && apprentice.Spawned && apprentice.Map == Map && apprentice.skills != null) apprentice.skills.Learn(SkillDefOf.Social, ApprenticeTaught ? 25f * ApprenticeTeaLearn : 25f, false, false);      // TEA FOR THE APPRENTICE
+
             try { Graduate(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] an apprentice graduating: " + e, 81223440); }
             MoteMaker.ThrowText(diner.DrawPos, Map, stars.ToString("0.#") + " stars, " + (onTab ? silver + " on the tab" + (settled > 0 ? ", " + settled + " settled" : "") : silver + " silver"), new Color(1f, 0.9f, 0.45f), 3.5f);
@@ -15435,6 +16716,7 @@ namespace OpenSeas
             var sb = new StringBuilder();
             string b = base.GetInspectString();
             if (!b.NullOrEmpty()) sb.AppendLine(b);
+            if (!kitchenOf.NullOrEmpty()) sb.AppendLine("Over the kitchen door: the kitchen of " + kitchenOf + ".");      // NAME OVER THE DOOR
             if (!open) sb.AppendLine("Shut.");
             else if (host == null) sb.AppendLine("Open, but it has no host. Pick one.");
             else if (!Hours) sb.AppendLine("Open from " + openHour + "h to " + closeHour + "h. Host: " + host.LabelShort + ".");
@@ -15454,7 +16736,7 @@ namespace OpenSeas
             if (musician != null) sb.AppendLine("Musician: " + musician.LabelShort + (MusicNow ? " (playing " + (BarProgress.ShamisenRank(this) < 0 ? "a battered shamisen of their own" : "the bar's shamisen, " + ((QualityCategory)BarProgress.ShamisenRank(this)).GetLabel()) + ": diners wait " + MusicPct + "% longer" + (BarProgress.BatonNear(this) ? ", the choirmaster's baton over the bar" : "") + ")" : " (plays from " + MusicFrom + "h while somebody is seated)") + ". Tips for the playing: " + musicTips + " silver.");
             try { string si = StageInspect(); if (si != null) sb.AppendLine(si); }      // THE MUSIC STAGE (BarStage.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stage on the bar's inspect pane: " + e, 81224511); }
-            if (apprentice != null) sb.AppendLine(covering ? host.LabelShort + " is standing in for " + apprentice.LabelShort + "." : "Apprentice: " + apprentice.LabelShort + ".");
+            if (apprentice != null) sb.AppendLine(covering ? host.LabelShort + " is standing in for " + apprentice.LabelShort + "." : "Apprentice: " + apprentice.LabelShort + "." + (ApprenticeTaught ? " Had their tea; all ears tonight." : "") + (apprenticeTeas > 0 ? " Cups before opening: " + apprenticeTeas + "." : ""));
             int dishes = 0;
             if (Spawned) { List<Thing> stock = Stock(); for (int i = 0; i < stock.Count; i++) dishes += stock[i].stackCount; }
             sb.AppendLine("Dishes in stock: " + dishes + (dishes == 0 ? " (keep dishes within the ring)" : ""));
@@ -15492,7 +16774,8 @@ namespace OpenSeas
             if (queue.Count > 0) sb.AppendLine("Queue: " + queue.Count + " of " + QueueRoom + " waiting for a seat" + (QueueRoom > QueueMost ? ", on two benches" : "") + ". The last of them has about " + Mathf.CeilToInt(QueueWaitTold(queue.Count - 1) / 41.67f) + " minutes to wait.");
             if (milestoneTold < MilestoneAt.Length) sb.AppendLine("The next mark is " + MilestoneAt[milestoneTold] + " plates served" + (milestoneTold > 0 ? " (beauty +" + (5 * milestoneTold) + " from marks passed)." : "."));
             else sb.AppendLine("Every mark in plates served is passed (beauty +" + (5 * milestoneTold) + ").");
-            if (houseCups > 0) sb.AppendLine("The house's own bottle: " + houseCups + (houseCups == 1 ? " cup" : " cups") + " left, for five-star diners (they tip a fifth more).");
+            if (!toastHost.NullOrEmpty()) sb.AppendLine(toastHost + ": a host who drinks with the house (" + toastsDrunk + " toasts).");      // TOASTS REMEMBERED
+            if (houseCups > 0) sb.AppendLine("The house's own " + (houseAged ? "aged " : "") + "bottle: " + houseCups + (houseCups == 1 ? " cup" : " cups") + " left, for five-star diners (they tip " + (houseAged ? "a quarter" : "a fifth") + " more).");
             try { if (AnnivYears > 0 && BarProgress.SignNear(this)) sb.AppendLine("The sign is chalked for the anniversary: " + AnnivYears + (AnnivYears == 1 ? " year" : " years") + (AnnivDish != null ? ", and the first dish, " + AnnivDish.label + ", in place of the fish of the day." : ".")); }      // ANNIVERSARY MENU CARD
             catch (Exception) { }
             try { Thing relic = BarProgress.WhaleRelicBehind(this); if (relic != null) sb.AppendLine("Behind the counter hangs " + Find.ActiveLanguageWorker.WithIndefiniteArticle(relic.def.label) + ": a diner in three orders the house dish in front of it, to be brave."); }      // THE TOOTH ON THE NET
@@ -15500,6 +16783,26 @@ namespace OpenSeas
             if (candleDay == GenDate.DaysPassed) sb.AppendLine("A birthday candle was lit at the counter today: everyone else's plate is a quarter of a star better.");
             if (BarProgress.OldIronNear(this) != null) sb.AppendLine("An old iron hangs in sight of the bar: the whale's flesh is half a star better here, and the first diner of the day is told its story" + (ironDay == GenDate.DaysPassed ? " (told today)." : "."));
             if (LeviathanSea.WatchedToday(Map)) sb.AppendLine("The Devil Whale went by today and people came out to watch: seats fill half as fast again.");
+            try { if (InReach(PitLeviathanDishes.TusksDef) != null) sb.AppendLine(PitLeviathanDishes.Winter(Map) ? "The Grotto Bull's tusks are over the counter, and it is winter: every diner hears the story (+" + PitLeviathanDishes.TuskWinter.ToString("0.0#") + " stars)." : "The Grotto Bull's tusks are over the counter: every diner looks (+" + PitLeviathanDishes.TuskStars.ToString("0.0#") + " stars; more in winter)."); }
+            catch (Exception) { }
+            try { if (InReach(PitLeviathanDishes.OperculumDef) != null) sb.AppendLine(Ironfoot.OnItsDay ? "The Ironfoot's door stands by the counter, and today is the day of its round: every diner hears the story (+" + PitLeviathanDishes.OperculumRound.ToString("0.0#") + " stars)." : "The Ironfoot's door stands by the counter: every diner looks (+" + PitLeviathanDishes.OperculumStars.ToString("0.0#") + " stars; more on the day of its round)."); }
+            catch (Exception) { }
+            try { if (InReach(PitLeviathanDishes.LivingAmberDef) != null) sb.AppendLine(PitLeviathanDishes.Lamplit(Map) ? "The living amber stands by the counter with the lamps shining through it: every diner swears the small thing in it moved (+" + PitLeviathanDishes.AmberLamplit.ToString("0.0#") + " stars)." : "The living amber stands by the counter: every diner looks into it (+" + PitLeviathanDishes.AmberStars.ToString("0.0#") + " stars; more after dark, with the lamps behind it)."); }
+            catch (Exception) { }
+            try { if (InReach(PitLeviathanDishes.BladesDef) != null) sb.AppendLine("The Wreck-Borer's shell-blades stand by the counter: every diner asks about them, and tips more for the story (x" + PitLeviathanDishes.BladesTip.ToString("0.00") + ")."); }
+            catch (Exception) { }
+            try { if (InReach(PitLeviathanDishes.JawHelmDef) != null) sb.AppendLine("The Old Jaw's helmet stands by the counter: everybody goes quiet in front of it (+" + PitLeviathanDishes.HelmStars.ToString("0.0#") + " stars), and no critic gives less than " + PitLeviathanDishes.HelmFloor.ToString("0") + "."); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Old Jaw's helmet in the bar's text: " + e, 81241138); }
+            try { if (InReach(PitLeviathanDishes.ListenerEarDef) != null) sb.AppendLine(MusicNow ? "The Listener's ear stands by the counter and carries the music to every seat (x" + PitLeviathanDishes.EarMusic.ToString("0.0") + " the music's patience)." : "The Listener's ear stands by the counter, and with no music the room is so still the diners hear the hollow moon in it (+" + PitLeviathanDishes.EarQuiet.ToString("0.0#") + " stars)."); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Listener's ear in the bar's text: " + e, 81241139); }
+            try { if (InReach(PitLeviathanDishes.ViperHeadDef) != null) sb.AppendLine("The Lash Viper's head stands by the counter: the seated diners stare at it longer than they mean to (patience x" + PitLeviathanDishes.ViperPatience.ToString("0.00") + ")."); }
+            catch (Exception) { }
+            try { if (InReach(FireworksCrate) != null) sb.AppendLine("A crate of fireworks in stock: after a festival or a wedding they go up at " + CrateFireworkStars.ToString("0") + " stars in place of 4.5."); }      // FIREWORKS TO ORDER
+            catch (Exception) { }
+            try { string hall = BarHallOfTheDeep.Line(this); if (hall != null) sb.AppendLine(hall); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the hall of the deep in the bar's text: " + e, 81241272); }
+            try { if (PitLeviathanDishes.Lure(this) > 1f) sb.AppendLine("The Lantern Thief's lure burns blue by the bar after dark, and people come towards it: seats fill faster."); }
+            catch (Exception) { }
             if (LeviathanSea.OmenOver(Map)) sb.AppendLine("A wail has been heard from the deep: diners are uneasy and wait half as long.");
             sb.AppendLine("Reputation: " + reputation.ToString("0") + " (" + Standing(reputation) + ")" + (reviews > 0 ? ", " + (starSum / reviews).ToString("0.0") + " stars over " + reviews + " reviews" : ""));
             if (starLostFrom > 0 && !barName.NullOrEmpty())         // A STAR LOST (round 1499)
@@ -15516,7 +16819,7 @@ if (BarProgress.FishOfDay != null)
                 {
                     Thing shown = SpecimenOfDay();
                     CompFishGrade shownGrade = shown == null ? null : shown.TryGetComp<CompFishGrade>();
-                    if (shownGrade != null) specimenNote = " (specimen of the day in store: " + FishGrade.Words(shownGrade.grade, shownGrade.look) + "; the first to have it pays double)";
+                    if (shownGrade != null) specimenNote = " (specimen of the day in store: " + FishGrade.Words(shownGrade.grade, shownGrade.look) + "; the first to have it pays double" + (specimenChalked ? "; a star is chalked by the price on the sign, and the wealthy in the queue are drawn to the front" : "") + ")";
                 }
                 sb.AppendLine("Fish of the day: " + BarProgress.FishOfDay.label + specimenNote);
             }
@@ -15535,6 +16838,8 @@ if (BarProgress.FishOfDay != null)
                 if (spoken[i] != null && spokenBy[i] != null) sb.AppendLine("Spoken for in the tank: the " + spoken[i].def.label + ", for " + spokenBy[i].LabelShort + ".");
             if (cutRun >= 2) sb.AppendLine("Prices cut " + cutRun + " days running. If another bar here does the same for three days, the town will call it a price war.");
             if (!barName.NullOrEmpty() && ClosedWhy() != null) sb.AppendLine("Under the name: " + ClosedWhy() + ".");
+            try { if (MoreComing) sb.AppendLine("More coming: the stock is out, but a cook is at work on the next plates, and the diners wait half as long again."); }      // BACK IN AN HOUR
+            catch (Exception) { }
             if (apologyHost != null) sb.AppendLine(apologyHost.LabelShort + " is away apologising in person: back in " + Mathf.Max(1, Mathf.CeilToInt((apologyUntil - Find.TickManager.TicksGame) / 2500f)) + " hours.");
             if (IllTalk) sb.AppendLine("A one-star review is being repeated in town: seats fill slower for " + Mathf.Max(1, Mathf.CeilToInt((illUntil - Find.TickManager.TicksGame) / 2500f)) + " more hours" + (illFaction != null ? " (a plate on the house for one of " + illFaction.Name + " would end it)." : "."));
             if (heldUntil > Find.TickManager.TicksGame) sb.AppendLine("A seat is being held for a party that booked." + (PartyRead ? " The host reads it: " + ReadWord + "." : ""));
@@ -15589,7 +16894,14 @@ if (BarProgress.FishOfDay != null)
                 if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Critic.Is(seats[i]) ? "THE CRITIC, " : "") + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + (PointedAt(seats[i]) == null ? "" : ", pointed at the " + PointedAt(seats[i]).label) + ")");
             if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
             if (Spawned && soldOutDay == GenLocalDate.DayOfYear(Map)) sb.AppendLine("Sold out today (reputation +1.5).");
-            if (Spawned && pourSake && HotSake) sb.AppendLine("Winter, and a fire in the ring: the sake is warmed. Waits count a quarter shorter and nobody makes a scene.");
+            try { if (Spawned && BarProgress.SeasonIndex(Map) == 1 && InReach(IceName) != null && InReach(SyrupName) != null) sb.AppendLine("Summer, ice and syrup in reach: the shaved ice goes out red, to every purse, at double."); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the syrup line: " + e, 81241128); }
+            if (Spawned && pourSake && HotSake)
+            {
+                Thing pot = null;
+                try { pot = WarmingPot; } catch (Exception) { }
+                sb.AppendLine(pot != null ? "A cold day, and the warming pot lit on the counter: the sake is warmed. Waits count a quarter shorter and nobody makes a scene." : "Winter, and a fire in the ring: the sake is warmed. Waits count a quarter shorter and nobody makes a scene.");
+            }
             Building_TrophyBoard trophy = BarProgress.TrophyNear(this);
             if (trophy != null) sb.AppendLine("On the trophy board: " + trophy.What + ". Good plates lift the bar's name a little more.");
             if (goldSeatNames != null && goldSeatNames.Count > 0) sb.AppendLine("Seats with a brass plate: " + string.Join(", ", goldSeatNames.ToArray()));
@@ -15599,8 +16911,23 @@ if (BarProgress.FishOfDay != null)
             if (Collected) sb.AppendLine("The host has had their tea and is collected: the first long wait tonight costs no stars.");
             if (Spawned && steadyCook != null && steadyDay == GenDate.DaysPassed && !steadyUsed) sb.AppendLine(steadyCook.LabelShort + " has had tea and is collected: their first dish today cannot come out below good.");
             if (Spawned && keepMatcha && InReach(MatchaName) != null) sb.AppendLine("The matcha is kept for the tea ceremony: raw dishes are not dusted with it.");
+            if (Spawned && teaCeremony && InReach(TeaSetName) != null && cupsChipped > 0) sb.AppendLine("Cups chipped in the jade set here: " + cupsChipped + " (a host under Artistic " + ChipArt + ", or in a foul mood, may chip one).");      // A CHIPPED CUP
+            if (Spawned && teaCeremony && InReach(TeaSetName) != null && (setsMended > 0 || (chipSetIds != null && chipSetIds.Count > 0))) sb.AppendLine("Mended with gold here: " + setsMended + (chipSetIds != null && chipSetIds.Count > 0 ? "; a chipped set waits for a host of Artistic " + BarGoldMend.MendArt + " and " + BarGoldMend.MendGold + " gold in reach" : "") + ".");      // MENDED WITH GOLD
+            if (Spawned && teaCeremony && steadyHands != null && steadyHands.Count > 0)      // THE STEADY HAND
+            {
+                var names = new List<string>();
+                foreach (Pawn sp in Map.mapPawns.FreeColonistsSpawned) if (steadyHands.Contains(sp.thingIDNumber)) names.Add(sp.LabelShort);
+                if (names.Count > 0) sb.AppendLine("A steady hand with the jade set (never chips a cup): " + string.Join(", ", names.ToArray()) + ".");
+                if (poursShown > 0) sb.AppendLine("Pours finished for the apprentice by a steady hand: " + poursShown + ".");
+                if (cupNames != null && cupNames.Count > 0) sb.AppendLine("Cups handed on, hanging by the set: " + string.Join(", ", cupNames.ToArray()) + ".");      // THE CUP HANDED ON
+            }
+            if (Spawned && finCupNames != null && finCupNames.Count > 0) sb.AppendLine("Lacquered hirezake cups on the shelf, lent to nobody: " + string.Join(", ", finCupNames.ToArray()) + ".");      // THE FIN'S OWN CUP
+            if (Spawned && finCupDone != null && finCupDone.Count > 0) sb.AppendLine("Turned down on the shelf, never to be used again: " + string.Join(", ", finCupDone.ToArray()) + ".");      // THE CUP THAT WAITS
+            if (Spawned && ownCups > 0) sb.AppendLine("Tea poured into regulars' own cups in the jade set: " + ownCups + ".");      // THEIR OWN CUP (backlog 41)
             if (Spawned && teaCeremony && InReach(TeaSetName) != null) sb.AppendLine(SetQuality(InReach(TeaSetName)) >= (int)QualityCategory.Excellent ? "Jade tea set of rare workmanship in reach: the tea ceremony is worth two stars." : "Jade tea set in reach: the tea ceremony is worth a star and a half (two, were the set excellent or better).");
             if (Spawned && BarProgress.ScrollNear(this)) sb.AppendLine("The scroll of names is in sight: every diner starts half a star up.");
+            if (Spawned) { string tears = PitPeleTears.Inspect(this); if (tears != null) sb.AppendLine(tears); }      // PELE'S TEARS ON THE COUNTER
+            if (Spawned) { string glasses = PitSpiculeGlass.Inspect(this); if (glasses != null) sb.AppendLine(glasses); }      // SPICULE GLASS
             if (Spawned && BarProgress.NorenNear(this)) sb.AppendLine(NorenUp ? "Noren hung: the first " + (NorenGrace / 60) + " seconds of every diner's wait do not count." : "Noren inside: it is hung when the counter is set out at opening, and does nothing until then.");
             if (Spawned && soldStreak >= 2 && soldOutDay >= 0 && (soldOutDay == GenLocalDate.DayOfYear(Map) || soldOutDay == (GenLocalDate.DayOfYear(Map) + 59) % 60))
                 sb.AppendLine("Sold out " + soldStreak + " days running" + (soldStreak >= 3 ? ": the place you cannot get into (five at the door, one a magnate)." : " (three makes it the place you cannot get into).") + (StreakDraw > 1f && BarProgress.SignNear(this) ? " Chalked on the sign: it draws " + Mathf.RoundToInt((StreakDraw - 1f) * 100f) + "% more." : ""));
@@ -15647,12 +16974,20 @@ if (BarProgress.FishOfDay != null)
             }
             if (festivalStage == 1) sb.AppendLine("Festival night tonight, from " + FestivalHour + "h.");
             if (festivalStage == 2 && stallSold > 0) sb.AppendLine("The stall outside has sold " + stallSold + (stallSold == 1 ? " plate" : " plates") + " tonight (" + stallSilver + " silver).");
+            if (chilledSakes > 0) sb.AppendLine("Cups of sake served chilled from the ice box: " + chilledSakes + ".");      // COLD SAKE IN SUMMER
+            if (boxesSold > 0) sb.AppendLine("Boxes of matcha sweets sold to take home: " + boxesSold + ".");      // A BOX TO TAKE HOME
+            if (sweetsGiven > 0) sb.AppendLine("Matcha sweets given to children: " + sweetsGiven + ".");      // SWEETS FOR THE CHILDREN
+            if (marketSold > 0) sb.AppendLine("Sold from the stall on market days: " + marketSold + (marketSold == 1 ? " plate" : " plates") + " (" + marketSilver + " silver).");      // STALL ON MARKET DAY
+            if (houseGuestsWon > 0) sb.AppendLine("Guests brought by friends of the house who stayed on as regulars: " + houseGuestsWon + ".");      // THE FRIEND BRINGS A GUEST
+            if (postPaid > 0) sb.AppendLine("Tabs paid by post, with traders: " + postPaid + " (" + postSilver + " silver).");      // PAID BY POST
+            if (slateTips > 0 || slateShamed > 0) sb.AppendLine("The slate on the wall: " + slateTips + " guests tipped more for reading it" + (slateShamed > 0 ? "; " + slateShamed + " regulars shamed into settling (" + slateSilver + " silver)" : "") + ".");      // THE SLATE ON THE WALL
+            if (iceBellSold > 0) sb.AppendLine("Shaved ice sold from the stall on summer afternoons, to the bell: " + iceBellSold + (iceBellSold == 1 ? " cup" : " cups") + " (" + iceBellSilver + " silver).");      // THE ICE SELLER'S BELL
             if (festivalStage == 2) sb.AppendLine("FESTIVAL NIGHT (the dish: " + Diners.TasteLabel(FestivalStyle) + ", counted twice): " + festivalPlates + " plates, " + (festivalPlates > 0 ? (festivalStars / festivalPlates).ToString("0.0") : "no") + " stars on average (4 plates and 4.5 for fireworks)");
             if (Regulars.Bottles() > 0) sb.AppendLine("Bottles kept behind the bar for regulars: " + Regulars.Bottles());
             if (Spawned && BarProgress.ShelfBottlesNear(this) >= Building_BottleShelf.Following) sb.AppendLine("Bottle shelf: the place has a following, and seats fill 10% faster.");
             if (Spawned && BarProgress.CaseRank(this) > 0) sb.AppendLine("A plate on show in the display case: seats fill " + (BarProgress.CaseRank(this) * 3) + "% faster.");
             if (Spawned && LuckyDraw > 1f) sb.AppendLine("Lucky cat: seats fill " + Mathf.RoundToInt((LuckyDraw - 1f) * 100f) + "% faster" + (LuckyDraw > 1.15f ? " (doubled by the living one)" : " (a living cat would double it)"));
-            if (Spawned && BarProgress.MopBucketNear(this)) sb.AppendLine("Mop and bucket: closing up takes half as long, and the ring is mopped as the bar works.");
+            if (Spawned && BarProgress.MopBucketNear(this)) sb.AppendLine("Mop and bucket: closing up takes half as long, and the ring is mopped as the bar works." + (apprentice != null ? " An idle apprentice mops by themselves, and learns Social from the diners." : ""));
             if (cat != null && BarProgress.CatBowlNear(this)) sb.AppendLine(MouserOn ? "The cat is fed and mousing: food in the ring keeps a tenth longer, and the inspector overlooks one piece of filth." + (catLeftovers > 0 ? " Staff meals that would have spoilt, eaten by the cat: " + catLeftovers + "." : "") : "The cat's bowl is empty (one fish trimming a day from the ring, by the host).");
             if (StoryOn) sb.AppendLine("The one that got away: " + (storyUntil - GenDate.DaysPassed) + " more days of the story of the " + storyFish + ", and a tenth more in tips while the host tells it.");      // THE ONE THAT GOT AWAY
             if (BackInFive) sb.AppendLine("Back in five minutes: " + host.LabelShort + " is away cooking the rushed order, and the diners count their wait at half.");      // BACK IN FIVE MINUTES
@@ -15741,7 +17076,7 @@ if (BarProgress.FishOfDay != null)
                 yield return new Command_Action
                 {
                     defaultLabel = "Set aside a house bottle",
-                    defaultDesc = "Take one bottle of sake from the bar's stock and stand it on the shelf as the house's own. A diner who gives five stars is poured a cup from it and tips a fifth more. Ten cups to the bottle.",
+                    defaultDesc = "Take one bottle of sake from the bar's stock and stand it on the shelf as the house's own. A diner who gives five stars is poured a cup from it and tips a fifth more. Ten cups to the bottle. A bottle of aged sake in the stock is taken first: fifteen cups, and a quarter more on the tip.",
                     icon = familyIcon,
                     action = delegate { SetHouseBottle(); }
                 };
@@ -15786,6 +17121,34 @@ if (BarProgress.FishOfDay != null)
                     defaultDesc = Rival.Name() + " is losing the feud, and its cook knows it. For " + Rival.PoachBackSilver + " silver (lying unforbidden on this map) a skilled cook of theirs comes over and works here for " + Rival.GuestCookDays + " days as one of the colony, then goes home. The rival loses standing for it. Once a feud.",
                     icon = familyIcon,
                     action = delegate { Rival.PoachBack(this); }
+                };
+            }
+            if (Spawned && LoyalCooks().Count > 0)
+            {
+                // NAME OVER THE DOOR
+                yield return new Command_Action
+                {
+                    defaultLabel = kitchenOf.NullOrEmpty() ? "Name the kitchen" : "Rename the kitchen",
+                    defaultDesc = "Name this bar's kitchen for a cook loyal to the house: the board over the kitchen door carries their name, their plates here are a quarter star better, and they are proud of it." + (kitchenOf.NullOrEmpty() ? "" : "\n\nIt is the kitchen of " + kitchenOf + " now, and they will take it hard if their name comes down."),
+                    icon = familyIcon,
+                    action = delegate
+                    {
+                        var opts = new List<FloatMenuOption>();
+                        foreach (Pawn lc in LoyalCooks()) { Pawn lcc = lc; opts.Add(new FloatMenuOption(lcc.LabelShort, delegate { NameKitchen(lcc); })); }
+                        if (opts.Count > 0) Find.WindowStack.Add(new FloatMenu(opts));
+                    }
+                };
+            }
+            if (Spawned && Rival.SpyFor() != null)
+            {
+                // SPYING ON THE RIVAL (BarProgress.cs)
+                Pawn spyR = Rival.SpyFor();
+                yield return new Command_Action
+                {
+                    defaultLabel = "Ask a regular to eat at " + Rival.Name(),
+                    defaultDesc = "Ask " + spyR.LabelShort + ", a regular, to eat at " + Rival.Name() + " on the colony's silver (" + Rival.SpySilver + ", lying unforbidden on this map) and send word. For " + Rival.SpyDays + " days the ledger keeps the rival's standing to a decimal and names the dish it is pushing; a five-star plate of that dish here takes a point more off them.",
+                    icon = familyIcon,
+                    action = delegate { Rival.Spy(this); }
                 };
             }
             if (CardReady)
@@ -17190,6 +18553,101 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
     }
 
     // The bar's book, to be read.
+    // THE CARD IN THE HAND (backlog 64, cloud bar round, 13 Dec). One regular's card, opened from their row in the
+    // ledger: who they are and whose, the stars at their best, and what the bar knows of them, read and never changed.
+    public class Dialog_RegularCard : Window
+    {
+        Building_SushiBar bar;
+        Pawn who;
+
+        public Dialog_RegularCard(Building_SushiBar bar, Pawn who)
+        {
+            this.bar = bar;
+            this.who = who;
+            doCloseButton = true;
+            doCloseX = true;
+            absorbInputAroundWindow = false;
+            closeOnClickedOutside = true;
+        }
+
+        public override Vector2 InitialSize { get { return new Vector2(460f, 540f); } }
+
+        protected override float Margin { get { return 0f; } }
+
+        static void Row(Listing_Standard l, string what, string says)
+        {
+            Rect r = l.GetRect(Mathf.Max(24f, Text.CalcHeight(says, l.ColumnWidth * 0.62f) + 2f));
+            Color was = GUI.color;
+            GUI.color = BarStyle.Muted;
+            Widgets.Label(new Rect(r.x + 4f, r.y, r.width * 0.36f, r.height), what);
+            GUI.color = BarStyle.Cream;
+            Widgets.Label(new Rect(r.x + r.width * 0.38f, r.y, r.width * 0.62f, r.height), says);
+            GUI.color = was;
+        }
+
+        public override void DoWindowContents(Rect inRect)
+        {
+            if (bar == null || bar.Destroyed || who == null || !Regulars.Is(who)) { Close(); return; }
+            string whose = who.Faction != null && who.Faction != Faction.OfPlayer ? who.Faction.Name : "of no people";
+            inRect = BarStyle.Frame(inRect, who.LabelShortCap, "a regular at " + bar.Label + ", " + whose, Dialog_BarMenu.Accent(bar));
+            var l = new Listing_Standard();
+            l.maxOneColumn = true;
+            l.Begin(new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f));
+            Text.Font = GameFont.Small;
+            try
+            {
+                int visits, spent, first; float best;
+                bool noted = Regulars.CardOf(who, out visits, out spent, out best, out first);
+                Rect top = l.GetRect(62f);
+                float gap = 8f, w = (top.width - gap * 2f) / 3f;
+                BarStyle.Panel(new Rect(top.x, top.y, w, top.height), new Color(0f, 0f, 0f, 0f));
+                BarStyle.Stars(new Rect(top.x + 8f, top.y + 8f, w - 16f, 22f), noted ? best : 0f);
+                Color was = GUI.color;
+                TextAnchor anchor = Text.Anchor;
+                Text.Anchor = TextAnchor.MiddleCenter;
+                Text.Font = GameFont.Tiny;
+                GUI.color = BarStyle.Muted;
+                Widgets.Label(new Rect(top.x, top.y + 34f, w, 24f), noted && best > 0f ? "best review, " + best.ToString("0.0") : "no review noted yet");
+                GUI.color = was;
+                Text.Anchor = anchor;
+                Text.Font = GameFont.Small;
+                BarStyle.Chip(new Rect(top.x + w + gap, top.y, w, top.height), noted ? visits.ToString() : "-", "visits", BarStyle.Cream);
+                BarStyle.Chip(new Rect(top.x + 2f * (w + gap), top.y, w, top.height), noted ? spent.ToString() : "-", "silver spent", BarStyle.Gold);
+                l.Gap(6f);
+                BarStyle.Head(l, "What the bar knows of them");
+                ThingDef usual = Regulars.Usual(who);
+                Row(l, "Their usual", usual != null ? usual.LabelCap.ToString() : "none yet");
+                Row(l, "On the card", Regulars.Gold(who) ? "a gold card, " + Regulars.StampsOn(who) + " plates" : Regulars.StampsOn(who) + " of " + Regulars.CardFull + " stamps");
+                int tab = Regulars.Tab(who);
+                Row(l, "Their tab", Regulars.CashOnly(who) ? "they pay first, these days" : tab > 0 ? tab + " silver owing" + (Regulars.Waived(who) ? ", the interest let off this season" : "") : "clear");
+                Row(l, "Kept bottle", Regulars.HasBottle(who) ? "one waits behind the bar" : "none");
+                int born = Regulars.BirthdayOf(who);
+                Row(l, "Birthday", born >= 0 ? "day " + (born + 1) + " of the year" : "-");
+                if (first >= 0) Row(l, "On the books since", GenDate.DateFullStringAt(GenDate.TickGameToAbs(first), Find.WorldGrid.LongLatOf(bar.Map.Tile)));
+                else Row(l, "On the books since", "before the bar kept cards");
+                Row(l, "Next expected", Regulars.NextExpected(who, bar));
+                var marks = new List<string>();
+                if (Regulars.TeaHonoured(who)) marks.Add("their own cup on the rack");
+                if (Regulars.Curious(who)) marks.Add("written to, and curious");
+                else if (Regulars.Lapsed(who)) marks.Add("lapsed");
+                BarWorld bw = BarWorld.Get;
+                if (bw != null && bw.lifers != null && bw.lifers.Contains(who)) marks.Add("a regular for life");
+                if (marks.Count > 0) Row(l, "Of note", string.Join("; ", marks.ToArray()));
+                if (!noted)
+                {
+                    l.Gap(6f);
+                    GUI.color = BarStyle.Muted;
+                    Text.Font = GameFont.Tiny;
+                    l.Label("Their visits, their best review and what they have spent are noted from the next plate they eat.");
+                    Text.Font = GameFont.Small;
+                    GUI.color = was;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's card in the ledger: " + e, 81241159); }
+            l.End();
+        }
+    }
+
     public partial class Dialog_BarLedger : Window
     {
         Building_SushiBar bar;
@@ -17405,21 +18863,31 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
 
         void CardsTable(Listing_Standard l)
         {
-            List<string[]> rows = Regulars.Cards(cardSort, GenLocalDate.DayOfYear(bar.Map));
+            var whoRows = new List<Pawn>();
+            List<string[]> rows = Regulars.Cards(cardSort, GenLocalDate.DayOfYear(bar.Map), whoRows);
             if (rows.Count == 0) return;
             BarStyle.Head(l, "The regulars' cards");
             Color was = GUI.color;
             GUI.color = BarStyle.Muted;
             Text.Font = GameFont.Tiny;
-            l.Label("A birthday is a day of the year; today is day " + (GenLocalDate.DayOfYear(bar.Map) + 1) + ". Click a heading to sort.");
+            l.Label("A birthday is a day of the year; today is day " + (GenLocalDate.DayOfYear(bar.Map) + 1) + ". Click a heading to sort, and a regular for their card.");
             Text.Font = GameFont.Small;
             GUI.color = was;
             var found = new List<string[]>();         // FIND A REGULAR
-            for (int i = 0; i < rows.Count; i++) if (Matches(rows[i], cardFind)) found.Add(rows[i]);
+            var foundWho = new List<Pawn>();
+            for (int i = 0; i < rows.Count; i++) if (Matches(rows[i], cardFind)) { found.Add(rows[i]); foundWho.Add(i < whoRows.Count ? whoRows[i] : null); }
             FindRow(l.GetRect(24f), found.Count, rows.Count);
             l.Gap(2f);
             CardRow(l.GetRect(22f), cardHeads, true, false);
-            for (int i = 0; i < found.Count; i++) CardRow(l.GetRect(22f), found[i], false, i % 2 == 1);
+            for (int i = 0; i < found.Count; i++)
+            {
+                Rect row = l.GetRect(22f);
+                CardRow(row, found[i], false, i % 2 == 1);
+                Pawn who = foundWho[i];      // THE CARD IN THE HAND (backlog 64): the row opens the regular's card
+                if (who == null) continue;
+                Widgets.DrawHighlightIfMouseover(row);
+                if (Widgets.ButtonInvisible(row)) Find.WindowStack.Add(new Dialog_RegularCard(bar, who));
+            }
             if (found.Count == 0)
             {
                 Color quiet = GUI.color;
@@ -17495,6 +18963,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             if (bar.owlCorners > 0) houseLines.Add("Night owls who took the far end of the bar: " + bar.owlCorners + (bar.owlShares > 0 ? "; " + bar.owlShares + (bar.owlShares == 1 ? " bottle" : " bottles") + " shared between two of them." : "."));       // THE OWL'S CORNER (round 1619)
             if (bar.tastingSold > 0) houseLines.Add("Tasting plates sold: " + bar.tastingSold + ", and " + Mathf.Min(bar.tastingStayed, bar.tastingSold) + " of those diners stayed to be served (" + (100f * Mathf.Min(bar.tastingStayed, bar.tastingSold) / bar.tastingSold).ToString("0") + "%); " + (Mathf.Max(0, bar.tastingStayed - bar.tastingGiven) * 6) + " silver from the plates" + (bar.tastingGiven > 0 ? ", and " + bar.tastingGiven + " given on the house." : "."));
             if (bar.pauperPickles > 0) houseLines.Add("Dishes of pickles given to a thin purse as the whole garnish, and not billed: " + bar.pauperPickles + ".");
+            if (bar.syrupCups > 0) houseLines.Add("Cups of shaved ice gone out red with berry syrup: " + bar.syrupCups + ".");
             if (bar.icedSakes > 0) houseLines.Add("Cups of sake poured over ice on hot days: " + bar.icedSakes + (bar.iceCups > 0 ? " (" + bar.iceCups + " cups left in the block that is started)." : "."));
             if (bar.icedTeas > 0) houseLines.Add("Pots of tea poured over ice in summer: " + bar.icedTeas + ".");
             if (!bar.wonLine.NullOrEmpty()) houseLines.Add("Won from another bar. " + bar.wonLine);
@@ -17529,6 +18998,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             if (Rival.LedgerLine() != null) rivalLines.Add(Rival.LedgerLine());
             string poachLine = Rival.PoachLine();
             if (Rival.GuestCookLine() != null) rivalLines.Add(Rival.GuestCookLine());
+            if (Rival.VouchLine(bar) != null) rivalLines.Add(Rival.VouchLine(bar));      // THE LOYAL COOK VOUCHES
             if (rivalLines.Count > 0 || poachLine != null)
             {
                 Section(l, "The rival", rivalLines);
@@ -17539,6 +19009,9 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             if (Regulars.TabTotal() > 0) regularLines.Add("Owed on regulars' tabs: " + Regulars.TabTotal() + " silver.");
             if (Regulars.DebtLine() != null) regularLines.Add(Regulars.DebtLine());
             if (bar.roundsPoured > 0) regularLines.Add("Rounds stood for the bar from a kept bottle: " + bar.roundsPoured + ".");
+            if (BarWorld.Get != null && (BarWorld.Get.thanksGiven > 0 || BarWorld.Get.thanksOwed.Count > 0))
+                regularLines.Add("Bottles bought in return for a round: " + BarWorld.Get.thanksGiven + " thanked for" + (BarWorld.Get.thanksOwed.Count > 0 ? ", " + BarWorld.Get.thanksOwed.Count + " still to be" : "") + ".");
+            if (bar.toastsDrunk > 0) regularLines.Add("Toasts the host has drunk with the bar: " + bar.toastsDrunk + "." + (bar.toastHost.NullOrEmpty() ? "" : " " + bar.toastHost + " is a host who drinks with the house."));      // TOASTS REMEMBERED
             BarWorld giftWorld = BarWorld.Get;
             if (giftWorld != null && (giftWorld.birthdaysKept > 0 || giftWorld.birthdaysMissed > 0))
                 regularLines.Add("Regulars' birthdays (all bars): " + giftWorld.birthdaysKept + " kept, " + giftWorld.birthdaysMissed + " missed, " + giftWorld.giftsLeft + (giftWorld.giftsLeft == 1 ? " gift" : " gifts") + " left in thanks" + (giftWorld.giftOwed != null && giftWorld.giftOwed.Count > 0 ? ", " + giftWorld.giftOwed.Count + " still to come" : "") + ".");
@@ -17553,6 +19026,13 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                 if (noteLine != null && l.ButtonText(noteLine)) Regulars.SendReminder(bar);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the reminder: " + e, 81223626); }
+            try
+            {
+                // INTEREST WAIVED
+                string waiveLine = Regulars.WaiveLine();
+                if (waiveLine != null && l.ButtonText(waiveLine)) Regulars.Waive(bar);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] waiving the interest: " + e, 81241153); }
             try
             {
                 // LAPSED REGULARS
@@ -18152,6 +19632,21 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
 
         // SPRING AND AUTUMN: a string of five paper lights over each bar that is keeping a festival, in the night's colour.
         static Material[] festMats;
+        void DrawFestiveLanterns(Building_SushiBar bar, Material m, CellRect view, float t)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_BarLantern");
+            if (def == null) return;
+            List<Thing> all = map.listerThings.ThingsOfDef(def);
+            float y = AltitudeLayer.MoteOverhead.AltitudeFor() - 0.01f;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Building_BarLantern l = all[i] as Building_BarLantern;
+                if (l == null || !l.FestiveLit || !view.Contains(l.Position) || l.Position.Fogged(map) || !l.Position.InHorDistOf(bar.Position, Building_BarLantern.FestiveReach)) continue;
+                float size = 2.2f + 0.2f * Mathf.Sin(t * 1.7f + l.thingIDNumber);
+                Vector3 at = l.DrawPos; at.y = y;
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.identity, new Vector3(size, 1f, size)), m, 0);
+            }
+        }
         void DrawFestivalLights()
         {
             CellRect view = Find.CameraDriver.CurrentViewRect;
@@ -18166,6 +19661,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                     for (int k = 0; k < 4; k++) festMats[k] = MaterialPool.MatFrom("OpenSeas/Cooking/FestivalGlow", ShaderDatabase.MoteGlow, Building_SushiBar.FestivalColours[k]);
                 }
                 Material m = festMats[bar.FestivalKind];
+                DrawFestiveLanterns(bar, m, view, t);      // LIGHTS ON THE LANTERNS
                 Vector3 at = bar.DrawPos;
                 for (int i = 0; i < 5; i++)
                 {
@@ -18194,7 +19690,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                 if (t == null || !t.Spawned || !view.Contains(t.Position) || t.Position.Fogged(map)) continue;
                 Vector3 at = t.DrawPos;
                 Building_SushiBar certBar = Building_BarCertificate.BarOf(t);
-                if (certBar != null && certBar.cleanBills >= Building_BarCertificate.GiltAt)
+                if (certBar != null && certBar.CleanBillsCounted >= Building_BarCertificate.GiltAt)
                 {
                     // TEN CLEAN BILLS: the gilt frame, under the seal
                     if (giltMat == null) giltMat = MaterialPool.MatFrom("OpenSeas/Cooking/CertificateGilt", ShaderDatabase.Transparent);
@@ -18224,7 +19720,6 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             List<Thing> shelves = map.listerThings.ThingsOfDef(shelfDef);
             if (shelves.Count == 0) return;
             int n = Building_BottleShelf.Shown();
-            if (n <= 0) return;
             if (bottleMats == null)
                 bottleMats = new Material[]
                 {
@@ -18259,7 +19754,34 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                     }
                     Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(x, y, z), lean, new Vector3(0.22f, 1f, 0.36f)), bm, 0);
                 }
+                Building_SushiBar house = Building_BottleShelf.HouseBar(t);
+                if (house != null) DrawHouseBottle(at, y + 0.012f, house.houseCups, house.HouseFull, house.houseAged);
             }
+        }
+
+        // THE HOUSE BOTTLE ON THE SHELF: the house's own bottle stands at the front of the shelf, bigger than the
+        // regulars' and sealed with paper and a red cord, its sake drawn to the level of the cups still in it.
+        static Material houseGlassMat, houseSakeMat, houseFrontMat, houseAgedMat;
+        const float HouseW = 0.3f, HouseH = 0.6f;
+        const float SakeBottom = -0.383f * HouseH, SakeTop = 0.109f * HouseH, SakeW = 0.5625f * HouseW;
+        static void DrawHouseBottle(Vector3 at, float y, int cups, int fullCups, bool aged)
+        {
+            if (houseGlassMat == null)
+            {
+                houseGlassMat = MaterialPool.MatFrom("OpenSeas/Cooking/HouseBottleGlass", ShaderDatabase.Transparent);
+                houseSakeMat = MaterialPool.MatFrom("OpenSeas/Cooking/HouseBottleSake", ShaderDatabase.Transparent);
+                houseFrontMat = MaterialPool.MatFrom("OpenSeas/Cooking/HouseBottleFront", ShaderDatabase.Transparent);
+                houseAgedMat = MaterialPool.MatFrom("OpenSeas/Cooking/HouseBottleSake", ShaderDatabase.Transparent, new Color(0.86f, 0.62f, 0.36f));   // AGED FOR THE HOUSE: the colour of old sake
+            }
+            float x = at.x + 0.26f, z = at.z - 0.14f;
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(x, y, z), Quaternion.identity, new Vector3(HouseW, 1f, HouseH)), houseGlassMat, 0);
+            float full = Mathf.Clamp01(cups / (float)Mathf.Max(1, fullCups));
+            if (full > 0f)
+            {
+                float h = (SakeTop - SakeBottom) * full;
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(x, y + 0.002f, z + SakeBottom + h / 2f), Quaternion.identity, new Vector3(SakeW, 1f, h)), aged ? houseAgedMat : houseSakeMat, 0);
+            }
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(x, y + 0.004f, z), Quaternion.identity, new Vector3(HouseW, 1f, HouseH)), houseFrontMat, 0);
         }
 
         public override void MapComponentUpdate()
@@ -18394,7 +19916,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                     under.z -= 0.45f;
                     Vector2 at = Find.Camera.WorldToScreenPoint(under) / Prefs.UIScale;
                     at.y = UI.screenHeight - at.y;
-                    string chalked = near.ChalkPrice + " silver";
+                    string chalked = (near.specimenChalked ? "* " : "") + near.ChalkPrice + " silver";      // CHALKED ON THE SIGN
                     bool rubbed = near.RubbedOut;      // RUBBED OUT
                     GenMapUI.DrawThingLabel(at, chalked, rubbed ? new Color(0.65f, 0.65f, 0.62f) : near.HappyCheap ? new Color(1f, 0.9f, 0.3f) : new Color(0.92f, 0.92f, 0.88f));
                     if (rubbed)
@@ -19197,14 +20719,59 @@ if (!DrawStars(bar, screen))
         public const int OilTicks = 15 * 60000;
         public int oilUntil = -1;
         public bool OilLit { get { return oilUntil > Find.TickManager.TicksGame; } }
+        // LIGHTS ON THE LANTERNS (backlog 37): lit in the festival's colour while a bar within six cells keeps a festival
+        // night, kept up by the bar every 250 ticks, and let go at the next rare tick after it stops
+        public const float FestiveReach = 6f, FestiveBeauty = 4f;
+        public int festiveUntil = -1, festiveKind;
+        public bool FestiveLit { get { return Spawned && festiveUntil > Find.TickManager.TicksGame; } }
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref oilUntil, "osOilUntil", -1);
+            Scribe_Values.Look(ref festiveUntil, "osFestiveUntil", -1);
+            Scribe_Values.Look(ref festiveKind, "osFestiveKind", 0);
+        }
+        public void Festive(int kind)
+        {
+            festiveKind = Mathf.Clamp(kind, 0, 3);
+            festiveUntil = Find.TickManager.TicksGame + 600;
+            Relight();
+        }
+        public override void TickRare()
+        {
+            base.TickRare();
+            Relight();
+        }
+        void Relight()
+        {
+            try
+            {
+                CompGlower g = GetComp<CompGlower>();
+                if (g == null) return;
+                ColorInt want;
+                if (FestiveLit)
+                {
+                    Color fc = Building_SushiBar.FestivalColours[festiveKind];
+                    want = new ColorInt((int)(fc.r * 255f), (int)(fc.g * 255f), (int)(fc.b * 255f), 0);
+                }
+                else
+                {
+                    CompProperties_Glower own = g.props as CompProperties_Glower;
+                    want = own != null ? own.glowColor : new ColorInt(255, 170, 90, 0);
+                }
+                ColorInt has = g.GlowColor;
+                if (has.r != want.r || has.g != want.g || has.b != want.b) g.GlowColor = want;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a lantern's festival light: " + e, 81241045); }
         }
         public override string GetInspectString()
         {
             string b = base.GetInspectString();
+            if (FestiveLit)
+            {
+                string fest = "Lit for the " + Building_SushiBar.FestivalName(festiveKind * 15 + 7) + " festival: +" + FestiveBeauty.ToString("0") + " beauty until closing.";
+                b = b.NullOrEmpty() ? fest : b + "\n" + fest;
+            }
             if (!OilLit) return b;
             string mine = "Burning whale oil: " + ((oilUntil - Find.TickManager.TicksGame) / 60000f).ToString("0.#") + " days left.";
             return b.NullOrEmpty() ? mine : b + "\n" + mine;
@@ -19538,7 +21105,8 @@ if (!DrawStars(bar, screen))
             int walkIn = NightTrade.TasteOf(p);       // WALK-INS (NightTrade.cs)
             if (walkIn >= 0) return walkIn;
             int h = Hash(p, 1);
-            return h < 250 ? Any : h < 520 ? Raw : h < 660 ? Fried : h < 800 ? Grilled : h < 920 ? Stew : Grand;
+            if (h < 250) { int news = Regulars.NewsTaste(); return news > Any ? news : Any; }      // THE RUNNER'S NEWS (BarProgress.cs)
+            return h < 520 ? Raw : h < 660 ? Fried : h < 800 ? Grilled : h < 920 ? Stew : Grand;
         }
 
         // One in fifty is a magnate. Whoever does a caravan's trading is at least wealthy.

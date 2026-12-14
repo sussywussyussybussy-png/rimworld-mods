@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, III (PitStratumLifeIII.cs, 13 Dec): one creature more for each of four more places of the ninth layer. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RinkSkate</defName>
+    <label>rink skate</label>
+    <description>A thornback skate as wide as a tea tray: a flat brown diamond of a ray, mottled the colour of the drowned rink's maple boards, with a row of hooked thorns down the middle of its long tail like the hooks of a laced boot. It goes round the rink in long, smooth curves, close over the boards, and never seems to move its wings at all. Divers who watch it closely find they have learned something about going round a corner.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RinkSkate</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>11.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ProvingPuffer</defName>
+    <label>proving puffer</label>
+    <description>A pufferfish with a golden-brown crust, scored three times across the top like a loaf set to rise, and floury underneath. It lives by the drowned bakery's ovens and swells up slowly as it warms, the way dough proves, and as it swells the crust cracks and sheds crumbs. The crumbs are warm and taste of bread. Its spines only come out when it is frightened.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ProvingPuffer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_EscapementCrab</defName>
+    <label>escapement crab</label>
+    <description>A crab with a shell of brass gone dark, engraved round the edge with tiny numerals, that lives in the drowned clockworks and rocks its two claws in turn like the anchor of an escapement: tick, tock, slow and even, all night. The ones near a diver who is tired seem to slow down. Nobody can say whether it is keeping the clock's time or the clock is keeping its.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EscapementCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ValveClam</defName>
+    <label>valve clam</label>
+    <description>A clam as big as two hands, its shell the dark red of the floor it lies on, that opens and shuts in time with the beating heart's beat, and the water goes in and out of it in time too. Inside it is paler red and ribbed like the inside of a vein. A diver who kneels by it for a while finds their own heart keeping its time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ValveClam</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- a diver watched the rink skate go round, and glides after it (PitStratumLifeIII.Glide) -->
+  <HediffDef>
+    <defName>OS_PitGlide</defName>
+    <label>gliding</label>
+    <description>They watched a rink skate go round the drowned rink's curve without seeming to move, and worked out how it did it. For a while they glide too.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.85, 0.65)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.5</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

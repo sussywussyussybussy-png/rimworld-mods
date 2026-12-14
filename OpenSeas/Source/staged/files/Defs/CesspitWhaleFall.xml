@@ -118,4 +118,96 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 366: bacterial mats on the soured silt round the whale fall (PitPlacesG.cs WhaleFallLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BacterialMat</defName>
+    <label>bacterial mat</label>
+    <description>A ragged patch of bacterial mat on silt the rot has turned black: a fuzz of fine white threads, yellow-white and thick in the middle and orange at the edges, living on the sour gas that comes up through the silt from the whale. Tread in it and it smells of bad eggs, and the black comes up round the foot. The clams and the worms that crowd round the bones live off it, and the hagfish live off them. Taken apart: a scraping of the black silt under it, which smoulders when it dries.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BacterialMat</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 367: the BacterialMat's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BacterialMatLit</defName>
+    <label>bacterial mat, glowing</label>
+    <description>A bacterial mat in the dark, glowing: the threads give off a cold blue-green light of their own, faint, strongest where the mat is thickest, so the whole ring of them round the whale shows like a ghost of its shape. The hagfish come to it at night. Taken apart: a scraping of the black silt under it, which smoulders when it dries.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BacterialMatLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,240,220,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 453: the whale fall's silt between (PitPlacesG.cs, the end of WhaleFallLayout; art_whalefallsilt.py). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SharkTeeth</defName>
+    <label>shark teeth</label>
+    <description>Teeth the sleeper sharks shed in the whale as they fed on it, lying in the silt round the skeleton: pale serrated triangles, some still white, some gone black with the years they have lain here, and now and then a scrap of rough grey-brown shark skin. A sleeper shark loses its teeth as it bites and grows more behind them. There are a great many.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SharkTeeth</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HagfishSlime</defName>
+    <label>hagfish slime</label>
+    <description>The slime the hagfish leave on the trails into the whale fall: a clear bluish jelly in threads and sheets across the shingle, a bucketful of it from one fish in a fright. Here and there a loop of it where one tied itself in a knot and slid the knot down its body to scrape the slime off.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HagfishSlime</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MarineSnow</defName>
+    <label>marine snow</label>
+    <description>The drift of what falls from above, out on the far silt of the whale fall: flakes and fluff and the shells of tiny things, the dead and the droppings of all the water overhead, banked soft and grey-white in the hollows. It has been falling here since before the whale.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MarineSnow</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 455: the MarineSnow's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MarineSnowLit</defName>
+    <label>marine snow, glowing</label>
+    <description>Marine snow at night: the drift is full of the small things that glow, and in the dark it sparkles blue-green wherever it is stirred, a diver's step lighting it up round their feet like frost catching a lamp. Taken apart: nothing, and the sparkle goes.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MarineSnowLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,220,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

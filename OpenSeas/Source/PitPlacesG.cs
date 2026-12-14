@@ -309,6 +309,59 @@ namespace OpenSeas
                 bushesR.Add(p.V(c));
             }
             G_End(p, 4f);
+            // (round 386) the lagoon's wide pink sand between the towers was bare: garden eels, a colony of them standing up
+            // out of their burrows like a field of grass and all leaning one way into the current; only on open sand (most
+            // of the cells round about the lagoon's sand, nothing standing in them), never on the crest nor past it, and
+            // never where a coral head is still to come. Laid after the rim and the tidying: a colony laid before them in a
+            // cell the rim then shut off kept that pocket from being filled (G_Tidy leaves a pocket with a piece in it)
+            ThingDef eels = F("GardenEels");
+            for (int z = 8; eels != null && z < p.H - 8; z += 7)
+                for (int x = 8; x < p.W - 8; x += 7)
+                {
+                    if (!Chance(0.45f)) continue;
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) != p.main) continue;
+                    if (G_Dot(p.V(c) - p.MidV, outward) > crest - 8f) continue;
+                    bool ok = !p.slots.Contains(c);
+                    int sand = 0;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) { ok = false; continue; }
+                            if (q.GetTerrain(p.map) == p.main) sand++;
+                        }
+                    if (!ok || sand < 18 || !G_Room(p, eels, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, eels, c.x, c.z);
+                }
+            // (round 428) the lagoon's grey shingle, its white silt drifts and the grooves out past the crest were still bare:
+            // on the shingle, coral rubble the storms threw back over the crest; on the silt and the sand the eels left, queen
+            // conchs dragging their furrows; in the grooves, sea fans standing across the current. Never on the crest itself, nor out over the
+            // deep, nor by the hole, nor beside anything standing
+            ThingDef rubbleD = F("CoralRubble"), fanD = F("SeaFans"), conchD = F("ConchTrails");
+            for (int sx = 7; rubbleD != null && fanD != null && conchD != null && sx < p.W - 7; sx += 6)
+                for (int sz = 7; sz < p.H - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f) || p.slots.Contains(c)) continue;
+                    float u = G_Dot(p.V(c) - p.MidV, outward) + (float)wob.GetValue(c.x, 0, c.z) * 9f;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    ThingDef what;
+                    if (u > crest + 5f && u < crest + 42f && (tf == p.hi || tf == p.main)) { if (!Chance(0.45f)) continue; what = fanD; }
+                    else if (u < crest - 6f && tf == p.lo) { if (!Chance(0.42f)) continue; what = rubbleD; }
+                    else if (u < crest - 6f && (tf == p.hi || tf == p.main)) { if (!Chance(tf == p.hi ? 0.4f : 0.3f)) continue; what = conchD; }
+                    else continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // room for d at c (as PutBig places it) and m cells of open floor all round it, off the middle
@@ -530,6 +583,45 @@ namespace OpenSeas
                 }
             }
             G_End(p, 4f);
+
+            // (round 462) the grotto's floor was bare between the pillars. On the salt flats the brinicles laid down, the
+            // web where one touched: a lump of brine-ice with its frozen fingers run out over the floor, and a starfish or
+            // an urchin caught in one; on the shingle, icicles come down off the roof and broken; out on the old blue ice,
+            // a fish frozen in a clear lens of it. Never near the middle or crowding what is up
+            ThingDef webD = F("BrinicleWebs"), fallD = F("FallenIcicles"), fishD = F("FrozenFish");
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    string tn = c.GetTerrain(p.map).defName;
+                    ThingDef what = null;
+                    if (tn == "OS_PitSaltFlat") { if (Chance(0.45f)) what = webD; }
+                    else if (tn == "OS_PitShingle") { if (Chance(0.4f)) what = fallD; }
+                    else
+                    {
+                        bool salt = false;                                                     // the web runs off the salt on to the ice
+                        for (int dx = -2; dx <= 2 && !salt; dx++)
+                            for (int dz = -2; dz <= 2 && !salt; dz++)
+                            {
+                                IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                                if (q.InBounds(p.map) && q.GetTerrain(p.map).defName == "OS_PitSaltFlat") salt = true;
+                            }
+                        if (salt) { if (Chance(0.45f)) what = webD; }
+                        else if (Chance(0.22f)) what = fishD;
+                    }
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the glass forest
@@ -621,6 +713,44 @@ namespace OpenSeas
             // light in pieces
             for (int k = 0; k < 90; k++) Pad(p, PlaceSpot(p, 6, 10f), Rand.Range(0.8f, 1.9f), p.hi);
             G_End(p, 3f);
+
+            // (round 460) the floor between. Along the cold stream, the glass the water has rolled smooth and frosted; under the
+            // spires, what they shed like a wood sheds leaves; out in the clearings, new spires coming up out of the sand, finger
+            // tall. Never near the middle or crowding what is up
+            ThingDef litterD = F("GlassLitter"), peblD = F("StreamGlass"), shootD = F("SpireShoots");
+            TerrainDef stream = G_T("OS_PitDarkSilt", p.lo);
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    bool wet = false; int spires = 0;
+                    for (int dx = -3; dx <= 3; dx++)
+                        for (int dz = -3; dz <= 3; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map)) continue;
+                            if (Mathf.Abs(dx) <= 2 && Mathf.Abs(dz) <= 2 && q.GetTerrain(p.map) == stream) wet = true;
+                            Building e = q.GetEdifice(p.map);
+                            if (e != null && p.spire != null && e.def == p.spire) spires++;
+                        }
+                    ThingDef what = null;
+                    if (wet) { if (Chance(0.45f)) what = peblD; }
+                    else if (spires >= 3) { if (Chance(0.35f)) what = litterD; }
+                    else if (spires == 0) { if (Chance(0.3f)) what = shootD; }
+                    else if (Chance(0.15f)) what = litterD;
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the whale fall
@@ -790,6 +920,72 @@ namespace OpenSeas
                 }
                 if (gotB > 0) drops.Add(g);
             }
+            // (round 366) the silt round the skeleton was bare: where the rot has soured it black, the bacterial mats that
+            // live on what comes up through it, white and yellow with an orange rim; thick in the halo round the bones,
+            // thinning further out; never among the ribs, clear of the seeps, the bones and the baleen
+            ThingDef mat = F("BacterialMat");
+            List<Vector3> mats = new List<Vector3>();
+            for (int z = 8; mat != null && z < p.H - 8; z += 10)
+                for (int x = 8; x < p.W - 8; x += 10)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c)) continue;
+                    Vector3 v = p.V(c);
+                    float nearR = 1e9f;
+                    foreach (Thing r in ribs) { float m = (p.V(r.Position) - v).magnitude; if (m < nearR) nearR = m; }
+                    if (ribs.Count > 0 && nearR < 5f) continue;
+                    if (!Chance(ribs.Count == 0 ? 0.4f : nearR < 30f ? 0.8f : nearR < 60f ? 0.5f : 0.3f)) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in mats) if ((o - v).magnitude < 6f) { ok = false; break; }
+                    foreach (Vector3 o in seeps) if ((o - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in bonesAt) if ((o - v).magnitude < 3f) ok = false;
+                    foreach (Vector3 o in drops) if ((o - v).magnitude < 5f) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, mat, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, mat, c.x, c.z);
+                    mats.Add(v);
+                }
+            // (round 453) the silt between: round the skeleton, the teeth the sleeper sharks shed in the whale as they fed;
+            // on and beside the trails the feeders wore in, the slime the hagfish leave; and out on the far silt, the drift of what
+            // falls from above. Never among the ribs (5), near the middle, or crowding what is down
+            ThingDef teethD = F("SharkTeeth"), slimeD = F("HagfishSlime"), snowD = F("MarineSnow");
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    Vector3 v = p.V(c);
+                    float nearR = 1e9f;
+                    foreach (Thing r in ribs) { float m = (p.V(r.Position) - v).magnitude; if (m < nearR) nearR = m; }
+                    if (ribs.Count > 0 && nearR < 5f) continue;
+                    ThingDef what = null;
+                    bool trail = false;
+                    for (int dx = -2; dx <= 2 && !trail; dx++)
+                        for (int dz = -2; dz <= 2 && !trail; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (q.InBounds(p.map) && q.GetTerrain(p.map) == shingle) trail = true;
+                        }
+                    if (trail) { if (Chance(0.45f)) what = slimeD; }
+                    else if (nearR < 26f) { if (Chance(0.3f)) what = teethD; }
+                    else if (Chance(0.2f)) what = snowD;
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the brinicle field
@@ -810,6 +1006,7 @@ namespace OpenSeas
             }
             // the ice shelves
             int shelves = 0;
+            List<Vector3> shelfEnds = new List<Vector3>(); List<int> shelfOf = new List<int>();
             for (int t = 0; t < 80 && shelves < 14; t++)
             {
                 Vector3 c = new Vector3(Rand.Range(22f, p.W - 22f), 0f, Rand.Range(22f, p.H - 22f));
@@ -820,6 +1017,8 @@ namespace OpenSeas
                 p.Disc(c, len / 2f + 4f, delegate(IntVec3 q) { if (p.Solid(q) || q.GetTerrain(p.map) == brine) clash = true; });
                 if (clash) continue;
                 shelves++;
+                shelfEnds.Add(c + d * (len / 2f + 3f)); shelfOf.Add(shelves);
+                shelfEnds.Add(c - d * (len / 2f + 3f)); shelfOf.Add(shelves);
                 p.Disc(c, len / 2f + 3f, delegate(IntVec3 q)
                 {
                     Vector3 v = p.V(q) - c;
@@ -896,6 +1095,149 @@ namespace OpenSeas
                 }
                 if (gotFf > 0) fbeds.Add(at);
             }
+            // (round 350) the way across: whoever worked the flat marked two safe roads over it, out from the hole on both
+            // sides to the shelter of an ice shelf and on from shelf to shelf, a bamboo cane with a black rag flag every few
+            // steps, as polar parties do; some leaning, some blown down. A cairn of salt blocks with a cane in its top
+            // stands where each road leaves the hole and where it comes to a shelf; a road with no shelf left to go to runs
+            // on out over the flat to a last cairn. Now and then a man-hauling sledge left standing in its traces.
+            ThingDef caneD = F("TrailCanes"), cairnD = F("SaltCairn"), sled = F("ManhaulSledge");
+            if (caneD != null && shelfEnds.Count >= 2)
+            {
+                List<int> done = new List<int>();
+                Vector3 out0 = (shelfEnds[0] - p.MidV).normalized;
+                for (int roadNo = 0; roadNo < 2; roadNo++)
+                {
+                    List<Vector3> road = new List<Vector3>();
+                    Vector3 here = p.MidV + out0 * (roadNo == 0 ? 12f : -12f);
+                    road.Add(here);
+                    for (int leg = 0; leg < 14; leg++)
+                    {
+                        int best = -1; float bd = 9999f;
+                        for (int i = 0; i < shelfEnds.Count; i++)
+                        {
+                            if (done.Contains(shelfOf[i])) continue;
+                            float dd = (shelfEnds[i] - here).magnitude;
+                            if (roadNo == 1 && leg == 0 && G_Dot(shelfEnds[i] - p.MidV, out0) > 0f) continue;   // the second road goes the other way
+                            if (dd < bd) { bd = dd; best = i; }
+                        }
+                        if (best < 0 || bd > 140f) break;
+                        done.Add(shelfOf[best]);
+                        road.Add(shelfEnds[best]);
+                        int other = best % 2 == 0 ? best + 1 : best - 1;           // through the shelf and out of its far end
+                        road.Add(shelfEnds[other]);
+                        here = shelfEnds[other];
+                    }
+                    if (road.Count == 1)                                           // nowhere to go: straight out over the flat
+                    {
+                        Vector3 far = here + out0 * (roadNo == 0 ? 1f : -1f) * Mathf.Min(60f, p.Reach - 20f);
+                        road.Add(far); road.Add(far);
+                    }
+                    bool sledLeft = false;
+                    for (int i = 0; i + 1 < road.Count; i += 2)
+                    {
+                        Vector3 a = road[i], b = road[i + 1];
+                        float L = (b - a).magnitude;
+                        if (L < 6f) continue;
+                        Vector3 dir = (b - a) / L, side = new Vector3(dir.z, 0f, -dir.x);
+                        float wob = Rand.Range(0f, 6.3f);
+                        for (float u = 3f; u < L - 2f; u += 4f)
+                        {
+                            Vector3 v = a + dir * u + side * (1.2f * Mathf.Sin(u * 0.15f + wob));
+                            IntVec3 c = v.ToIntVec3();
+                            if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null || p.map.roofGrid.Roofed(c)) continue;
+                            if (c.GetTerrain(p.map) == brine || Chance(0.12f)) continue;
+                            if (!G_Room(p, caneD, c, 0)) continue;
+                            Put(p, caneD, c.x, c.z);
+                        }
+                        // the cairns: where the road sets out, and beside the shelf's mouth where it arrives
+                        if (cairnD != null)
+                            foreach (Vector3 at in new[] { a + dir * 2f + side * 2.5f, b - dir * 2f + side * 3.5f })
+                            {
+                                IntVec3 c = at.ToIntVec3();
+                                if (!p.In(c) || p.Middle(c) || p.map.roofGrid.Roofed(c) || c.GetTerrain(p.map) == brine) continue;
+                                if (!G_Room(p, cairnD, c, 1) || !G_Joined(p, c, 60)) continue;
+                                Put(p, cairnD, c.x, c.z);
+                            }
+                        if (sled != null && !sledLeft && L > 20f && Chance(0.6f))
+                        {
+                            IntVec3 sc = (a + dir * (L * Rand.Range(0.35f, 0.65f)) + side * 2.5f).ToIntVec3();
+                            if (p.In(sc) && !p.Middle(sc) && !p.map.roofGrid.Roofed(sc) && sc.GetTerrain(p.map) != brine && G_Room(p, sled, sc, 1) && G_Joined(p, sc, 60))
+                            { PutBig(p, sled, sc); sledLeft = sc.GetEdifice(p.map) != null; }
+                        }
+                    }
+                }
+            }
+            // (round 360) the open flat was still the barest floor in the pit: windows of black new ice out on it where the
+            // brine froze clear, with the marsh gas rising out of the old mud under the flat caught in it as it froze, white
+            // discs stacked in columns; never under a shelf, on the brine, or crowding what is already down
+            ThingDef bubD = F("FrozenBubbles");
+            TerrainDef clearIce = G_T("OS_PitIceFloor", p.hi);
+            for (int z = 10; bubD != null && z < p.H - 10; z += 11)
+                for (int x = 10; x < p.W - 10; x += 11)
+                {
+                    if (!Chance(0.5f)) continue;
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || p.map.roofGrid.Roofed(c) || c.GetTerrain(p.map) == brine) continue;
+                    bool ok = true;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null || q.GetTerrain(p.map) == brine || p.map.roofGrid.Roofed(q)) ok = false;
+                        }
+                    if (!ok || !G_Room(p, bubD, c, 0) || !G_Joined(p, c, 60)) continue;
+                    p.Disc(p.V(c), 1.6f, delegate(IntVec3 q) { if (p.In(q) && !p.Solid(q) && q.GetTerrain(p.map) != brine) p.Floor(q, clearIce); });
+                    Put(p, bubD, c.x, c.z);
+                }
+            // (round 384) the shingle patches were still bare: anchor ice growing on their stones, rosettes of platelets that
+            // build until they lift a stone off the floor; only well inside a patch of shingle (not on the thin pressure
+            // cracks), never under a shelf, and clear of what is already down
+            ThingDef anchorIce = F("AnchorIce");
+            for (int z = 8; anchorIce != null && z < p.H - 8; z += 7)
+                for (int x = 8; x < p.W - 8; x += 7)
+                {
+                    if (!Chance(0.6f)) continue;
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || p.map.roofGrid.Roofed(c) || c.GetTerrain(p.map) != p.lo) continue;
+                    int shingle = 0;
+                    bool ok = true;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null || q.GetTerrain(p.map) == brine) { ok = false; continue; }
+                            if (q.GetTerrain(p.map) == p.lo) shingle++;
+                        }
+                    if (!ok || shingle < 14 || !G_Room(p, anchorIce, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, anchorIce, c.x, c.z);
+                }
+            // (round 444) the flat was still a sixth bare: out on the salt flat, rafts of pancake ice where slush froze in
+            // the swell before the flat set, plate knocked against plate till each has a rim; on the white ice, the
+            // breathing holes the seals keep open all winter by sawing at them with their teeth, chips of ice lying round
+            // them, and now and then a whiskered nose up in one. Never under a shelf, on the brine, near the middle or
+            // crowding what is down
+            ThingDef pancakeD = F("PancakeIce"), sealD = F("SealHoles");
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f) || p.map.roofGrid.Roofed(c)) continue;
+                    TerrainDef under = c.GetTerrain(p.map);
+                    ThingDef what = null;
+                    if (under == p.main) { if (Chance(0.22f)) what = pancakeD; }
+                    else if (under == p.hi) { if (Chance(0.4f)) what = sealD; }
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null || q.GetTerrain(p.map) == brine || p.map.roofGrid.Roofed(q)) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the twilight shelf
@@ -1095,6 +1437,60 @@ namespace OpenSeas
                 }
                 if (gotMo > 0) beds.Add(at);
             }
+            // (round 376) the acorn worms' spiral trails out on the lower shelves: cords of the floor passed through a worm
+            // and laid out behind it, coiled tight where it fed in one place and wandering where it moved on; flat, and
+            // never on a step or its fall of stones, nor in among the coral, the lilies or the squids' beds
+            ThingDef trail = F("SpiralTrails");
+            for (int z = 8; trail != null && z < p.H - 8; z += 9)
+                for (int x = 8; x < p.W - 8; x += 9)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) == abyss || c.GetEdifice(p.map) != null) continue;
+                    Vector3 v = p.V(c);
+                    float u = G_Dot(v - p.MidV, down);
+                    if ((v - p.MidV).magnitude < 14f || u < steps[0] + 6f || u > 86f) continue;
+                    if (!Chance(u > steps[1] ? 0.8f : 0.55f)) continue;
+                    bool ok = true;
+                    for (int i = 0; i < steps.Length; i++) if (Mathf.Abs(u - steps[i]) < 6f) ok = false;
+                    foreach (Vector3 o in stands) if ((o - v).magnitude < 6f) ok = false;
+                    foreach (Vector3 o in meadows) if ((o - v).magnitude < 8f) ok = false;
+                    foreach (Vector3 o in beds) if ((o - v).magnitude < 7f) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 wq = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (p.In(wq) && wq.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, trail, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, trail, c.x, c.z);
+                }
+            // (round 400) two things for the shelves that were bare: the tilefish's burrows out on the middle slope,
+            // between the top step and the middle one, and the larvaceans' cast-off houses sunk onto the upper shelf above
+            // the top step, where the falling snow lands first; flat, never on a step or its fall of stones, nor in among
+            // the coral, the lilies or the trails; laid last, so nothing before them moves
+            ThingDef burrow = F("TilefishBurrows"), house = F("SunkHouses");
+            for (int z = 7; z < p.H - 7; z += 6)
+                for (int x = 7; x < p.W - 7; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) == abyss || c.GetEdifice(p.map) != null) continue;
+                    Vector3 v = p.V(c);
+                    float u = G_Dot(v - p.MidV, down);
+                    ThingDef what = u < steps[0] ? house : u < steps[1] ? burrow : null;
+                    if (what == null || (v - p.MidV).magnitude < 14f || !Chance(what == house ? 0.4f : 0.65f)) continue;
+                    bool ok = true;
+                    for (int i = 0; i < steps.Length; i++) if (Mathf.Abs(u - steps[i]) < 6f) ok = false;
+                    foreach (Vector3 o in stands) if ((o - v).magnitude < 5f) ok = false;
+                    foreach (Vector3 o in meadows) if ((o - v).magnitude < 7f) ok = false;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 wq = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (p.In(wq) && wq.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the jellyfish bloom
@@ -1180,6 +1576,93 @@ namespace OpenSeas
                 }
                 if (gotCs > 0) cdrifts.Add(at);
             }
+            // (round 349) the bloom's dead: moon jellies that stopped pulsing and sank, dropped by the slow current where
+            // it slackens at the edge of each pale arm, so they lie in long broken windrows that trace the spiral. Flat on
+            // the silt: the bloom stays open.
+            ThingDef mj = F("MoonJellies");
+            if (mj != null)
+            {
+                List<IntVec3> fallen = new List<IntVec3>(), edges = new List<IntVec3>();
+                int wantMj = Mathf.RoundToInt(p.Reach * 2.2f);
+                for (int z = 8; z < p.H - 8; z++)
+                    for (int x = 8; x < p.W - 8; x++)
+                    {
+                        IntVec3 c = new IntVec3(x, 0, z);
+                        if (c.GetTerrain(p.map) != p.main || p.Solid(c) || p.Middle(c) || c.GetEdifice(p.map) != null) continue;
+                        if ((p.V(c) - p.MidV).magnitude < 14f) continue;
+                        for (int i = 0; i < 4; i++)
+                        {
+                            IntVec3 q = c + GenAdj.CardinalDirections[i] * 2;
+                            if (q.InBounds(p.map) && q.GetTerrain(p.map) != p.main) { edges.Add(c); break; }     // the arm's pale silt is two cells off
+                        }
+                    }
+                edges.Shuffle();
+                foreach (IntVec3 c in edges)
+                {
+                    if (fallen.Count >= wantMj) break;
+                    bool near = false;
+                    foreach (IntVec3 o in fallen) if (Mathf.Abs(o.x - c.x) < 4 && Mathf.Abs(o.z - c.z) < 4) { near = true; break; }
+                    if (near) continue;
+                    if (Chance(0.25f)) { fallen.Add(c); continue; }                       // a gap in the windrow
+                    if (c.GetEdifice(p.map) != null || !G_Room(p, mj, c, 0)) continue;
+                    Put(p, mj, c.x, c.z);
+                    fallen.Add(c);
+                }
+            }
+            // (round 372) where the bloom comes from: out on the pink silt between the arms, old shells and flat stones
+            // furred over with the jellies' polyps, some grown into stacks of saucers that peel off the top as baby jellies;
+            // flat on the silt, so the bloom stays open, clear of the conchs, the crocks and anything standing
+            ThingDef polyps = F("PolypBed");
+            for (int z = 8; polyps != null && z < p.H - 8; z += 10)
+                for (int x = 8; x < p.W - 8; x += 10)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) != p.main || c.GetEdifice(p.map) != null) continue;
+                    Vector3 v = p.V(c);
+                    if ((v - p.MidV).magnitude < 16f || !Chance(0.5f)) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in cdrifts) if ((o - v).magnitude < 6f) ok = false;
+                    foreach (IntVec3 o in crocks) if ((p.V(o) - v).magnitude < 7f) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 pn = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (p.In(pn) && pn.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, polyps, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, polyps, c.x, c.z);
+                }
+            // (round 440) the open silt was still a fifth bare: on the arms' pale silt, skeins of the stinging threads the
+            // bloom sheds as it turns; on the pink silt between, chains of salps come down out of it, lying in broken
+            // loops. Flat on the silt, so the bloom stays open; clear of the middle, the conchs, the crocks and anything
+            // standing
+            ThingDef skeinsDef = F("StingerSkeins"), salpsDef = F("SalpChains");
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    Vector3 v = p.V(c);
+                    bool ok = true;
+                    foreach (Vector3 o in cdrifts) if ((o - v).magnitude < 5f) ok = false;
+                    foreach (IntVec3 o in crocks) if ((p.V(o) - v).magnitude < 6f) ok = false;
+                    if (!ok) continue;
+                    TerrainDef under = c.GetTerrain(p.map);
+                    ThingDef what = null;
+                    if (under == p.hi) { if (Chance(0.4f)) what = skeinsDef; }
+                    else if (under == cloud) { if (Chance(0.2f)) what = skeinsDef; }
+                    else if (under == p.main) { if (Chance(0.32f)) what = salpsDef; }
+                    if (what == null) continue;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the amber trench
@@ -1529,6 +2012,61 @@ namespace OpenSeas
                 }
                 if (gotCg > 0) drifts.Add(at);
             }
+            // (round 373) the watchers' charts: out on the dark floor, the shape of a night's curtains scratched into the silt
+            // with a stick, the folds hatched in, slate pebbles set along the lines and a row of notches for the nights;
+            // thickest round the watchers' ring, flat, clear of everything that stands and of the other things on the floor
+            ThingDef chart = F("WatchersChart");
+            for (int z = 8; chart != null && z < p.H - 8; z += 11)
+                for (int x = 8; x < p.W - 8; x += 11)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) != p.main || c.GetEdifice(p.map) != null) continue;
+                    Vector3 v = p.V(c);
+                    if ((v - p.MidV).magnitude < 14f || !Chance((v - ring).magnitude < 40f ? 0.7f : 0.45f)) continue;
+                    bool ok = (v - ring).magnitude > 10f;
+                    for (int i = 0; i < floes.Count && ok; i++) if ((floes[i] - v).magnitude < floeR[i] + 2f) ok = false;
+                    foreach (Vector3 o in marks) if ((o - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in hums) if ((o - v).magnitude < 5f) ok = false;
+                    foreach (Vector3 o in patches) if ((o - v).magnitude < 5f) ok = false;
+                    foreach (Vector3 o in colonies) if ((o - v).magnitude < 6f) ok = false;
+                    foreach (Vector3 o in drifts) if ((o - v).magnitude < 6f) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 wq = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (p.In(wq) && wq.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, chart, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, chart, c.x, c.z);
+                }
+            // (round 402) the dark hollows of black grit were bare, and the wide dark silt between the curtains still thin:
+            // frost flowers grown up out of the grit in the hollows, where the coldest water lies still; and out on the silt
+            // the belugas' rubbing beds, gravel they drag themselves over to rub their old skin off; flat, off the floes and
+            // the ring, clear of everything already down; laid last, so nothing before them moves
+            ThingDef frostF = F("FrostFlowers"), rubbing = F("BelugaRubbings");
+            for (int z = 7; z < p.H - 7; z += 6)
+                for (int x = 7; x < p.W - 7; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    TerrainDef under = c.GetTerrain(p.map);
+                    ThingDef what = under == p.lo ? frostF : under == p.main ? rubbing : null;
+                    if (what == null || !Chance(what == frostF ? 0.5f : 0.3f)) continue;
+                    Vector3 v = p.V(c);
+                    if ((v - p.MidV).magnitude < 14f || (v - ring).magnitude < 10f) continue;
+                    bool ok = true;
+                    for (int i = 0; i < floes.Count && ok; i++) if ((floes[i] - v).magnitude < floeR[i] + 2f) ok = false;
+                    foreach (Vector3 o in hums) if ((o - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in colonies) if ((o - v).magnitude < 5f) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 wq = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (p.In(wq) && wq.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the brine vents
@@ -1730,6 +2268,64 @@ namespace OpenSeas
                 }
                 if (gotPl > 0) flows.Add(start);
             }
+            // (round 368) the silt plains either side of the rift were bare: pools of molten sulphur welled up through it,
+            // black in the middle and skinned over yellow, out on the plain away from the rift's banks; clear of the hole,
+            // the ore fields, the suppers, the geysers and the pillow lava's flows
+            ThingDef sulph = F("SulphurPool");
+            List<Vector3> pools = new List<Vector3>();
+            for (int z = 8; sulph != null && z < p.H - 8; z += 11)
+                for (int x = 8; x < p.W - 8; x += 11)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) == crust || c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    Vector3 v = p.V(c);
+                    if (Mathf.Abs(G_Dot(v - o, side)) < 17f) continue;
+                    if (!Chance(0.55f)) continue;
+                    bool ok = true;
+                    foreach (Vector3 q in pools) if ((q - v).magnitude < 7f) { ok = false; break; }
+                    foreach (Vector3 q in lumps) if ((q - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 q in nods) if ((q - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 q in suppers) if ((q - v).magnitude < 5f) ok = false;
+                    foreach (Vector3 q in flows) if ((q - v).magnitude < 8f) ok = false;
+                    foreach (IntVec3 q in spouts) if (q.InHorDistOf(c, 5f)) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, sulph, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, sulph, c.x, c.z);
+                    pools.Add(v);
+                }
+            // (round 422) the black silt away from the chimneys was still bare: near the rift, swarms of the pale vent shrimp
+            // grazing the warm silt, each with the bright patch on its back where its eyes should be; further out, and on
+            // the deep patches, vent snow, the white flakes of the rift's bacteria blown out of the chimneys and settling
+            // like snowfall. Never on the crust or in the rift, nor by the hole, nor beside anything standing
+            ThingDef shrimpD = F("VentShrimp"), snowD = F("VentSnow");
+            for (int sx = 7; shrimpD != null && snowD != null && sx < p.W - 7; sx += 6)
+                for (int sz = 7; sz < p.H - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    float off = Mathf.Abs(G_Dot(p.V(c) - o, side));
+                    if (off < 13f) continue;
+                    ThingDef what;
+                    if (tf == p.main) { bool nearRift = off < 32f; if (!Chance(nearRift ? 0.45f : 0.4f)) continue; what = nearRift ? shrimpD : snowD; }
+                    else if (tf == deep) { if (!Chance(0.35f)) continue; what = snowD; }
+                    else continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the lava gardens
@@ -1937,6 +2533,59 @@ namespace OpenSeas
                 Put(p, hair, cq.x, cq.z);
                 hairs.Add(gH);
             }
+            // (round 378) lava ropes: out on the black glass, where a flow's skin cooled while the lava under it still
+            // moved and was dragged into folds like coiled rope, every fold bowed the way it went; clear of the cone, the
+            // hornitos, the racks, the groves, the glass hair and the thrown rocks' craters
+            ThingDef ropes = F("LavaRopes");
+            for (int z = 8; ropes != null && z < p.H - 8; z += 10)
+                for (int x = 8; x < p.W - 8; x += 10)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) != glass || c.GetEdifice(p.map) != null) continue;
+                    Vector3 v = p.V(c);
+                    if ((v - p.MidV).magnitude < 14f || (v - cone).magnitude < 14f || !Chance(0.55f)) continue;
+                    bool ok = true;
+                    foreach (Vector3 q in horns) if ((q - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 q in racks) if ((q - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 q in groves) if ((q - v).magnitude < 6f) ok = false;
+                    foreach (Vector3 q in hairs) if ((q - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 q in potAt) if ((q - v).magnitude < 3f) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 wq = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (p.In(wq) && wq.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, ropes, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, ropes, c.x, c.z);
+                }
+            // (round 434) the plates between the ropes were still a fifth bare: Pele's tears on the black glass, drops of
+            // the fountain that froze in the air and fell as glass, and grey ash drifted into the dark hollows; clear of
+            // the middle, the cone and its lake, and everything already standing
+            ThingDef tearsDef = F("PeleTears"), ashDef = F("AshDrifts");
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    Vector3 v = p.V(c);
+                    if (c.InHorDistOf(p.mid, p.keep + 6f) || (v - cone).magnitude < 14f) continue;
+                    TerrainDef ter = c.GetTerrain(p.map);
+                    ThingDef what = null;
+                    if (ter == glass) { if (Chance(0.4f)) what = tearsDef; }
+                    else if (ter == deep) { if (Chance(0.5f)) what = ashDef; }
+                    if (what == null) continue;
+                    bool ok = true;
+                    foreach (Vector3 q in potAt) if ((q - v).magnitude < 3f) ok = false;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the tar pits
@@ -2263,6 +2912,68 @@ namespace OpenSeas
                     stakes.Add(p.V(c));
                 }
             }
+            // (round 369) whatever comes up out of a pit walks the pitch off on its feet: trails of black prints going away
+            // across the dry ground from the pit edges, a beast's, a boot and a dog's, a wading bird's, thinning as they go;
+            // out on the dry only, near a pit, clear of the stakes, the camps, the mounds, the carts and the dens
+            ThingDef tracks = F("TarTracks");
+            int gotTr = 0;
+            for (int tz = 6; tracks != null && tz < p.H - 6; tz += 10)
+                for (int tx = 6; tx < p.W - 6; tx += 10)
+                {
+                    IntVec3 c = new IntVec3(tx + Rand.RangeInclusive(-3, 3), 0, tz + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) == tar || c.GetEdifice(p.map) != null || c.InHorDistOf(p.mid, p.keep + 4f)) continue;
+                    Vector3 v = p.V(c);
+                    float edge = 1e9f;
+                    for (int q = 0; q < pits.Count; q++) edge = Mathf.Min(edge, (pits[q] - v).magnitude - radii[q]);
+                    if (edge < 3f || edge > 25f || !Chance(edge < 12f ? 0.75f : 0.45f)) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in stakes) if ((o - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in camps) if ((o - v).magnitude < 8f) ok = false;
+                    foreach (Vector3 o in mounds) if ((o - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in carts) if ((o - v).magnitude < 5f) ok = false;
+                    foreach (Vector3 o in dens) if ((o - v).magnitude < 5f) ok = false;
+                    if (!ok) continue;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 n = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (p.In(n) && n.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, tracks, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, tracks, c.x, c.z);
+                    gotTr++;
+                }
+            // (round 437) the dry ground between the pits was still a fifth bare: tar balls rolled by the water on the
+            // shingle, pebbles stuck in them, and on the silt and in the hollows the places the pitch still weeps up;
+            // never in a pit or on its lip, clear of the middle, the camps and anything standing
+            ThingDef ballsDef = F("TarBalls"), seepsDef = F("PitchSeeps");
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    TerrainDef under = c.GetTerrain(p.map);
+                    if (under == tar) continue;
+                    Vector3 v = p.V(c);
+                    bool ok = true;
+                    for (int q = 0; q < pits.Count && ok; q++) if ((pits[q] - v).magnitude < radii[q] + 2f) ok = false;
+                    foreach (Vector3 o in camps) if ((o - v).magnitude < 6f) ok = false;
+                    if (!ok) continue;
+                    ThingDef what = null;
+                    if (under == p.hi) { if (Chance(0.42f)) what = ballsDef; }
+                    else if (under == p.main) { if (Chance(0.3f)) what = seepsDef; }
+                    else if (under == p.lo) { if (Chance(0.45f)) what = seepsDef; }                // the low ground weeps most
+                    if (what == null) continue;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null || q.GetTerrain(p.map) == tar) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the sulphur springs
@@ -2531,6 +3242,99 @@ namespace OpenSeas
                 Put(p, trav, c.x, c.z);
                 stairs.Add(v);
             }
+            // (round 353) out on the open flats, where the ground dips a little and nothing grows: hollows where the bad air
+            // off the springs lies still and heavy. Whatever walks or flies into one does not come out; the miners ring each
+            // with painted boards on stakes, a skull and bones on yellow, and what died there lies in the middle.
+            ThingDef boardD = F("BadAirBoard"), deadD = F("GasDead");
+            List<Vector3> hollows = new List<Vector3>();
+            int nhol = Mathf.Max(3, Mathf.RoundToInt(p.Reach * 0.06f));
+            for (int t = 0; t < 400 && boardD != null && hollows.Count < nhol; t++)
+            {
+                Vector3 at = PlaceSpot(p, 14, 20f);
+                IntVec3 c0 = at.ToIntVec3();
+                if (!p.In(c0) || c0.GetTerrain(p.map) != p.main) continue;
+                bool ok = true;
+                foreach (Vector3 o in hollows) if ((o - at).magnitude < 24f) ok = false;
+                for (int b = 0; b < bathAt.Count && ok; b++) if ((bathAt[b] - at).magnitude < bathR[b] + 10f) ok = false;
+                for (int dx = -8; dx <= 8 && ok; dx++)
+                    for (int dz = -8; dz <= 8 && ok; dz++)
+                    {
+                        IntVec3 q = new IntVec3(c0.x + dx, 0, c0.z + dz);
+                        if (!q.InBounds(p.map) || p.Solid(q) || q.GetEdifice(p.map) != null || p.Middle(q)) ok = false;
+                        else if (dx * dx + dz * dz <= 36 && q.GetTerrain(p.map) != p.main) ok = false;   // the hollow is all open yellow
+                    }
+                if (!ok) continue;
+                hollows.Add(at);
+                G_Blob(p, at, Rand.Range(3.6f, 4.4f), 0.25f, delegate(IntVec3 q) { if (!p.Solid(q) && !p.Middle(q)) p.Floor(q, basin); });   // bare and grey
+                float ring = Rand.Range(5.2f, 6.4f), a0 = Rand.Range(0f, 360f);
+                int nb = Rand.RangeInclusive(4, 6);
+                for (int k = 0; k < nb; k++)
+                {
+                    IntVec3 c = (at + Vector3Utility.FromAngleFlat(a0 + k * 360f / nb + Rand.Range(-12f, 12f)) * ring).ToIntVec3();
+                    if (!p.In(c) || !G_Room(p, boardD, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, boardD, c.x, c.z);
+                }
+                int nd = Rand.RangeInclusive(2, 4);
+                for (int u = 0; u < 20 && deadD != null && nd > 0; u++)
+                {
+                    IntVec3 c = (at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 3f)).ToIntVec3();
+                    if (!p.In(c) || c.GetEdifice(p.map) != null || !G_Room(p, deadD, c, 0)) continue;
+                    Put(p, deadD, c.x, c.z);
+                    nd--;
+                }
+            }
+            // (round 380) out on the open yellow, where a vent's breath has been seeping up through a crack for years:
+            // the sulphur grown out of the crack as crystals, a pale crusted patch with lemon-yellow points along it;
+            // clear of the springs' basins, the bad-air hollows, the travertine, the moss, the mud pots and the pipes
+            ThingDef druse = F("SulphurDruses");
+            for (int z = 8; druse != null && z < p.H - 8; z += 10)
+                for (int x = 8; x < p.W - 8; x += 10)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) != p.main || c.GetEdifice(p.map) != null) continue;
+                    Vector3 v = p.V(c);
+                    if ((v - p.MidV).magnitude < 14f || !Chance(0.6f)) continue;
+                    bool ok = true;
+                    for (int b = 0; b < bathAt.Count && ok; b++) if ((bathAt[b] - v).magnitude < bathR[b] + 3f) ok = false;
+                    foreach (Vector3 q in hollows) if ((q - v).magnitude < 9f) ok = false;
+                    foreach (Vector3 q in stairs) if ((q - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 q in mats) if ((q - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 q in pots) if ((q - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 q in capAt) if ((q - v).magnitude < 5f) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 wq = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (p.In(wq) && wq.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, druse, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, druse, c.x, c.z);
+                }
+            // (round 425) the open yellow and the springs' basins were still bare: on the yellow, frost flowers of sulphur grown
+            // out of little seeps; on the floor of the basins, trains of gas bubbles going up. Never in a spring's throat or
+            // by the hole, nor beside anything standing
+            ThingDef frostD = F("SulphurFrost"), bubbleD = F("SpringBubbles");
+            for (int sx = 7; frostD != null && bubbleD != null && sx < p.W - 7; sx += 6)
+                for (int sz = 7; sz < p.H - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    ThingDef what;
+                    if (tf == p.main) { if (!Chance(0.4f)) continue; what = frostD; }
+                    else if (tf == basin) { if (!Chance(0.45f)) continue; what = bubbleD; }
+                    else continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null || (throat != basin && q.GetTerrain(p.map) == throat)) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the pressing dark

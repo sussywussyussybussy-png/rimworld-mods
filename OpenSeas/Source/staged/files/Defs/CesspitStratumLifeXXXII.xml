@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XXXII (PitStratumLifeXXXII.cs, 14 Dec): four creatures by night. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SleeperSkate</defName>
+    <label>sleeper skate</label>
+    <description>A sleeper skate of the drowned railway station: a long flat skate, brown as a creosoted sleeper and grained like one, with a row of pale spots down each wing like bolt heads. At night it lies across the rails between the platforms and rocks, very slightly, from one wing to the other, clack-clack, clack-clack, exactly the rhythm of a train going over the joints.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SleeperSkate</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>11.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_VioletSnail</defName>
+    <label>violet snail</label>
+    <description>A violet snail of the drowned launderette: a thin shell of deep purple going pale at the spire, that floats upside down under a raft of bubbles it blows out of the machines' soap and stiffens with its own slime. Touched, it lets go a cloud of purple dye. It lives under the sign that says NO DYEING.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_VioletSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Schoolmaster</defName>
+    <label>schoolmaster</label>
+    <description>A schoolmaster of the drowned school: a grey-brown snapper with yellow edges to every fin, a heavy jaw and a stern eye, that patrols the rows of desks at night and stops at each one, and looks at it, and goes on.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Schoolmaster</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SeaGooseberry</defName>
+    <label>sea gooseberry</label>
+    <description>A sea gooseberry of the drowned greenhouse: a little round comb jelly as clear as a gooseberry, eight rows of combs down it rippling rainbows as they beat, two long sticky threads trailed out behind it. It hangs among the tomato vines and picks the greenfly off them one by one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SeaGooseberry</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>

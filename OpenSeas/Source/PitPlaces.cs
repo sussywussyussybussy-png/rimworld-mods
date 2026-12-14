@@ -406,6 +406,31 @@ namespace OpenSeas
             T_Around(p, new List<CellRect> { yard, Span(1, 1, p.W - 2, Mathf.Max(1, yard.minZ - 1)) });
             ClearDoors(p);
             Unshut(p);
+            // (round 404) the yard's planking was bare between the buildings: shavings drifted out over it from the shed,
+            // the slips and the saw pit, and tar spilled on the way down to the slips from the pots; only on the planking
+            // itself, never on a slip's greased ways or the quay, nor beside anything standing; laid last, so nothing moves
+            ThingDef shave = F("WoodShavings"), spill = F("TarSpills");
+            for (int z = yard.minZ + 3; z < yard.maxZ - 2; z += 6)
+                for (int x = yard.minX + 3; x < yard.maxX - 2; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) != p.main || c.GetEdifice(p.map) != null) continue;
+                    int slipD = 999;
+                    foreach (int s in slipX) if (s + 4 < yard.maxX) slipD = Mathf.Min(slipD, Mathf.Abs(c.x - s));
+                    bool nearShed = shed.ExpandedBy(8).Contains(c) || Span(px - 4, pz - 4, px + 14, pz + 8).Contains(c);
+                    ThingDef what = slipD <= 10 && Chance(0.5f) ? spill : shave;
+                    float chance = what == spill ? 1f : nearShed || slipD <= 10 ? 0.6f : 0.4f;
+                    if (!Chance(chance)) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!p.In(q) || q.GetEdifice(p.map) != null || q.GetTerrain(p.map) != p.main) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
             p.Rim(4f);
         }
 

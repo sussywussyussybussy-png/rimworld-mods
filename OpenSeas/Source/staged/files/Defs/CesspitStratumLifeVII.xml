@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, VII (PitStratumLifeVII.cs, 13 Dec): one creature more for each of four more places of the ninth layer. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DoctorFish</defName>
+    <label>doctor fish</label>
+    <description>A shoal of little grey fish with a dark spot at the root of the tail and pinkish fins, and under the chin, in place of a mouth, a round sucking disc: garras, the doctor fish of the old spas, that people paid to put their feet in among. They come up into the bathhouse's pools when the water runs hot and nibble anything that sits still in it. It tickles terribly, and then it doesn't.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DoctorFish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CellarOlm</defName>
+    <label>cellar olm</label>
+    <description>An olm: a salamander as long as a forearm and as thin as a finger, white as a peeled root, with tiny legs, three toes in front and two behind, and three feathery tufts of pink gills at the back of its head. It is blind, its eyes sunk under the skin. It lives in the drowned brewery's cellar among the casks and has felt its way over every one of them with its snout, and knows which are still sound.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CellarOlm</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CourtingSeahorse</defName>
+    <label>courting seahorses</label>
+    <description>A pair of seahorses, one pale gold, one rose, their tails twined together. Every night under the ballroom's chandeliers they dance the dance seahorses dance each morning of their lives together, round and round each other, snout to snout, turning the same colour as they go. They do not seem to notice anyone watching.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CourtingSeahorse</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_NeonGoby</defName>
+    <label>neon goby</label>
+    <description>A little goby as long as a thumb, black, with a white belly and a stripe of electric blue from the tip of its nose to its tail that glows faintly in the dark: a cleaner goby. It has set up a cleaning station on top of one of the launderette's machines, and anything that stops by it, fish or diver, gets picked over for loose threads and grit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NeonGoby</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- a diver watched the courting seahorses dance (PitStratumLifeVII.Dancing) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SeahorseDance</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched the seahorses dance</label>
+        <description>Two seahorses under the chandeliers in the drowned ballroom, tails twined, going round and round each other and changing colour together. They do it every day of their lives, apparently. I watched them to the end.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

@@ -45,4 +45,159 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 361: brittle star beds outside the sponge cathedral (PitPlacesF.cs SpongesLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BrittleStarBed</defName>
+    <label>brittle star bed</label>
+    <description>A bed of brittle stars on the dark silt outside the cathedral, packed so close that their arms lie over one another: each a little round body no bigger than a coin and five long thin arms that snake and coil, some lying flat and some held up into the current to catch whatever drifts down out of the church. Pale grey, orange, rose, a few banded. Touch one and it lets an arm go and crawls off without it, and grows another. Taken apart: the clutches of eggs some of them are holding, and nothing else worth keeping.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BrittleStarBed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 363: the BrittleStarBed's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BrittleStarBedLit</defName>
+    <label>brittle star bed, flashing</label>
+    <description>A bed of brittle stars after dark, flashing: touch one and a ripple of blue-green light runs out along its arms and into the next, and the next, until the whole bed is a tangle of cold sparks that fade and catch again. Anything that comes to eat them gets a face full of light and goes away. Taken apart: now and then a clutch of eggs from under them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BrittleStarBedLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(110,220,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpiculeMats</defName>
+    <label>spicule drift</label>
+    <description>A drift of the glass needles a sponge is built of, left on the silt when one dies and its flesh goes and the lattice comes apart: fine as straw, lying crossed like spilt hay, with the little six-rayed stars among them, and every one of them catching what light there is. It looks soft. It is not soft. Taken apart: nothing, only splinters in the hands for a week.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpiculeMats</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WeddingBaskets</defName>
+    <label>fallen flower basket</label>
+    <description>A Venus's flower basket that has come loose and fallen: a curved tube of glass lattice lying on its side, open at one end behind a sieve plate, and inside it, too big now to get out, the pair of pale shrimp that crept in through the lattice when they were young and have lived in there together ever since. They are still alive. They will be in there until they are not. In the old country these were a wedding present. Taken apart: nothing anyone would do.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WeddingBaskets</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 439: the SpiculeMats's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpiculeMatsLit</defName>
+    <label>spicule drift, lit</label>
+    <description>A spicule drift at night: the glass needles a sponge is made of carry light the way a fibre does, and what faint glow there is in the cathedral, from the hydroids and the worms on the sponges, runs along them and comes out cold blue at their broken ends, so the drift is a heap of little blue points, criss-crossed. Taken apart: splinters that go dark in the hand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpiculeMatsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,200,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Bar 340: spicules from the spicule drifts, and glasses melted from them at a smithy (PitSpiculeGlass.cs). -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_Spicules</defName>
+    <label>glass spicules</label>
+    <description>A bundle of the needles of glass the sponges of the cesspit's cathedral are built of, washed and tied with twine: each as long as a hand and finer than a hair at the tip, faintly blue. They carry light along them like a fibre. Melted at a smithy they make a clear glass full of fine threads.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/SpiculesItem</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>3</MarketValue>
+      <Mass>0.05</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_SpiculeGlasses</defName>
+    <label>spicule glasses</label>
+    <description>A pair of little sake glasses melted at a smithy from the glass needles of the cesspit's sponges: clear and faintly blue-green, with fine fibres running up through the glass where the needles fused, so that they catch the light in threads. They ring a long time when tapped. A bar that has some in its reach pours its cold sake into them, and diners notice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/SpiculeGlassesItem</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>60</MarketValue>
+      <Mass>0.3</Mass>
+      <DeteriorationRate>0.5</DeteriorationRate>
+      <Flammability>0</Flammability>
+      <WorkToMake>1500</WorkToMake>
+      <Beauty>4</Beauty>
+    </statBases>
+    <costList>
+      <OS_Spicules>12</OS_Spicules>
+    </costList>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>FueledSmithy</li>
+        <li>ElectricSmithy</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+  <!-- Round 447: the WeddingBaskets's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WeddingBasketsLit</defName>
+    <label>wedding basket, lit</label>
+    <description>A wedding basket at night: the glass lattice of the sponge carries the faint cold green of the cathedral's light along every strut, and the two shrimps shut inside it for life glow a soft pink, close together in the middle. Taken apart: a broken basket and two shrimps let go.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WeddingBasketsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(150,255,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

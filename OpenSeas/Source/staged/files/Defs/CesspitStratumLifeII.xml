@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, II (PitStratumLifeII.cs, 13 Dec): one creature more for each of four more places of the ninth layer. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BarberShrimp</defName>
+    <label>barber shrimp</label>
+    <description>A cleaner shrimp as long as a finger, striped red and white down its length like the pole that still turns outside the drowned barber's shop, with a white stripe down its back and long white feelers it waves slowly, the way a barber nods at the empty chair. It sets up shop on anything that stands still for it and picks it clean: old skin, grit, the edges of a cut. It is quick and neat about it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BarberShrimp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SeaSquirt</defName>
+    <label>sea squirts</label>
+    <description>A cluster of sea squirts on a stone, each as big as a fist and as clear as the stoppered jars on the drowned chemist's shelves, with two short siphons on top like stoppers, and inside, faintly, the colours of the carboys in the window: green, red, blue. They draw the water in through one siphon and out through the other all day and all night, and keep whatever was in it. Squeeze one and it squirts.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SeaSquirt</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PaperNautilus</defName>
+    <label>paper nautilus</label>
+    <description>An argonaut: a small octopus that makes itself a shell as thin as paper, white, ribbed and coiled like a ram's horn, and rides in it with two of its arms spread over it. This one lives in the drowned library, and the ribs of its shell are written on, line under line, in the library's script that nobody can read. People who read it anyway come away knowing something, and cannot say what.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PaperNautilus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Drumfish</defName>
+    <label>drumfish</label>
+    <description>A heavy silver-grey fish with a humped back and a chin full of little barbels, a croaker, that drums with the muscles on its swim bladder: a deep regular thump you feel in your chest more than hear. In the drowned bandstand's park it drums in time with the band that is not there, and when the band stops, it stops, and waits. Divers near it find themselves nodding.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Drumfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>11.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- a diver read the lines on a paper nautilus's shell (PitStratumLifeII.Read) -->
+  <HediffDef>
+    <defName>OS_PitArgonautRead</defName>
+    <label>read the paper shell</label>
+    <description>They read the lines written on a paper nautilus's shell, in a script nobody can read, and came away knowing something. Things make sense a little quicker for a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.93, 0.85)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <GlobalLearningFactor>0.1</GlobalLearningFactor>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- a diver heard the drumfish drumming (PitStratumLifeII.Drumming) -->
+  <ThoughtDef>
+    <defName>OS_PitHeardDrum</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard the drumfish</label>
+        <description>In the drowned park a fish was drumming, a deep thump, regular as a heartbeat, in time with a band that wasn't there. I found I was nodding along. I think I was smiling.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

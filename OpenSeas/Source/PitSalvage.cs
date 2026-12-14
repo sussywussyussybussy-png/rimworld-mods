@@ -33,13 +33,29 @@ namespace OpenSeas
         {
             base.PostDestroy(mode, previousMap);
             if (mode != DestroyMode.Deconstruct || previousMap == null) return;
+            try { GrottoBull.Taken(previousMap, GrottoBull.SalvageBuild); }      // taken from the Grotto Bull's grotto (PitLeviathans.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Grotto Bull's grotto: " + e, 81241076); }
+            try { Ironfoot.Taken(previousMap, parent.Position); }      // taken from the Ironfoot's vents (PitLeviathans.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Ironfoot's vents: " + e, 81241085); }
+            try { if (parent.def.defName.IndexOf("Amber", StringComparison.Ordinal) >= 0) AmberSleeper.Cracked(previousMap, parent.Position); }      // cracked on the Amber Sleeper's trench
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Amber Sleeper's trench: " + e, 81241092); }
+            try { WreckBorer.Heard(previousMap, parent.Position); }      // heard on the Wreck-Borer's ship graveyard (PitLeviathans.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Wreck-Borer's graveyard: " + e, 81241100); }
+            try { LashViper.Disturbed(previousMap, parent.Position, parent.def.defName); }      // the Lash Viper's lashes disturbed (PitLashViper.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Lash Viper's lashes: " + e, 81241108); }
+            try { SteepleCrab.Taken(previousMap, parent.Position); }      // a shell the Steeple Crab might have moved into (PitSteepleCrab.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Steeple Crab's city: " + e, 81241118); }
             try
             {
                 IntVec3 at = parent.Position;
+                float led = 1f;
+                try { led = PitLayerSixLife.LedBonus(parent); }      // a wreck a wreckfish led a diver to (PitLayerSixLife.cs)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the wreckfish's wreck: " + e, 81241113); }
                 foreach (PitYield y in Props.yields)
                 {
                     ThingDef d = PitLoot.Resolve(y.what);
                     int n = Rand.RangeInclusive(y.min, y.max);
+                    if (led > 1f && n > 0) n = Mathf.CeilToInt(n * led);
                     if (d == null || n <= 0) continue;
                     while (n > 0)
                     {
@@ -336,6 +352,9 @@ namespace OpenSeas
             { "StrewnBones",    new[] { Y("Chemfuel", 2, 4) } },                               // round 238: the whale fall's strewn bones
             { "BoneOilSeep",    new[] { Y("Chemfuel", 3, 6) } },                                // round 272: the whale fall's oil seeps
             { "Baleen",         new[] { Y("Silver", 2, 4) } },                                    // round 312: whalebone, carried off the jaw
+            { "BacterialMat",   new[] { Y("Chemfuel", 1, 2) } },                                  // round 366: the whale fall's bacterial mats
+            { "SharkTeeth",     new[] { Y("Silver", 1, 3) } },                                    // round 453: shed teeth, sold as curios
+            { "BacterialMatLit", new[] { Y("Chemfuel", 1, 2) } },                                  // round 367: its night twin
             { "BaleenLit", new[] { Y("Silver", 2, 4) } },                                          // round 315: its night twin
             { "FrozenCatch",    new[] { Y("OS_IceBlock", 2, 4) } },                             // round 171: the brinicle field
             { "IceFishingHole", new[] { Y("WoodLog", 2, 3), Y("OS_IceBlock", 1, 2) } },              // round 210: the ice fisher's hole
@@ -348,6 +367,16 @@ namespace OpenSeas
             { "BlackCoral",     new[] { Y("Silver", 3, 6), Y("Gold", 0, 1) } },                 // round 297: the twilight shelf's black coral
             { "GlassFloats",    new[] { Y("OS_PitGlass", 3, 6), Y("Cloth", 1, 2) } },          // round 173: the jellyfish bloom
             { "JellyCrock",     new[] { Y("@snack", 3, 6), Y("Cloth", 1, 2), Y("WoodLog", 1, 1) } },   // round 213: the jelly-catcher's crock
+            { "MoonJellies",    new[] { Y("InsectJelly", 1, 3) } },                              // round 349: the bloom's sunk moon jellies
+            { "PeleTears",      new[] { Y("OS_PeleTears", 2, 5) } },                             // round 434: the lava field's Pele's tears (bar 337)
+            { "PeleTearsLit",   new[] { Y("OS_PeleTears", 2, 5) } },                             // and their night twin
+            { "AshDrifts",      new[] { Y("OS_PitAsh", 2, 4) } },                                // round 434: the lava field's ash drifts (bar 336)
+            { "AshDriftsLit",   new[] { Y("OS_PitAsh", 2, 4) } },                                // and their night twin
+            { "SpiculeMats",    new[] { Y("OS_Spicules", 3, 6) } },                              // round 438: the sponges' spicule drifts (bar 340)
+            { "SpiculeMatsLit", new[] { Y("OS_Spicules", 3, 6) } },                              // and their night twin
+            { "ClinkerHeaps",   new[] { Y("Steel", 2, 4) } },                                    // round 442: the smithy's clinker and scale
+            { "ClinkerHeapsLit", new[] { Y("Steel", 2, 4) } },                                    // round 443: its night twin
+            { "CastShoes",      new[] { Y("Steel", 1, 2) } },                                    // round 442: a cast horseshoe
             { "GlassFloatsLit", new[] { Y("OS_PitGlass", 3, 6), Y("Cloth", 1, 2) } },          // and its night twin
             { "AmberBasket",    new[] { Y("Jade", 6, 12), Y("WoodLog", 0, 1) } },               // round 174: the amber trench
             { "AmberBasketLit", new[] { Y("Jade", 6, 12), Y("WoodLog", 0, 1) } },               // round 207: its night twin
@@ -438,6 +467,8 @@ namespace OpenSeas
             { "VotiveOffering", new[] { Y("Silver", 15, 35), Y("Gold", 0, 1) } },              // round 183: the sponge cathedral
             { "VotiveOfferingLit", new[] { Y("Silver", 15, 35), Y("Gold", 0, 1) } },   // round 206: its night twin
             { "PilgrimCairn",   new[] { Y("BlocksGranite", 8, 14) } },
+            { "BrittleStarBed", new[] { Y("OS_PitEggs", 0, 1) } },                               // round 361: brittle stars outside the sponge cathedral
+            { "BrittleStarBedLit", new[] { Y("OS_PitEggs", 0, 1) } },                             // round 363: its night twin
             { "FallenSponge",   new[] { Y("OS_PitGlass", 3, 6) } },
             { "HornRecorder",   new[] { Y("Steel", 5, 9), Y("ComponentIndustrial", 1, 1), Y("WoodLog", 2, 3) } },   // round 184: the bone choir
             { "HornRecorderLit", new[] { Y("Steel", 5, 9), Y("ComponentIndustrial", 1, 1), Y("WoodLog", 2, 3) } }, // round 255: its night twin
@@ -446,10 +477,15 @@ namespace OpenSeas
             { "SalvageWinch",   new[] { Y("WoodLog", 6, 10), Y("Steel", 4, 8), Y("Cloth", 2, 3) } },   // round 185: the ship graveyard
             { "SalvageWinchLit", new[] { Y("WoodLog", 6, 10), Y("Steel", 4, 8), Y("Cloth", 2, 3) } },   // round 206: its night twin
             { "FittingsPile",   new[] { Y("Steel", 10, 18), Y("Silver", 5, 15), Y("Cloth", 2, 4) } },
+            { "SpilledCargo",   new[] { Y("WoodLog", 2, 5), Y("Cloth", 0, 3) } },          // round 397: the ship graveyard
+            { "SunkBuoys",      new[] { Y("Steel", 2, 4) } },
+            { "SunkBuoysLit", new[] { Y("Steel", 2, 4) } },   // round 399: its night twin
             { "KrakenHoard",    new[] { Y("Silver", 8, 20) } },                                // round 186: the kraken's garden
             { "KrakenHoardLit", new[] { Y("Silver", 8, 20) } },                             // round 251: its night twin
             { "InkPots",        new[] { Y("OS_SquidInk", 3, 6) } },
             { "InkPotsLit",     new[] { Y("OS_SquidInk", 3, 6) } },                             // round 207: its night twin
+            { "ShedSuckerRings", new[] { Y("OS_PitSuckerRing", 0, 1) } },                       // round 374: the kraken's shed sucker rings
+            { "ShedSuckerRingsLit", new[] { Y("OS_PitSuckerRing", 0, 1) } },                     // round 375: its night twin
             { "ShuckingBench",  new[] { Y("WoodLog", 3, 5), Y("Steel", 1, 1), Y("OS_SeaPearl", 0, 1) } },   // round 187: the pearl beds
             { "ShuckingBenchLit", new[] { Y("WoodLog", 3, 5), Y("Steel", 1, 1), Y("OS_SeaPearl", 0, 1) } },   // round 205: its night twin
             { "DiveStone",      new[] { Y("BlocksMarble", 3, 6), Y("Cloth", 0, 1), Y("OS_SeaPearl", 0, 1) } },   // round 269: the pearl divers' stones
@@ -463,6 +499,8 @@ namespace OpenSeas
             { "MirrorSlabsLit", new[] { Y("Silver", 10, 20), Y("OS_PitGlass", 4, 8) } },      // round 287: its night twin
             { "MirrorShards",   new[] { Y("Silver", 2, 5), Y("OS_PitGlass", 2, 4) } },             // round 261: the cutters' spoiled cuts
             { "SilverBlister",  new[] { Y("Silver", 2, 6), Y("OS_PitGlass", 1, 2) } },             // round 281: the mirror's lifted silver
+            { "Quicksilver",    new[] { Y("Silver", 1, 3) } },                                       // round 382: the mirror's backing sweated through
+            { "QuicksilverLit", new[] { Y("Silver", 1, 3) } },                                        // round 383: its night twin
             { "Honesty",        new[] { Y("Hay", 2, 4), Y("Silver", 0, 1) } },                  // round 298: the mirror floor's honesty
             { "HonestyLit", new[] { Y("Hay", 2, 4), Y("Silver", 0, 1) } },                       // round 311: its night twin
             { "KneelingMat",    new[] { Y("Cloth", 4, 8), Y("Steel", 1, 1) } },
@@ -499,37 +537,107 @@ namespace OpenSeas
             { "CastPellet",     new[] { Y("Steel", 2, 5), Y("Leather_Plain", 1, 2), Y("Silver", 0, 6) } },   // round 242: the leviathan's road
             { "Gastroliths",    new[] { Y("BlocksSlate", 2, 4), Y("Silver", 1, 3) } },              // round 301: the leviathan's gizzard stones
             { "OssifrageStone", new[] { Y("BlocksSlate", 3, 5) } },                                // round 320: the bone-breaker's stone
+            { "SeaPigHerd",     new[] { Y("InsectJelly", 1, 2) } },                              // round 362: the abyss's sea pigs
+            { "SeaPigHerdLit", new[] { Y("InsectJelly", 1, 2) } },                                // round 363: its night twin
             { "Silverweed",     new[] { Y("RawPotatoes", 1, 3), Y("Hay", 0, 1) } },             // round 321: the mirror floor's silverweed
             { "SilverweedLit", new[] { Y("RawPotatoes", 1, 3), Y("Hay", 0, 1) } },               // round 323: its night twin
             { "Cottongrass",    new[] { Y("Cloth", 1, 2), Y("Hay", 1, 2) } },                    // round 322: the aurora shelf's cottongrass
             { "PillowLava",     new[] { Y("BlocksGranite", 2, 4) } },                            // round 324: the vents' pillow lava
+            { "SulphurPool",    new[] { Y("Chemfuel", 2, 3) } },                                  // round 368: the vents' sulphur pools
+            { "SulphurPoolLit", new[] { Y("Chemfuel", 2, 3) } },                                   // round 371: its night twin
             { "PillowLavaLit", new[] { Y("BlocksGranite", 2, 4) } },                              // round 327: its night twin
             { "SquidEggMops",   new[] { Y("OS_PitEggs", 1, 2) } },                               // round 325: the twilight shelves' squid spawn
             { "SquidEggMopsLit", new[] { Y("OS_PitEggs", 1, 2) } },                               // round 327: its night twin
             { "TearSalt",       new[] { Y("OS_SeaSalt", 2, 4) } },                               // round 326: the open eye's tear salt
+            { "EyeFloaters",    new[] { Y("InsectJelly", 0, 1) } },                              // round 352: the open eye's floaters
+            { "TearBeads",      new[] { Y("OS_SeaSalt", 1, 2) } },                               // round 352: the open eye's tear beads
+            { "LidStyes",       new[] { Y("Chemfuel", 2, 5) } },                                 // round 387: the open eye's styes
             { "FrostFlorets",   new[] { Y("OS_SeaSalt", 1, 2) } },                               // round 328: the brinicle field's frost flowers
+            { "FrozenBubbles",  new[] { Y("OS_IceBlock", 1, 3) } },                              // round 360: the brinicle field's frozen bubbles
+            { "FrozenBubblesLit", new[] { Y("OS_IceBlock", 1, 3) } },                             // round 363: its night twin
+            { "AnchorIce",      new[] { Y("OS_IceBlock", 1, 2) } },                              // round 384: the brinicle shingle's anchor ice
+            { "AnchorIceLit", new[] { Y("OS_IceBlock", 1, 2) } },                                 // round 387: its night twin
+            { "Xenophyophores", new[] { Y("Uranium", 1, 1) } },                                  // round 385: the unbottom's sunk slabs
+            { "XenophyophoresLit", new[] { Y("Uranium", 1, 1) } },                                // round 387: its night twin
+            { "GardenEels",     new[] { Y("Fish_Pit_NightMoray", 1, 1) } },                           // round 386: the reef lagoon's open sand
+            { "GardenEelsLit", new[] { Y("Fish_Pit_NightMoray", 1, 1) } },                             // round 387: its night twin
+            { "TrailCanes",     new[] { Y("WoodLog", 1, 1), Y("Cloth", 0, 1) } },                 // round 350: the brinicle flat's route canes
+            { "SaltCairn",      new[] { Y("OS_SeaSalt", 10, 20), Y("WoodLog", 0, 1) } },          // round 350: the brinicle flat's salt cairns
+            { "SaltCairnLit", new[] { Y("OS_SeaSalt", 10, 20), Y("WoodLog", 0, 1) } },             // round 351: its night twin
             { "FrostFloretsLit", new[] { Y("OS_SeaSalt", 1, 2) } },                               // round 331: its night twin
             { "ConchShells",    new[] { Y("Silver", 1, 2) } },                                   // round 329: the bloom's conch shells
             { "ConchShellsLit", new[] { Y("Silver", 1, 2) } },                                    // round 331: its night twin
+            { "PolypBed",       new[] { Y("InsectJelly", 0, 1) } },                              // round 372: the bloom's polyp beds
+            { "PolypBedLit", new[] { Y("InsectJelly", 0, 1) } },                                  // round 375: its night twin
             { "Dendrites",      new[] { Y("BlocksSlate", 2, 3) } },                              // round 330: the unbottom's dendrite flakes
             { "Travertine",     new[] { Y("BlocksLimestone", 2, 3) } },                          // round 332: the sulphur springs' travertine
+            { "BadAirBoard",    new[] { Y("WoodLog", 1, 3) } },                                  // round 353: the sulphur flats' bad air boards
+            { "BadAirBoardLit", new[] { Y("WoodLog", 1, 3) } },                                   // round 355: its night twin
+            { "GasDead",        new[] { Y("Cloth", 0, 1) } },                                      // round 353: what died in the hollows
             { "TravertineLit", new[] { Y("BlocksLimestone", 2, 3) } },                            // round 335: its night twin
             { "WarningStake",   new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1) } },                // round 333: the tar skimmers' warning stakes
             { "WarningStakeLit", new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1) } },                // round 335: its night twin
+            { "TarTracks",      new[] { Y("Chemfuel", 0, 1) } },                                 // round 369: tarry tracks across the flats
+            { "TarTracksLit", new[] { Y("Chemfuel", 0, 1) } },                                    // round 371: its night twin
             { "Knitbone",       new[] { Y("MedicineHerbal", 1, 2), Y("Hay", 0, 1) } },           // round 334: knitbone in the bone sand
+            { "SoundingPlate",  new[] { Y("Steel", 2, 4) } },                                    // round 356: the listeners' plates in the bone sand
+            { "SoundingPlateLit", new[] { Y("Steel", 2, 4) } },                                   // round 359: its night twin
             { "HopperSalt",     new[] { Y("OS_SeaSalt", 2, 3) } },                               // round 336: hopper salt on the brine lake
+            { "SaltPolygon",    new[] { Y("OS_SeaSalt", 2, 4) } },                               // round 365: salt polygons back from the brine lake
+            { "SaltPolygonLit", new[] { Y("OS_SeaSalt", 2, 4) } },                                // round 367: its night twin
             { "HopperSaltLit", new[] { Y("OS_SeaSalt", 2, 3) } },                                 // round 339: its night twin
             { "Moonwort",       new[] { Y("MedicineHerbal", 1, 1), Y("Hay", 0, 1) } },           // round 337: moonwort on the crater rims
+            { "BeadHalo",       new[] { Y("Jade", 1, 2) } },                                     // round 364: the hollow moon's glass bead halos
+            { "BeadHaloLit", new[] { Y("Jade", 1, 2) } },                                         // round 367: its night twin
             { "MoonwortLit", new[] { Y("MedicineHerbal", 1, 1), Y("Hay", 0, 1) } },               // round 339: its night twin
             { "Thunderbolts",   new[] { Y("BlocksSandstone", 2, 3) } },                          // round 338: the fossil bed's scree
             { "BittenOars",     new[] { Y("WoodLog", 1, 3) } },                                  // round 340: the black maw's lanes
+            { "BittenOarsLit", new[] { Y("WoodLog", 1, 3) } },                                    // round 343: its night twin
             { "SaltStalagmites", new[] { Y("OS_SeaSalt", 1, 2) } },                              // round 341: the salt cathedral's workings
+            { "SaltStalagmitesLit", new[] { Y("OS_SeaSalt", 1, 2) } },                            // round 343: its night twin
             { "AmberPineStump", new[] { Y("WoodLog", 1, 3), Y("Jade", 0, 1) } },             // round 342: the amber trench's old forest
+            { "AmberPineStumpLit", new[] { Y("WoodLog", 1, 3), Y("Jade", 0, 1) } },           // round 343: its night twin
+            { "ShearedTeeth",   new[] { Y("Steel", 2, 4) } },                                    // round 344: the clockworks' fallen teeth
+            { "FallenJewel",    new[] { Y("Gold", 1, 2), Y("Jade", 0, 1) } },                   // round 344: a jewel bearing (Jade for the stone)
+            { "BrassFilings",   new[] { Y("Steel", 1, 2) } },                                    // round 456: swept up, the brass and a screw
+            { "Hairsprings",    new[] { Y("Steel", 0, 1), Y("ComponentIndustrial", 0, 1) } },  // round 456: a balance, now and then
+            { "WindingKey",     new[] { Y("Steel", 15, 25), Y("WoodLog", 1, 2) } },             // round 344: the clock's winding crank
+            { "WindingKeyLit", new[] { Y("Steel", 15, 25), Y("WoodLog", 1, 2) } },               // round 347: its night twin
+            { "LobsterPots",    new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1) } },               // round 345: the lighthouse keepers' creels
+            { "IslandThrift",   new[] { Y("EggChickenUnfertilized", 0, 2) } },                   // round 390: the lighthouse island's turf
+            { "Oarweed",        new[] { Y("OS_PitHarvest_BellKelp", 2, 5) } },                                // round 390: the oarweed off its shore
+            { "OarweedLit", new[] { Y("OS_PitHarvest_BellKelp", 2, 5) } },                                     // round 391: its night twin
+            { "SpentMillstones", new[] { Y("BlocksGranite", 4, 8) } },                                     // round 392: the mill yard's spent stones
+            { "MillMeadow",     new[] { Y("Hay", 1, 3) } },                                                // round 392: the corn weeds round the yard
+            { "MillMeadowLit", new[] { Y("Hay", 1, 3) } },                                                  // round 395: its night twin
+            { "LobsterPotsLit", new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1) } },                // round 347: its night twin
+            { "DriveInScreen",  new[] { Y("WoodLog", 12, 20) } },                                 // round 346: the drive-in's screen
+            { "DriveInCar",     new[] { Y("Steel", 6, 12), Y("ComponentIndustrial", 0, 1), Y("Cloth", 0, 2) } },   // round 346: a car parked at the drive-in
+            { "DriveInCarLit", new[] { Y("Steel", 6, 12), Y("ComponentIndustrial", 0, 1), Y("Cloth", 0, 2) } },     // round 347: its night twin
+            { "SpeakerPost",    new[] { Y("Steel", 2, 4) } },                                    // round 346: the drive-in's speaker posts
+            { "SpeakerPostLit", new[] { Y("Steel", 2, 4) } },                                     // round 351: its night twin
+            { "FilmReels",      new[] { Y("Steel", 0, 1), Y("Chemfuel", 1, 3) } },                         // round 393: the cinema's loose film
+            { "FilmReelsLit", new[] { Y("Steel", 0, 1), Y("Chemfuel", 1, 3) } },                            // round 399: its night twin
+            { "MarqueeLetters", new[] { Y("Steel", 2, 4) } },                                                // round 393: its fallen marquee letters
+            { "MarqueeLettersLit", new[] { Y("Steel", 2, 4) } },                                              // round 395: its night twin
             { "ThunderboltsLit", new[] { Y("BlocksSandstone", 2, 3) } },                          // round 339: its night twin
             { "KnitboneLit", new[] { Y("MedicineHerbal", 1, 2), Y("Hay", 0, 1) } },               // round 335: its night twin
             { "DendritesLit", new[] { Y("BlocksSlate", 2, 3) } },                                 // round 331: its night twin
             { "TearSaltLit", new[] { Y("OS_SeaSalt", 2, 4) } },                                   // round 327: its night twin
             { "CottongrassLit", new[] { Y("Cloth", 1, 2), Y("Hay", 1, 2) } },                     // round 323: its night twin
+            { "WatchersChart",  new[] { Y("BlocksSlate", 0, 1) } },                              // round 373: the watchers' charts in the silt
+            { "WatchersChartLit", new[] { Y("BlocksSlate", 0, 1) } },                             // round 375: its night twin
+            { "BelugaRubbings", new[] { Y("Leather_Plain", 0, 1) } },                              // round 402: the belugas' moulted skin
+            { "SpiralTrails",   new[] { Y("OS_SeaSalt", 0, 1) } },                               // round 376: the acorn worms' trails
+            { "SpiralTrailsLit", new[] { Y("OS_SeaSalt", 0, 1) } },                               // round 379: its night twin
+            { "ShatterCones",   new[] { Y("BlocksGranite", 0, 1) } },                            // round 377: the fallen stars' shatter cones
+            { "ShatterConesLit", new[] { Y("BlocksGranite", 0, 1) } },                            // round 379: its night twin
+            { "LavaRopes",      new[] { Y("OS_PitGlass", 0, 1) } },                              // round 378: the lava gardens' ropy skin
+            { "SulphurDruses",  new[] { Y("Chemfuel", 0, 1) } },                                 // round 380: the sulphur flats' crystals
+            { "SulphurDrusesLit", new[] { Y("Chemfuel", 0, 1) } },                                // round 383: its night twin
+            { "SandCollars",    new[] { Y("BlocksLimestone", 0, 1) } },                          // round 381: the moon snails' sand collars
+            { "SandCollarsLit", new[] { Y("BlocksLimestone", 0, 1) } },                           // round 383: its night twin
+            { "LavaRopesLit", new[] { Y("OS_PitGlass", 0, 1) } },                                 // round 379: its night twin
             { "HuntersBlindLit", new[] { Y("Leather_Plain", 6, 12), Y("WoodLog", 3, 5), Y("Steel", 2, 4) } },   // round 200: its night twin
             { "PlantedPennant", new[] { Y("Steel", 3, 5), Y("Cloth", 2, 4) } },                // round 194: the hollow moon
             { "PlantedPennantLit", new[] { Y("Steel", 3, 5), Y("Cloth", 2, 4) } },   // round 204: its night twin
@@ -555,6 +663,8 @@ namespace OpenSeas
             { "CloudberryPatch", new[] { Y("RawBerries", 4, 8) } },                               // round 286: berries on the clouds
             { "CloudberryPatchLit", new[] { Y("RawBerries", 4, 8) } },                             // round 299: its night twin
             { "MannaLichen",    new[] { Y("RawFungus", 1, 3), Y("Hay", 1, 2) } },                    // round 309: what the wind lets fall
+            { "ThistledownDrift", new[] { Y("Cloth", 1, 3) } },                                // round 358: the drowned sky's thistledown
+            { "ThistledownDriftLit", new[] { Y("Cloth", 1, 3) } },                              // round 359: its night twin
             { "MannaLichenLit", new[] { Y("RawFungus", 1, 3), Y("Hay", 1, 2) } },                     // round 315: its night twin
             { "ListeningTrumpet", new[] { Y("Steel", 6, 10), Y("Gold", 0, 1), Y("WoodLog", 3, 5) } },   // round 197: the beating heart
             { "ListeningTrumpetLit", new[] { Y("Steel", 6, 10), Y("Gold", 0, 1), Y("WoodLog", 3, 5) } },   // round 200: its night twin
@@ -564,6 +674,9 @@ namespace OpenSeas
             { "SleepingRoll",   new[] { Y("Cloth", 3, 6), Y("WoodLog", 0, 1) } },                 // round 278: where the pilgrims slept
             { "SleepingRollLit", new[] { Y("Cloth", 3, 6), Y("WoodLog", 0, 1) } },                 // round 279: its night twin
             { "Heartsease",     new[] { Y("MedicineHerbal", 1, 2), Y("Hay", 0, 2) } },              // round 310: the wild pansy by the veins
+            { "CandleHeart",    new[] { Y("Hay", 0, 1) } },                                      // round 354: the pilgrims' candle hearts
+            { "CandleHeartLit", new[] { Y("Hay", 0, 1) } },                                       // round 355: its night twin
+            { "Clots",          new[] { Y("InsectJelly", 0, 1) } },                               // round 401: the heart's clots
             { "HeartseaseLit", new[] { Y("MedicineHerbal", 1, 2), Y("Hay", 0, 2) } },                // round 311: its night twin
             { "TinHeartsLit", new[] { Y("Silver", 3, 8), Y("Steel", 0, 1), Y("Cloth", 0, 1) } }, // round 263: its night twin
             { "LeechJar",       new[] { Y("MedicineHerbal", 3, 5), Y("OS_PitGlass", 1, 2) } },   // round 231
@@ -626,7 +739,11 @@ namespace OpenSeas
             { "BallRack",      new[] { Y("Steel", 2, 4) } },
             { "BallReturn",    new[] { Y("Steel", 3, 6), Y("ComponentIndustrial", 0, 1) } },
             { "PinDeck",       new[] { Y("WoodLog", 4, 8) } },
+            { "LaneStrays",    new[] { Y("WoodLog", 1, 3), Y("Steel", 0, 2) } },                // round 388: the drowned lanes' strays
+            { "LaneStraysLit", new[] { Y("WoodLog", 1, 3), Y("Steel", 0, 2) } },                 // round 391: its night twin
             { "RinkRail",      new[] { Y("WoodLog", 2, 4), Y("Steel", 1, 2) } },
+            { "RinkLeavings",  new[] { Y("Steel", 0, 1), Y("Cloth", 1, 2) } },                    // round 389: the roller rink's leavings
+            { "RinkLeavingsLit", new[] { Y("Steel", 0, 1), Y("Cloth", 1, 2) } },                   // round 391: its night twin
             { "LayingSledge",  new[] { Y("WoodLog", 3, 6), Y("Steel", 1, 3) } },
             { "RopePost",      new[] { Y("Steel", 1, 2), Y("Cloth", 0, 1) } },
             { "RopeStake",     new[] { Y("WoodLog", 1, 2) } },
@@ -662,6 +779,10 @@ namespace OpenSeas
             { "GooseBarnaclesLit", new[] { Y("@snack", 2, 4), Y("Steel", 0, 1) } },                // round 295: its night twin
             { "PumiceRaft",     new[] { Y("Silver", 1, 2) } },                                     // round 316: stone froth from a far eruption
             { "PumiceRaftLit", new[] { Y("Silver", 1, 2) } },                                       // round 319: its night twin
+            { "RainRings",      new[] { Y("OS_PitGlass", 0, 1) } },                              // round 370: rain on the far side of the surface
+            { "BilgeSlick",     new[] { Y("Chemfuel", 0, 1) } },                                 // round 405: the calm beside the ships
+            { "BilgeSlickLit", new[] { Y("Chemfuel", 0, 1) } },                                   // round 407: its night twin
+            { "RainRingsLit", new[] { Y("OS_PitGlass", 0, 1) } },                                 // round 371: its night twin
             { "RaceBasket",    new[] { Y("WoodLog", 1, 3) } },
             { "GreatEgg",      new[] { Y("OS_PitEggs", 2, 5) } },
             { "GreatEggGlow",  new[] { Y("OS_PitEggs", 2, 5) } },
@@ -672,6 +793,15 @@ namespace OpenSeas
             { "GorseBush",     new[] { Y("WoodLog", 1, 2) } },
             { "Hedgerow",      new[] { Y("WoodLog", 1, 3) } },
             { "BoxHedge",      new[] { Y("WoodLog", 1, 3) } },
+            { "LawnBowls",     new[] { Y("WoodLog", 1, 2), Y("Steel", 0, 1) } },
+            { "LawnBowlsLit", new[] { Y("WoodLog", 1, 2), Y("Steel", 0, 1) } },  // round 355: its night twin
+            { "PicnicRug",     new[] { Y("Cloth", 2, 4), Y("WoodLog", 0, 1) } },
+            { "PicnicRugLit", new[] { Y("Cloth", 2, 4), Y("WoodLog", 0, 1) } },  // round 351: its night twin
+            { "LostProperty",  new[] { Y("Cloth", 1, 2), Y("Silver", 0, 4) } },   // round 398: the drowned bandstand
+            { "WormCasts",     new[] { Y("OS_PitEggs", 0, 1) } },
+            { "TilefishBurrows", new[] { Y("BlocksSlate", 0, 1), Y("OS_SeaSalt", 0, 1) } },   // round 400: the twilight slope
+            { "SunkHouses",    new[] { Y("InsectJelly", 0, 1) } },
+            { "SunkHousesLit", new[] { Y("InsectJelly", 0, 1) } }, // round 403: its night twin
             // round 75: the ship graveyard: its boats with their riding lights, and the wrecks' ribs and rudders
             { "SunkDinghyLit", new[] { Y("WoodLog", 6, 12), Y("Steel", 1, 2), Y("Chemfuel", 0, 2) } },
             { "HullRibs",      new[] { Y("WoodLog", 10, 20), Y("Steel", 1, 4) } },
@@ -706,6 +836,8 @@ namespace OpenSeas
             { "FallenWindlass", new[] { Y("WoodLog", 6, 10), Y("Cloth", 1, 2), Y("Steel", 1, 3) } },   // round 270: the wishing floor's fallen windlasses
             { "FallenWindlassLit", new[] { Y("WoodLog", 6, 10), Y("Cloth", 1, 2), Y("Steel", 1, 3) } }, // round 271: its night twin
             { "WellFern", new[] { Y("MedicineHerbal", 1, 1), Y("Hay", 2, 4) } },   // round 293: the wishing floor's hart's-tongue ferns
+            { "ClootieThorn", new[] { Y("WoodLog", 2, 4), Y("Cloth", 2, 5) } },   // round 357: the wishing floor's clootie thorns
+            { "ClootieThornLit", new[] { Y("WoodLog", 2, 4), Y("Cloth", 2, 5) } }, // round 359: its night twin
             { "WellFernLit", new[] { Y("MedicineHerbal", 1, 1), Y("Hay", 2, 4) } }, // round 303: its night twin
             { "EmptyRope",     new[] { Y("Cloth", 2, 4) } },
             { "RopeLantern",   new[] { Y("Cloth", 2, 4), Y("Steel", 0, 2) } },
@@ -714,6 +846,13 @@ namespace OpenSeas
             { "Topiary",       new[] { Y("WoodLog", 1, 3) } },
             { "GlassChimes",   new[] { Y("Steel", 0, 1), Y("Silver", 0, 3) } },
             { "GlassCloche",   new[] { Y("Steel", 0, 1) } },
+            { "GlassSeedheads", new[] { Y("Silver", 0, 2) } },
+            { "GlassSeedheadsLit", new[] { Y("Silver", 0, 2) } }, // round 395: its night twin
+            { "FallenPanes",   new[] { Y("Steel", 1, 2), Y("OS_PitGlass", 1, 3) } },
+            { "FallenPanesLit", new[] { Y("Steel", 1, 2), Y("OS_PitGlass", 1, 3) } }, // round 399: its night twin
+            { "ShedZooids",    new[] { Y("OS_PitEggs", 0, 2) } },
+            { "ShedZooidsLit", new[] { Y("OS_PitEggs", 0, 2) } },
+            { "SnowMounds",    new[] { Y("OS_SeaSalt", 0, 1) } },
             // the hospital
             { "OperatingTable",  new[] { Y("Steel", 6, 12), Y("MedicineIndustrial", 0, 1) } },
             { "DispensaryShelf",  new[] { Y("WoodLog", 2, 4), Y("MedicineHerbal", 1, 3), Y("MedicineIndustrial", 0, 1) } },
@@ -753,6 +892,12 @@ namespace OpenSeas
             { "BlockRack",     new[] { Y("WoodLog", 2, 5), Y("Steel", 1, 3) } },
             { "Capstan",       new[] { Y("Steel", 6, 12) } },
             { "TarPot",        new[] { Y("Chemfuel", 1, 4), Y("Steel", 1, 3) } },
+            { "WoodShavings",  new[] { Y("WoodLog", 0, 2) } },                          // round 404: the boatyard planking
+            { "TarSpills",     new[] { Y("Chemfuel", 0, 1) } },
+            { "StrawWisps",     new[] { Y("Hay", 3, 6) } },                                      // round 450: the dairy farmyard's straw
+            { "BlownSheets",    new[] { Y("Cloth", 2, 4) } },                                    // round 448: the hospital laundry's blown sheets
+            { "RopeOffcuts",   new[] { Y("Cloth", 2, 5) } },                                    // round 446: the ropewalk's cut ends
+            { "TowDrifts",     new[] { Y("Cloth", 3, 6) } },                                    // and its drifts of tow
             { "TarPotLit",     new[] { Y("Chemfuel", 1, 4), Y("Steel", 1, 3) } },
             { "JoinersBench",  new[] { Y("WoodLog", 4, 8), Y("Steel", 0, 2) } },
             { "SawHorse",      new[] { Y("WoodLog", 2, 4) } },
@@ -813,6 +958,77 @@ namespace OpenSeas
             { "BrazierLit",    new[] { Y("Steel", 3, 6), Y("Chemfuel", 0, 2) } },
             { "StatueHead",    new[] { Y("BlocksMarble", 2, 5) } },
             { "FallenColumn",  new[] { Y("BlocksMarble", 4, 10) } },
+            { "MarbleChips",   new[] { Y("BlocksMarble", 1, 2) } },
+            { "LensShards",    new[] { Y("Steel", 0, 1), Y("ComponentIndustrial", 0, 1) } },
+            { "LensShardsLit", new[] { Y("Steel", 0, 1), Y("ComponentIndustrial", 0, 1) } }, // round 459: its night twin
+            { "StarPlates",    new[] { Y("Silver", 1, 3) } },
+            { "DomeSheets",    new[] { Y("Steel", 2, 5) } },
+            { "SaltVotives",   new[] { Y("Silver", 1, 4) } },
+            { "SaltVotivesLit", new[] { Y("Silver", 1, 4) } }, // round 459: its night twin
+            { "BrinicleWebs",  new[] { Y("OS_SeaSalt", 2, 5) } },           // round 462: the ice grotto's floor
+            { "BrinicleWebsLit", new[] { Y("OS_SeaSalt", 2, 5) } },          // round 463: its night twin
+            { "FrozenFish",    new[] { Y("Fish_Pit_PolarCod", 1, 1) } },
+            { "FrozenFishLit", new[] { Y("Fish_Pit_PolarCod", 1, 1) } }, // round 467: its night twin
+            { "WeedTangles",   new[] { Y("Cloth", 2, 5) } },               // round 461: the graveyard's silt
+            { "Portholes",     new[] { Y("Steel", 1, 3), Y("ComponentIndustrial", 0, 1) } },
+            { "PortholesLit", new[] { Y("Steel", 1, 3), Y("ComponentIndustrial", 0, 1) } },  // round 463: its night twin
+            { "Ballast",       new[] { Y("BlocksGranite", 4, 9) } },
+            { "OrangeSoil",    new[] { Y("OS_PitGlass", 1, 3) } },         // round 464: the moonlit hollow's dust
+            { "BasaltChunks",  new[] { Y("BlocksSlate", 3, 7) } },
+            { "Mementos",      new[] { Y("Gold", 0, 1), Y("Cloth", 0, 1) } },
+            { "IrisCrypts",    new[] { Y("InsectJelly", 1, 2) } },        // round 465: the open eye's iris
+            { "IrisFreckles",  new[] { Y("OS_PitGlass", 0, 1), Y("InsectJelly", 0, 1) } },
+            { "CatchLights",   new[] { Y("OS_PitGlass", 0, 1) } },
+            { "CatchLightsLit", new[] { Y("OS_PitGlass", 0, 1) } }, // round 467: its night twin
+            { "Handbills",     new[] { Y("Silver", 0, 3) } },              // round 466: the menagerie's way in, lane and ring
+            { "MuckHeaps",     new[] { Y("Hay", 2, 6) } },
+            { "Spangles",      new[] { Y("Silver", 1, 4), Y("Gold", 0, 1) } },
+            { "Newspapers",    new[] { Y("Cloth", 0, 1) } },               // round 468: the garage town's square, garage and outskirts
+            { "OilStains",     new[] { Y("Chemfuel", 1, 3) } },
+            { "Hubcaps",       new[] { Y("Steel", 2, 5) } },
+            { "HubcapsLit", new[] { Y("Steel", 2, 5) } },    // round 471: its night twin
+            { "PondMussels",   new[] { Y("Silver", 0, 2) } },                                              // round 469: the millpond's mussels (a seed pearl or two)
+            { "PondMusselsLit", new[] { Y("Silver", 0, 2) } },                                              // round 471: its night twin
+            { "EelTraps",      new[] { Y("WoodLog", 1, 3) } },                                              // round 469: the leat's eel traps
+            { "GoneToSeed",    new[] { Y("RawPotatoes", 1, 4) } },                                          // round 469: the miller's garden
+            { "BeeFlowers",    new[] { Y("MedicineHerbal", 0, 1) } },                                       // round 470: the apiary's flower beds
+            { "BeeFlowersLit", new[] { Y("MedicineHerbal", 0, 1) } },                                        // round 471: its night twin
+            { "LimeBracts",    new[] { Y("Hay", 1, 2) } },                                                  // round 470: under the limes
+            { "LimeBractsLit", new[] { Y("Hay", 1, 2) } },                                                   // round 475: its night twin
+            { "BlownSkeps",    new[] { Y("Hay", 2, 4), Y("InsectJelly", 0, 1) } },                          // round 470: the skeps blown over by the lane
+            { "DroppedTickets", new[] { Y("Silver", 0, 2) } },                                          // round 472: the station concourse (the fare, refunded)
+            { "CoalSpill",     new[] { Y("WoodLog", 1, 2) } },                                              // round 472: coal off the tenders, as fuel
+            { "CoalSpillLit", new[] { Y("WoodLog", 1, 2) } },                                                // round 475: its night twin
+            { "PlaneLeaves",   new[] { Y("Hay", 0, 1) } },                                                  // round 472: the station approach
+            { "PracticeKnots", new[] { Y("Cloth", 1, 2) } },                                                // round 473: the ropewalk yard's knots, picked apart
+            { "LayingTops",    new[] { Y("WoodLog", 2, 4) } },                                              // round 473: the old laying tops
+            { "WildHemp",      new[] { Y("Cloth", 0, 1), Y("Hay", 1, 2) } },                                // round 473: hemp gone wild
+            { "Moult",         new[] { Y("Hay", 0, 1) } },                                                  // round 474: the lofts' feathers
+            { "SpiltCorn",     new[] { Y("RawCorn", 1, 3) } },                                              // round 474: spilt from the scoop
+            { "Dandelions",    new[] { Y("Hay", 1, 2) } },                                                  // round 474: the allotment grass
+            { "DandelionsLit", new[] { Y("Hay", 1, 2) } },                                                   // round 475: its night twin
+            { "CrystalShards", new[] { Y("OS_PitGlass", 1, 3) } },                                       // round 476: the prism caves
+            { "CrystalShardsLit", new[] { Y("OS_PitGlass", 1, 3) } },                                     // round 479: its night twin
+            { "SplitGeodes",   new[] { Y("OS_PitGlass", 0, 2), Y("Jade", 0, 1) } },                         // round 476: lined with crystal
+            { "RejectLenses",  new[] { Y("OS_PitGlass", 2, 3) } },                                       // round 476: spoilt at the grinder
+            { "LostInPool",    new[] { Y("Silver", 1, 4), Y("Cloth", 0, 1) } },                             // round 477: the lido's pools
+            { "DroppedTowels", new[] { Y("Cloth", 1, 2) } },                                             // round 477: round the pools
+            { "WrackLine",     new[] { Y("Hay", 1, 2) } },                                               // round 477: the front
+            { "WrackLineLit", new[] { Y("Hay", 1, 2) } },                                                 // round 479: its night twin
+            { "ModelYachts",   new[] { Y("WoodLog", 0, 1), Y("Cloth", 0, 1) } },                            // round 478: the boating lake
+            { "DryLilies",     new[] { Y("Hay", 1, 2) } },                                               // round 478: the lake bed
+            { "RoseBeds",      new[] { Y("Hay", 0, 1), Y("MedicineHerbal", 0, 1) } },                     // round 478: the rose garden
+            { "RakedLeaves",   new[] { Y("Hay", 1, 3) } },                                               // round 478: by the keeper's hut
+            { "RakedLeavesLit", new[] { Y("Hay", 1, 3) } },                                               // round 479: its night twin
+            { "ClayDiggings",  new[] { Y("Steel", 0, 1), Y("WoodLog", 0, 1) } },                            // round 480: the spade left in the clay pit
+            { "TrimmingCurls", new[] { Y("Cloth", 0, 1) } },                                             // round 480: the thrower's rag
+            { "Molehills",     new[] { Y("Silver", 0, 2) } },                                            // round 480: a coin turned up in the fields
+            { "TyreHoops",     new[] { Y("Steel", 2, 5) } },                                             // round 481: iron cart tyres
+            { "NettleBeds",    new[] { Y("Cloth", 0, 1), Y("Hay", 1, 2) } },                              // round 481: nettle fibre, docks
+            { "QuoitsPitch",   new[] { Y("Steel", 1, 2) } },                                             // round 481: the pin and the shoes
+            { "SpanglesLit", new[] { Y("Silver", 1, 4), Y("Gold", 0, 1) } },   // round 467: its night twin
+            { "BrazierAsh",    new[] { Y("WoodLog", 0, 2) } },
+            { "BrazierAshLit", new[] { Y("WoodLog", 0, 2) } }, // round 455: its night twin
             // the canal
             { "LockSill",      new[] { Y("WoodLog", 4, 8) } },
             { "PaddleGear",    new[] { Y("Steel", 3, 6) } },
@@ -933,6 +1149,7 @@ namespace OpenSeas
             { "WaxFigure",      new[] { Y("Cloth", 1, 3) } },
             // the menagerie
             { "FeedBarrow",     new[] { Y("Hay", 10, 25), Y("WoodLog", 2, 4) } },
+            { "PeanutShells",   new[] { Y("RawBerries", 0, 2) } },                               // round 406: the crowd's litter (a handful still good)
             { "StrawBale",      new[] { Y("Hay", 6, 14) } },
             { "ShowmansWagon",  new[] { Y("WoodLog", 6, 12), Y("Cloth", 2, 8), Y("Silver", 0, 10) } },
             { "CookFire",       new[] { Y("@snack", 1, 3) } },
@@ -1009,6 +1226,8 @@ namespace OpenSeas
             { "TowelStackLit", new[] { Y("Cloth", 4, 9) } },                                // round 263: its night twin
             { "SlipperBath",    new[] { Y("Steel", 8, 14) } },
             { "MassageSlab",    new[] { Y("BlocksMarble", 10, 20) } },
+            { "IronSpherules",  new[] { Y("Steel", 1, 3) } },                                // round 427: a pinch of meteor iron
+            { "IronSpherulesLit", new[] { Y("Steel", 1, 3) } },                              // round 427: its night twin
         };
 
         static PitYield Y(string what, int min, int max) { return new PitYield(what, min, max); }

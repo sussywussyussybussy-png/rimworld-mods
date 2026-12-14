@@ -53,4 +53,36 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 388: strays left lying on the long maple of the lanes. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LaneStrays</defName>
+    <label>lane strays</label>
+    <description>Whatever was rolling when the water came is still out on the long maple. Here a house ball stopped dead halfway down the lane, the pale scuff of its slide behind it; there a scatter of pins knocked clean off the deck and rolled most of the way back up, one snapped off at the neck; and here and there a ball sunk into the boards where they swelled and bowed apart round it, the seams gaping. Nobody has ever walked out to fetch them. The pins at the far end do not seem to mind. Taken apart: the pins split for kindling, the balls broken for their cores.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LaneStrays</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 391: the LaneStrays's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LaneStraysLit</defName>
+    <label>lane strays, cosmic bowling</label>
+    <description>The strays on the lanes at night, when the alley puts on its other lights: dark blue tubes along the ceiling that nobody has switched on in a hundred years, and under them every pin on the boards glows violet-white, the house balls burn pink and green, and the old scuffs on the maple show up in faint lines. It was the late session. It still is. Taken apart: the pins split for kindling, the balls broken for their cores.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LaneStraysLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(190,140,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

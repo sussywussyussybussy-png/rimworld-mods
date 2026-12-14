@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, IV (PitStratumLifeIV.cs, 13 Dec): one creature more for each of four more places of the ninth layer. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ShantyMidshipman</defName>
+    <label>shanty midshipman</label>
+    <description>A plainfin midshipman, a toadfish as long as a forearm with a broad flat head, a wide mouth and its eyes up on top, bronze-olive above and gold below, and down its belly and flanks rows of little lights like the brass buttons of a midshipman's coat. It sits under the drowned boatyard's slips and hums: one long low note, for hours, the way a gang hauling a boat up the slip sings to keep time. Divers near it find their hands keeping time too.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ShantyMidshipman</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>11.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RoseShrimp</defName>
+    <label>rose shrimp</label>
+    <description>A cloud of rose shrimp, a brine shrimp of the salt cathedral, each as long as a fingernail, rose-pink from what they eat, with leafy legs beating all down their fronts, two black eyes on stalks and a forked tail. They live in the salt cathedral's water, which is too salt for anything else, and swim upside down. They go over a wound that has gone bad and pick it clean, and the salt does the rest.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RoseShrimp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WheelOctopus</defName>
+    <label>wheel octopus</label>
+    <description>An octopus the colour of wet red clay, streaked white with the slip that has dried on it, that sits at the drowned pottery's kick wheels at night and throws little pots: four arms on the clay, drawing the wall up, and the others turning the wheel. They are not very good pots. A diver who watches how it draws the wall up learns something of the turn.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WheelOctopus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ShagreenDogfish</defName>
+    <label>shagreen dogfish</label>
+    <description>A little spotted catshark, sandy grey with dark spots and a cat's slit eye, whose skin is as rough as a file all over: shagreen, that the smiths used to finish a hilt and give it a grip. It lives in the drowned smithy and comes nosing along whatever a diver holds and rubs itself on it, and a worn blade comes away a little keener.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ShagreenDogfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- divers kept time to the shanty midshipman's hum (PitStratumLifeIV.Hum) -->
+  <HediffDef>
+    <defName>OS_PitShanty</defName>
+    <label>keeping time</label>
+    <description>A midshipman fish under the drowned slips hummed one long low note, the way a gang hauling a boat up the slip sings to keep time, and their hands kept time to it. For a while they work together better.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.88, 0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.1</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

@@ -326,6 +326,38 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 389) what the skaters dropped going round, out on the maple inside the rail: a skate with a wheel off,
+            // spilled popcorn, a snapped string of beads. On a six-cell grid, never by the mirrorball or the middle.
+            ThingDef leave = F("RinkLeavings");
+            for (int gx = cx - (int)a; leave != null && gx <= cx + (int)a; gx += 6)
+                for (int gz = cz - (int)bb; gz <= cz + (int)bb; gz += 6)
+                {
+                    IntVec3 c = new IntVec3(gx + Rand.RangeInclusive(-2, 2), 0, gz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || !B_InEllipse(c.x, c.z, cx, cz, a - 2f, bb - 2f) || c.GetTerrain(p.map) != p.main) continue;
+                    if (p.Middle(c) || c.InHorDistOf(new IntVec3(cx + 14, 0, cz + 2), 3f) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (!Chance(0.55f) || !G_Room(p, leave, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, leave, c.x, c.z);
+                }
+            // (round 389) the corners between the rail and the walls, where people sat to lace up: a little table and its
+            // chairs, or a bench, every eight cells or so, and the odd thing dropped there too.
+            ThingDef rtable = F("RinkTable"), chair = F("BentwoodChair"), bench = F("Bench");
+            for (int gx = b.minX + 6; gx <= b.maxX - 6; gx += 8)
+                for (int gz = b.minZ + 6; gz <= b.maxZ - 6; gz += 8)
+                {
+                    IntVec3 c = new IntVec3(gx + Rand.RangeInclusive(-1, 1), 0, gz + Rand.RangeInclusive(-1, 1));
+                    if (!c.InBounds(p.map) || B_InEllipse(c.x, c.z, cx, cz, a + 6f, bb + 6f) || c.GetTerrain(p.map) == p.main) continue;
+                    if (p.Solid(c) || c.GetEdifice(p.map) != null || !Chance(0.7f)) continue;
+                    int r = Rand.Range(0, 10);
+                    if (r < 5 && rtable != null && G_Room(p, rtable, c, 2) && G_Joined(p, c, 60))
+                    {
+                        Put(p, rtable, c.x, c.z);
+                        IntVec3 l = c + IntVec3.West, rr = c + IntVec3.East;
+                        if (chair != null && !p.Solid(l) && l.GetEdifice(p.map) == null && G_Room(p, chair, l, 0) && G_Joined(p, l, 60)) Put(p, chair, l.x, l.z);
+                        if (chair != null && !p.Solid(rr) && rr.GetEdifice(p.map) == null && G_Room(p, chair, rr, 0) && G_Joined(p, rr, 60)) Put(p, chair, rr.x, rr.z);
+                    }
+                    else if (r < 8 && bench != null && G_Room(p, bench, c, 2) && G_Joined(p, c, 60)) Put(p, bench, c.x, c.z);
+                    else if (leave != null && G_Room(p, leave, c, 1) && G_Joined(p, c, 60)) Put(p, leave, c.x, c.z);
+                }
         }
 
         // THE DROWNED CHEMIST'S SHOP. "Dark polished boards, little wooden drawers to the ceiling each with a porcelain

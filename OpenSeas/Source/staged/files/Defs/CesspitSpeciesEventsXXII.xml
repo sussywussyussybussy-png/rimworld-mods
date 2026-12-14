@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XXII (PitSpeciesEventsXXII.cs, 14 Dec). -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_HotSpring</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>warm water in the bathhouse</label>
+        <description>A bubble-eye found a crack in the bathhouse floor where warm water still comes up from under the town, and we all knelt round it with our hands in it. Down here, warm. I could have stayed all day.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

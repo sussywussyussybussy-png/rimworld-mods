@@ -7716,3 +7716,71 @@ round slow sunfish after the mola (the snowball sunfish, the egg mother). Same d
   diva indri: the biggest lemur, black and white with a teddy-bear face and green eyes, who very rarely climbs onto
   the drowned theatre's stage, holds out her long arms and sings the wailing song indris sing in duets. The duet
   (PitStage) works as before: a diver who bows while she is there sings with her (hands, teeth).
+
+### Cloud bar round (13 Dec), what comes for the scraps
+At closing the pit sushi bar's host tips the night's scraps into the crystal water. After a night of three plates or more (with the host on the map and up), one time in four (a little more for each plate past three, at most 60%) something comes up for them: a long dark head under the clear water, bigger than a boat, faded in, drifting and out again over about fifteen seconds, with a deep groan. It leaves a sea pearl, 3-6 old gold or one of the old divers' bottles on the sand at the water's edge. Everyone awake in sight of the water within 18 cells has OS_PitThought_ScrapsTaker (+4, a day); if a guest saw it the bar's name rises a point. Otherwise "the scraps go down". Once a day a bar. ErrorOnce 81241001, 81241002.
+Files: Source/PitScraps.cs (new), Defs Cesspit.xml (OS_PitThought_ScrapsTaker), PitArt_SushiBar.py (scrapstaker), Textures/OpenSeas/Cesspit/PitScrapsTaker.png
+
+### Cloud bar round (13 Dec), the price of the deep
+Every plate at a pit sushi bar (not at a banquet or wedding) costs 3% more for each layer the colony has reached past the second, up to 45% more from layer 17 down (PitBar.DepthFactor, after the hour's price in the bill). The pit bar's inspect pane says how much beside its sign, or what diving deeper would do. Ordinary bars are not touched.
+Files: Source/PitBar.cs, Source/PitBarSign.cs, Source/SushiBar.cs
+
+### Cloud bar round (13 Dec), lanterns on the water
+Once the pit sushi bar has a reputation of 30, its host floats paper lanterns on the crystal water in front of it for the evening trade (19h until 4h, while it is open and in its hours, with crystal water within 9 cells): up to seven little lanterns on wooden floats, bobbing, each with a warm flickering glow (drawn only, nothing spawned). Every diner served there while they float thinks a quarter star better of the bar ("eaten with the lanterns floating on the crystal water"); not at banquets. ErrorOnce 81241003, 81241004.
+Files: Source/PitWaterLanterns.cs (new), Source/SushiBar.cs (Finished), PitArt_SushiBar.py (waterlantern), Textures/OpenSeas/Cesspit/PitWaterLantern.png
+
+### Cloud bar round (13 Dec), record night
+When the colony sets a new depth record while a pit sushi bar stands, the sign is repainted as before, and the message adds that it is a record night at the bar until the end of the next day. Every diner served at the pit bar in that time (not at banquets) drinks to the divers and thinks half a star better of it ("drinking to Okoro on the night they reached the twilight shelf"). The pit bar's inspect pane shows the record night while it lasts, and afterwards counts the record nights kept and the plates served on them. ErrorOnce 81241007.
+Files: Source/PitBar.cs (RecordNight, NewRecord, RecordLine; saved), Source/PitBarSign.cs (Repainted, Inspect_Post), Source/SushiBar.cs (Finished)
+
+### Cloud bar round (13 Dec), divers in sight
+A diner at the pit sushi bar who can see one of the colony's people in the crystal water within 16 cells while they eat (line of sight from their seat) thinks a quarter star better of it ("watching Okoro in the crystal water"), or half a star if the diver is out over the deep, with nothing but crystal water for three cells all round ("watching Okoro swim out over the deep crystal water"). Not at banquets. The inspect pane counts the plates. ErrorOnce 81241009.
+Files: Source/PitBar.cs (DiverSeen; saved), Source/PitBarSign.cs, Source/SushiBar.cs (Finished)
+
+### Cloud bar round (13 Dec), the record holder at the bar
+Whoever holds the colony's depth record (CesspitDive.deepestBy, once it is past the second layer) is known at the pit sushi bar. A diner who finishes a plate there while one of them is awake within 10 cells, in sight, thinks a quarter star better of it ("and Okoro, who has been deeper than anyone, was at the bar"), and the holder is glad to be known (OS_PitThought_KnownAtTheBar, +3 for half a day). Not at banquets. The inspect pane names the holder and counts the diners who saw them. ErrorOnce 81241011.
+Files: Source/PitBar.cs (RecordHolder; saved), Source/PitBarSign.cs, Source/SushiBar.cs (Finished), Defs Cesspit.xml
+
+### Cloud bar round (13 Dec), the name draws them
+The pit pilgrims come oftener as the pit bar's name grows: every five to nine days as before, every four to seven from a reputation of 50, every three to five from 75 (the best pit bar's name counts), and from 75 one more of them comes each time. A pilgrim who goes home from a plate of four and a half stars or better sends others: the next party comes within a day or two ("and will send others"), and the parties so sent are counted. The pit bar's inspect pane says how often they come.
+Files: Source/PitPilgrims.cs (Interval, BestRep, WordOfMouth, Line; saved), Source/SushiBar.cs (the pilgrim's tip), Source/PitBarSign.cs
+
+### Cloud bar round (13 Dec), today's depth
+While the colony has a layer of the cesspit open, a plate at the pit sushi bar made from one of that layer's own creatures (by day or by night; not its rare visitor, which PitFeast already judges) is eaten as news: a quarter star better ("a dish of the choirmaster angler, from the bone choir they are diving today"). Not at banquets. The inspect pane names the open layer and counts the plates. ErrorOnce 81241015.
+Files: Source/PitBar.cs (OpenLayer, TodaysDepth; saved), Source/PitBarSign.cs, Source/SushiBar.cs (Finished)
+
+### Cloud bar round (13 Dec), up out of the whirlpool
+When one of the colony's divers comes up out of the whirlpool onto the surface (CesspitDive.SurfaceUp, from the first layer) and a pit sushi bar stands on that map, everyone eating there has something to talk about: for an hour every plate finished at it is a quarter star better ("and saw Okoro come up out of the whirlpool"), and if anyone is seated at the moment the diver comes up, "Bravo!" goes up over them. Not at banquets. The inspect pane counts the plates. ErrorOnce 81241018, 81241019.
+Files: Source/PitBar.cs (Surfaced, SurfaceSeen; saved), Source/CesspitDive.cs (SurfaceUp), Source/SushiBar.cs (Finished), Source/PitBarSign.cs
+
+### Cloud bar round (13 Dec), weather on the water
+The weather over the crystal water is part of a meal at the pit sushi bar (only with crystal water within 12 cells of it). In fog, a quarter star better ("with the fog lying on the crystal water"). In rain or snow, a quarter star for a diner whose seat is under a roof ("watching the rain come down on the crystal water from under the roof"), and nothing for one out in it. Not at banquets. The inspect pane counts the plates. ErrorOnce 81241023.
+Files: Source/PitBar.cs (WeatherSeen; saved), Source/SushiBar.cs (Finished), Source/PitBarSign.cs
+
+### Cloud bar round (13 Dec), the diver's tale
+A diver who comes up out of the whirlpool has a story. For six hours afterwards, while they stand within 6 cells of a pit bar, a diner who finishes a plate there hears it and rates the plate a quarter star higher ("and heard Okoro tell of the Drowned Sky"). The closest teller is used, up to three tellings per dive. On a dive's first telling the diver gets 60 Social XP and "told the tale of the deep" (+3 mood for a day). Not at banquets. The bar's inspect pane counts the plates. Code is `PitBar.DiverTale`; `PitBar.Surfaced` records the layer and the time. Not tested in game.
+
+### Cloud bar round (13 Dec), a coin for the water
+A visiting diner who rates a pit bar plate four stars or more throws a coin into the crystal water for luck, one time in three ("a coin for the water" over them). It only happens with crystal water within 12 cells of the bar. The coins add up, to 30 at most. The next colonist to come up out of the whirlpool brings them up, 3 silver each, with a message. The inspect pane shows the coins waiting and the coins brought up so far. Not at banquets. Code is `PitBar.CoinThrown`, plus `CoinsUp` in `PitBar.Surfaced`. ErrorOnce 81241030 and 81241031. Not tested in game.
+
+### Cloud bar round (13 Dec), a diver behind the counter
+When the pit bar's host carries the "pit diver" title (OS_PitDiverTitle, earned at layer 5) and stands within 8 cells of the bar, every plate is a quarter star better ("served by Okoro, who has been down past the 5th layer"). The host also gains 15 Social XP per plate. It doesn't apply when the host is the depth record holder, who already has the record holder bonus. Not at banquets. The inspect pane counts the plates. Code is `PitBar.DiverHost`; ErrorOnce 81241036. Not tested in game.
+
+### Cloud bar round (13 Dec), the deep's menu
+The pit bar keeps a list of every kind of cesspit creature it has served a dish of (`PitFeast.CreatureOf`), at any pit bar, banquets included. At 10, 25, 50 and 100 kinds, a letter names the creature that made the mark, and every pit bar's reputation rises by 3. The inspect pane shows "The deep's menu: N kinds of cesspit creature served (next mark M)". menuServed and menuStep are saved. Code is `PitBar.MenuServed`; ErrorOnce 81241042. Not tested in game.
+
+### Cloud bar round (13 Dec), postcards from below
+
+Every place in the cesspit the colony has found (CesspitDive.seen) has a postcard of it pinned up behind the counter of every pit sushi bar: +1 beauty to the bar for each, up to 24 (StatPart_FameScroll, beside the ten-thousand-plates bonus; PitBar.PostcardsBeauty). Places found before the bar was built count too. When a new place is found while the pit bar is unlocked and one stands, a message says its postcard has gone up (PitBar.Postcard, from CesspitDive.Entered). The inspect pane counts them and names the newest (PitBar.PostcardLine, in PitBarSign). ErrorOnce 81241047. Not tested in game.
+
+### Cloud bar round (13 Dec), served on pit glass
+
+Pit glass never quite warms up. A raw dish (Diners.StyleOf is raw) served at a pit sushi bar with pit glass in its reach is laid on a slab of it and stays cold to the last bite: a quarter star better, and the review says so (PitBar.OnGlass, in the review chain after A DIVER BEHIND THE COUNTER; not at banquets). Every eighth plate on glass a slab chips and one shard of the stock is used, with a mote. The inspect pane counts the plates (glassPlates, saved). The bar's InReach is now public for it. ErrorOnce 81241051. Not tested in game.
+
+### Cloud bar round (13 Dec), a ring for the napkin
+
+A kraken's sucker ring (OS_PitSuckerRing, the curio the kraken's arms leave on a diver's sleeve) in a pit sushi bar's reach becomes the napkin ring for its wealthiest guests: a wealthy diner or a magnate there has their napkin brought through it, toothed side in, and thinks a quarter star better of the place ("the napkin brought through a kraken's sucker ring, teeth and all"; PitBar.NapkinRing, in the review chain after SERVED ON PIT GLASS; not at banquets). The ring is kept, not used up. The inspect pane counts them (ringPlates, saved). ErrorOnce 81241055. Not tested in game.
+
+### Cloud bar round (13 Dec), a wish on the board
+
+Under the deep's menu there is now room for one wish. When a visitor rates a plate at a pit sushi bar four stars or more and no wish is up, one time in four they chalk one there ("a wish on the board" over them, and a message): a creature of the cesspit that lives in a place the colony has been (CesspitDive.seen, by day or night; never a place's rare visitor) and that the deep's menu has not had yet. The message says where it lives (PitBiomes.WhereWords). The wish stays up 20 days. If any pit bar serves a dish of that creature before then (PitBar.MenuServed, banquets included), the wish is granted: the 40 silver the wisher left is paid out at that bar, its reputation rises by 2, and a message names the wisher. Otherwise the wish is wiped off, and the next good plate may bring another. Chalking is not done at banquets. The inspect pane shows the wish, its days left and the wishes granted (PitBar.WishLine in PitBarSign). wishDef, wishBy, wishDay and wishesGranted are saved. ErrorOnce 81241061 and 81241062. Not tested in game.

@@ -69,4 +69,93 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- round 406: the crowd's litter, and the elephant's way across the common -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PeanutShells</defName>
+    <label>peanut shells</label>
+    <description>Where the crowd stood between the benches and the cages to look: the shells of the peanuts they bought at the gate to throw to the elephant, split and trodden into the sawdust, a twist of red-striped paper bag flattened under somebody's boot, a torn ticket stub, and here and there a whole nut nobody threw. The elephant would have had them all. Taken apart: a handful that are still good.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PeanutShells</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ElephantTracks</defName>
+    <label>elephant tracks</label>
+    <description>The great round prints of the menagerie's elephant, walked from the tethering line to the ring and back every day of the show, pressed into the sawdust of the common deep enough to hold water: each as wide as a cartwheel's hub, the cracked pattern of its pad in the bottom, the marks of its toenails along the front, a little rim of sawdust pushed up round it, and straw carried along. They are still sharp. Nobody has walked here since. Taken apart: nothing worth the carrying.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ElephantTracks</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
+  <!-- Round 466: the menagerie's handbills, muck heaps and spangles (PitPlaces2.cs, MenagerieLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Handbills</defName>
+    <label>handbills</label>
+    <description>The show's handbills, dropped on the way in by the crowd coming to see it: cream and yellow and pink paper printed in red and black, THE GREATEST MENAGERIE ON THE SEA and a lion or an elephant under it, curled at the corners, one with a muddy boot across it. The date on them is torn off. Taken apart: now and then a coin dropped with them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Handbills</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MuckHeaps</defName>
+    <label>muck heap</label>
+    <description>What was forked out from under the beasts on the tethering line and thrown to the side of the lane: dung and soiled straw in a heap, the fork's marks still in it, and a fly or two that have found it even down here. It is warm in the middle. Taken apart: straw, if you are not particular.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MuckHeaps</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Spangles</defName>
+    <label>spangles</label>
+    <description>Spangles shaken off the riders' costumes as they went round the ring, gold and silver and magenta and teal discs lying in the sawdust, and now and then a torn length of braid still sewn with them. They catch the light of anything at all. Taken apart: a little silver, and once in a while gold.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Spangles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
+  <!-- Round 467: the Spangles's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpanglesLit</defName>
+    <label>spangles, glinting</label>
+    <description>Spangles at night: every disc in the ring's sawdust catches the naphtha flares round the cages, so the ring is sown with gold sparks in the dark, and they wink as the flames move, as if the riders had only just gone round. Taken apart: a little silver, now and then gold.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpanglesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,196,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

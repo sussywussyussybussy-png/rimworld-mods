@@ -271,4 +271,123 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 365: salt polygons on the dry ground back from the brine lake (PitPlacesH.cs BrineLakeLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltPolygon</defName>
+    <label>salt polygons</label>
+    <description>A patch of old lake floor where the salt crust has drawn itself up into polygons as it dried: plates of five and six sides, a hand or two across, each ringed with a raised white ridge where the salt pushed up between them, sharp enough to cut a bare foot. They creak when walked on and break with a sound like ice. Nobody knows why they come out so nearly even; they do it on every dry salt flat there is. Taken apart: the ridges, scraped up, are clean salt.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltPolygon</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.8,2.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 367: the SaltPolygon's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltPolygonLit</defName>
+    <label>salt polygons, a salt lamp on them</label>
+    <description>Salt polygons with a salt lamp set on the plates: a block cut from the crust and hollowed out, with a candle burning inside it, so the whole block glows pink-gold and lights the white ridges round about. The salt-cutters leave them burning on the flats at night so the way home can be seen from the lake. Taken apart: the ridges, scraped up, are clean salt.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltPolygonLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.8,2.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,176,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 413: alkali flies on the shingle and brine shrimp blooming in the lake (PitPlacesH.cs, BrineLakeLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AlkaliFlies</defName>
+    <label>alkali flies</label>
+    <description>A mat of little black flies on the shingle, so thick the stones under them can't be seen, crawling over each other and over the stones and into the brine and out again. They walk down under the water in a bubble of air each, to graze, and come up dry. Walk through and they lift all at once, a hum like a held note, and settle again behind. They don't bite. Nothing much eats them but the birds, and the birds can't keep up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AlkaliFlies</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShrimpBloom</defName>
+    <label>brine shrimp bloom</label>
+    <description>A swirl of pink in the brine, just under its skin: brine shrimp, each one smaller than a fingernail, rowing on their backs in their thousands round and round after the scum they eat, so many that the water goes the colour of them. It is the shrimp, and what they eat, that make salt lakes pink. Their eggs lie dry in the crust for years, waiting for the water to come back.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShrimpBloom</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.8,2.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 415: the ShrimpBloom's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShrimpBloomLit</defName>
+    <label>brine shrimp bloom, sparkling</label>
+    <description>A brine shrimp bloom at night: wherever they row, the brine sparkles blue-white in their wake, so the whole swirl of them is drawn out in little lights, turning slowly, with the shrimp dark pink in the middle of it. Taken apart: nothing worth keeping.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShrimpBloomLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.8,2.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,220,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 454: the brine lake's flats and silt (PitPlacesH.cs, the round 413 scatter, widened; art_brineflats.py). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltedBirds</defName>
+    <label>pickled birds</label>
+    <description>Birds that came down on the brine lake and were pickled where they lay on the white crust: a grebe, a swallow, a bat, calcified through and white as plaster, wings half open, every feather kept. The brine does it. Nothing rots here; it only goes white.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltedBirds</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RedCrust</defName>
+    <label>red crust</label>
+    <description>The red and orange crust on the silt at the brine lake's edge, where the things that love salt more than anything live in the last of the brine as it dries: blotched blood-red and rust and orange, cracked, with a rim of white salt round each patch. From above, the whole shore looks bruised.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RedCrust</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FlamingoFeathers</defName>
+    <label>flamingo feathers</label>
+    <description>Moulted flamingo feathers on the silt round the brine lake, pink, coral and white, curled, now and then a black flight feather among them, and the webbed prints of the birds that dropped them walking on through the mud. The pink is from the brine shrimp they eat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FlamingoFeathers</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

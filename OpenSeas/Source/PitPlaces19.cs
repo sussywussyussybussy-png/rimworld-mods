@@ -111,8 +111,64 @@ namespace OpenSeas
                     if (Mathf.Abs(xm - xa) > 8) { Gap(p, new IntVec3(xm, 0, dzz - 2), true, 3); Gap(p, new IntVec3(xm, 0, dzz + 2), true, 3); }
                 }
             }
+            // ---- (round 346) the drive-in, on the waste ground south of the picture house, between the corridors to the
+            // screening rooms: the open-air screen at the far end, and facing it rows of parked cars, a speaker post between
+            // every two bays, a lane down the middle from the foyer's doors
+            {
+                ThingDef dScreen = F("DriveInScreen"), dCar = F("DriveInCar"), dPost = F("SpeakerPost");
+                CellRect ib2 = p.Inset(10);
+                int lotW = Mathf.Min(G(46), (ib2.Width - 2 * 28) / 2);
+                CellRect lot = Span(cx - lotW, ib2.minZ + 3, cx + lotW, foyer.minZ - 9);
+                if (dScreen != null && dCar != null && lot.Width >= 24 && lot.Height >= 20)
+                {
+                    for (int z = lot.minZ + 3; z < foyer.minZ; z++)                                // the lane, paved
+                        for (int x = cx - 2; x <= cx + 2; x++) { IntVec3 c = new IntVec3(x, 0, z); if (p.In(c) && !p.Solid(c) && !p.Middle(c)) p.Floor(c, p.hi); }
+                    IntVec3 sAt = new IntVec3(cx - 4, 0, lot.minZ + 1);
+                    if (G_Room(p, dScreen, sAt, 1)) PutBig(p, dScreen, sAt);
+                    for (int z = lot.minZ + 9; z + 3 <= lot.maxZ; z += 8)
+                        for (int x = lot.minX; x + 1 <= lot.maxX; x += 5)
+                        {
+                            if (Mathf.Abs(x + 1 - cx) < 5) continue;                              // the lane down the middle
+                            IntVec3 c = new IntVec3(x, 0, z);
+                            if (Chance(0.75f) && G_Room(p, dCar, c, 0)) PutBig(p, dCar, c);
+                            if (dPost != null && x + 3 <= lot.maxX && Mathf.Abs(x + 3 - cx) >= 4) Put(p, dPost, x + 3, z + 1);
+                        }
+                }
+            }
             ClearDoors(p);
             Unshut(p);
+            G_Tidy(p, 12);                // (round 346) a lone cell or two shut off in the rim on some dives
+            // (round 393) the waste ground round the picture house, outside the hall, the foyer, the drive-in, the
+            // screening rooms and their corridors: film the current pulled out of the booths, and letters off the marquee
+            {
+                ThingDef film = F("FilmReels"), letters = F("MarqueeLetters");
+                CellRect ib3 = p.Inset(10);
+                const int RW3 = 17, RD3 = 14;
+                int dz3 = hall.minZ + hallH / 2, rooms3 = Mathf.Clamp((ib3.Height - 6) / (RD3 + 6), 1, 3);
+                float step3 = (ib3.Height - 6 - RD3) / (float)Mathf.Max(1, rooms3 - 1);
+                List<CellRect> outOf = new List<CellRect> { hall.ExpandedBy(2), foyer.ExpandedBy(2) };
+                int xaW = ib3.minX + 1 + RW3 + 3, xaE = ib3.maxX - RW3 - 4;
+                for (int side = 0; side < 2; side++)
+                    for (int i = 0; i < rooms3; i++)
+                    {
+                        int rz0 = rooms3 == 1 ? dz3 - RD3 / 2 : ib3.minZ + 4 + Mathf.RoundToInt(step3 * i);
+                        outOf.Add(new CellRect(side == 0 ? ib3.minX + 1 : ib3.maxX - RW3, rz0, RW3, RD3).ExpandedBy(2));
+                    }
+                int lotW3 = Mathf.Min(G(46), (ib3.Width - 2 * 28) / 2);
+                outOf.Add(Span(cx - lotW3, ib3.minZ + 1, cx + lotW3, foyer.minZ - 7));
+                for (int gx = 4; gx < p.map.Size.x - 4; gx += 6)
+                    for (int gz = 4; gz < p.map.Size.z - 4; gz += 6)
+                    {
+                        IntVec3 c = new IntVec3(gx + Rand.RangeInclusive(-2, 2), 0, gz + Rand.RangeInclusive(-2, 2));
+                        if (!p.In(c) || p.Solid(c) || c.GetEdifice(p.map) != null || p.Middle(c)) continue;
+                        bool skip = Mathf.Abs(c.x - xaW) <= 3 || Mathf.Abs(c.x - xaE) <= 3 || (Mathf.Abs(c.z - dz3) <= 3 && c.x > xaW && c.x < xaE);
+                        for (int k = 0; k < outOf.Count && !skip; k++) if (outOf[k].Contains(c)) skip = true;
+                        if (skip) continue;
+                        ThingDef d = Chance(0.35f) ? letters : film;
+                        if (d == null || !Chance(0.6f) || !G_Room(p, d, c, 1) || !G_Joined(p, c, 60)) continue;
+                        Put(p, d, c.x, c.z);
+                    }
+            }
         }
     }
 }

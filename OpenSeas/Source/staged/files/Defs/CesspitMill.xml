@@ -19,4 +19,66 @@
       </li>
     </comps>
   </ThingDef>
+
+  <!-- Round 469: the dry millpond's mussels, the leat's eel traps and the miller's garden gone to seed (PitPlacesD.cs, the end of MillLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PondMussels</defName>
+    <label>swan mussels</label>
+    <description>Swan mussels left on the bed of the millpond when it went dry, on a plate of grey mud cracked into tiles: dark olive shells as long as a hand, ringed with every year they grew, and one or two gaping open on their hinges, pearly inside. They still lie the way they were facing when the water went. Taken apart: now and then a seed pearl.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PondMussels</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_EelTraps</defName>
+    <label>eel traps</label>
+    <description>The miller's eel traps, long wicker baskets of willow tapering to a stopped end, with hoops bound round them and a funnel at the wide mouth that lets an eel in and not out. Left in the leat where they were set the night before the mill went down, and never lifted. Nothing is in them. Taken apart: a little wood.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/EelTraps</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GoneToSeed</defName>
+    <label>garden gone to seed</label>
+    <description>The miller's cabbages and leeks, left in their rows and gone to seed: blue-green rosettes sending up tall sprays of little yellow flowers, and the leeks' grey-mauve seed heads like balls on stalks, fallen over the paths between. It is the only thing down here still trying to come up. Taken apart: a few potatoes from under the rows.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GoneToSeed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
+  <!-- Round 471: the PondMussels's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PondMusselsLit</defName>
+    <label>swan mussels, shining</label>
+    <description>Swan mussels at night: the gaping ones hold what little light there is in their nacre, so the bed of the dry pond is dotted with faint blue-pink shines, like the moon in puddles that are not there. Taken apart: now and then a seed pearl.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PondMusselsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(200,196,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

@@ -5827,30 +5827,750 @@ Check: with a whale-mended net (round 490) fishing, haul it until a relic comes 
 it behind a bar's counter, on the host's side; with the house dish in stock, about a third of diners take it with
 the note. On the diners' side it does nothing.
 
+### Cloud bar round (13 Dec), the house bottle on the shelf
+While a bar within six cells keeps a house bottle (houseCups), a bottle shelf shows it standing at its front:
+bigger than the regulars' bottles, clear glass with a paper seal tied with red cord over the stopper, and the
+sake drawn to the level of the cups left (a tenth lower with each cup). Three layers (HouseBottleGlass, -Sake,
+-Front), drawn by BarMap.DrawHouseBottle; Building_BottleShelf.HouseBar finds the bar.
+Files: Source/SushiBar.cs, Source/BottleShelf.cs, Source/AudioGen/cloud/PitArt_SushiBar.py (housebottle),
+Textures/OpenSeas/Cooking/HouseBottleGlass.png, HouseBottleSake.png, HouseBottleFront.png
+
+### Cloud bar round (13 Dec), aged for the house
+Setting aside a house bottle takes a bottle of aged sake (OS_AgedSake) from the stock before a plain one: fifteen
+cups instead of ten, and the five-star diner it is poured for tips a quarter more instead of a fifth. The review,
+the bar's and shelf's inspect lines and the gizmo say so, and on the shelf its sake is drawn darker. Saved as
+houseAged; reset when the bottle is finished.
+Files: Source/SushiBar.cs, Source/BottleShelf.cs
+
+### Cloud bar round (13 Dec), a toast to the cook
+When a regular stands the bar a round and the host drinks with them, and the pourer's plate was cooked by the
+bar's cook of the month, the round is drunk to the cook: "To the cook!" over the host, the review says so, and
+the cook has OS_BarToastedCook (+4 for a day) wherever they are on any map.
+Files: Source/SushiBar.cs (Toast), Defs Cooking.xml
+
+### Cloud bar round (13 Dec), toasts remembered
+The bar counts the toasts its host drinks with the house (toastsDrunk, saved; the ledger's regulars section shows
+it). At the tenth a message says the host is known as "a host who drinks with the house", and the bar's inspect
+pane carries the title with their name (toastHost, saved).
+Files: Source/SushiBar.cs
+
+### Cloud bar round (13 Dec), a bottle for the host
+A magnate who gives five stars (not at a banquet, not a rival) buys the host a bottle one time in seven or so
+(15%): twice a bottle's worth on the bill, OS_BarHostBottle (+5 for three days) for the host, "A bottle for the
+host!" over them, and the bottle joins the house's own cups (ten more, or a new house bottle if a shelf is in
+reach; with no shelf the host keeps it). ErrorOnce 81241005.
+Files: Source/SushiBar.cs (BottleForHost), Defs Cooking.xml
+
+### Cloud bar round (13 Dec), thanked next visit
+When a diner buys a regular's next bottle in return for a round, the pair is remembered (BarWorld.thanksOwed and
+thanksTo, saved). The first time both are seated at one of the colony's bars together, whichever finishes a plate
+first: OS_BarThankedForBottle both ways (social, +8 opinion for 30 days), "Thank you!" over the regular, a message,
+and a line in the review. The ledger counts bottles thanked for and still to be. ErrorOnce 81241006.
+Files: Source/SushiBar.cs (ThankedNextVisit, ReturnRound), Source/BarProgress.cs (BarWorld), Defs Cooking.xml
+
+### Cloud bar round (13 Dec), the rival changes its menu
+Every five-star plate of the rival's own style (Rival.StyleBeaten, two off its standing) is also counted
+(BarWorld.rivalStyleLost). At ten points the rival gives the style up and takes one of the other three
+(rivalStyleShift, added to the style its name gives; from then on Style, StyleBeaten and the ledger use the new
+one). A letter says so. For a quadrum the town talks of the colony's bars for the old style: any plate of it, at
+any score, is thought a quarter star better ("the stews the town comes here for since The Jade Carp gave it up"),
+and the ledger's rival line says how many days are left. A new rival starts afresh. ErrorOnce 81241008.
+Files: Source/BarProgress.cs (Rival: MenuChanged, OldStyle; BarWorld), Source/SushiBar.cs (Finished)
+
+### Cloud bar round (13 Dec), the rival's sign
+When a feud is won, the rival sends its own signboard with the purse: OS_RivalSign (Building_RivalSign, not
+buildable, minified, Beauty 12, 2x1), packed at the bar's interaction cell. It remembers the rival's name, the score
+and the bar that won: its label is "sign of The Jade Carp" and its inspect pane says "Taken down from The Jade Carp,
+seen off 4 to 1 by the sushi bar." The feud letter mentions it. Art: BarArt_RivalSign.py (Cooking/RivalSign.png,
+256x128: dark lacquer, gold brushed name, a carp roundel, a red paper lantern). ErrorOnce 81241010.
+Files: Source/RivalSign.cs (new), Source/BarProgress.cs (feud end), Defs Cooking.xml
+
+### Cloud bar round (13 Dec), spying on the rival
+While a feud runs and no report is fresh, the bar has a gizmo "Ask a regular to eat at The Jade Carp" (one of the
+regulars, by turns): 60 silver lying unforbidden on the map. A letter brings word: the rival's standing to a
+decimal and the dish it is pushing (a random OS_Dish_ of its own style). For five days the ledger's rival line
+keeps the standing to a decimal and names the regular and the dish, and a five-star plate of that very dish at the
+colony's bars takes one point more off the rival (three in all). Saved (BarWorld.spyUntil, spyBy, spyDish).
+Files: Source/BarProgress.cs (Rival: Spy, SpyFor, SpyFresh; StyleBeaten, LedgerLine), Source/SushiBar.cs (gizmo)
+
+### Cloud bar round (13 Dec), name over the door
+With a cook loyal to the house (BarWorld.loyalCooks) among the colonists, the bar has a gizmo "Name the kitchen"
+(a float menu of the loyal cooks; "Rename the kitchen" once named). The bar remembers the name (kitchenOf, saved)
+and its inspect pane says "Over the kitchen door: the kitchen of Okoro". Plates that cook made for this bar are a
+quarter star better ("from the kitchen of Okoro"; not for banquets or the rival's people), the cook has
+OS_KitchenNamed (+5 for ten days), and a cook whose name comes down for another's has OS_KitchenNameTaken (-6 for
+ten days). ErrorOnce 81241012.
+Files: Source/SushiBar.cs (NameKitchen, KitchenNamed, LoyalCooks; gizmo, inspect, Finished), Defs Cooking.xml
+
+### Cloud bar round (13 Dec), ready for the visit
+In the last six hours before an inspection, if the ring has no filth at all and nothing going off (Faults), a quiet
+message says the bar is ready for the inspector, once (readyTold, saved; reset when the inspection is held or put
+back), and the host has OS_BarReadyForVisit (+3 for a day). ErrorOnce 81241013.
+Files: Source/SushiBar.cs (ReadyForVisit, Inspection), Defs Cooking.xml
+
+### Cloud bar round (13 Dec), a rival comes to eat
+Eight to eleven days after a feud is won (before the next rival takes notice), the beaten bar's owner comes to eat:
+the first outside visitor to finish a plate at any of the colony's bars after that turns out to have been them
+(ownerDue, ownerOf, saved; dropped if nobody eats within thirty days). Five stars from them adds "its owner ate here
+after, and gave five stars" to their line at the foot of the fame scroll, with a letter, and rivalsPraised doubles
+that line's beauty (+3). Fewer stars: a message only. ErrorOnce 81241014.
+Files: Source/BarProgress.cs (Rival.OwnerAte, BarWorld fields, feud end), Source/SushiBar.cs (review), Source/FameScroll.cs
+
+### Cloud bar round (13 Dec), asked to stay
+On the poached cook's last day (one day before their fifteen are up), if their mood is half or better, a message box
+asks whether to keep them for good for 600 silver more (it must be lying unforbidden on the map). Kept: they stay as
+one of the colony (OS_BarAskedToStay, +6 for ten days), "Staying!" over them, cooksKept counts. Turned down, or not
+enough silver: they go home the next day as before, and say a kind word in town: the best bar's name +2, the
+rival's standing -2. Asked once a guest cook (stayAsked, stayRefused, saved). ErrorOnce 81241016.
+Files: Source/BarProgress.cs (AskToStay, KeepCook, KindWord, GuestCookTick, PoachBack), Defs Cooking.xml
+
+### Cloud bar round (13 Dec), the cook's old recipe
+The poached cook brings the rival's style as it was the day they came (guestStyle, guestFrom). While they work here a
+plate of that style they cooked is half a star better ("cooked by Mei the way they do it at The Jade Carp"), and one
+a colony cook on the same map made is a quarter better ("learnt from Mei"); that cook has learnt it (taughtCooks,
+taughtStyles). Afterwards, for good, a plate of that style by a cook who learnt it is an eighth of a star better; a
+guest cook asked to stay keeps their own way at that rate. The ledger's guest cook line names the style. All saved.
+ErrorOnce 81241017.
+Files: Source/BarProgress.cs (Rival.OldRecipe, Taught, PoachBack, KeepCook, GuestCookLine), Source/SushiBar.cs (review)
+
+### Cloud bar round (13 Dec), the loyal cook vouches
+While a cook loyal to the house (paid a bonus twice) is on a bar's map, a colony cook with less Cooking who sends out a
+plate there gains 120 more Cooking experience for it (vouchedPlates counts, saved). And the rival's offers go past the
+newer cooks: if the best cook on the map is not loyal but a loyal one is there, the offer goes to the loyal cook, who
+turns it down as before. The ledger's rival section says who vouches. ErrorOnce 81241020.
+Files: Source/BarProgress.cs (Rival.Vouch, LoyalOn, VouchLine, Poach), Source/SushiBar.cs (review, ledger)
+
+### Cloud bar round (13 Dec), the inspector's usual
+When the inspector writes their third line on the certificate, the dish they ate becomes their usual (inspectorUsual,
+saved), with a message. On inspection day, if that dish is in the bar's stock ring and there is a fault, one is let
+go (a stack going off first, else one piece of filth over the three forgiven), which can make a clean bill of it;
+usualKept counts. The certificate's inspect text names the usual. ErrorOnce 81241021.
+Files: Source/SushiBar.cs (InspectorAte, Inspection), Source/BarCertificate.cs
+
+### Cloud bar round (13 Dec), word from the inspector
+When the inspector writes a line on the certificate, they tell the next bar along: for five days (inspectorWordUntil)
+diners are called a third sooner, and the first outside diner each day says the inspector sent them and tips 15% more
+("sent by the inspector, who had a word with them"). The certificate's inspect text shows the days left and counts
+the diners sent (inspectorSentDay, inspectorSent). All saved.
+Files: Source/SushiBar.cs (InspectorAte, CallDiners, Finished), Source/BarCertificate.cs
+
+### Cloud bar round (13 Dec), running low
+While a catch board's alert is ticked, once a day from 6h the first such board on the map looks over the sides each
+bar on the map sets out in its stock ring (condiment set, radish, citron, scallion, matcha, pickles) and names any
+down to its last three, bar by bar, in a caution message (lowDay, saved). None at all is not told. Also struck 18, 49
+and 50, which were already built (rounds 1662, 1671, 1672). ErrorOnce 81241022.
+Files: Source/CatchBoard.cs (RunningLow, TickRare)
+
+### Cloud bar round (13 Dec), season box on the prep list
+A "Season box" toggle on the catch board (prepSeason, saved). With it on, every dish bill the prep list writes on a
+map with seasons is ticked "fish in season only" as it is written, and the press's message says so and names the
+plates that will wait for a fish to come into season: those whose recipe takes fish, with fish of it lying on the
+map but none of them allowed now. ErrorOnce 81241024.
+Files: Source/CatchBoard.cs (SeasonBox, PrepBill, PrepList, gizmos)
+
+### Cloud bar round (13 Dec), in store on the calendar
+On the catch board's season calendar page, in the column of the season the map is in, each fish at its best shows how
+many lie on the map (not forbidden) beside its name, "(12 in store)", and those with none are marked "(none in store)"
+in orange, so the fishers know what to go for.
+Files: Source/CatchBoard.cs (Dialog_CatchBoard.DrawCalendar)
+
+### Cloud bar round (13 Dec), next season's notice
+For the last three days of a season the catch board's reading gains a line: "Coming in 2 days, with summer: raw fish
+into fashion, and at their best: ..." naming the style about to come into fashion and the fish at their best next
+season that are not at their best now (BarProgress.DaysToNextSeason). ErrorOnce 81241025.
+Files: Source/BarProgress.cs (DaysToNextSeason), Source/CatchBoard.cs (Lines)
+
+### Cloud bar round (13 Dec), farewell on the board
+For the last three days of a season the catch board gains a line: "Last of the season (half a star more on a plate of
+one till the season turns): ..." naming each fish now at its best that will not be next season, with how many of each
+are in store. Shown beside the next season's notice. No new ErrorOnce; it sits inside the season block's try.
+Files: Source/CatchBoard.cs (Lines)
+
+### Cloud bar round (13 Dec), best of the tank
+A dish bill's window has a second tick box under "Fish in season only": "Finest fish first". With it on, the bill's
+ingredient check passes over any fish below the best grade in stock that the bill would take. That is the best grade
+lying unforbidden on the map, allowed by the bill's filter (and in season, if that box is ticked too) and not spoken
+for by a waiting diner. It is worked out again every 250 ticks per bill. Legendary fish count; untick them in the
+bill's filter to keep them back. finestBills is saved in BarWorld. ErrorOnce 81241028.
+Files: Source/SeasonBills.cs, Source/BarProgress.cs (BarWorld fields)
+
+### Cloud bar round (13 Dec), all the firsts
+When the first plate of the last fish still waiting for its first this season is served, so that every fish at its
+best that season has had one, the colony gets a letter. Every bar on the colony's maps gains a point of reputation,
+and the fame scroll gets a line, "Every first of the summer, year 5503 (6 fish)". Each line is worth 2 beauty to the
+scroll. The inspect pane counts the lines, and the Read window lists them. Once a season; seasons with fewer than two
+such fish do not count. BarWorld.allFirsts is saved. ErrorOnce 81241029.
+Files: Source/BarProgress.cs (CheckAllFirsts), Source/SushiBar.cs (after the first of the season), Source/FameScroll.cs
+
+### Cloud bar round (13 Dec), the first is saved
+A stack of any fish whose first of the season is still to be served has a button, "Keep for the first plate" (the
+fish's own icon). With it on, no bill takes that fish except the mod's own dishes (OS_ recipes), so a colonist's meal
+does not use it up. The mark is per fish, season and year, and lapses by itself once the first plate is served.
+BarWorld.keptFirst is saved. ErrorOnce 81241032 and 81241033.
+Files: Source/SeasonBills.cs (Gizmos_Post on ThingWithComps.GetGizmos; Allowed_Post), Source/BarProgress.cs
+
+### Cloud bar round (13 Dec), kept for next year
+A regular whose usual is a dish of a seasonal fish can come back for it. If the usual was set in an earlier year (the
+last of the season sets one), and they are served it on the first day of that fish's season, the review gives half a
+star more. They also get "kept for next year" (+8 mood for six days), a line in the guest book in their own words, a
+"Same as last year" mote and a message. Once a year per regular. When each usual was set is now noted
+(BarWorld.usualSince); usuals set before this count as old. usualSince and keptYear are saved. GuestBook.Note writes a
+line directly. ErrorOnce 81241034 and 81241035.
+Files: Source/SushiBar.cs (KeptForNextYear), Source/BarProgress.cs (Regulars.SetUsual, UsualSince), Source/GuestBook.cs,
+Defs Cooking.xml (OS_KeptForNextYear)
+
+### Cloud bar round (13 Dec), the children's fireworks
+A child of the colony who watches the fireworks over a bar gets "saw the fireworks!" (+6 mood for four days) in place
+of the ordinary "watched the fireworks" (+3, two days), and is noted. At the next day's turn, each noted child still
+about gains 3 growth points, and a message says they have talked of nothing else. Growth points are Biotech's age
+tracker field, found by name; without it nothing happens. fireworkKids and fireworkKidsDay are saved in BarWorld.
+ErrorOnce 81241037 and 81241038.
+Files: Source/SushiBar.cs (WatchFireworks), Source/BarProgress.cs (KidSaw, KidsTalk), Defs Cooking.xml
+(OS_WatchedFireworksChild)
+
+### Cloud bar round (13 Dec), the festival year
+Each festival's fireworks (won at four plates and 4.5 stars) are noted against the year, at any of the colony's bars.
+When all four of one year have had fireworks (spring thaw, midsummer, harvest, midwinter), the colony gets a letter.
+The bar that set off the fourth gains 5 reputation, and the fame scroll gets "The festival year 5503: fireworks at
+all four", worth 3 beauty. The scroll's inspect pane counts these lines and its Read window lists them. festYear,
+festMask and festivalYears are saved. ErrorOnce 81241039.
+Files: Source/BarProgress.cs (FestivalFireworks), Source/SushiBar.cs (Festival), Source/FameScroll.cs
+
+### Cloud bar round (13 Dec), somebody at the stall
+On a festival night, a free apprentice is sent to stand at the festival stall. Free means not covering, awake, not
+drafted or downed, not in a mental state, and not on a player-forced job, asleep or dining. They walk to a free cell
+beside it and wait there for about half an hour, and are sent again if they wander off. While they are within 3 cells
+of the stall, it sells every 20 minutes in place of every half hour, and they learn 25 Social XP per sale.
+ErrorOnce 81241040.
+Files: Source/SushiBar.cs (StallManned, Festival)
+
+### Cloud bar round (13 Dec), stall on market day
+While a trade caravan is on the map, the festival stall sells to its people, festival or not. That's one plate an hour:
+the cheapest dish in the bar's stock that is not a grand one, at the bar's plain price, without the festival's quarter.
+Only while the bar is open and in its hours, and not on a festival, banquet or wedding night. Nobody is seated or
+reviews it. There is a mote at the stall, and the inspect pane counts plates and silver. marketSold and marketSilver
+are saved. ErrorOnce 81241041.
+Files: Source/SushiBar.cs (MarketStall)
+
+### Cloud bar round (13 Dec), sweets for the children
+A visiting child who finishes a plate is given a matcha sweet free, whatever the stars, if there is one in the bar's
+reach. They get "given a sweet" (+5 mood for three days) and a mote. The grown-ups of the same party (same lord) who
+finish after tip a tenth more ("and their child was given a sweet"). A child never gets the ordinary paid sweet.
+Which parties had a sweet is kept for the evening only. sweetsGiven is saved and shown in the inspect pane.
+Files: Source/SushiBar.cs (Finished, at the matcha sweets), Defs Cooking.xml (OS_GivenASweet)
+
+### Cloud bar round (13 Dec), a box to take home
+A magnate who is given a matcha sweet after their plate also buys a box of six to take away, if six more are in the
+bar's reach. Each sweet sells at the same doubled price as the one after the plate, and the review says so. The first
+box each season gives the bar a point of reputation, with a message. boxesSold and boxSeason are saved, and the
+inspect pane counts the boxes. ErrorOnce 81241043.
+Files: Source/SushiBar.cs (SweetBox; Finished, at the matcha sweets)
+
+### Cloud bar round (13 Dec), cold sake in summer
+In summer, a bar with an iced ice box (one holding a block of ice) in its reach serves its sake chilled, unless the
+sake went over ice for a hot day. The review says "with the sake chilled in the ice box, the summer way", and a
+wealthy or magnate diner tips a tenth more for it. chilledSakes is saved and counted in the inspect pane.
+ErrorOnce 81241044.
+Files: Source/SushiBar.cs (ChilledSake; Finished, at the pour and the tip)
+
+### Cloud bar round (13 Dec), lights on the lanterns
+
+Backlog 37. While a festival night is on, the bar asks every paper lantern within six cells to take the night's colour (FestiveLanterns, from Festival every 250 ticks): the lantern's real glower turns pale green, red, amber or ice blue (Building_BarLantern.Festive and Relight; festiveUntil, festiveKind saved), a soft glow of the same colour breathes over it (BarMap.DrawFestiveLanterns, drawn with the string of festival lights), and it is worth +4 beauty while lit (StatPart_FameScroll, "Lit for the festival"), so the room is finer until closing. The lantern now ticks rarely; at the first rare tick after the festival lets it go it goes back to its own warm light. The first time each night a message counts the lanterns lit. The festival letter says so. ErrorOnce 81241045 and 81241046. Not tested in game.
+
+### Cloud bar round (13 Dec), the cook's cup
+
+Backlog 47. Each day the top cook is collected by their tea before opening (both ways: sent for a cup, or host and cook in one), the bar counts the run (CupStreak; cupStreakName, cupStreak, cupStreakDay, saved). At five days running the cook asks for a cup of their own (cookCup, with a message); a different cook who makes their own run of five takes it over. At every opening after that (CooksCup, from CookTea, once a day at the opening hour) the cook, if on the map, is glad of it when there is tea in the ring (OS_CooksCup, +3 for a day), and the first opening there is none they mind (OS_CooksCupMissed, -2 for a day, with a message), once until the tea is back. ErrorOnce 81241048. Not tested in game.
+
+### Cloud bar round (13 Dec), chalked on the sign
+
+Backlog 75. Every fourth bar tick the bar looks whether a specimen of the day is in store and not yet served with a signboard by it (specimenChalked). While it is, the signboard's chalked price has a star in front of it ("* 24 silver"), and the fish of the day's line in the inspect pane says so. Wealthy guests and magnates are drawn to it: at each tidy of the queue, the first of them who is waiting, not at its head, and has not been moved for it before is brought to the front ("Saw the star on the sign"), so the first to have the specimen is likeliest one of them. ErrorOnce 81241049 and 81241050. Not tested in game.
+
+### Cloud bar round (13 Dec), friends at the door
+
+Backlog 55, in part. A friend of the house (Regulars.HouseFriend, whose tab was waved away) is no longer kept waiting behind strangers: at each tidy of the queue (FriendsFirst, in QueueTidy), a friend with a stranger ahead of them is brought up to stand before the first stranger, behind any regulars and friends already at the front, with a mote ("A friend of the house: waved up the queue"). Once a visit for each (friendWaved). Not done: the stool found for them anywhere in reach when the bar is full, which wants the seating itself changed. ErrorOnce 81241052. Not tested in game.
+
+### Cloud bar round (13 Dec), the one that got away
+
+Backlog 71. When a colonist lands a catch (FisherEye.Catches_Post) and their Animals, the skill fishing goes by here, is 8 or more, there is a chance (4% at 8, half a percent more for every level past it) that they had something far better on the line first and lost it (GotAway.Catch, CatchBoard.cs): a mote ("The one that got away"), a memory (OS_TheOneThatGotAway, +1 for two days: it was this big), and for the rest of the day the catch board carries a NEAR MISS line naming the fisher and what they landed instead. Not saved, as the board's ticks are not. ErrorOnce 81241053 and 81241054. Not tested in game.
+
+### Cloud bar round (13 Dec), teaching the eye
+
+Backlog 72. When a colonist lands a catch with a prize fish in it (FishGrade.Prize or better; FisherEye.TeachEye, from Catches_Post), they gain 600 Animals experience, the skill fishing goes by here (1200 for a legendary), with a mote ("Learned what to look for"); one other colonist within six cells, awake and on their feet, learns a third as much ("Watched it landed"). ErrorOnce 81241056. Not tested in game.
+
+### Cloud bar round (13 Dec), admiring the trophy
+
+Backlog 73. A diner waiting in the queue within six cells and in sight of a mounted trophy board (one within twenty cells of the bar; TrophiesInSight, AdmiresTrophy, in QueueTidy) passes the time looking at it: they wait a third as long again before giving up (TrophyPatience 1.35, not on top of the scroll's half), with a mote the first time each sitting ("Admiring the ..."). At that first look, one in ten asks who caught it: if the colonist named on the board is on the map they are pleased (OS_TrophyAskedAbout, +3 for two days), with a mote and a message, at most once a day for the bar. ErrorOnce 81241057. Not tested in game.
+
+### Cloud bar round (13 Dec), back in an hour
+
+Backlog 91. A bar that is sold out while a cook is at work on its bills at a bench in the ring now says "more coming" under its name instead of "sold out", and the inspect pane says the stock is out but more plates are on the way. While it does, seated diners and those queueing wait half as long again (1.5x) before they give up. When the cook stops and the ring is still empty it goes back to "sold out". In ClosedWhy, PatienceAt and QueueTidy; ErrorOnce 81241058-60. Not tested in game.
+
+### Cloud bar round (13 Dec), the certificate travels
+
+Backlog 17. A certificate now remembers the bar it was first hung by. A gilt one (ten clean bills at home), installed within six cells of a second bar, counts half its home's clean bills there for a season (fifteen days), with a message when it goes up. The bar's CleanBillsCounted (its own bills plus the borrowed half) is what the gilt frame and the inspector's week of warning go by, so a new bar can open with the old one's name. The certificate's text says how many it brings and for how long. Taken home it is only home's again. Fields homeBar, homeBills, carriedTo, carriedUntil (saved); set on installing (SpawnSetup). ErrorOnce 81241074-75. Not tested in game.
+
+### Cloud bar round (13 Dec), the slop pail
+
+Backlog 19. A new 1x1 building, the slop pail (`OS_SlopPail`, 15 steel, Furniture, beauty -3; art `SlopPail.png` and `SlopPailEmpty.png` by `AudioGen/cloud/SlopPailArt.py`), drawn full or empty. Within twelve cells of a sushi bar: Clear the ring tips the food going off in the ring into the pail (a new job, `OS_TipSlop`: fetch the stack, carry it to the pail, tip it in) before anything goes to a stockpile, as far as the pail's room goes (ten nutrition). Whoever closes up does the same with the night's food going off, queued after closing, unasked. Tame animals of the colony that eat meat, within twelve cells, hungry (food under 75%) and able to reach it (a pen's fence counts) walk to the pail and eat from it ("slurp"; a message the first time). The slop sours away by 0.5 a day. Code: `BarSlopPail.cs` (Building_SlopPail, JobDriver_TipSlop); `StaleInRing`, `ClearRing` and `ClosedUp` in `SushiBar.cs`; defs in `Cooking.xml`. ErrorOnce 81241081-84. Not tested in game.
+
+### Cloud bar round (13 Dec), the apprentice's bucket
+
+Backlog 22. With the mop and bucket by an open bar, an apprentice with nothing to do (wandering or waiting, within twenty cells, the colony's, awake, fit, not drafted, not standing in, food and rest over a quarter, able to clean) picks up the mop by themselves, at most once every two hours a bar: a new job, `OS_ApprenticeMop`, walks them to a free spot in the ring and mops for 900 ticks with a progress bar. Every 225 ticks of it each diner sat at the bar and awake (up to three) talks to them: 40 Social experience a diner, and now and then a line floats over a diner ("Missed a bit.", "Put your back into it."). At the end up to three pieces of filth within two cells of the spot are gone. The job stops if the bar shuts or the apprentice has to stand in. The mop and bucket's inspect line says so when the bar has an apprentice. Code: `BarApprenticeMop.cs` (ApprenticeMop, JobDriver_ApprenticeMop), called from `Mop` in `SushiBar.cs`; the JobDef in `Cooking.xml`. ErrorOnce 81241088-89. Not tested in game.
+
+### Cloud bar round (13 Dec), the wedding photograph
+
+Backlog 31. A wedding at the bar that ends under fireworks (four and a half stars and more) now leaves a wedding photograph (`OS_WeddingPhotograph`, beauty 10, worth 60, minifiable; art `WeddingPhotograph.png` by `Source/tools/cesspit-art/art_weddingphoto.py`): a small frame of black lacquer with a gold fillet on a stand, and in it the bar at night with the couple and their families under white and gold fireworks, faded at the edges like an old print. It is set down packed beside the bar with a message, for the colony to place. It stands rather than hangs (no wall mounting). Its inspect text names the couple and the day ("The wedding of A and B, 5th of Aprimay, 5502, under the fireworks."). The couple are the bar's couple when the wedding made them regulars; otherwise the first two guests of one faction still on the map; with no pair, the photograph is "of a couple whose names nobody wrote down". On the couple's anniversary, one of them who eats at the bar with their own photograph in the bar's reach tips a fifth more ("finding their wedding photograph still up by the bar"). Code: `BarWeddingPhoto.cs` (Building_WeddingPhotograph, WeddingPhoto.Leave and Tip), called from the end of the wedding and the anniversary tip in `SushiBar.cs`; the def in `Cooking.xml`. ErrorOnce 81241096-97. Not tested in game.
+
+### Cloud bar round (13 Dec), fireworks to order
+
+Backlog 32. A crate of fireworks (`OS_FireworksCrate`, stack of 5, worth 45, flammable; art `FireworksCrate.png` by `Source/tools/cesspit-art/art_fireworkscrate.py`: a slatted crate packed in straw with paper rockets in red, gold, white and blue standing up in it, a red burst stencilled on its side) is made at the crafting spot (`OS_FireworksCrate_Make`: 10 chemfuel, 5 cloth, 4 wood, 1800 work, Crafting). With one in the bar's reach (`StockRadius`), the fireworks after a festival night (four plates or more) or a successful wedding go up at four stars in place of four and a half, and one crate is used (`CrateForFireworks`, `UseCrate` in `SushiBar.cs`). A night of four and a half stars needs no crate and leaves it in stock. The letter says when it was the bar's own crate; the "no fireworks" message names the crate as the other way; the inspect text says when one is in stock. A wedding whose fireworks came from the crate also leaves its wedding photograph. The festival year counts a crate's fireworks like any other. ErrorOnce 81241106 (festival), 81241107 (wedding). Two new ideas added to the backlog: 301 (the finale) and 302 (a crate gone up). Build: compilation succeeded, 8 warnings. Not tested in game.
+
+### Cloud bar round (13 Dec), a chipped cup
+
+Backlog 40. A tea ceremony made in the jade set (`OS_TeaSet` in the bar's reach) by a host whose Artistic is under 9, or whose mood is under three tenths, may chip a cup (`ChipCup` in `SushiBar.cs`, called in `Finished` with the ceremony). The chance is 4% for each point of Artistic short of 9 (12% at the ceremony's least, Artistic 6), and 20% more in a foul mood. The set drops one quality (never below awful), with a message naming the host and how ("in a temper", or "with a hand not yet steady enough for it"). A legendary set chipped loses its name with its quality. The fame scroll keeps the old entry, and the host takes it hard: `OS_Bar_ChippedNamedSet`, -8 for five days (`Cooking.xml`). Chipped cups are counted (`cupsChipped`, saved) and shown in the inspect pane beside the tea set line. ErrorOnce 81241114. Two new ideas added to the backlog: 303 (mended with gold) and 304 (the steady hand). Build: compilation succeeded, 8 warnings. Not tested in game.
+
+### Cloud bar round (13 Dec), their own cup
+
+Backlog 41. A regular who has been given the tea ceremony (`Regulars.TeaHonoured`) now has a cup of their own in the jade set. On each later visit the host pours them tea from the pot unasked. This happens when tea is in reach, a jade set (`OS_TeaSet`) is in the bar's ring and they have no bottle of their own behind the bar. Ordinary tea comes by the usual chance; this tea always comes, worth what the tea is worth plus half a star (`OwnCupStars`), and the review says it was "poured unasked into their own cup in the jade set" (in `Finished`, `SushiBar.cs`). The regulars' list marks them "(own cup)" after their name (`Regulars.Cards`, `BarProgress.cs`). Cups poured are counted (`ownCups`, saved) and shown in the inspect pane. ErrorOnce 81241117. Two new ideas added to the backlog: 305 (the cup on its hook) and 306 (a cup for the friend). Build: compilation succeeded, 8 warnings. Not tested in game.
+
+### Cloud bar round (13 Dec), tea for the apprentice
+
+Backlog 48. In the hour before opening, after the host's tea break and the day's cook's cup, the apprentice is sent for a third cup if one is in the bar's reach (`ApprenticeTea`, called from `CookTea`, `SushiBar.cs`). Once the tea has them calm (`OS_TeaCalm`), they learn from the host half as fast again for the rest of the day: the Social they take from every plate the host serves goes from 25 to 37.5 (`ApprenticeTeaLearn`, `ApprenticeTaught`). An apprentice who is also the day's top cook drinks the cook's cup once and has both. Not while the apprentice is standing in for the host. A message, an "All ears" note over them, and the apprentice's inspect line says they have had their tea and counts the cups (`apprenticeTeas`). Saved: `apprenticeTeaDay`, `apprenticeTaughtDay`, `apprenticeTeas`, `apprenticeTeaPending`. ErrorOnce 81241123. Also fixed thirteen struck items whose strike read "~~**X**~~" in place of their own names. Two new ideas added: 307 (the apprentice pours) and 308 (a cup left out). Build: compilation succeeded, 8 warnings. Not tested in game.
+
+### Cloud bar round (13 Dec), syrup on the ice
+
+Backlog 53. The shaved ice was a citron cup for plain tastes only. Now there is berry syrup (OS_BerrySyrup), boiled from
+ten berries into four jars at the counter, a stove or a campfire, which keeps fifteen days. In summer, with a jar
+in the bar's reach beside the ice, the cup goes out red: it is offered to every purse, the well-off too, and it sells
+for twice the price; one jar to a cup. The review says it was red with berry syrup, the bar's pane says when the
+ice will go out red, and the ledger counts the red cups (syrupCups, saved as osSyrupCups). The rest of the ice is as
+before: the temper cooled over a long wait, not at a feast, not for the rival's diner. New art: BerrySyrup.png (a
+stoppered jar under a paper cap tied with string, a drip down the side, berries at its foot;
+art_berrysyrup.py). ErrorOnce 81241128 (the pane line). New ideas 309 (the syrup of the season) and 310 (the
+child's red cup). Not tested in game.
+
+### Cloud bar round (13 Dec), the warming pot
+
+Backlog 51. Before, the sake was warmed only in winter, and only with a campfire or a lit stove in the bar's stock
+ring. Now there is a sake warming pot (OS_SakeWarmingPot), a small three-legged iron stand built from 25 steel. It
+has a little wood fire in its belly and a copper bowl of hot water on top, the flasks standing in it. With wood in it
+and within the stock ring, it warms the sake on any cold day: in winter, or whenever it is under 5 degrees out of
+doors, whatever the season (Building_SushiBar.WarmingPot, checked first in HotSake). It burns two logs a day and holds
+twelve, and glows a little while it has fuel. Everything hot sake does then applies: waits a quarter shorter, nobody
+making a scene, the review. The bar's pane says when it is the pot warming the sake. New art: SakeWarmingPot.png
+(art_sakewarmingpot.py). ErrorOnce 81241133. New ideas 311 (the pot for a guest) and 312 (warm stones). Not tested in
+game.
+
+### Cloud bar round (13 Dec), the helmet and the ear
+
+The Old Jaw's helmet and the Listener's ear were trophies that did nothing at a bar, the only two of the nine. Now
+the helmet in a bar's reach makes every diner think 0.2 stars better of the place, and a critic or a newspaper
+reviewer who stands in front of it cannot bring themselves to give less than three stars (weighed after the other
+trophies in the review). The Listener's ear carries the music: while the musician plays, diners wait half as
+much longer again for it (in MusicPct, so the pane's figure shows it). While nobody plays, the room is so quiet that
+diners put their own ears to it and hear the hollow moon: +0.3 stars. Both are named in the review and in the bar's
+pane. ErrorOnce 81241135-39. Not tested in game.
+
+### Cloud bar round (13 Dec), the ice seller's bell
+
+Backlog 54. The festival stall stood idle all summer except on festival nights and market days, and shaved ice only went
+out after a seated plate. Now, on a summer afternoon (noon to six), with the stall in the yard and a cup of shaved ice
+in the bar's reach, the stall rings its bell (the bar's bell sound) and sells a cup to somebody passing, one an hour,
+while the bar is open and in its hours (Building_SushiBar.IceBell, from the bar's tick). It sells at the bar's price
+for a thing of its worth; with a jar of berry syrup in reach the cup goes out red at twice that, using the jar, as at
+the counter (it counts towards syrupCups). Nobody is seated and nobody reviews it. Not on a festival night, at a
+banquet or a wedding. A note over the stall says what it took; the pane counts the cups and the silver
+(iceBellSold and iceBellSilver, saved as osIceBellSold and osIceBellSilver). ErrorOnce 81241142. New idea 313 (the
+ice for the children). Not tested in game.
+
+### Cloud bar round (13 Dec), paid by post
+
+Backlog 58. A regular sent the polite note who did not come in its five days had their tab written off with
+everybody else's at the next day's check. Now the note buys ten days more (Regulars.PostDays): the tab is not written
+off while the silver may be on its way (Regulars.Posting, checked in BadDebts). If a trade caravan of the regular's
+own faction comes to a map with an open bar in that time, the tab is settled from it (Regulars.PostFor, from the
+bar's PostTick once an hour): nine tenths of it is paid into the bar, a tenth kept by the trader for the carrying,
+and a message says so. The note is then spent. If no trader of theirs comes, the tab is written off as before. The
+pane counts tabs paid by post and the silver (postPaid and postSilver, saved as osPostPaid and osPostSilver).
+ErrorOnce 81241143. New idea 314 (the trader's letter). Not tested in game.
+
+### Cloud bar round (13 Dec), the friend brings a guest
+
+Backlog 56. A friend of the house (one who offered to make a written-off tab right) was worth a fifth more on their
+tips and a line in their reviews, and nothing else. Now, once a season at each bar, when a friend of the house sits
+down with somebody new in their party (not a regular, not a critic, not the gold card's own guest), that somebody is
+their guest. They are put first in the queue, with a message, and when seated they order whatever the friend's usual
+is, if it is in stock ("whatever they're having"). If the guest gives four stars or more they are a regular at once,
+without the five stars and the toss of a coin anybody else needs, and their usual is their friend's
+(Building_SushiBar.HouseFriendSeated after GoldSeated; HouseGuestDone, called from Regulars where regulars are made).
+Not at a banquet. The pane counts the guests who stayed on. Saved: osHouseGuest, osHouseGuestDish,
+osHouseGuestSeason, osHouseGuestsWon. ErrorOnce 81241144-45. New idea 315 (the guest's own guest). Not tested in
+game.
+
+### Cloud bar round (13 Dec), the runner's news
+
+Backlog 57. The runner who takes a polite note about a tab now comes back with word of the town. Everybody is talking
+of one kind of dish: raw fish, something fried, grilled, a stew or a grand dish, weighted 3:2:2:2:1. The next day the
+diners who would eat anything (a quarter of them) want that kind, so it really is the likeliest order of the day, and
+a plate of it is "just what they wanted" for them. The catch board shows it the day before ("tomorrow everybody wants
+...") and on the day. A second note before then replaces the news. Saved on BarWorld as newsTaste and newsDay.
+RunnerNews, NewsTaste and NewsLine are in BarProgress.cs; Diners.Taste reads NewsTaste. ErrorOnce 81241146 (the news)
+and 81241147 (the board line). Idea 316. Not tested in game.
+
+### Cloud bar round (13 Dec), the slate on the wall
+
+Backlog 59. A tab slate (OS_TabSlate, a chalk slate on a little easel, 20 wood, furniture) within six cells of a bar
+chalks up the running tabs by name, largest first; its inspect pane lists the top five (CompTabSlate). A guest who is
+not a regular tips 1.15 times as much (SlateTip), not wanting their own name up there. Once an hour the bar looks at the
+top name (SlateTick): if the same regular has stood at the top for a whole season, they hear of it and settle the
+lot, wherever they are, with a message. Saved on the bar: osSlateTopId, osSlateTopSince, osSlateShamed, osSlateSilver,
+osSlateTips; a pane line. Regulars.TopTabs and TabSlateNear in BarProgress.cs. ErrorOnce 81241150 (the tip), 81241151
+(the tick), 81241152 (the inspect lines). Idea 317. Not tested in game.
+
+### Cloud bar round (13 Dec), interest waived
+
+Backlog 60. Where tabs carry, the ledger has a button under the reminder to let one regular off a season's interest: the
+one whose carried tab has stood longest, the button naming the silver it saves them. For fifteen days (WaiveDays) the
+season's interest is not written up on their tab (they stay on the carried list), they come back after two thirds of
+their usual gap (Arrive), and at their next visit the review says so, with a quarter star more (ThankWaived, once).
+Once a season each. Saved on BarWorld as waiveIds, waiveTill and waiveSay. ErrorOnce 81241153 (the button), 81241154
+(the thanks). Idea 318. Not tested in game.
+
+### Cloud bar round (13 Dec), word of the lapsed
+
+Backlog 66. A lapsed regular brought back by the cook's note (CameBack) who gives four stars or more, once the stars are
+settled at the end of the visit, tells another lapsed regular about it: the one longest away who has not been written
+to is marked curious, as if the cook had written (the cards show "written to"), and comes hungry with the next of
+their people, tipping a quarter more, like any written-to regular. One word per return, not saved
+(Regulars.WordOfLapsed, cameBackId). ErrorOnce 81241157. Idea 319. Not tested in game.
+
+### Cloud bar round (13 Dec), the card in the hand
+
+Backlog 64. Clicking a regular's row among the ledger's cards opens their card (Dialog_RegularCard). It shows their
+best review as stars, their visits and the silver they have spent, both on the tab and in cash. Under that come their
+usual, stamps, tab, kept bottle, birthday, when they went on the books and when they are next expected. That last is
+worked out from their last visit and how long they stay away at this bar (Regulars.AwayFor, which Arrive now uses as
+well); it says "here now", "lapsed" or "the note has gone" where those fit. Each plate a regular eats is noted after
+the review (Regulars.CardNote; saved in BarWorld.card*). A new visit is a plate more than half a day after the last.
+Cards of those no longer regulars are thrown away. Regulars from before this have "before the bar kept cards" and
+start counting at their next plate. ErrorOnce 81241158/59. Idea 320. Not tested in game.
+
+### Cloud bar round (13 Dec), the leviathan moriawase
+
+A board of three leviathans (OS_Dish_Signature_Moriawase), made at either sushi counter by a cook of Cooking 12 from
+a quarter of any leviathan's meat in each of three portions. The board keeps which meats went into it
+(CompIngredients), and a board of three different leviathans is the real thing. Whoever eats it gets a taste of
+each leviathan on it: the gift of that leviathan's raw dish, cut to a quarter of a day. A gift of that kind already
+running is left alone, and the single dishes' own messages are held back. They also get a memory scaled by how many
+leviathans there were (+4, +7 or +10 for a day and a half). At a bar, Serve notes the board's leviathans for the diner
+and the review gives 0.35 stars for each, naming them. The first board of three a bar serves raises its name by 6,
+and the Steeple Crab's bell rings once for each leviathan on it. A diner asks for it only once three leviathans have
+been slain. Texture: art_moriawase.py. ErrorOnce 81241162-64. Idea 321. Not tested in game.
+
+### Cloud bar round (13 Dec), the board in order
+
+What was wrong: the leviathan moriawase named its leviathans in whatever order the cook had happened to pick up the meat, and nothing about the board remembered which of them had fallen first.
+
+What is there now:
+- Each leviathan's record keeps the tick it was first slain (`firstSlainTick`, saved; -1 for one slain before this was kept).
+- The board's review and the message when it is eaten name its leviathans in the order they fell: older kills of unknown date first, in the usual order, then by date.
+- A regular served a board of two leviathans or more knows the story and asks for it laid out so: a quarter star more (`OrderStars`), and the review says which fell first.
+
+Builds clean. Not tested in game.
+
+### Cloud bar round (13 Dec), leviathan bushi
+
+What was wrong: leviathan meat rots like any other, and a leviathan comes up rarely, so most of the year the bar had nothing of one to show.
+
+What is there now:
+- `OS_PitLeviathanBushi`: any leviathan, filleted, simmered, smoked and left to bloom until it is hard as wood. It keeps all year (no rot; it deteriorates slowly if left outside).
+- `OS_PitMake_LeviathanBushi` at the sushi counter: half a portion of any leviathan makes ten blocks. Cooking 10, 4000 work. The block keeps which leviathan it was (CompIngredients).
+- At the bar (PitLeviathanDishes.Shave, in Finished beside the honey): a block in the stock ring is shaved over a plate, one block a plate, never over a leviathan's own dish, the moriawase or a feast. Worth 0.2 stars (`BushiStars`), and the review names the leviathan.
+- Texture Cooking/LeviathanBushi.png (art_bushi.py). ErrorOnce 81241169.
+
+Builds clean. Not tested in game.
+
+### Cloud bar round (13 Dec), bushi of the year
+
+Was: leviathan bushi shaved over a plate was the same whichever year its leviathan fell.
+Now: bushi shaved while any leviathan on its board was slain within the year is the year's bushi, chalked up on the menu stand, a quarter star more (PitLeviathanDishes.OfTheYear, inside Shave). A leviathan slain in more than one year (first slaying over a year before its last) gets the diner's verdict on which year's was better, seeded on the slaying so it holds steady. Backlog 323 struck; idea 324 added.
+
+### Cloud bar round (13 Dec), the steady hand
+
+Was: a host could chip the jade set at any ceremony for ever, however many they had made cleanly.
+Now: every ceremony in the jade set counts toward the host's run (SushiBar.cs SteadyCount, in ChipCup), and a chipped cup starts it again. At fifty running the host has a steady hand for good: ChipCup never chips for them again, a message says so, and the inspect pane names the steady hands on the map. Runs and steady hands saved per bar (osSteadyIds, osSteadyRuns, osSteadyHands). Backlog 304 struck; idea 325 added.
+
+### Cloud bar round (13 Dec), leviathan hirezake
+
+Was: hot sake was hot sake, and nothing of a leviathan went into a cup.
+Now: toasted leviathan fins (OS_PitLeviathanFin; OS_PitMake_LeviathanFin at the sushi counter, a quarter portion of any of the nine leviathans makes eight, Cooking 8; they keep, no rot) are dropped into the cup when either bar pours sake warmed at the fire: the cup lidded, the fumes lit with a match and burned off blue, half a star more (PitLeviathanDishes.Hirezake, hooked in the hot-sake branch of Finished), one fin a cup, the review naming the leviathan (CompIngredients). Texture Cooking/LeviathanFin.png (art_leviathanfin.py). Idea 326 added.
+
+### Cloud bar round (13 Dec), the bushi plane
+
+Was: leviathan bushi was shaved one block a plate, and the bar had nothing better to shave it with than a knife.
+Now: a bushi plane (OS_PitBushiPlane) can be made at either smithy (OS_PitMake_BushiPlane: 25 steel, 8 wood and a tenth of a portion of any of the nine leviathans for the bone of its knob and sole; Crafting 6, Smithing). Kept in the stock ring with the bushi, it means a block lasts two plates instead of one (PitLeviathanDishes.Shave counts the plates per bar; the count is not saved, so a reload costs at most one flake). The review says the bushi was planed paper-thin, and the diner takes OS_PitThought_BushiCurl (+2, a day; ErrorOnce 81241180). Texture Cooking/BushiPlane.png (art_bushiplane.py). Backlog 324 struck; idea 327 added.
+
+### Cloud bar round (13 Dec), the fin re-steeped
+
+Was: a hirezake fin went into one cup and was thrown away after it.
+Now: four diners in ten given hirezake ask for tsugizake, the cup topped up hot over the same fin (PitLeviathanDishes.Hirezake, which now takes the diner; Building_SushiBar.Tsugizake). It pours another sake from the stock ring, paid at half a snack sake's price (its market value), with a quarter star more and a mote over the diner. It does nothing if there is no sake in reach or the diner won't drink it. ErrorOnce 81241183. Backlog 326 struck; idea 328 added.
+
+### Cloud bar round (13 Dec), the steady hand's cup
+
+Was: a steady hand only kept the host from chipping a cup; the apprentice learned nothing from it.
+Now: at a ceremony in the jade set made by a host with a steady hand, an apprentice within twelve cells of the bar who has not a steady hand of their own pours, and the host takes the shaking cup out of their hands and finishes it (SushiBar.ShowPour, after ChipCup). The ceremony counts twice toward the apprentice's own run (SteadyCount), they learn Artistic (+150), and they remember being shown (OS_Bar_ShownThePour, +3, a day). The review says so, and the inspect pane counts the pours shown (poursShown, saved as osPoursShown). ErrorOnce 81241186. Backlog 325 struck; idea 329 added.
+
+### Cloud bar round (13 Dec), the bones of the board
+
+Was: the stick cards of a leviathan moriawase went out with the plate.
+Now: every moriawase a bar serves is counted (Building_SushiBar.boardsServed, saved as osBoardsServed, in PitLeviathanDishes.PlatterReview). At 25 boards the stick cards fill a jar (OS_PitBoardJar), which is put down by the bar with a message. Kept in the stock ring, the jar is something a curious guest asks to see: one diner in five, not at a feast, is shown it, a quarter star more, and the review counts the cards (PitLeviathanDishes.Jar). The festival stall half of the idea is not done. Texture Cooking/BoardJar.png (art_boardjar.py). ErrorOnce 81241187, 81241188. Backlog 322 struck (in part); idea 330 added.
+
+### Cloud bar round (13 Dec), the plane passed down
+
+Was: a bushi plane was the same in any hand, however long it had been drawn and by whom.
+Now: the plane keeps count (CompBushiPlane, PitBushiPlane.cs, saved on the plane as osPlaneTotal, osPlaneHands, osPlaneNames, osPlaneTold) of every plate shaved with it and of whose hand drew it: the bar's host when the plate went out. At 100 plates it is worn to the hand of whoever drew it most, with a message, and again if that changes. In that cook's hand it shaves a quarter star better (PitLeviathanDishes.Hand, from Shave); in anyone else's the review says whose plane it was. The inspect pane shows the count, then whose hand it is worn to. ErrorOnce 81241191. Backlog 327 struck; idea 331 added.
+
+### Cloud bar round (13 Dec), the fin saved for a friend
+
+Was: a leviathan fin went into one cup and was done with, whoever was or was not at the bar that night.
+Now: a regular poured hirezake who does not take tsugizake may, one time in two, fish the fin out and ask for it to be kept back dry for a friend who is not there that night (a regular or a colonist, opinion 20 or more each way, not within twelve cells of the bar, no fin already waiting). The bar keeps it, saved (Building_SushiBar.keptFins, osKeptFins, class KeptFin in PitKeptFin.cs), for three days and six fins at most. The next time that friend is poured hot sake at the bar, the fin goes into their cup whether or not there is a fin in stock: hirezake's stars and half a star more, the review naming who kept it back and what leviathan it was, and a memory each (OS_PitThought_FinKeptForMe +3, OS_PitThought_FinPassedOn +2). ErrorOnce 81241194, 81241195. Backlog 328 struck; idea 332 added.
+
+### Cloud bar round (13 Dec), the jar at the festival
+
+Was: the jar of stick cards (the bones of the board) was only something a curious diner was shown at the bar; the festival half of the idea was not done.
+Now: kept in the stock ring on a festival night, the jar is set out on the stall. When the night is over, if the stall sold anything, the passers-by who stopped read the cards (as many as bought, up to the number of boards), and the bar's name rises 1.5 more on a night of fireworks, 0.75 on a night without, with a message (PitLeviathanDishes.JarAtFestival, from the end of SushiBar.Festival). ErrorOnce 81241198. Backlog 330 struck (and with it the rest of 322); idea 333 added.
+
+### Cloud bar round (13 Dec), the plane left to the apprentice
+
+Was: a bushi plane worn to a cook's hand stayed theirs after they died or left, and nobody else could ever shave as well with it.
+Now: the plane remembers the cook it is worn to (saved, osPlaneHand). When that cook has died or left the colony, the next plate shaved with it passes it to the bar's apprentice, if there is one: everyone else's count is wiped, and the plane is set fifty plates short of worn, so it wears to the new hand in fifty plates, not a hundred (CompBushiPlane.PassOn, HeirPlates). A message says so. The first plate shaved after is reviewed in the old cook's name and shaves a quarter star better, as if in the old hand (TakeHeirFrom, osPlaneHeirFrom). Backlog 331 struck; idea 334 added.
+
+### Cloud bar round (13 Dec), the fin that went round
+
+Backlog 332. A fin kept back for a friend (328) who never came within three days, or died, was simply thrown out. Now it
+goes back to the one who kept it, dry and curled with a note from the host, and waits three days more
+(PitKeptFin.cs: KeptFin.back, saved). The next time they are poured hot sake at that bar
+(PitLeviathanDishes.FinWentRound, from Hirezake) they give it to a stranger at the counter: somebody within twelve cells
+they neither like nor dislike much, no kin or lover, a visitor before a colonist. The stranger has it in their cup, the
+two take a social memory of each other (OS_PitThought_FinFromStranger, +8 opinion for 20 days) and the evening is a
+quarter star better. With nobody at the bar to give it to they pocket it. ErrorOnce 81241199. Not tested in the game.
+
+### Cloud bar round (13 Dec), a card for the jar
+
+Backlog 333. The bar now remembers who it has served a leviathan moriawase (Building_SushiBar.boardEaters, saved, the
+last forty; PitCardInJar.cs), since every name goes on the board's stick card. When the jar of stick cards stands on the
+festival stall (330), each visitor on the map who once ate a board there may find their own name on a card (one in two,
+two at most a night), and the festival message names them. The next plate such a visitor is served at that bar within
+half a day has a seat kept for them and half a star more (PitLeviathanDishes.FoundName, from the review). ErrorOnce
+81241202, 81241203. Not tested in the game.
+
+### Cloud bar round (13 Dec), the plane's own name
+
+Backlog 334. The bushi plane now counts how often it has passed on to an apprentice (CompBushiPlane.passes, saved). Once
+it has passed twice, the third cook it wears to chalks a name on its side (one of twelve, the same for the same plane,
+saved), with a message; the inspect string and the reviews call it by name. When a named plane is drawn by its own hand,
+one plate in ten, a visiting cook at the bar (not of the colony, Cooking 6 or better, within fifteen cells, once each)
+asks to try it: the bar's name rises a point and the visitor takes a social memory of the cook
+(OS_PitThought_TriedThePlane, +10 opinion for 30 days), with a message (PitLeviathanDishes.Visitor). ErrorOnce 81241206.
+Not tested in the game.
+
+### Cloud bar round (13 Dec), the cup handed on
+
+Backlog 329. An apprentice shown the pour by a steady host (325) is now remembered with the name of who showed them
+(Building_SushiBar.shownIds/shownBy, saved; BarHandedCup.cs). When they reach a steady hand of their own (SteadyCount),
+the host who showed them gives them a cup from the jade set to keep, with a message; it hangs by the set with their name
+(cupNames, saved, listed in the inspect pane). The first ceremony they then make in the jade set as host (firstAlone,
+saved) is worth half a star more, the review saying they poured into their own cup first, for luck. ErrorOnce 81241207.
+Not tested in the game.
+
+### Cloud bar round (13 Dec), the fin's own cup
+
+Backlog 335. Each bar now remembers who has had a kept fin in their cup (328, finGot) and who has given their own on to a
+stranger (332, finGave), saved. The evening a diner completes both, the host lacquers a lidded sake cup for them and puts
+it on the shelf with their name (finCupIds/finCupNames, saved; listed in the inspect pane). From then on every hirezake
+poured for them at that bar, from a kept fin or the stock ring, goes into that cup: a quarter star more, and the review
+says so (PitFinCup.cs). ErrorOnce 81241210. Not tested in the game.
+
+### Cloud bar round (13 Dec), two cups, one fin
+
+Backlog 339. A diver poured hirezake into their own cup (335) while another with a cup of their own at that bar is at
+the counter may, one time in two and once a day at a bar, have the burned fin lifted into the other's cup for a second
+pour: a quarter star more, and the two think better of each other (OS_PitThought_TwoCupsOneFin, social +10, 30 days;
+PitFinCup.Share). Not tested in the game.
+
+### Cloud bar round (13 Dec), Pele's tears on the counter
+
+Backlog 337. Taking apart Pele's tears on the lava field (or their night twin) now gives 2 to 5 OS_PeleTears, a new
+item: black glass drops that glow faintly ember-red (CompGlower, radius 2.5). A bar with some in its reach has a dish
+of them on the counter: from 18:00 to 06:00 the review mentions it, and one diner in two asks about it and is told the
+story, a quarter star more (PitPeleTears.cs; in Finished after the scroll). The inspect pane says so. ErrorOnce
+81241217. Not tested in the game.
+
+### Cloud bar round (13 Dec), the cup that waits
+
+Backlog 338. A diner with their own lacquered hirezake cup (335) who dies, or is gone from every list of the living
+the game keeps: on the first evening after (19:00-22:00, the bar open) the host fills the cup, sets it on the counter
+by an empty stool with the lid off and a fin in it, and lights it. Everyone humanlike at the counter (within 12 cells,
+not hostile) takes OS_PitThought_CupThatWaits (-3, three days); a message tells it; the cup goes on the shelf turned
+down, never used again (finCupDone, saved osFinCupDone, shown in the inspect pane). One cup an evening across the
+colony's bars. PitFinCup.Waits, from BarWorld's tick every thousand ticks. ErrorOnce 81241221. Not tested in
+the game.
+
+### Cloud bar round (13 Dec), spicule glass
+
+Backlog 340. Taking apart a spicule drift in the sponge cathedral (or its night twin) gives 3-6 OS_Spicules, a new item
+(a bundle of glass needles). Twelve of them make OS_SpiculeGlasses at a fueled or electric smithy (Crafting 4, 1500
+work): a pair of little sake glasses, fibres running up through the glass. A bar with some in its reach pours its cold
+sake into them (sake over ice, or chilled in the ice box): a quarter star more, and the review says they rang when
+tapped and the glass was grown, not blown. The inspect pane says so. PitSpiculeGlass.cs, from Finished. ErrorOnce
+81241223. Not tested in the game.
+
+### Cloud bar round (13 Dec), the ash glaze
+
+Backlog 336. Taking apart an ash drift on the lava field (or its night twin) gives 2-4 OS_PitAsh, a new item (a bag of
+ash). Ten bags make OS_AshGlaze at a crafting spot (Crafting 4, 800 work), a jar of celadon glaze. At a tea ceremony in
+the jade set (after ChipCup), with a jar in the bar's reach and the set not yet glazed, the host glazes the cups: the
+set rises a quality (not past legendary), one jar is used, a message. A glazed set stays glazed (glazedSets, saved
+osGlazedSets, by thing id), and each ceremony in it after says the green came from the pit's lava field.
+PitAshGlaze.cs. ErrorOnce 81241226. Not tested in the game.
+
+### Cloud bar round (13 Dec), mended with gold
+
+Backlog 303. A chipped cup in the jade set is remembered with the quality the set fell from (chipSetIds, chipSetWas,
+saved, by thing id; the best of it if chipped twice). At the next ceremony in that set, before the pour, a host of
+Artistic 8 or more with 5 gold in the bar's reach mends it with lacquer and gold: the gold is used, the set has its
+quality back (and a legendary set its name, which is always the same for the set), a message, a little Artistic. A
+mended set (mendedSets, saved) says so at every ceremony after, and a legendary one mended is worth half a star more,
+the gold seam in the review. Done at the bar before the pour, as the ash glaze is, not as a crafting job. Inspect
+line. BarGoldMend.cs. ErrorOnce 81241227. Not tested in the game.
+
+### Cloud bar round (13 Dec), the slayer at the counter
+
+Backlog 341. When a cesspit leviathan is slain, the colonist on that layer whose attack at it was the latest (within
+2500 ticks) is remembered as its slayer, by id and name, on its record (slayerId, slayerName, saved). When a dish of
+that leviathan is served at either sushi bar and its slayer is up and about within 8 cells of the bar, the diner asks
+how it was done and the slayer tells them: half a star more, the review says so, the slayer remembers telling it
+(OS_Bar_ToldTheSlaying, +3, a day) and learns a little Social. The first time each slayer tells it, a message
+(slayerTold, saved). PitSlayer.cs. ErrorOnce 81241232, 81241233. Not tested in the game.
+
+### Cloud bar round (13 Dec), the slayer's toast
+
+Backlog 342. On the day a year (or two, or more) from a leviathan's first slaying, the pit bar drinks to whoever slew
+it: every diner served there that day is a little happier with the evening (0.3 star) and the review says so. The first
+time on each such day, the bar's name rises a point, the slayer (if on the bar's map) remembers it (OS_Bar_SlayersToast,
++5, two days), and a message; the day is kept in PitLeviathans.barServed. The slayer is named if known; one slain before
+slayers were kept is drunk to as "the divers who slew it". PitSlayer.Toast. ErrorOnce 81241236. Not tested in the game.
+
+### Cloud bar round (13 Dec), a hunter of the deep
+
+Backlog 343. Every slaying's slayer is now kept (PitLeviathans.hunts, "colonist id:leviathan", saved); a colonist who
+has slain two different leviathans is a hunter of the deep, and a message says so the day they become one. At either
+bar, a dish reviewed with a hunter up and about within ten cells: the diners stood up when they came in (a quarter star,
+and the review says so); the first time each day at each bar the hunter remembers it (OS_Bar_StoodFor, +4, a day) and
+the bar's name rises half a point. A trader on the bar's map while a hunter is on it asks after them by name, once per
+trader (OS_Bar_AskedAfter, +3, two days, and a message). PitSlayer.Hunter, Kills, Asked. ErrorOnce 81241237. Not tested
+in the game.
+
+### Cloud bar round (13 Dec), the place laid
+
+Backlog 344. When a leviathan's slayer has died (found among the dead world pawns or the corpses on any map), the next
+dish of that leviathan reviewed at the pit bar comes with a place laid beside it at the counter, a plate and a cup and
+the stool pulled out: 0.4 star, and the review says so; every person within twelve cells of the bar remembers it
+(OS_Bar_PlaceLaid, +3, a day), and a message. Once for each slayer: PitLeviathanRecord.placeLaid, saved, and cleared
+when a new slayer is recorded. PitSlayer.PlaceLaid and DeadNow. ErrorOnce 81241242. Not tested in the game.
+
+### Cloud bar round (13 Dec), the story bought
+
+Backlog 345. When a slayer tells how it was done at the counter (backlog 341), a trader of another faction, not hostile,
+within twelve cells of the bar buys the story to tell at other fires: 60 to 120 silver at the slayer's feet, the
+leviathan heard of in that faction's settlements (five goodwill with it), and a message. Once for each trader
+("Story:trader id" in PitLeviathans.barServed). PitSlayer.Bought, from PitSlayer.Review (ErrorOnce 81241232). Not tested
+in the game.
+
+### Cloud bar round (13 Dec), the eye in brine
+
+Backlog 346. The first time each cesspit leviathan is slain, one of its eyes is put up in a jar of brine where it fell (OS_PitLeviathanEyeJar, a PitEyeJar that keeps the leviathan's name, so it reads "eye of the Lantern Thief in brine"), with a message to keep it by the pit bar. At the pit bar between 20h and 5h, with the jar in the bar's reach, a diner notices it turn to follow the host (0.3): diners of a hard nature (psychopath, bloodlust, steadfast or iron-willed) are thrilled, +0.2 stars and OS_Bar_EyeThrilled (+3); soft ones (nervous, volatile, kind, wimp) are unsettled, -0.1 and OS_Bar_EyeUnsettled (-3); anyone else goes by their id, so a diner always takes it the same way. PitEyeInBrine.cs; art_eyejar.py; ErrorOnce 81241247 (PitLeviathans.cs), 81241248 (SushiBar.cs). Not tested in game.
+
+### Cloud bar round (13 Dec), the bowl of the deep
+
+Backlog 348. OS_PitMake_DeepBowl at the pit counter: three helpings of leviathan (0.1 each, any of the nine), work 6000, Cooking 10, make six OS_PitDeepBowl (with CompIngredients). At the pit bar only, not at a feast, with a bowl in reach a diner is brought one (0.4) and it is used up. If three or more different leviathans went in, it is the bowl of the deep: +0.6 stars, and OS_PitDeepBowlWarmth for a day (pain x0.7, ComfyTemperatureMin -10, MentalBreakThreshold -0.04), with a message the first time. With fewer it is only a good stock: +0.15, and the review says it wants three. The review names the leviathans in the order they fell. PitDeepBowl.cs; art_deepbowl.py; ErrorOnce 81241253 (SushiBar.cs). Not tested in game.
+
+### Cloud bar round (13 Dec), the pot for a guest
+
+Backlog 311. On a freezing evening (outdoors below 0) with the warming pot lit in a bar's reach, the first regular served there that evening came in cold: they are sat nearest the pot and given the first flask, +0.25 stars, the review says so, and OS_Bar_PotForAGuest (+3, two days). Once an evening per bar, at either bar, not at a feast; not saved. BarPotForGuest.cs; ErrorOnce 81241254 (SushiBar.cs). Not tested in game.
+
+### Cloud bar round (13 Dec), warm stones
+
+- **312, warm stones** (BarWarmStones.cs; hooked into the room's warmth in SushiBar.cs beside the brazier, ErrorOnce 81241257). On a cold evening (17:00 to 05:00) with the warming pot lit in reach, the first diner seated out of doors who would feel the cold has the host heat stones in the pot and wrap them for the outdoor seats: two of the pot's own fuel, once an evening a bar, and a message. For the rest of the evening no outdoor diner minds the cold ("warm on hot stones wrapped in cloth"). A pot with under two fuel cannot spare them. Not saved. Not tested in game.
+
+### Cloud bar round (13 Dec), the ice for the children
+
+- **313, the ice for the children** (BarIceForChildren.cs; hooked into the ice seller's bell in SushiBar.cs, ErrorOnce 81241262). When the festival stall's bell would ring on a summer afternoon, if guests' children (a party's, DevelopmentalStage.Child) are within 25 cells of the stall, the bell rings for them first: a cup of shaved ice each, free (up to four, as many as are in reach), joy +0.2 for each child, reputation +1.5, and a message. Nothing is sold that hour. Once a season per bar. Not saved. Not tested in game.
+
+### Cloud bar round (13 Dec), the night of the deep
+
+- **347, the night of the deep** (BarNightOfTheDeep.cs; hooks in PitLeviathans.cs at the slaying, ErrorOnce 81241265, in Building_SushiBar.Hours, and in the review after the slayer's toast, ErrorOnce 81241266). At a slaying, every colonist up on that layer is remembered as having been there ("Deep:..." keys in PitLeviathans.barServed, let go after three days). The pit bar keeps its doors open past closing until 03:00 the night after (not saved). One of those divers reviewed at the pit bar within a day gets the best seat and the first plate: +0.5 stars, OS_Bar_NightOfTheDeep +4 for a day, and +0.5 to the bar's name for each diver, once each; a message for the first. The toast and the bar's fame that night were already PitLeviathanDishes.Abroad. Not tested in game.
+
+### Cloud bar round (14 Dec), the hall of the deep
+
+- **349, the hall of the deep** (BarHallOfTheDeep.cs; in the review before the Old Jaw's helmet, ErrorOnce 81241271, and in the bar's text, 81241272). Three or more of the nine leviathans' trophies in one bar's reach make a hall of the deep: +0.3 stars for every diner, +0.1 for each past three (+0.9 with all nine), and the review counts them. The first time a bar shows each new number from three up, its name rises by 1 ("Hall:<bar>:<n>" in PitLeviathans.barServed); all nine, the whole deep, raises it by 3 more, once. A message each time. Not tested in game.
+
+### Cloud bar round (14 Dec), the trophy's night
+
+- **350, the trophy's night** (BarTrophyNight.cs; in the review after the slayer at the counter, ErrorOnce 81241273). A year to the day after a leviathan was first slain (firstSlainTick), and every year after, a bar with its trophy in reach keeps the night: that leviathan's dishes +0.5 stars and the review says how many years; the first served there that day raises the bar's name by 1 with a message ("Anniv:<bar>:<leviathan>:<year>"). Its slayer reviewed there that day is stood a drink by everyone: +0.5 stars, joy +0.3, OS_Bar_StoodADrink +5 for a day, a message, once. The half-price part of the idea was left out (the bar has no per-dish price hook that is safe to touch). Not tested in game.
+
+### Cloud bar round (14 Dec), named on the board
+
+- **352, named on the board** (BarNamedDish.cs; in the review after the trophy's night, ErrorOnce 81241278). The first time a leviathan's slayer is reviewed at a bar eating one of its dishes, the board names the dish after them ("Named:<bar>:<leviathan>:<name>" in barServed): OS_Bar_DishNamedForMe +4 for two days, the bar's name +1, a message. Ever after every diner served that leviathan's dishes there reads the name: +0.2 stars, and the review calls the dish by it. The cook's Cooking 15 and the free meal were left out (no cook is known at review time, and no safe price hook). Not tested in game.
+
+### Cloud bar round (14 Dec), the leviathan stock
+
+Backlog 351. The pit bar's leviathan stock (OS_PitDeepBowl, from backlog 348) already remembered whose bones went into it. Now any bowl of it served at the pit bar counts as a dish of each of those leviathans for the bar's first-serving fame: for each one the bar has never served before, its name rises by FirstFame (4), once, under the same "<bar id>:<leviathan>" key the leviathans' own dishes use. So a dish of that leviathan served later gives no first fame again, and a stock served after its dish gives none. One message names them all, and the review adds "and it was the first taste of ... this bar has given anyone, if only in a stock". ErrorOnce 81241283. Not a new ingredient and not a soup at any bar, as first written: the bowl of the deep already was that stock, at the pit bar only.
+
+### Cloud bar round (14 Dec), the stock carried up
+
+Backlog 353 (PitDeepBowl.cs). A bowl of the pit bar's leviathan stock carried up out of the cesspit and put in reach of any other sushi bar is served there too, with the same chance (0.4) as at the pit bar: half the stars (Up 0.5; 0.3 for the full bowl of the deep, 0.075 for a thin stock), the warmth hediff the same, and the review says it was "carried up out of the pit to be served here". The first taste of each leviathan in it counts at that bar as well (backlog 351). The first time, a message: the diners at that counter want to know where it came from. The pit bar's own first-bowl message is kept for the pit bar. No new ErrorOnce (the call in SushiBar.cs keeps 81241253). Not tested in game.
+
+### Cloud bar round (14 Dec), the slayer's bowl
+
+Backlog 355 (PitDeepBowl.cs). A diner served any bowl of the leviathan stock, at any bar, who struck the last blow on one of the leviathans whose bones went into it (PitLeviathanRecord.slayerId) tastes which fat is theirs: a quarter star more (SlayerStars, not halved off the pit bar, on top of the full or thin stock), a line in the review naming the leviathan, and OS_Bar_SlayersBowl (+4, a day). Slayer of two in one bowl: both named, the same quarter star. The first time, a message. ErrorOnce 81241290. Not tested in game.
+
+### Cloud bar round (14 Dec), the two of them together
+
+Backlog 319 (Regulars.Together in BarProgress.cs; BarWorld.toldPairs, saved; the call in SushiBar.cs after the lapsed regulars' return). WORD OF THE LAPSED now remembers who told whom ("told id:teller id"). When the told regular is next served, if the one who told them is on the same map, alive and about, they take the stool beside them: half a star (TogetherStars), "on the stool beside <teller>, who had told them to come"; and the teller, served at any bar the same day, gets the same half star once, "on the stool beside <told>, whom they had told about the place". The pair is forgotten when the told one next eats, together or not. The first time, a message. Not at a feast. ErrorOnce 81241295. Not tested in game.
+
+### Cloud bar round (14 Dec), the stock pot that never empties
+
+Backlog 358 (PitDeepBowl.Pot; PitLeviathans.masterStock, saved). Whenever a bowl of the leviathan stock is served, the bones of each leviathan in it go into the pit counter's master stock, once each, in order; every bowl after that remembers all of them, so a bowl made from one leviathan counts every leviathan in the pot for the bowl of the deep (three), the first tastes and the slayer's bowl. A message when new bones go in (once the pot holds more than one). From five, every bowl is the legendary stock: LegendStars (0.3) more, halved when carried up, and the review says how many leviathans deep it is; the first time, a message. ErrorOnce 81241300. Not tested in game.
+
+### Cloud bar round (14 Dec), the patient's bowl
+
+Backlog 356 (PitPatientsBowl.cs: a MapComponent every 2500 ticks, and JobDriver_CarryDeepBowl; OS_CarryDeepBowl, OS_PitPatientsBowl, OS_PitThought_PatientsBowl in CesspitLeviathans.xml; PitDeepBowl.Remembers). A bowl of the deep within 16 cells of a sickbed is carried to a colonist lying in it who needs medical rest, by a free colonist who does doctoring, the way the fish stock is (Broth.cs). They hold it while the patient drinks (300 ticks). For a day the patient's injuries heal faster (x1.25), with a social memory of who brought it (+5 mood, +8 opinion) and Medicine 80 for the carrier. If the bowl remembers three leviathans (the master stock counts), the patient has the warmth of the bowl of the deep too. Once a day each (not while the healing lasts); nobody to carry it, nothing happens. The first time, a message. ErrorOnce 81241305/06. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
 ## Backlog of ideas (Part 6)
 Ranked. Build the top one fully, strike it, add new ones each round.
-1. **The house bottle on the shelf.** The house's own bottle is drawn on the shelf, larger and with a paper
+1. ~~**The house bottle on the shelf.**~~ Done 13 Dec (cloud). The house's own bottle is drawn on the shelf, larger and with a paper
     seal, its level falling as the cups go.
-2. **Aged for the house.** A vintage or aged bottle set aside as the house's own gives fifteen cups and a
+2. ~~**Aged for the house.**~~ Done 13 Dec (cloud). A vintage or aged bottle set aside as the house's own gives fifteen cups and a
     quarter more on the tip instead of a fifth.
-3. **A toast to the cook.** If the cook of the pourer's plate is the cook of the month, the toast is to them:
+3. ~~**A toast to the cook.**~~ Done 13 Dec (cloud). If the cook of the pourer's plate is the cook of the month, the toast is to them:
     the cook gets the mood as well, wherever they are.
-4. **Toasts remembered.** The ledger counts toasts drunk, and the tenth earns the host a title in the bar's
+4. ~~**Toasts remembered.**~~ Done 13 Dec (cloud). The ledger counts toasts drunk, and the tenth earns the host a title in the bar's
     inspect line ("a host who drinks with the house").
-5. **Thanked next visit.** A regular whose bottle was bought for them thanks whoever bought it if both are at
+5. ~~**Thanked next visit.**~~ Done 13 Dec (cloud). A regular whose bottle was bought for them thanks whoever bought it if both are at
     the bar again: a social memory both ways, and the buyer may become a regular's friend.
-6. **A bottle for the host.** A magnate who gives five stars sometimes buys the host a bottle instead: the
+6. ~~**A bottle for the host.**~~ Done 13 Dec (cloud). A magnate who gives five stars sometimes buys the host a bottle instead: the
     host's mood for three days, and the bottle joins the house's own cups.
-7. **The rival changes its menu.** A rival whose standing has fallen ten points by its own style gives it up
+7. ~~**The rival changes its menu.**~~ Done 13 Dec (cloud). A rival whose standing has fallen ten points by its own style gives it up
     and takes another: a letter says so, and the colony's bar is talked of for the old one for a quadrum.
-8. **Spying on the rival.** A regular can be asked (a gizmo, a little silver) to eat at the rival's and report:
+8. ~~**Spying on the rival.**~~ Done 13 Dec (cloud). A regular can be asked (a gizmo, a little silver) to eat at the rival's and report:
     for five days the ledger shows the rival's standing to a decimal and which dish it is pushing.
-9. **The rival's sign.** A rival seen off sends its old signboard with the purse: a decoration to hang by the
+9. ~~**The rival's sign.**~~ Done 13 Dec (cloud). A rival seen off sends its old signboard with the purse: a decoration to hang by the
     bar, worth beauty, with its name and the score in its description.
-10. **A rival comes to eat.** A quadrum after a feud ends, the old rival's owner comes as an ordinary diner: five
+10. ~~**A rival comes to eat.**~~ Done 13 Dec (cloud). A quadrum after a feud ends, the old rival's owner comes as an ordinary diner: five
     stars from them is written on the scroll beside their bar's name and doubles its beauty there.
 11. **Asked to stay.** On the poached cook's last day, if their mood has been good, a letter offers to keep them for good for more silver; refusing sends them home with a kind word for the bar.
 12. **The cook's old recipe.** A poached cook brings one dish style from the rival: while they work here, plates of that style score a little higher, and a colonist cook who works beside them keeps half of it after they leave.
@@ -5862,29 +6582,39 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 18. ~~**The spotless year.**~~ Done in round 1662. Four clean bills inside one year with no fine between them: a message at the last, and the bar's diners are a little less put out by a long wait for the rest of the year.
 19. **The slop pail.** A small pail building by the back door: food cleared from the ring goes into it in place of a stockpile, and the cat or a pen animal within reach eats from it.
 20. **Ready for the visit.** When the ring has no filth and nothing going off on the eve of the inspection, a quiet message says so once, and the host goes into the day a little calmer.
+11. ~~**Asked to stay.**~~ Done 13 Dec (cloud). On the poached cook's last day, if their mood has been good, a letter offers to keep them for good for more silver; refusing sends them home with a kind word for the bar.
+12. ~~**The cook's old recipe.**~~ Done 13 Dec (cloud). A poached cook brings one dish style from the rival: while they work here, plates of that style score a little higher, and a colonist cook who works beside them keeps half of it after they leave.
+13. ~~**Name over the door.**~~ Done 13 Dec (cloud). A cook loyal to the house can be given the bar's sign: a gizmo adds "kitchen of NAME" under the bar's label, their plates there score a little higher, and they take it hard if another cook is named instead.
+14. ~~**The loyal cook vouches.**~~ Done 13 Dec (cloud). While a loyal cook works the bar, a new colonist cook with less skill learns Cooking a little faster there, and is never the one the rival picks.
+15. ~~**The inspector's usual.**~~ Done 13 Dec (cloud). An inspector who has written three lines on the certificate asks for the same dish each time: have it on the board on inspection day and one fault is overlooked.
+16. ~~**Word from the inspector.**~~ Done 13 Dec (cloud). After a line on the certificate, the inspector tells the next bar along: for five days one extra diner a day comes saying the inspector sent them, and tips a little more.
+17. ~~**The certificate travels.**~~ Done 13 Dec (cloud). A gilt certificate moved to a second bar counts half its clean bills there for a season, so a new bar opens with some of the old one's name with the inspector.
+18. ~~**The spotless year.**~~ Done in round 1662. Four clean bills inside one year with no fine between them: a message at the last, and the bar's diners are a little less put out by a long wait for the rest of the year.
+19. ~~**The slop pail.**~~ Done 13 Dec (cloud). A small pail building by the back door: food cleared from the ring goes into it in place of a stockpile, and the cat or a pen animal within reach eats from it.
+20. ~~**Ready for the visit.**~~ Done 13 Dec (cloud). When the ring has no filth and nothing going off on the eve of the inspection, a quiet message says so once, and the host goes into the day a little calmer.
 21. ~~**Wet floor.**~~ Done in round 1500. For an hour after the mop has been round, a diner walking in may slip (a small stumble and a laugh from the bar, no injury): a short good memory for those who saw it and a short bad one for the one who slipped.
-22. **The apprentice's bucket.** With a mop and bucket by the bar, an apprentice with nothing to do mops by themselves and learns a little Social from the regulars who talk to them as they work.
-23. **Season box on the prep list.** Bills the catch board's prep list writes are ticked "fish in season only" by themselves when the board's own toggle says so, and the list notes which plates wait for a fish to come into season.
-24. **Best of the tank.** A second tick box on a dish bill, "finest fish first": among allowed fish the cook reaches for the highest grade in stock before the nearest.
-25. **In store on the calendar.** On the calendar page each fish at its best this season shows how many are in store beside its name, and those with none are marked so the fishers know what to go for.
-26. **Next season's notice.** Three days before the season turns the board gains a line naming the fish about to come into their best and the style about to come into fashion.
-27. **All the firsts.** Serving the first plate of every fish of a season before it ends is a feat: a letter, a point of reputation at each bar, and a line on the fame scroll with the year and season.
-28. **The first is saved.** A gizmo on a stack of in-season fish whose first is still pending, "keep for the first plate": cooks will not use it for anything but a bar order, so the triple tip is not lost to a colonist's lunch.
-29. **Farewell on the board.** In a season's last three days the catch board names the fish about to go out and how many of each are in store, under "last of the season".
-30. **Kept for next year.** A regular whose usual is a seasonal fish and who is served it on the first day of its season the year after says so: a strong good memory and a note in the guest book.
-31. **The wedding photograph.** After a wedding under fireworks the couple leave a small framed picture: a wall item for the bar, worth a little beauty, whose inspect text names them and the day.
-32. **Fireworks to order.** A crate of fireworks can be made at the crafting spot; with one in the bar's stock on a festival or wedding night the bursts go up at four stars in place of four and a half, and the crate is used.
-33. **The children's fireworks.** A child of the colony who watches the fireworks takes a stronger memory and, the next day, a little growth: they talk of nothing else.
+22. ~~**The apprentice's bucket.**~~ Done 13 Dec (cloud). With a mop and bucket by the bar, an apprentice with nothing to do mops by themselves and learns a little Social from the regulars who talk to them as they work.
+23. ~~**Season box on the prep list.**~~ Done 13 Dec (cloud). Bills the catch board's prep list writes are ticked "fish in season only" by themselves when the board's own toggle says so, and the list notes which plates wait for a fish to come into season.
+24. ~~**Best of the tank.**~~ Done 13 Dec (cloud). A second tick box on a dish bill, "finest fish first": among allowed fish the cook reaches for the highest grade in stock before the nearest.
+25. ~~**In store on the calendar.**~~ Done 13 Dec (cloud). On the calendar page each fish at its best this season shows how many are in store beside its name, and those with none are marked so the fishers know what to go for.
+26. ~~**Next season's notice.**~~ Done 13 Dec (cloud). Three days before the season turns the board gains a line naming the fish about to come into their best and the style about to come into fashion.
+27. ~~**All the firsts.**~~ Done 13 Dec (cloud). Serving the first plate of every fish of a season before it ends is a feat: a letter, a point of reputation at each bar, and a line on the fame scroll with the year and season.
+28. ~~**The first is saved.**~~ Done 13 Dec (cloud). A gizmo on a stack of in-season fish whose first is still pending, "keep for the first plate": cooks will not use it for anything but a bar order, so the triple tip is not lost to a colonist's lunch.
+29. ~~**Farewell on the board.**~~ Done 13 Dec (cloud). In a season's last three days the catch board names the fish about to go out and how many of each are in store, under "last of the season".
+30. ~~**Kept for next year.**~~ Done 13 Dec (cloud). A regular whose usual is a seasonal fish and who is served it on the first day of its season the year after says so: a strong good memory and a note in the guest book.
+31. ~~**The wedding photograph.**~~ Done 13 Dec (cloud). After a wedding under fireworks the couple leave a small framed picture: a wall item for the bar, worth a little beauty, whose inspect text names them and the day.
+32. ~~**Fireworks to order.**~~ Done 13 Dec (cloud). A crate of fireworks can be made at the crafting spot; with one in the bar's stock on a festival or wedding night the bursts go up at four stars in place of four and a half, and the crate is used.
+33. ~~**The children's fireworks.**~~ Done 13 Dec (cloud). A child of the colony who watches the fireworks takes a stronger memory and, the next day, a little growth: they talk of nothing else.
 34. **Fireworks seen from the sea.** Crew on a boat within sight of the bar when the fireworks go up get the memory too, and a visiting ship that saw them sends its people ashore to the bar the next evening.
-35. **Somebody at the stall.** With the apprentice free on a festival night they stand at the stall: sales come every twenty minutes in place of thirty and the apprentice learns a little Social from each.
-36. **Stall on market day.** When a trade caravan is on the map the stall sells one ordinary plate an hour to its people at the plain price, festival or not.
-37. **Lights on the lanterns.** On a festival night every bar lantern within six cells glows in the night's colour too, and each one lit adds a little to the beauty of the room until closing.
-38. **The festival year.** Keeping all four festivals in one year with fireworks at each is a feat: a letter at the fourth, a line on the fame scroll, and the bar's name rises by five.
+35. ~~**Somebody at the stall.**~~ Done 13 Dec (cloud). With the apprentice free on a festival night they stand at the stall: sales come every twenty minutes in place of thirty and the apprentice learns a little Social from each.
+36. ~~**Stall on market day.**~~ Done 13 Dec (cloud). When a trade caravan is on the map the stall sells one ordinary plate an hour to its people at the plain price, festival or not.
+37. ~~**Lights on the lanterns.**~~ Done 13 Dec (cloud). On a festival night every bar lantern within six cells glows in the night's colour too, and each one lit adds a little to the beauty of the room until closing.
+38. ~~**The festival year.**~~ Done 13 Dec (cloud). Keeping all four festivals in one year with fireworks at each is a feat: a letter at the fourth, a line on the fame scroll, and the bar's name rises by five.
 39. **The set is asked for.** Once a legendary tea set is on the scroll, now and then a visitor comes for the ceremony alone, asking for the set by name: no dish, a good fee, and a point of reputation.
-40. **A chipped cup.** A ceremony made by a host with low Art or in a foul mood may chip a cup: the set drops a quality, with a message, and a host who chips a named set takes it hard.
-41. **Their own cup.** A regular who has had the ceremony has a cup of their own in the jade set: the regulars list marks them, and on each later visit the host pours them tea from the pot unasked, half a star, if there is tea.
+40. ~~**A chipped cup.**~~ Done 13 Dec (cloud). A ceremony made by a host with low Art or in a foul mood may chip a cup: the set drops a quality, with a message, and a host who chips a named set takes it hard.
+41. ~~**Their own cup.**~~ Done 13 Dec (cloud). A regular who has had the ceremony has a cup of their own in the jade set: the regulars list marks them, and on each later visit the host pours them tea from the pot unasked, half a star, if there is tea.
 42. **Ceremony day.** Once a season the host may hold the ceremony for all honoured regulars at once (a gizmo): they are invited for one evening, the tea is poured for each, and the bar's name rises a point for every one who came.
-43. **Running low.** When a side the bar sets out (wasabi, soy, matcha, pickles) is down to its last three in the stock ring the board alert names it once a day, so it can be made before it runs out.
+43. ~~**Running low.**~~ Done 13 Dec (cloud). When a side the bar sets out (wasabi, soy, matcha, pickles) is down to its last three in the stock ring the board alert names it once a day, so it can be made before it runs out.
 44. ~~**The last of the matcha.**~~ Done in round 1620. The diner who gets the very last matcha in the bar's reach is told so by the host: a small good memory for them, and a message to the colony that there is none left.
 45. **Sweets for the children.** A child who comes in with a family party is given a matcha sweet without charge when there is one: the parents tip a little more and the child remembers the bar.
 46. **A box to take home.** A magnate who had a matcha sweet may buy a box of six to take away, if the bar has them: a tidy sale, and word of the bar travels (a point of reputation, once a season).
@@ -5902,21 +6632,37 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 58. **Paid by post.** A regular reminded who cannot come within the five days sends the silver by the next trader of their people: the tab is settled without a visit, less a tenth for the trader.
 59. **The slate on the wall.** A small chalk slate building by the bar lists the running tabs by name; guests who read it tip a little more, and a regular whose name is top of it for a season is embarrassed into settling.
 60. **Interest waived.** A button in the ledger waives a season's interest for one regular: they come back sooner for a season and say so in their next review.
+45. ~~**Sweets for the children.**~~ Done 13 Dec (cloud). A child who comes in with a family party is given a matcha sweet without charge when there is one: the parents tip a little more and the child remembers the bar.
+46. ~~**A box to take home.**~~ Done 13 Dec (cloud). A magnate who had a matcha sweet may buy a box of six to take away, if the bar has them: a tidy sale, and word of the bar travels (a point of reputation, once a season).
+47. ~~**The cook's cup.**~~ Done 13 Dec (cloud). A cook who has had tea before opening five days running asks for their own cup: a small lasting good mood while tea is in the ring at opening, and a small bad one the first day it is not.
+48. ~~**Tea for the apprentice.**~~ Done 13 Dec (cloud). With a third cup in the ring the apprentice drinks too, and for that evening learns from the host half as fast again.
+49. ~~**A word from a regular.**~~ Done in round 1671. A regular seated while the host is rattled notices and says something kind: the host is steadied for the rest of the night, and the regular's bond with the bar grows.
+50. ~~**The apprentice steps in.**~~ Done in round 1672. When the host is rattled and there is an apprentice, the apprentice takes the first long wait of the night themselves: no extra half star, and a little Social learnt.
+51. ~~**The warming pot.**~~ Done 13 Dec (cloud). A small pot stand for the counter that keeps sake warm without a fire in the ring, in any cold weather (outdoors under 5 degrees), burning a little wood a day.
+52. ~~**Cold sake in summer.**~~ Done 13 Dec (cloud). In summer a bar with an ice block in its ice box serves its sake chilled: the review says so, and diners with rich purses tip a little more for it.
+53. ~~**Syrup on the ice.**~~ Done 13 Dec (cloud). With a jar of berry syrup (a new small recipe from berries) in reach the shaved ice goes out red: every purse is offered it, and it sells for double.
+54. ~~**The ice seller's bell.**~~ Done 13 Dec (cloud).
+55. ~~**Friends at the door.**~~ Done in part 13 Dec (cloud): the queue, not the stool. A friend of the house is never kept in the queue: they are seated before strangers, and a full bar finds them a stool at the end if there is one free anywhere within reach.
+56. ~~**The friend brings a guest.**~~ Done 13 Dec (cloud).
+57. ~~**The runner's news.**~~ Done 13 Dec (cloud).
+58. ~~**Paid by post.**~~ Done 13 Dec (cloud).
+59. ~~**The slate on the wall.**~~ Done 13 Dec (cloud).
+60. ~~**Interest waived.**~~ Done 13 Dec (cloud).
 61. ~~**The clean slate drink.**~~ Done in round 1627. A regular who clears their slate on settling up day is stood a cup of sake if one is in reach: a good memory for them, and they come back sooner next quadrum.
 62. **Settling up lanterns.** If festival lanterns are up on settling up day the evening counts as a small festival: guests stay an hour longer and the stall, if there is one, sells to them.
 63. ~~**Find a regular.**~~ Done in round 1588. A small text box over the regulars' table filters the rows by name or usual as it is typed.
-64. **The card in the hand.** Clicking a regular's row on the ledger opens a small card: their visits, best review, what they have spent in all and when they are next expected.
+64. ~~**The card in the hand.**~~ Done 13 Dec (cloud).
 65. **The note in the post.** The cook really writes the note: a short job at the bar's counter with a brush, a little Social experience, and the letter leaves with the next caravan or visitor of that faction.
-66. **Word of the lapsed.** A lapsed regular written to who comes back and gives four stars tells one other lapsed regular, who is lapsed no longer.
+66. ~~**Word of the lapsed.**~~ Done 13 Dec (cloud).
 67. **Keeping the seat.** While a gold-card regular is on the map their named seat is held for them: nobody else is seated there until they have eaten or left.
 68. **Polish the brass.** The brass plates dull over a season; a colonist cleaning near the bar polishes them, and polished plates add a little beauty at each named seat.
 69. **Two at the counter.** A gold-card regular and the friend they brought are seated side by side when two neighbouring seats are free, and each review is a quarter star better for the company.
 70. **The friend's thanks.** A friend made a regular by their first order leaves a small gift of silver for the gold-card regular's tab, and says who it is for.
-71. **The one that got away.** Now and then a skilled fisher hooks something better than they land: a mote and a memory, and the catch board notes the day's near miss.
-72. **Teaching the eye.** A fisher who lands a prize or legendary fish gains a burst of Animals experience, and one watching from close by a little too.
-73. **Admiring the trophy.** Diners waiting for a seat near a mounted trophy pass the time looking at it: the wait counts for less, and one in ten asks who caught it, which pleases that colonist if they are on the map.
+71. ~~**The one that got away.**~~ Done 13 Dec (cloud). Now and then a skilled fisher hooks something better than they land: a mote and a memory, and the catch board notes the day's near miss.
+72. ~~**Teaching the eye.**~~ Done 13 Dec (cloud). A fisher who lands a prize or legendary fish gains a burst of Animals experience, and one watching from close by a little too.
+73. ~~**Admiring the trophy.**~~ Done 13 Dec (cloud). Diners waiting for a seat near a mounted trophy pass the time looking at it: the wait counts for less, and one in ten asks who caught it, which pleases that colonist if they are on the map.
 74. **The fisher's wall.** Three trophy boards mounted by one bar, each a different look, make a set: the ledger names it and visiting parties come a little more often.
-75. **Chalked on the sign.** While a specimen of the day is in store the signboard chalks a star beside the price, and wealthy guests are drawn to that bar first.
+75. ~~**Chalked on the sign.**~~ Done 13 Dec (cloud). While a specimen of the day is in store the signboard chalks a star beside the price, and wealthy guests are drawn to that bar first.
 76. **Shown at the counter.** The host carries the specimen of the day to the counter before cutting it: a short job, and every seated diner who sees it thinks a quarter star better of their own plate.
 77. **The apology walked.** The host sent to apologise really leaves: they walk to the map's edge, are gone the half day, and walk back in, tired but glad of it.
 78. **A gift with the apology.** If a fine dish or a bottle of sake is in reach when the host goes to apologise they take it along: the complaining faction's goodwill rises a little as well.
@@ -5932,7 +6678,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 88. ~~**Reading together.**~~ Done in round 1595. Two chairs by the guest book let two colonists read at once; doing so they talk about what is written and think better of each other.
 89. ~~**A star lost.**~~ Done in round 1499. Losing a whole star is marked too: a quiet message, the staff are a little low for a day, and winning it back within a season is remembered gladly.
 90. ~~**Stars on the ledger.**~~ Done in round 1514. The ledger's heading draws the same gold stars beside the reputation number, with the points still needed for the next half star.
-91. **Back in an hour.** A bar that is sold out with a cook at work on its bills shows "more coming" instead, and queueing guests wait half as long again before giving up.
+91. ~~**Back in an hour.**~~ Done 13 Dec (cloud). A bar that is sold out with a cook at work on its bills shows "more coming" instead, and queueing guests wait half as long again before giving up.
 92. ~~**The shutters.**~~ Done in round 1567. A bar that is shut or on its day off is drawn with wooden shutters across the counter instead of only the small closed sign.
 93. **A truce on prices.** After a price war the ledger offers a truce: both bars hold their markup for five days, and if they do the lost reputation comes back.
 94. **The dearest in town.** A bar whose markup has risen three days running while its reviews stayed at four stars or better is talked of as worth it: wealthy guests come first to that bar.
@@ -6196,6 +6942,64 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 298. **Out of tune.** A sickly or scarred fish put in with the choir spoils it: the dreams that night are all bad and the diners say the tank "groaned".
 299. **Ink letters.** A pot of squid ink and a cook with the artistic touch write the menu board in ink: menus written so are read by diners further off, and the queue grows.
 300. **The ink fight.** A frenzied or ferocious inky creature hurt in melee squirts ink: everyone next to it is blinded for a few seconds (a short hediff that cuts sight).
+301. **The finale.** Two crates of fireworks in stock on a festival night of four and a half stars make a finale: twenty bursts in place of ten, the last all at once, and the bar's name rises by six in place of four.
+302. **A crate gone up.** A crate of fireworks caught by fire goes off where it lies: bursts and a scare for anyone within three cells, and the bar's next festival is talked of as "the one where the crate went up".
+303. ~~**Mended with gold.**~~ Done 13 Dec (cloud).
+304. ~~**The steady hand.**~~ Done 13 Dec (cloud).
+305. **The cup on its hook.** The honoured regulars' own cups hang on a little rack drawn beside the jade set, one hook each; a regular who lapses has their cup turned down on its hook until they come back.
+306. **A cup for the friend.** A regular with their own cup who brings the friend of a gold card has the friend poured tea from the same set, a quarter star more for both.
+307. **The apprentice pours.** An apprentice who has had tea before opening ten days running may pour the ceremony themselves on a night the host is away: the same as the host's, less a quarter star, and a good deal of Social for them.
+308. **A cup left out.** On the night after a regular with their own cup dies or leaves for good, the host sets their cup out on the counter, full, by their empty stool: every regular who sees it that evening takes a small sad memory together, and the bar's regulars are a little closer.
+309. **The syrup of the season.** Other fruits make other syrups: citron in spring (yellow, a quarter star for a diner who likes it sour), agave in the desert (amber, keeps a whole year), and a pit-berry syrup from the glow gardens that makes the cup glow faintly at night, sold to the curious at triple.
+310. **The child's red cup.** A visiting child given shaved ice red with syrup remembers it as the best thing of the visit, and the party comes back in the next summer asking for it.
+311. ~~**The pot for a guest.**~~ Done 13 Dec (cloud).
+312. ~~**Warm stones.**~~ Done 13 Dec (cloud).
+313. ~~**The ice for the children.**~~ Done 13 Dec (cloud).
+314. **The trader's letter.** A tab paid by post comes with a few lines from the regular, read out at the bar: the first diner of their people that day is told how they are getting on, and is a little more patient for it.
+315. **The guest's own guest.** A regular won as a friend of the house's guest brings somebody of their own the next season, and the chain is remembered in the ledger: who brought whom, back to the first friend.
+316. **The runner gets it wrong.** One time in ten the runner's news is only gossip: the board says so the morning after, and the cook who made a pot of it for nobody takes a small bad memory, or a small good one if it sold anyway.
+317. **Rubbed off the slate.** A regular who settles at the bar asks the host to rub their name off the slate there and then: a small good memory for them, and the other names on it look a little longer at their sums.
+318. **The waiver remembered.** A regular let off a season's interest who later becomes a friend of the house brings it up at the toast: the bar's name rises a point, once.
+319. ~~**The two of them together.**~~ Done 14 Dec (cloud), the teller's half star at any bar that day. A lapsed regular told by another who comes in with them on the same evening takes the stool beside them: half a star each for the company.
+320. **The card kept back.** A regular whose card shows a hundred visits is given a card of their own to keep, the bar's name stamped on it in gold: they show it at any bar of the colony's and are seated first there too, and a guest who sees it asks how to get one.
+321. ~~**The board in order.**~~ Done 13 Dec (cloud).
+322. ~~**The bones of the board.**~~ Done 13 Dec (cloud), but not the festival stall.
+323. ~~**Bushi of the year.**~~ Done 13 Dec (cloud).
+324. ~~**The bushi plane.**~~ Done 13 Dec (cloud).
+325. ~~**The steady hand's cup.**~~ Done 13 Dec (cloud).
+326. ~~**The fin re-steeped.**~~ Done 13 Dec (cloud).
+327. ~~**The plane passed down.**~~ Done 13 Dec (cloud). A bushi plane that has shaved a hundred plates is worn to the hand of whoever drew it most: they shave a quarter star better with it, and if the plane passes to another cook the review says whose plane it was.
+328. ~~**The fin saved for a friend.**~~ Done 13 Dec (cloud). A regular given hirezake on a night their friend is not at the bar may ask for the fin to be kept back dry: the next evening the friend comes, it goes into their cup, half a star more for them and a small memory for both.
+329. ~~**The cup handed on.**~~ Done 13 Dec (cloud).
+330. ~~**The jar at the festival.**~~ Done 13 Dec (cloud). The jar of stick cards can be carried to a festival and set out on the stall: guests at the stall read the cards, and the bar's name rises a little more than it would for the festival alone.
+331. ~~**The plane left to the apprentice.**~~ Done 13 Dec (cloud). When the cook a bushi plane is worn to leaves the colony or dies, the plane passes to their apprentice if they have one: it is worn to the new hand in fifty plates, not a hundred, and the first plate shaved with it is reviewed in the old cook's name.
+332. ~~**The fin that went round.**~~ Done 13 Dec (cloud).
+333. ~~**A card for the jar.**~~ Done 13 Dec (cloud).
+334. ~~**The plane's own name.**~~ Done 13 Dec (cloud).
+335. ~~**The fin's own cup.**~~ Done 13 Dec (cloud). A regular who has been given a kept fin (328) and then gives one on themselves (332) is offered hirezake in a cup kept for it at the bar, lidded in lacquer: a quarter star, and the cup is lent to nobody else.
+336. ~~**The ash glaze.**~~ Done 13 Dec (cloud).
+337. ~~**Pele's tears on the counter.**~~ Done 13 Dec (cloud). A dish of Pele's tears set on a bar's counter catches the lamplight: at night it is a small light of its own, and a diner who asks what they are is told, and the evening is a little better for the story.
+338. ~~**The cup that waits.**~~ Done 13 Dec (cloud).
+339. ~~**Two cups, one fin.**~~ Done 13 Dec (cloud). Two diners who each have their own cup (335) and are at the bar the same night may ask for one fin between them: it goes in one cup, burns, and is moved to the other for the second pour (tsugizake for two), a quarter star each and a good opinion of each other.
+340. ~~**Spicule glass.**~~ Done 13 Dec (cloud).
+341. ~~**The slayer at the counter.**~~ Done 13 Dec (cloud). The colonist who struck the last blow at a leviathan is its slayer: when its dish is served with them by the bar, the diner asks how it was done and they tell it, half a star more.
+342. ~~**The slayer's toast.**~~ Done 13 Dec (cloud).
+343. ~~**A hunter of the deep.**~~ Done 13 Dec (cloud).
+344. ~~**The place laid.**~~ Done 13 Dec (cloud).
+345. ~~**The story bought.**~~ Done 13 Dec (cloud).
+346. ~~**The eye in brine.**~~ Done 13 Dec (cloud).
+347. ~~**The night of the deep.**~~ Done 13 Dec (cloud).
+348. ~~**The bowl of the deep.**~~ Done 13 Dec (cloud).
+349. ~~**The hall of the deep.**~~ Done 14 Dec (cloud). Three or more leviathans' trophies in one bar's reach: a hall of the deep, more stars for each, and the bar's name rises the first time it shows each new number.
+350. ~~**The trophy's night.**~~ Done 14 Dec (cloud), without the half price.
+351. ~~**The leviathan stock.**~~ Done 14 Dec (cloud), on the bowl of the deep's stock (backlog 348) rather than a new ingredient: any bowl of it, of one leviathan or three, counts as each one's first serving at that bar.
+352. ~~**Name the dish.**~~ Done 14 Dec (cloud), without the cook's skill or the free meal.
+353. ~~**The stock carried up.**~~ Done 14 Dec (cloud), with the same chance as at the pit bar rather than with the soup course.
+354. ~~**Broth for the sick bay.**~~ Moved to 356, made smaller. A bowl of the deep fed to a colonist in a medical bed by whoever is tending them: the warmth for a day and a little faster healing, once a day; the patient remembers who brought it.
+355. ~~**The slayer's bowl.**~~ Done 14 Dec (cloud), not halved when carried up: it is the slayer's tongue, not the bar's. When a leviathan's slayer is served a bowl of the deep with that leviathan's bones in it, they taste which fat is theirs: a quarter star more, a line in the review, and a good memory.
+356. ~~**The patient's bowl.**~~ Done 14 Dec (cloud): carried by a doctor, as the broth is; injury healing x1.25 for a day, the warmth only if it is the bowl of the deep. (Was 354, made smaller.) The bowl of the deep can be carried to a colonist in a medical bed as a meal by whoever is tending them; eaten in bed it gives the warmth and a little faster healing (a day's hediff); once a day.
+357. **The bowl at the graveside.** A bowl of the stock with the bones of a leviathan in it, set on the grave of the colonist who slew it, at the anniversary: the bar's name rises a little and everyone who sees it remembers them.
+358. ~~**The stock pot that never empties.**~~ Done 14 Dec (cloud): the bones go in when a bowl is served, not made, and the legendary bowl is a third of a star better. The pit counter keeps a master stock going: each time a new leviathan falls and its bones go in, the stock gets one step deeper (a bowl of it remembers every leviathan ever added), up to a cap; after five, the bowl is legendary.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

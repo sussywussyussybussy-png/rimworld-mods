@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, I (PitStratumLife.cs, 13 Dec): one creature more for each of four places of the ninth layer. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TorchUsher</defName>
+    <label>usher</label>
+    <description>A black fish the size of a hand, a splitfin flashlight fish, with under each eye a bean of pale green light so bright it throws a beam. It turns the lights on and off by rolling them down into a pocket of black skin, on, off, on, and it goes along the drowned cinema's rows at night doing it, as the usherettes once did with their torches. Whatever lies hidden near it, it finds.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TorchUsher</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Weatherfish</defName>
+    <label>weatherfish</label>
+    <description>A long brown loach, as long as a forearm and as thin as a finger, mottled dark, with a stripe down each side and a ring of barbels round its mouth. It lives in the meal on the drowned watermill's flagstones and hoovers it up, and the dust and the muck with it, and it is always dusted white along the back. Weatherfish were kept in jars in mills once: they thrash about when a storm is coming.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Weatherfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Ponyfish</defName>
+    <label>ponyfish</label>
+    <description>A small fish deep and flat as a coin, bright silver, with a little tube of a mouth it can shoot out to snatch with. Inside it is a light it keeps in its gut and shows through a clear window in its side, in flashes, like the drowned lighthouse's lamp going round. When a hunter goes for a diver near it, it flashes, and the diver sees it coming.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Ponyfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GlassCatfish</defName>
+    <label>glass catfish</label>
+    <description>Little catfish as long as a finger and as clear as the glass garden's glass: nothing shows of them but a thread of spine, the fine ribs, a small silver sac behind the head, two black eyes and two whiskers. They hang in shoals among the glass flowers, all facing the same way, all quivering. A diver who stands in among them is as hard to see as they are, and a hunter going for one loses them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GlassCatfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- a ponyfish flashed, and the diver saw the hunter coming (PitStratumLife.Flash) -->
+  <HediffDef>
+    <defName>OS_PitBeamWarned</defName>
+    <label>saw it coming</label>
+    <description>A ponyfish flashed its light just as a hunter went for them, and they saw it coming and moved.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.95, 0.7)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>600</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>1.2</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

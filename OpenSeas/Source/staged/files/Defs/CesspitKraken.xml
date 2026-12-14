@@ -67,4 +67,85 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 374: sucker rings shed along the arms (PitPlacesH.KrakenLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShedSuckerRings</defName>
+    <label>shed sucker rings</label>
+    <description>The horny rings that line the kraken's suckers, shed as the arms rub along the floor the way a snake rubs off its skin, and lying where they fell: pale horn, toothed all round the inside, some as wide as a dinner plate and some no bigger than a bracelet, a few cracked through, one with a rag of pink skin still on it. The silt shows through the middle of each. There are always new ones in the morning, and nobody has seen them fall. Taken apart: a ring sound enough to keep.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShedSuckerRings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.03</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 375: the ShedSuckerRings's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShedSuckerRingsLit</defName>
+    <label>shed sucker rings, scavengers on them</label>
+    <description>Shed sucker rings at night with the scavengers at them: a cloud of tiny glowing things no bigger than grains of rice, come up out of the silt to pick the rings clean, so each one lies in a drift of blue-green sparks that scatter when a foot comes near and settle again. By morning the horn is white. Taken apart: a ring sound enough to keep.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShedSuckerRingsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.03</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,225,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 409: the kraken's garden's arm drags and spat beaks (PitPlacesH.cs, KrakenLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ArmDrags</defName>
+    <label>arm drags</label>
+    <description>Where an arm tip dragged across the silt in the night: a long groove ploughed into the floor, curling the way the arms curl, its lips heaped up on either side and the round prints of the suckers pressed down along one edge, smaller and smaller toward the end, where the tip lifted off and left a little fan of silt. They cross the open floor well away from any arm that is standing, and none of them leads back to a hole.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ArmDrags</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SquidBeaks</defName>
+    <label>spat beaks</label>
+    <description>What the kraken coughs up after a meal, as a sperm whale does: a heap of squid beaks, black and glossy at the hooked points and going brown and clear toward the thin wings the jaw muscles held, a pale amber pen or two lying among them, all on a dull slick of old ink. The beaks are of squid a good deal bigger than any that has been seen down here.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SquidBeaks</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.04</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 411: the SquidBeaks's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SquidBeaksLit</defName>
+    <label>spat beaks, ink glowing</label>
+    <description>A heap of spat beaks at night: the slick of old ink under them shines a soft blue, the way the ink of the deepest squid does, flecked here and there with brighter points, and the black beaks lie on it in silhouette. Whatever the kraken ate was from a long way further down than this. Taken apart: nothing worth keeping.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SquidBeaksLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.04</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(110,160,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

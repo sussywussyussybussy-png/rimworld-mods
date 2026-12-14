@@ -133,4 +133,63 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BlownSheets</defName>
+    <label>blown sheets</label>
+    <description>Hospital sheets and a pillowcase blown off the drying lines by the laundry and lying crumpled on the drowned lawn, white gone grey, the laundry mark stitched in red in one corner. Nobody came out for them. The lines are still up. Taken up, it gives cloth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BlownSheets</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MedicineBottles</defName>
+    <label>medicine bottles</label>
+    <description>Small bottles lying in the grass outside the isolation pavilion where they were thrown out of its window: brown glass, a green one, the blue ribbed bottle they kept the poison in so a nurse would know it in the dark by touch, one broken. The labels have washed off all but one, which says "Twice daily".</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MedicineBottles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LimeLitter</defName>
+    <label>lime litter</label>
+    <description>What came down off the lime trees on the drowned hospital grounds: small heart-shaped leaves gone yellow and brown, and the pale winged bracts, each with its stalk of hard little fruits, that spin down in the autumn. There is no autumn here. They keep coming down.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LimeLitter</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 451: the MedicineBottles's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MedicineBottlesLit</defName>
+    <label>medicine bottles, lit</label>
+    <description>Medicine bottles at night: the night ward's clock faces were painted with radium, and the paint was mixed in these, and thrown out of the isolation pavilion's window when it was done. The glass glows a soft green in the grass. Nobody should pick them up. Taken apart: broken glass, carefully.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MedicineBottlesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(150,255,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
