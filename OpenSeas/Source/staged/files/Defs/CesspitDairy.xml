@@ -149,4 +149,44 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 514: the pasture round the drowned dairy: thistles, hoofprints, a milking stool left out (PitPlaces10.cs, DairyLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Thistles</defName>
+    <label>pasture thistles</label>
+    <description>A clump of spear thistles standing up out of the pasture, the cows having eaten round them and left them: grey-green leaves all prickles, and the purple brushes on top still out, under the water, as if it were high summer. A goldfinch's worth of down is caught in one of them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Thistles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HoofPrints</defName>
+    <label>hoofprints</label>
+    <description>Cloven hoofprints trodden deep into the wet pasture, a lane of them going in toward the byre where the herd came in to be milked, morning and evening, so many times that the grass never grew back in them. Some of them are fresh. There are no cows.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HoofPrints</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MilkingStools</defName>
+    <label>milking stool</label>
+    <description>A three-legged milking stool left out in the pasture where whoever milked last stood up from it, a pail on its side beside it and the milk long gone out of it. The seat is worn hollow and shiny. Taken apart for the wood.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MilkingStools</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

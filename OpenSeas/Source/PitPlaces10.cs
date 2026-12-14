@@ -146,6 +146,38 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 514) the pasture round the farm was still bare in great patches between the cow pats and the buttercups:
+            // thistles the cows will not eat, standing up purple out of the grass; the hoofprints where the herd came in to
+            // be milked, trodden deep in lines towards the byre; and here and there a three-legged milking stool left out in
+            // the grass, a pail tipped beside it. On the grass only, never in the house, the dairy, the byre or the sheds,
+            // nor near the middle, nor crowding what is down
+            ThingDef thistleD = F("Thistles"), hoofD = F("HoofPrints"), stoolD = F("MilkingStools");
+            for (int z = 8; thistleD != null && hoofD != null && stoolD != null && z < p.H - 8; z += 4)
+                for (int x = 8; x < p.W - 8; x += 4)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-1, 1), 0, z + Rand.RangeInclusive(-1, 1));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 1.5f) || c.GetTerrain(p.map) != grass) continue;
+                    bool kept = false;
+                    for (int r = 0; r < keepOut.Length && !kept; r++) if (keepOut[r].ExpandedBy(1).Contains(c)) kept = true;
+                    if (kept) continue;
+                    float roll = Rand.Value;
+                    float toByre = (c.ToVector3() - B.CenterVector3).magnitude;
+                    ThingDef what;
+                    if (roll < (toByre < 40f ? 0.2f : 0.08f)) what = hoofD;
+                    else if (roll < 0.30f) what = thistleD;
+                    else if (roll < 0.32f) what = stoolD;
+                    else continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
     }
 }
