@@ -1487,6 +1487,38 @@ ringers, the grouper that knock the bells at night, ring for it.)
   30-50, gold 5-12 and components 2-4 (its iron, the crew's rings, the air pump).
 - **Built (14 Dec, cloud):** `Knell` in `PitKnell.cs`. Art: `tools/cesspit-art/art_knell.py`.
 
+### 41. The Showcase — the upturned aquarium
+
+A hermit crab the size of a cart living in the aquarium's great show tank for a shell: a long glass tank in a green
+brass frame, tipped on its side with the open top to the front and cracked across one corner, half full of water, with
+weed, a little painted castle and goldfish inside. Out of the open end come its stalked eyes, its red-and-white banded
+legs, a little cutting claw and one huge orange crusher claw. The keepers' plate on the frame says THE STAR OF THE
+COLLECTION. (The gawpers, the crowds of fish that drift along the glass looking in, are its audience.)
+
+- **Why it comes:** by itself while divers are on the layer, more at the keepers' feeding times (ten and three); sooner
+  when they take apart the dry tanks or the feed carts; soonest when they kill the gawpers (when the audience thins, it
+  comes out to see why). Omen: every pane of glass in the aquarium creaks at once and every lamp in the dry rooms
+  flickers.
+- **The shards:** a diver within 10, three times in five: a fan of seven glass lanes at the diver, then a second fan
+  offset by half a gap (a third enraged; cut, a short stun). Stand between the first fan's lanes, then step into where
+  they were.
+- **Feeding time:** a diver within 20, three times in five: a five-by-five chequer of flakes round the diver, and its
+  goldfish boil up after them, the dark squares and then the light (and the dark again enraged; cut, a stun). Stand on a
+  light square, then step to a dark one.
+- **The crusher:** otherwise: the great claw reaches along the floor at the diver (a lane, blunt) and snaps shut where
+  they were a moment later (cut, a long stun). Enraged, it reaches twice, the second to one side.
+- **Signature, closing time:** the lights go out down the aisles: eleven lanes across the floor parallel to the line to
+  the diver, the odd ones and then the even ones, four times (five, then six, at the later phases). Step sideways from one
+  to the next. At its last stand the shards too.
+- **Volley:** "the glass flies", a fan (cut). **Desperation:** "every tank in the aquarium breaks at once", the cross
+  (cut).
+- **It fights to the end.**
+- **Dishes:** showcase kani korokke (cooked; social impact +0.2 for a day, the star of the collection) and showcase kani
+  sashimi (raw; sight +0.12 for a day, through clean glass).
+- **Slain:** the little painted castle from its tank, in a brass-framed case on a stand (OS_PitShowcaseCastle), and from
+  the gravel steel 20-35, silver 40-80 and components 1-3 (the brass frame, the coins thrown in for luck, the pump).
+- **Built (14 Dec, cloud):** `Showcase` in `PitShowcase.cs`. Art: `tools/cesspit-art/art_showcase.py`.
+
 ### The Zodiac Ray (the drowned planetarium, summoned)
 
 - **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
@@ -1580,5 +1612,5 @@ ringers, the grouper that knock the bells at night, ring for it.)
 5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
    fossil bed (13 Dec); the eighth's is still to come.
 6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec); the drowned library's is the Shusher
-   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec). The rest of the strata (the drowned hall, the glass garden, the orchard, the underside, the salt cathedral...)
+   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec). The rest of the strata (the drowned hall, the glass garden, the orchard, the underside, the salt cathedral...)
    are still without one.

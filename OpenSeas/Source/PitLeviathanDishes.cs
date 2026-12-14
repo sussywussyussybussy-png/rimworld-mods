@@ -228,6 +228,10 @@
 //    iron pot; cooked, a stove too) and its eater is steadied for a day (OS_PitKnellHum: mental break threshold -0.06);
 //    knell kurage (OS_Dish_Signature_KnellKurage, crisp raw strips with ponzu and sesame; raw) and its eater moves to the
 //    beat for a day (OS_PitKnellBeat: move speed +0.3).
+//  - THE SHOWCASE (14 Dec): showcase kani korokke (OS_Dish_Signature_Showcase, its claw meat in a white sauce, crumbed
+//    and fried; cooked, a stove too) and its eater is the star of the collection for a day (OS_PitShowcaseStar: social
+//    impact +0.2); showcase kani sashimi (OS_Dish_Signature_ShowcaseSashimi, the claw meat raw in long strands on shaved
+//    ice; raw) and its eater sees as if through clean glass for a day (OS_PitShowcaseGlass: sight +0.12).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -303,6 +307,7 @@ namespace OpenSeas
         public const string OldBlueThermidorDef = "OS_Dish_Signature_OldBlue", OldBlueOdoriDef = "OS_Dish_Signature_OldBlueOdori", OldBlueCookDef = "OS_PitOldBlueThermidor", OldBlueShellDef = "OS_PitOldBlueShell";
         public const string OldLightYakiDef = "OS_Dish_Signature_OldLight", OldLightSomenDef = "OS_Dish_Signature_OldLightSomen", OldLightWatchDef = "OS_PitOldLightWatch", OldLightEyeDef = "OS_PitOldLightEye";
         public const string KnellNabeDef = "OS_Dish_Signature_Knell", KnellKurageDef = "OS_Dish_Signature_KnellKurage", KnellHumDef = "OS_PitKnellHum", KnellBeatDef = "OS_PitKnellBeat";
+        public const string ShowcaseKorokkeDef = "OS_Dish_Signature_Showcase", ShowcaseSashimiDef = "OS_Dish_Signature_ShowcaseSashimi", ShowcaseStarDef = "OS_PitShowcaseStar", ShowcaseGlassDef = "OS_PitShowcaseGlass";
         public const string LastExpressKabayakiDef = "OS_Dish_Signature_LastExpress", LastExpressUsuDef = "OS_Dish_Signature_LastExpressUsu", LastExpressTimeDef = "OS_PitLastExpressTime", LastExpressLampDef = "OS_PitLastExpressHeadlamp";
         public const string MidnightBraiseDef = "OS_Dish_Signature_Midnight", MidnightSashimiDef = "OS_Dish_Signature_MidnightSashimi", MidnightWorkDef = "OS_PitMidnightBraise", MidnightAwakeDef = "OS_PitMidnightAwake";
         public const string ShusherTempuraDef = "OS_Dish_Signature_Shusher", ShusherSashimiDef = "OS_Dish_Signature_ShusherSashimi", ShusherLearnDef = "OS_PitShusherTempura", ShusherHushDef = "OS_PitShusherHush";
@@ -390,6 +395,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_OldLightSomen", "OldLight" },
             { "OS_Dish_Signature_Knell", "Knell" },
             { "OS_Dish_Signature_KnellKurage", "Knell" },
+            { "OS_Dish_Signature_Showcase", "Showcase" },
+            { "OS_Dish_Signature_ShowcaseSashimi", "Showcase" },
             { "OS_Dish_Signature_MidnightSashimi", "Midnight" },
             { "OS_Dish_Signature_Sounder", "Sounder" },
             { "OS_Dish_Signature_SounderSashimi", "Sounder" },
@@ -502,6 +509,7 @@ namespace OpenSeas
             if (dn == LastExpressKabayakiDef || dn == LastExpressUsuDef) { LastExpressAte(p, dn == LastExpressUsuDef); return; }
             if (dn == OldLightYakiDef || dn == OldLightSomenDef) { OldLightAte(p, dn == OldLightSomenDef); return; }
             if (dn == KnellNabeDef || dn == KnellKurageDef) { KnellAte(p, dn == KnellKurageDef); return; }
+            if (dn == ShowcaseKorokkeDef || dn == ShowcaseSashimiDef) { ShowcaseAte(p, dn == ShowcaseSashimiDef); return; }
             if (dn == SounderAspicDef || dn == SounderSashimiDef) { SounderAte(p, dn == SounderSashimiDef); return; }
             if (dn == SkySearedDef || dn == MuktukDef) { SkyhornAte(p, dn == MuktukDef); return; }
             if (dn == DressedDef || dn == ClawSashimiDef) { GroundskeeperAte(p, dn == ClawSashimiDef); return; }
@@ -970,6 +978,23 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Knell's dishes: " + e, 81241664); }
         }
 
+        // the Showcase's dishes: the korokke's star turn, the sashimi's clean glass
+        static void ShowcaseAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? ShowcaseGlassDef : ShowcaseStarDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten showcase kani sashimi, the great claw's meat pulled raw into long sweet strands on shaved ice, and for a day they see as if through clean glass, every edge sharp.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten showcase kani korokke, the claw meat in white sauce, crumbed and fried, on a paper doily, and for a day they are the star of the collection: everyone wants to hear about it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Showcase's dishes: " + e, 81241673); }
+        }
+
         // Old Midnight's dishes: the braise's good time, the sashimi's late night
         static void MidnightAte(Pawn p, bool raw)
         {
@@ -1389,7 +1414,7 @@ namespace OpenSeas
             { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }, { "Lightcatcher", GlassSashimiDef },
             { "PitchWyrm", BlackSashimiDef }, { "Smasher", RainbowSashimiDef }, { "Shroud", JellySaladDef }, { "Vesper", VesperSashimiDef },
             { "Clearblood", ClearSashimiDef }, { "Fleeceworm", PlumeSashimiDef }, { "Skygazer", CheekSashimiDef },
-            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }, { "Quern", UsuDef }, { "Glory", TokorotenDef }, { "Undertaker", HakarlDef }, { "Fourlegs", RollmopsDef }, { "Widower", AmaebiDef }, { "RoadMother", RoadTartareDef }, { "Bloodletter", CarpaccioDef }, { "Shusher", ShusherSashimiDef }, { "Midnight", MidnightSashimiDef }, { "OldBlue", OldBlueOdoriDef }, { "LastExpress", LastExpressUsuDef }, { "OldLight", OldLightSomenDef }, { "Knell", KnellKurageDef }, { "Sounder", SounderSashimiDef }, { "Skyhorn", MuktukDef }, { "Groundskeeper", ClawSashimiDef }, { "Tongue", TongueNigiriDef }
+            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }, { "Quern", UsuDef }, { "Glory", TokorotenDef }, { "Undertaker", HakarlDef }, { "Fourlegs", RollmopsDef }, { "Widower", AmaebiDef }, { "RoadMother", RoadTartareDef }, { "Bloodletter", CarpaccioDef }, { "Shusher", ShusherSashimiDef }, { "Midnight", MidnightSashimiDef }, { "OldBlue", OldBlueOdoriDef }, { "LastExpress", LastExpressUsuDef }, { "OldLight", OldLightSomenDef }, { "Knell", KnellKurageDef }, { "Showcase", ShowcaseSashimiDef }, { "Sounder", SounderSashimiDef }, { "Skyhorn", MuktukDef }, { "Groundskeeper", ClawSashimiDef }, { "Tongue", TongueNigiriDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 

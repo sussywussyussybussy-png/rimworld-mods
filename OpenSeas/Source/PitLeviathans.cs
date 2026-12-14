@@ -247,7 +247,7 @@ namespace OpenSeas
             return LeviathanHealth;
         }
         public const int GraceTicks = 2500, OmenTicks = 2500;
-        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief(), new GrottoBull(), new Ironfoot(), new AmberSleeper(), new WreckBorer(), new LashViper(), new SteepleCrab(), new OldJaw(), new Listener(), new ZodiacRay(), new TheOther(), new Hoardmother(), new Stormwing(), new Cantor(), new Lightcatcher(), new PitchWyrm(), new Smasher(), new Shroud(), new Vesper(), new Clearblood(), new Fleeceworm(), new Skygazer(), new Barrenmaker(), new CinderIguana(), new Chainmother(), new Quern(), new Glory(), new Undertaker(), new Fourlegs(), new Widower(), new Tongue(), new Groundskeeper(), new Skyhorn(), new Sounder(), new RoadMother(), new Bloodletter(), new Shusher(), new Midnight(), new OldBlue(), new LastExpress(), new OldLight(), new Knell() };
+        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief(), new GrottoBull(), new Ironfoot(), new AmberSleeper(), new WreckBorer(), new LashViper(), new SteepleCrab(), new OldJaw(), new Listener(), new ZodiacRay(), new TheOther(), new Hoardmother(), new Stormwing(), new Cantor(), new Lightcatcher(), new PitchWyrm(), new Smasher(), new Shroud(), new Vesper(), new Clearblood(), new Fleeceworm(), new Skygazer(), new Barrenmaker(), new CinderIguana(), new Chainmother(), new Quern(), new Glory(), new Undertaker(), new Fourlegs(), new Widower(), new Tongue(), new Groundskeeper(), new Skyhorn(), new Sounder(), new RoadMother(), new Bloodletter(), new Shusher(), new Midnight(), new OldBlue(), new LastExpress(), new OldLight(), new Knell(), new Showcase() };
 
         public abstract string Key { get; }          // the record's key
         public abstract string Biome { get; }        // PitBiomes key of the one layer it lives on
@@ -2444,6 +2444,7 @@ namespace OpenSeas
                 case "LastExpress": kind = VolTrail; name = "it runs the line"; how = DamageDefOf.Blunt; col = new Color(1f, 0.85f, 0.45f); return;
                 case "OldLight": kind = VolFan; name = "the lens throws its light"; how = DamageDefOf.Burn; col = new Color(1f, 0.95f, 0.7f); return;
                 case "Knell": kind = VolTrail; name = "the bell ropes follow you"; how = DamageDefOf.Blunt; col = new Color(0.85f, 0.9f, 0.95f); return;
+                case "Showcase": kind = VolFan; name = "the glass flies"; how = DamageDefOf.Cut; col = new Color(0.8f, 0.95f, 1f); return;
                 case "Midnight": kind = VolTrail; name = "the seconds follow you"; how = DamageDefOf.Blunt; col = new Color(0.9f, 0.75f, 0.35f); return;
                 case "Sounder": kind = VolFan; name = "the floor drops away"; how = DamageDefOf.Blunt; col = new Color(1f, 0.7f, 0.75f); return;
                 case "Skyhorn": kind = VolTrail; name = "the lights fall"; how = DamageDefOf.Frostbite; col = new Color(0.4f, 1f, 0.6f); return;
@@ -2578,6 +2579,7 @@ namespace OpenSeas
                 case "LastExpress": kind = DespCross; name = "every line in the station runs at once"; how = DamageDefOf.Blunt; col = new Color(0.25f, 0.25f, 0.3f); return;
                 case "OldLight": kind = DespSpiral; name = "the lamp turns and turns"; how = DamageDefOf.Burn; col = new Color(0.85f, 0.2f, 0.2f); return;
                 case "Knell": kind = DespRain; name = "every bell on the field comes down"; how = DamageDefOf.Blunt; col = new Color(0.55f, 0.62f, 0.58f); return;
+                case "Showcase": kind = DespCross; name = "every tank in the aquarium breaks at once"; how = DamageDefOf.Cut; col = new Color(0.55f, 0.7f, 0.45f); return;
                 case "Midnight": kind = DespRipples; name = "every bell at once"; how = DamageDefOf.Blunt; col = new Color(0.75f, 0.85f, 1f); return;
                 case "Sounder": kind = DespCross; name = "every lead at once"; how = DamageDefOf.Blunt; col = new Color(0.7f, 0.72f, 0.78f); return;
                 case "Skyhorn": kind = DespRipples; name = "the whole song at once"; how = DamageDefOf.Blunt; col = new Color(0.7f, 0.5f, 1f); return;

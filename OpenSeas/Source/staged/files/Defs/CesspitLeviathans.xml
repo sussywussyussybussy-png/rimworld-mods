@@ -8915,4 +8915,194 @@
     </recipeUsers>
   </RecipeDef>
 
+<!-- ============================================================ The Showcase (the upturned aquarium, sooner by taking apart its dry tanks and feed carts or killing the gawpers; PitShowcase.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Showcase</defName>
+    <label>the Showcase</label>
+    <description>A hermit crab the size of a cart that lives in the upturned aquarium's great show tank for a shell: a long glass tank in a green brass frame, tipped on its side with the open top to the front, cracked across one corner, still half full of water, with weed and a little painted castle on the gravel inside and goldfish swimming round and round it. Out of the open end come its stalked eyes, its red-and-white banded walking legs, a little cutting claw and one huge orange crusher claw. The keepers' brass plate is still on the frame: THE STAR OF THE COLLECTION. Its claw meat makes croquettes, in a white sauce, crumbed and fried; raw, it pulls into long sweet strands, to be eaten on ice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Showcase</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitShowcaseCastle</defName>
+    <label>the Showcase's castle</label>
+    <description>The little painted castle out of the Showcase's tank, three towers and a drawbridge in chipped pink and gold, a goldfish's worth of arch under it, scrubbed of years of weed and set on a stand inside a small brass-framed glass case with the keepers' plate under it: THE STAR OF THE COLLECTION. A brass plate on the foot gives the date, and the depth, and says: it came out to see who was watching.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitShowcaseCastle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>10</Mass>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(200,230,255,0)</glowColor>
+      </li>
+    </comps>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Showcase</defName>
+    <label>showcase kani korokke</label>
+    <description>The Showcase's sweet claw meat folded into a thick white sauce, shaped into little logs, crumbed and fried golden, three of them on a paper doily in a pressed-glass dish like the aquarium's old tea room used, a wedge of lemon and a fan of shredded cabbage at the side. Whoever eats it is the star of the collection for a day: everyone wants to hear about it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureShowcase</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>410</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_ShowcaseSashimi</defName>
+    <label>showcase kani sashimi</label>
+    <description>The Showcase's great claw meat raw, pulled into long, sweet, translucent strands and heaped on shaved ice in a cut-glass bowl, with a little dish of vinegared soy and a curl of fresh wasabi, the claw's orange tip laid across the top. Whoever eats it sees as if through clean glass for a day, every edge sharp.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureShowcaseSashimi</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitShowcaseStar</defName>
+    <label>the star of the collection</label>
+    <description>Showcase kani korokke, and for a day the eater is the star of the collection: everyone wants to hear about it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.6, 0.3)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <SocialImpact>0.2</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitShowcaseGlass</defName>
+    <label>through clean glass</label>
+    <description>Showcase kani sashimi, and for a day the eater sees as if through clean glass: they see further, and sharper.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.8, 0.95, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>0.12</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Showcase</defName>
+    <label>make showcase kani korokke</label>
+    <description>Fold the Showcase's claw meat into a thick white sauce, shape it into croquettes, crumb them and fry them golden. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making showcase kani korokke.</jobString>
+    <workAmount>2400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Showcase</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Showcase</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Showcase>1</OS_Dish_Signature_Showcase>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_ShowcaseSashimi</defName>
+    <label>make showcase kani sashimi</label>
+    <description>Pull the Showcase's claw meat raw into long strands and heap them on shaved ice. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making showcase kani sashimi.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Showcase</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Showcase</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_ShowcaseSashimi>1</OS_Dish_Signature_ShowcaseSashimi>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

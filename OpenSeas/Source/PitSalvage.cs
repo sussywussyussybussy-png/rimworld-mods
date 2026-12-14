@@ -109,6 +109,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Old Light's lamp: " + e, 81241655); }
             try { Knell.Taken(previousMap, parent.Position, parent.def.defName); }           // the field's bells stripped (PitKnell.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Knell's bells: " + e, 81241662); }
+            try { Showcase.Taken(previousMap, parent.Position, parent.def.defName); }        // the aquarium's dry tanks and feed carts taken apart (PitShowcase.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Showcase's tanks: " + e, 81241671); }
             try { BarThornCutter.Cut(previousMap, parent); }      // a moon thorn cut, counted for the thorn-cutter's apprentice (BarThornCutter.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's count: " + e, 81241444); }
             try
