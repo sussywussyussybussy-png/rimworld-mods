@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 590 of the perfect cesspit: the drowned toyshop's tin tops, soldiers' fort, teddy bears and puppet theatre (PitPlaces21.cs, ToyshopLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TinTop</defName>
+    <label>tin top</label>
+    <description>A spinning top as big as a barrel, pressed tin printed in bands of red, blue and gold, lying tipped over on its side on the shop floor where it ran down, its plunger still up and a little rust coming through at the seam. Pushed, it rolls in a slow circle and hums, very low, for a long time. Taken apart: tin, which is steel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TinTop</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <Beauty>2</Beauty>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SoldierFort</defName>
+    <label>soldiers' fort</label>
+    <description>A toy fort in painted wood the size of a table, crenellated walls and four corner towers and a gatehouse with a drawbridge that still winds up, a blue flag on a pole in the green yard. A whole regiment of red-coated tin soldiers is drawn up in the yard in ranks, every one of them facing the gate, except two that have fallen over. Taken apart: wood, and a little tin.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SoldierFort</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <Beauty>3</Beauty>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TeddyPile</defName>
+    <label>teddy bears</label>
+    <description>A heap of the drowned toyshop's teddy bears in a corner where they have drifted together, brown and gold and one pink, worn bald on the tummies, button eyes, one with a blue ribbon still tied round its neck. They are all looking the same way. Taken apart: cloth, and stuffing.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TeddyPile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <Beauty>2</Beauty>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PuppetTheatre</defName>
+    <label>puppet theatre</label>
+    <description>A little puppet theatre, a booth striped red and white with a gilt pediment, its red curtains half drawn and a painted proscenium along the front. A long-nosed jester puppet in red and gold hangs over the playboard where it was left in the middle of a show, arms out, as if taking a bow. Taken apart: wood, and the curtains.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PuppetTheatre</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <Beauty>4</Beauty>
+    </statBases>
+  </ThingDef>
+</Defs>

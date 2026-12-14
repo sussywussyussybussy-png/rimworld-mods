@@ -32,6 +32,8 @@ namespace OpenSeas
             ThingDef shelf = F(PitToyshop.ShelfDef), horse = F(PitToyshop.HorseDef), dolls = F(PitToyshop.DollsDef), train = F("TrainTable"),
                 jack = F("JackInTheBox"), bench = F("ToymakerBench"), tools = F("ToolRack"), counter = F("Counter"), lamp = F("IronLamppost"),
                 seat = F("Bench");
+            ThingDef top = F("TinTop"), fort = F("SoldierFort"), teddies = F("TeddyPile"), puppets = F("PuppetTheatre");      // round 590
+            if (top == null) top = jack;
             int hw = Mathf.Min(p.W - 40, 156) / 2, hh = Mathf.Min(p.H - 52, 130) / 2;
             int cw = Mathf.Max(Mathf.CeilToInt(p.keep) + 13, (2 * hw) / 6);              // half the middle column's width
             int ch = Mathf.Max(Mathf.CeilToInt(p.keep) + 11, (2 * hh) / 6);
@@ -60,6 +62,7 @@ namespace OpenSeas
             p.Ring(p.MidV, p.keep + 1.5f, 0, 0f, delegate(IntVec3 q) { if (!p.Solid(q)) p.Floor(q, p.lo); });
             for (float a = 0f; a < 360f; a += 20f) { IntVec3 c = At(p, a, p.keep + 5f); Put(p, train, c.x, c.z); }
             for (float a = 10f; a < 360f; a += 40f) { IntVec3 c = At(p, a, p.keep + 9f); Put(p, jack, c.x, c.z); }
+            for (float a = 30f; a < 360f; a += 60f) { IntVec3 c = At(p, a, p.keep + 12f); if (Chance(0.6f)) Put(p, top, c.x, c.z); }     // (round 590) big tin tops spun out across the floor and fallen over
             // ---- the entrance: the windows either side of the doors, the counter
             for (int x = hall.minX; x <= hall.maxX; x++) for (int z = zs[0] + 1; z <= zs[0] + 3; z++) if (Mathf.Abs(x - mx) > 3) p.Floor(new IntVec3(x, 0, z), p.main);
             Put(p, horse, mx - 7, zs[0] + 2); Put(p, horse, mx + 7, zs[0] + 2);
@@ -100,14 +103,23 @@ namespace OpenSeas
             // ---- the trains (west): tables of them, and the games room (east): jack-in-the-boxes and shelves round the walls
             CellRect trains = Room(0, 1), games = Room(2, 1);
             Fill(p, trains, p.main); Fill(p, games, p.main);
+            // (round 590) the toy soldiers' fort in the middle of the trains, the puppet theatre at the head of the games room
+            Put(p, fort, trains.CenterCell.x, trains.CenterCell.z + 1);
+            Put(p, puppets, games.CenterCell.x, games.maxZ - 3);
             for (int x = trains.minX + 3; x <= trains.maxX - 3; x += 5)
                 for (int z = trains.minZ + 3; z <= trains.maxZ - 3; z += 5) if (Mathf.Abs(z - mz) > 2 || x < trains.maxX - 6) Most(p, train, x, z, 0.85f);
             for (int x = games.minX + 4; x <= games.maxX - 4; x += 6)
-                for (int z = games.minZ + 3; z <= games.maxZ - 3; z += 5) if (Mathf.Abs(z - mz) > 2 || x > games.minX + 6) Most(p, jack, x, z, 0.7f);
+                for (int z = games.minZ + 3; z <= games.maxZ - 3; z += 5) if ((Mathf.Abs(z - mz) > 2 || x > games.minX + 6) && !(Mathf.Abs(x - games.CenterCell.x) <= 3 && z >= games.maxZ - 6)) Most(p, ((x - games.minX) / 6 + (z - games.minZ) / 5) % 3 == 0 ? top : jack, x, z, 0.7f);
             for (int x = games.minX + 1; x <= games.maxX - 1; x += 2) { Most(p, shelf, x, games.minZ, 0.8f); Most(p, shelf, x, games.maxZ, 0.8f); }
             // ---- the back: the toymaker's workshop (east), the dolls' house room (middle), the second stockroom (west)
             CellRect work = Room(2, 2), dollsRoom = Room(1, 2), back = Room(0, 2);
             Fill(p, work, p.lo); Fill(p, dollsRoom, p.main); Fill(p, back, p.main);
+            // (round 590) the teddy bears, drowned in heaps in the corners of the dolls' house room and the back stockroom
+            foreach (CellRect tr in new[] { dollsRoom, back })
+            {
+                Most(p, teddies, tr.minX + 2, tr.minZ + 2, 0.85f); Most(p, teddies, tr.maxX - 2, tr.minZ + 2, 0.85f);
+                Most(p, teddies, tr.minX + 2, tr.maxZ - 2, 0.6f); Most(p, teddies, tr.maxX - 2, tr.maxZ - 2, 0.6f);
+            }
             for (int x = work.minX + 3; x <= work.maxX - 3; x += 5)
                 for (int z = work.minZ + 4; z <= work.maxZ - 3; z += 6) Most(p, bench, x, z, 0.85f);
             for (int x = work.minX + 1; x <= work.maxX - 1; x += 3) Most(p, tools, x, work.maxZ, 0.8f);

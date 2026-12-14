@@ -1461,6 +1461,10 @@ namespace OpenSeas
             { "TowelStack",     new[] { Y("Cloth", 4, 9) } },
             { "TowelStackLit", new[] { Y("Cloth", 4, 9) } },                                // round 263: its night twin
             { "SlipperBath",    new[] { Y("Steel", 8, 14) } },
+            { "TinTop",         new[] { Y("Steel", 3, 6) } },
+            { "SoldierFort",    new[] { Y("WoodLog", 6, 12), Y("Steel", 2, 4) } },
+            { "TeddyPile",      new[] { Y("Cloth", 8, 16) } },
+            { "PuppetTheatre",  new[] { Y("WoodLog", 10, 18), Y("Cloth", 4, 8) } },
             { "MassageSlab",    new[] { Y("BlocksMarble", 10, 20) } },
             { "IronSpherules",  new[] { Y("Steel", 1, 3) } },                                // round 427: a pinch of meteor iron
             { "IronSpherulesLit", new[] { Y("Steel", 1, 3) } },                              // round 427: its night twin
