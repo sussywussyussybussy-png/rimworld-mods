@@ -5436,7 +5436,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CinderIguana</defName>
     <label>Cinder Iguana</label>
-    <description>What basks on the black glass of the lava gardens: a marine iguana as long as a ship, black as the glass, its crest a row of spines like the teeth of a saw down its back, its blunt old face crusted white with the salt it sneezes out of its glands. It grazes the red weed off the hot rock. Its meat is seared on a stone from the gardens and eaten raw inside, or smoked over smoke fern.</description>
+    <description>What basks on the black glass of the lava gardens: a marine iguana as long as a ship, black as the glass, the orange of the gardens' cracks glowing between its scales, its crest a row of spines like the teeth of a saw down its back, its blunt old face crusted white with the salt it sneezes out of its glands. It swims with its legs folded back along its sides and its long toes webbed into fins, sculling with a tail flattened into a tall finned paddle, and a frill of red gills stands out behind its jaw. It grazes the red weed off the hot rock. Its meat is seared on a stone from the gardens and eaten raw inside, or smoked over smoke fern.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CinderIguana</texPath>
     </graphicData>

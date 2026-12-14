@@ -313,5 +313,5 @@ def seal_top():
 
 
 save_all('Fish_Pit_DeadLetterShark', ray(True), ray(False))
-save_all('Fish_Pit_SeaElephant', seal_side(), seal_top())
+# redrawn in art_redraw591.py: save_all('Fish_Pit_SeaElephant', seal_side(), seal_top())
 print('ok')

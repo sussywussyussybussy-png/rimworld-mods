@@ -10167,7 +10167,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SeaElephant</defName>
     <label>old jumbo</label>
-    <description>A vast grey seal, long-whiskered and very old, who very rarely comes back to the drowned menagerie and lies down in front of the biggest cage, whose door is open, as if waiting to be let in.</description>
+    <description>A vast scarred old bull seal, mottled grey and brown and crusted with barnacles, with a pink callused shield over his chest, rolls of fat at his neck, a great drooping trunk of a nose and bristling white whiskers, who very rarely comes back to the drowned menagerie and lies down in front of the biggest cage, whose door is open, as if waiting to be let in.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SeaElephant</texPath>
     </graphicData>

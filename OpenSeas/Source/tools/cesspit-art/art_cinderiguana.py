@@ -421,7 +421,7 @@ def smoked():
     dsave(im, 'SignatureCinderIguanaSmoked')
 
 
-save_all('Fish_Pit_CinderIguana', iguana_side(), iguana_top())
+# redrawn in art_redraw591.py: save_all('Fish_Pit_CinderIguana', iguana_side(), iguana_top())
 crest_trophy().save(os.path.join(T, 'Cesspit', 'PitCinderIguanaCrest.png'))
 tataki()
 smoked()
