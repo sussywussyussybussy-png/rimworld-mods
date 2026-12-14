@@ -6515,6 +6515,10 @@ Backlog 311. On a freezing evening (outdoors below 0) with the warming pot lit i
 
 - **349, the hall of the deep** (BarHallOfTheDeep.cs; in the review before the Old Jaw's helmet, ErrorOnce 81241271, and in the bar's text, 81241272). Three or more of the nine leviathans' trophies in one bar's reach make a hall of the deep: +0.3 stars for every diner, +0.1 for each past three (+0.9 with all nine), and the review counts them. The first time a bar shows each new number from three up, its name rises by 1 ("Hall:<bar>:<n>" in PitLeviathans.barServed); all nine, the whole deep, raises it by 3 more, once. A message each time. Not tested in game.
 
+### Cloud bar round (14 Dec), the trophy's night
+
+- **350, the trophy's night** (BarTrophyNight.cs; in the review after the slayer at the counter, ErrorOnce 81241273). A year to the day after a leviathan was first slain (firstSlainTick), and every year after, a bar with its trophy in reach keeps the night: that leviathan's dishes +0.5 stars and the review says how many years; the first served there that day raises the bar's name by 1 with a message ("Anniv:<bar>:<leviathan>:<year>"). Its slayer reviewed there that day is stood a drink by everyone: +0.5 stars, joy +0.3, OS_Bar_StoodADrink +5 for a day, a message, once. The half-price part of the idea was left out (the bar has no per-dish price hook that is safe to touch). Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6933,7 +6937,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 347. ~~**The night of the deep.**~~ Done 13 Dec (cloud).
 348. ~~**The bowl of the deep.**~~ Done 13 Dec (cloud).
 349. ~~**The hall of the deep.**~~ Done 14 Dec (cloud). Three or more leviathans' trophies in one bar's reach: a hall of the deep, more stars for each, and the bar's name rises the first time it shows each new number.
-350. **The trophy's night.** On the anniversary of a leviathan's slaying (the same day of the year) the bar with its trophy lays the trophy's leviathan dish at half price, and the slayer, if they come in, is stood a drink by every diner.
+350. ~~**The trophy's night.**~~ Done 14 Dec (cloud), without the half price.
 351. **The leviathan stock.** The bones left from a leviathan's butchering, boiled two days on the pit counter's stove, make a stock (a new ingredient): any soup at that bar made with it counts as that leviathan's dish for the first-serving fame, once.
 352. **Name the dish.** A cook of Cooking 15 who makes a leviathan's dish for the first time at a bar names it after the diver who slew it; the bar's menu calls it that afterwards, and that diver eats it there at no charge.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".

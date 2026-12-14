@@ -15792,6 +15792,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's dish reviewed: " + e, 81241069); }
             try { stars = PitSlayer.Review(this, def, stars, ref why); }      // THE SLAYER AT THE COUNTER (PitSlayer.cs, backlog 341)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the slayer at the counter: " + e, 81241232); }
+            try { if (!feast) stars = BarTrophyNight.Review(this, diner, def, stars, ref why); }      // THE TROPHY'S NIGHT: a year to the day (BarTrophyNight.cs, backlog 350)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the trophy's night: " + e, 81241273); }
             try { if (!feast) stars = PitSlayer.Hunter(this, diner, stars, ref why); }      // A HUNTER OF THE DEEP (PitSlayer.cs, backlog 343)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a hunter of the deep at the bar: " + e, 81241237); }
             try { stars = PitSlayer.PlaceLaid(this, def, stars, ref why); }      // THE PLACE LAID (PitSlayer.cs, backlog 344)
