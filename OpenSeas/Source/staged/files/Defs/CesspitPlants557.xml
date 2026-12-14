@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 557 (14 Dec): marrow plume for the whale fall, candle rush for the sponge cathedral, gumroot for the maw, each its biome's own plant instead of the plant it shared (Defs/Cesspit.xml's generators). -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_MarrowPlume</defName>
+    <label>marrow plume</label>
+    <description>Tufts of red feathery plumes on pale stalks that grow out of the whale fall's old bones, their roots sunk into the bone itself and drinking the marrow out of it. Where they have been longest the bone is pitted like a sponge, and little white and green mats grow between them. The whale feeds them for years after the eaters have gone.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>4</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/MarrowPlume</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_MarrowPlume</harvestedThingDef>
+      <harvestYield>3</harvestYield>
+      <growDays>7</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_MarrowPlume</defName>
+    <label>marrow plumes</label>
+    <description>A bundle of red plumes cut off at the bone, still feathery. The stalks are rich and nutty, with the faint sweetness of marrow; a cook strips the plumes off, slices the stalks thin, and fries them crisp in a little oil.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/MarrowPlume</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_CandleRush</defName>
+    <label>candle rush</label>
+    <description>Tall pale rushes that grow in rows down the sponge cathedral's nave, each topped with a brown seed head like a wick and over it a soft golden glow like a candle flame. No one lit them and nothing puts them out. Divers who keep the cathedral leave them where they stand.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>5</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/CandleRush</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_CandleRush</harvestedThingDef>
+      <harvestYield>3</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_CandleRush</defName>
+    <label>candle rush hearts</label>
+    <description>A bundle of candle rush hearts, peeled white and tied with a twist of the stem. Crisp and mild and a little sweet, like the heart of a young leek; sliced thin over raw fish, they look like pale coins.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/CandleRush</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Gumroot</defName>
+    <label>gumroot</label>
+    <description>Fat pink tubers half sunk in the maw's floor, swollen and glistening like gums, with hard white shoots coming up through them in rows like teeth. They grow where the maw is wettest, and nothing in the maw eats them, perhaps because they look like the maw.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>1</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Gumroot</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Gumroot</harvestedThingDef>
+      <harvestYield>4</harvestYield>
+      <growDays>9</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Gumroot</defName>
+    <label>gumroot</label>
+    <description>A heap of gumroot tubers, the tooth-shoots snapped off. Raw they are slimy; boiled, they go soft and starchy and faintly sweet, like a pink potato, and they fill a belly.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Gumroot</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18</MarketValue>
+      <Nutrition>0.08</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
