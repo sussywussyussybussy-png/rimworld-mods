@@ -74,6 +74,12 @@ CFG = {
     'Fish_Pit_SheetMusicJelly': dict(east=False),           # raised wings: the fins land on the wing
     'Fish_Pit_SteamJelly':      dict(east=False),
     'Fish_Pit_TillerCuttle':    dict(east=False),           # stands upright
+    'Fish_Pit_BroadsheetWhale': dict(east=False),           # spread wings / upright poses
+    'Fish_Pit_DiscoBallJelly':  dict(east=False),
+    'Fish_Pit_JackCrab':        dict(east=False),
+    'Fish_Pit_JackInTheBoxSquid': dict(east=False),
+    'Fish_Pit_PulseCrab':       dict(thin=4),               # its legs reach further back than its tail
+    'Fish_Pit_Turnkey':         dict(dorsal=0),             # its own sail is its dorsal fin
     'Fish_Pit_InnerTubeJelly':  dict(csize=0.75, pect=0.7),
     'Fish_Pit_ChainOfOfficeWhale': dict(pect=0.75),
 }
