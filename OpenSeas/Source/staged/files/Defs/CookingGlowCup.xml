@@ -106,4 +106,18 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE THORN-CUTTER'S GLOVES (BarThornCutter.cs, backlog 383): the old apprentice's gloves, handed on at the bar -->
+  <ThoughtDef>
+    <defName>OS_PitThornGloves</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>given the thorn-cutter's gloves</label>
+        <description>The old apprentice took their gloves down from beside the glow syrup and gave them to me in front of everyone at the bar. They are torn to rags on the thorn. I put them on anyway. They fit.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

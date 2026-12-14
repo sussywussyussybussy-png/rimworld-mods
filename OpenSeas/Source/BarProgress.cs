@@ -119,6 +119,8 @@ namespace OpenSeas
         public List<int> cupsOutDay = new List<int>();              // and the day each was gone
         public List<string> goneUsual = new List<string>();         // THE EMPTY STOOL'S PLATE (BarStoolKept.cs, backlog 372): "name\tdish" of each cup set out
         public List<int> thornIds = new List<int>(), thornCuts = new List<int>();   // THE THORN-CUTTER'S CUP (BarThornCutter.cs, backlog 380): moon thorns cut, by id
+        public int glovesFrom = -1, glovesGiven;                                       // THE THORN-CUTTER'S GLOVES (backlog 383): whose gloves hang by the syrup, and how many pairs were handed on
+        public bool glovesHung;
         public int crateSaver, crateSavedDay = -1;                  // THE CRATE THAT DID NOT GO UP (BarCrateSaved.cs, backlog 362): who, by id (0 none), and the day
         public string crateSaverName;
         public List<int> redCupFactions = new List<int>(), redCupYears = new List<int>();   // THE CHILD'S RED CUP (BarRedCup.cs, backlog 310)
@@ -1044,6 +1046,9 @@ namespace OpenSeas
                 while (thornCuts.Count < thornIds.Count) thornCuts.Add(0);
                 while (thornCuts.Count > thornIds.Count) thornCuts.RemoveAt(thornCuts.Count - 1);
             }
+            Scribe_Values.Look(ref glovesFrom, "osGlovesFrom", -1);
+            Scribe_Values.Look(ref glovesHung, "osGlovesHung", false);
+            Scribe_Values.Look(ref glovesGiven, "osGlovesGiven", 0);
             Scribe_Values.Look(ref crateSaver, "osCrateSaver", 0);
             Scribe_Values.Look(ref crateSaverName, "osCrateSaverName");
             Scribe_Values.Look(ref crateSavedDay, "osCrateSavedDay", -1);

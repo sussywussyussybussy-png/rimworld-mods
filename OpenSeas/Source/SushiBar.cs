@@ -16035,10 +16035,14 @@ namespace OpenSeas
                 else if (!feast && !rival)
                 {
                     Pawn apprentice = null;
+                    try { GlovesHandedOn(diner); }      // THE THORN-CUTTER'S GLOVES (BarThornCutter.cs, backlog 383)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's gloves: " + e, 81241459); }
                     try { apprentice = GlowHour() && InReach(GlowName) != null && InReach(IceName) != null ? ApprenticeHere(diner) : null; }      // THE THORN-CUTTER'S CUP (BarThornCutter.cs, backlog 380)
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's apprentice: " + e, 81241446); }
                     string glowWhy = GlowCup(diner, ref price, ref stars, apprentice != null && apprentice == diner);      // THE GLOW CUP (BarGlowCup.cs, backlog 377): after dark, for the curious
                     why += glowWhy;
+                    try { if (glowWhy.Length > 0 && !(apprentice != null && apprentice == diner)) why += GlovesDearer(ref price); }      // THE THORN-CUTTER'S GLOVES (backlog 383)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's gloves, dearer: " + e, 81241460); }
                     try { if (apprentice != null && glowWhy.Length > 0) why += ThornCup(diner, apprentice, ref stars); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's cup: " + e, 81241445); }
                 }
