@@ -286,6 +286,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XLIV: " + e, 81241443); }
             try { PitStratumLifeXLV.Tick(map); }  // the whipnose, the tubeshoulder, the cusk eel, the sea scorpion (PitStratumLifeXLV.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XLV: " + e, 81241458); }
+            try { PitStratumLifeXLVI.Tick(map); } // the sulphur eel, the silver dollar, the nudibranch, the abalone (PitStratumLifeXLVI.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XLVI: " + e, 81241470); }
             try { PitSpeciesEvents.Tick(map); }     // species events: the brood, the blanket, the tusking, the chorus (PitSpeciesEvents.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events: " + e, 81241156); }
             try { PitSpeciesEventsII.Tick(map); }   // species events II: the punch, the bloom, the carrion herd, the offering, the cloak (PitSpeciesEventsII.cs)

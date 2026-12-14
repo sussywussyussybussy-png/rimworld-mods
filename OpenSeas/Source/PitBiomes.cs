@@ -101,7 +101,7 @@ namespace OpenSeas
                 A("Fish_Pit_TarBeetle", "Fish_Pit_PitchConch", "Fish_Pit_SpikeSalmon", "Fish_Pit_PetroleumFly"), A("Fish_Pit_TarCroc", "Fish_Pit_Basilosaurus", "Fish_Pit_PitchLamprey", "Fish_Pit_Hagfish")),
             // Fish_Pit_BrimstoneShrimp is a brimstone alkali fly and Fish_Pit_SulphurBell a sulphur fire beetle since redesign 55 (9 Dec).
             new PitBiome(4, 3, "Sulphur", "the sulphur springs", "Yellow crusts and springs of hot, sour water, and a smell that comes through any helmet.",
-                A("Fish_Pit_BrimstoneShrimp", "Fish_Pit_SulphurSlug", "Fish_Pit_VentOctopus", "Fish_Pit_GiantTubeworm"), A("Fish_Pit_SulphurBell", "Fish_Pit_ScalyFoot", "Fish_Pit_Eelpout", "Fish_Pit_TorpedoRay")),
+                A("Fish_Pit_BrimstoneShrimp", "Fish_Pit_SulphurSlug", "Fish_Pit_VentOctopus", "Fish_Pit_GiantTubeworm", "Fish_Pit_SulphurEel"), A("Fish_Pit_SulphurBell", "Fish_Pit_ScalyFoot", "Fish_Pit_Eelpout", "Fish_Pit_TorpedoRay")),
             // ---- the deeper layers (spring; their summer, autumn and winter follow below)
             new PitBiome(5, 0, "Dark", "the pressing dark", "Dark, and heavy: the water presses on the chest and the ears. The rock walls lean in close.",
                 A("Fish_Pit_Inkwing", "Fish_Pit_HushRay", "Fish_Pit_Fangtooth", "Fish_Pit_Daggertooth", "Fish_Pit_Whipnose"), A("Fish_Pit_NeedleAngler", "Fish_Pit_BlindMaw", "Fish_Pit_Dragonfish", "Fish_Pit_BigfinSquid")),
@@ -110,7 +110,7 @@ namespace OpenSeas
                 A("Fish_Pit_Chorister", "Fish_Pit_BoneCarp", "Fish_Pit_BoneWorm", "Fish_Pit_SandDollar"), A("Fish_Pit_MarrowEel", "Fish_Pit_ChoirSpider", "Fish_Pit_Chimaera", "Fish_Pit_BlackDrum")),
             // Fish_Pit_MirrorStar is a mirror urchin and Fish_Pit_Reflection a reflection horned frog since redesign 57 (9 Dec).
             new PitBiome(7, 0, "Mirror", "the mirror floor", "The floor shines like a mirror, and every diver walks on their own reflection. It is quieter than anywhere above.",
-                A("Fish_Pit_Twinfish", "Fish_Pit_PaleSole", "Fish_Pit_Lookdown", "Fish_Pit_Cutlassfish"), A("Fish_Pit_Glassjaw", "Fish_Pit_MirrorStar", "Fish_Pit_Reflection", "Fish_Pit_Moony")),
+                A("Fish_Pit_Twinfish", "Fish_Pit_PaleSole", "Fish_Pit_Lookdown", "Fish_Pit_Cutlassfish", "Fish_Pit_SilverDollar"), A("Fish_Pit_Glassjaw", "Fish_Pit_MirrorStar", "Fish_Pit_Reflection", "Fish_Pit_Moony")),
             // Fish_Pit_UnbottomWyrm is an unbottom gorgonopsid since redesign 58 (9 Dec): it was a sea serpent like the rime serpent.
             new PitBiome(8, 0, "Unbottom", "the unbottom", "There is no bottom. Each hole opens on another floor of black stone and dark water, a little heavier than the last.",
                 A("Fish_Pit_Crownfish", "Fish_Pit_Drifter", "Fish_Pit_Cookiecutter", "Fish_Pit_Snailfish"), A("Fish_Pit_StarlessEel", "Fish_Pit_UnbottomWyrm", "Fish_Pit_VampireSquid", "Fish_Pit_GiantAmphipod")),
@@ -123,7 +123,7 @@ namespace OpenSeas
                 A("Fish_Pit_BrineShrimp", "Fish_Pit_Coelacanth", "Fish_Pit_BrineCrab", "Fish_Pit_Coffinfish", "Fish_Pit_CuskEel"), A("Fish_Pit_BrineLeech", "Fish_Pit_GoblinShark", "Fish_Pit_BrineSkater", "Fish_Pit_SeaToad")),
             // Fish_Pit_LatticeCrab is a lattice carrier shell since redesign 61 (9 Dec).
             new PitBiome(5, 3, "Sponges", "the sponge cathedral", "Glass sponges as tall as a person stand in rows like the pillars of a church, pale and see-through, and the water moving through them hums.",
-                A("Fish_Pit_LatticeCrab", "Fish_Pit_SeaPig", "Fish_Pit_BasketShrimp", "Fish_Pit_SpongeCrab"), A("Fish_Pit_GlassOctopus", "Fish_Pit_DeepAngler", "Fish_Pit_Rockfish", "Fish_Pit_Pyrosome")),
+                A("Fish_Pit_LatticeCrab", "Fish_Pit_SeaPig", "Fish_Pit_BasketShrimp", "Fish_Pit_SpongeCrab", "Fish_Pit_Nudibranch"), A("Fish_Pit_GlassOctopus", "Fish_Pit_DeepAngler", "Fish_Pit_Rockfish", "Fish_Pit_Pyrosome")),
             // Fish_Pit_BarnacleTurtle is a barnacle desmostylus and Fish_Pit_WreckWraith a wreck potoo since redesign 62 (9 Dec).
             new PitBiome(6, 1, "Graveyard", "the ship graveyard", "Wrecks. Every boat that ever went down the cesspit seems to have ended here, in heaps and in rows, with the weed growing through them.",
                 A("Fish_Pit_BarnacleTurtle", "Fish_Pit_GoliathGrouper", "Fish_Pit_Shipworm", "Fish_Pit_Wreckfish", "Fish_Pit_Wolffish"), A("Fish_Pit_WreckConger", "Fish_Pit_WreckWraith", "Fish_Pit_GhostNet", "Fish_Pit_WreckLobster")),
@@ -132,7 +132,7 @@ namespace OpenSeas
                 A("Fish_Pit_Krakenling", "Fish_Pit_SpermWhale", "Fish_Pit_FlamboyantCuttle", "Fish_Pit_Cockeye"), A("Fish_Pit_Kraken", "Fish_Pit_ColossalSquid", "Fish_Pit_HumboldtSquid", "Fish_Pit_SuckerOctopus")),
             // Fish_Pit_PearlStar is a pearl oystercatcher since redesign 64 (9 Dec).
             new PitBiome(6, 3, "Pearl", "the pearl beds", "Giant clams lie open in rows on pale sand, breathing slowly, and some of them hold pearls the size of a fist.",
-                A("Fish_Pit_PearlStar", "Fish_Pit_SeaOtter", "Fish_Pit_Pearlfish", "Fish_Pit_EagleRay"), A("Fish_Pit_Nautilus", "Fish_Pit_Oarfish", "Fish_Pit_Cowrie", "Fish_Pit_PeaCrab")),
+                A("Fish_Pit_PearlStar", "Fish_Pit_SeaOtter", "Fish_Pit_Pearlfish", "Fish_Pit_EagleRay", "Fish_Pit_Abalone"), A("Fish_Pit_Nautilus", "Fish_Pit_Oarfish", "Fish_Pit_Cowrie", "Fish_Pit_PeaCrab")),
             // Fish_Pit_GlassSquid is a glass springhare since redesign 65 (9 Dec).
             new PitBiome(7, 1, "Prism", "the prism caves", "Caves of clear crystal that split what light there is into colours; every diver walks in a rainbow of their own.",
                 A("Fish_Pit_MantisShrimp", "Fish_Pit_Parrotfish", "Fish_Pit_Mandarinfish", "Fish_Pit_CleanerWrasse"), A("Fish_Pit_CombJelly", "Fish_Pit_GlassSquid", "Fish_Pit_CrystalJelly", "Fish_Pit_SeaSapphire")),   // MantisShrimp: a prism electric catfish since redesign 87

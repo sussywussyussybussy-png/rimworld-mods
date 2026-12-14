@@ -623,6 +623,10 @@ namespace OpenSeas
             { "Fish_Pit_Tubeshoulder", Dazzle | Shy },          // a cloud of blue light, and it is gone
             { "Fish_Pit_CuskEel", Shy },                        // head first into the mud
             { "Fish_Pit_Eurypterid", Grip | Spines },           // the grasping legs, and the tail spike
+            { "Fish_Pit_SulphurEel", Curious | Scald },         // it comes to be stroked, and it is hot
+            { "Fish_Pit_SilverDollar", Curious | Dazzle },      // it comes to look at itself, and flashes
+            { "Fish_Pit_Nudibranch", Venom },                   // the sponges' poison in its skin
+            { "Fish_Pit_Abalone", ShellUp },                    // it clamps down
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison

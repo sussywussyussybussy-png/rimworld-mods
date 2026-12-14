@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XLVI (PitStratumLifeXLVI.cs, 14 Dec): a fifth creature by day for the sulphur springs, the mirror floor, the sponge gardens and the pearl beds. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SulphurEel</defName>
+    <label>sulphur eel</label>
+    <description>A sulphur eel of the springs: a little eel as yellow as the sulphur crust it lives in, with a blunt friendly face and black eyes, warm to the touch from the hot water it lies in. It comes out of its crack to anyone who keeps still, and lets itself be stroked like a cat. The flesh is rich and tastes faintly of eggs.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SulphurEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SilverDollar</defName>
+    <label>silver dollar</label>
+    <description>A silver dollar of the mirror floor: a round flat fish the size of a saucer, so silver that its sides are mirrors, with a red edge to its fins. It hangs close in front of anything shiny, quite still, as if to look at itself in it. The flesh is white and sweet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SilverDollar</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Nudibranch</defName>
+    <label>nudibranch</label>
+    <description>A nudibranch of the sponge gardens: a soft sea slug as long as a finger, striped violet and gold, with two horns on its head and a frill of feathery gills on its back. It eats the poisonous sponges and keeps their poison in its own skin, so nothing eats it, and its colours say so. Do not eat it either.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Nudibranch</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Abalone</defName>
+    <label>abalone</label>
+    <description>An abalone of the pearl beds: a sea snail with one great ear-shaped shell, rough and grey-green outside with a row of holes along its edge, and inside all rainbow, mother of pearl. It clamps down on the rock with its great muscular foot and has to be prised off. The foot is the meat, and it is very good.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Abalone</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>
