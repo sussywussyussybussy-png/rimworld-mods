@@ -306,6 +306,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events XXII: " + e, 81241302); }
             try { PitSpeciesEventsXXIII.Tick(map); }  // species events XXIII: the crossed line, the antidote, the purple broadside, the bell (PitSpeciesEventsXXIII.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events XXIII: " + e, 81241317); }
+            try { PitSpeciesEventsXXIV.Tick(map); }   // species events XXIV: the last train, the dye tub, the lesson, the glasshouse rainbow (PitSpeciesEventsXXIV.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events XXIV: " + e, 81241322); }
             try { PitGaribaldi.Tick(map); }        // the garibaldi's patch (PitGaribaldi.cs, round 1137)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the garibaldi's patch: " + e, 81224393); }
             try { PitWhaleSong.Tick(map); }        // the mourning whale sings (PitWhaleSong.cs, round 1136)

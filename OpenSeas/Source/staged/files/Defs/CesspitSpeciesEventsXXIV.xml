@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XXIV (PitSpeciesEventsXXIV.cs, 14 Dec). -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LastTrain</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>waved off the last train</label>
+        <description>The sleeper skates in the drowned station lined up on the rails and went off down the line together, rocking like carriages, into the tunnel. I waved. I don't know why I waved. It felt like the right thing to do.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_GlassRainbow</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rainbows in the glasshouse</label>
+        <description>The sea gooseberries in the drowned greenhouse all lit up at once and the old glass threw rainbows over everything, in the middle of the night at the bottom of the sea. My hands were every colour.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
