@@ -492,7 +492,7 @@ namespace OpenSeas
             { "Fish_Pit_Hummingfish", new[] { 0.531f, 0.531f, 0.228f, 0.313f, 0.522f } },
             { "Fish_Pit_HushRay", new[] { 0.955f, 0.955f, 0.929f, 0.929f, 0.955f } },
             { "Fish_Pit_HydrantCrab", new[] { 0.357f, 0.313f, 0.357f, 0.357f, 0.205f } },
-            { "Fish_Pit_Icefish", new[] { 0.804f, 0.781f, 0.201f, 0.339f, 0.804f } },
+            { "Fish_Pit_Icefish", new[] { 0.955f, 0.955f, 0.375f, 0.513f, 0.946f } },
             { "Fish_Pit_IcesJelly", new[] { 0.804f, 0.804f, 0.384f, 0.384f, 0.799f } },
             { "Fish_Pit_Ichthyosaur", new[] { 0.683f, 0.683f, 0.313f, 0.250f, 0.612f } },
             { "Fish_Pit_ImmortalJelly", new[] { 0.156f, 0.138f, 0.125f, 0.156f, 0.156f } },
