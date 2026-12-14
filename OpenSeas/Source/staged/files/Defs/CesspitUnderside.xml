@@ -274,4 +274,46 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 521: by-the-wind sailors on the underside (PitPlacesH.cs, UndersideLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WindSailors</defName>
+    <label>by-the-wind sailors</label>
+    <description>A little fleet of by-the-wind sailors seen from under the surface: blue oval floats as big as a hand, a fringe of short dark-blue tentacles round each, and a clear sail standing up on top set at a slant, so that the whole fleet goes the way the wind says, all on the same tack. They sting, a little.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WindSailors</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 521: glass net floats on the underside (PitPlacesH.cs, UndersideLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_NetFloats</defName>
+    <label>glass net floats</label>
+    <description>Glass fishing floats come loose from a net somewhere and drifting together: green and amber glass balls as big as a head, each still in its knotted rope net, a tail of frayed rope trailing. The light comes through them green. Cut free: the glass, and the rope.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/NetFloats</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 521: hanging line on the underside (PitPlacesH.cs, UndersideLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HangingLines</defName>
+    <label>hanging line</label>
+    <description>A fishing line let down through the surface from somebody's boat up there: the red underside of a float, the line coming down from it, two droppers each with a hook and the bait still on, and a lead at the end. Nobody has been down to see whose. Taken: the line, and the lead.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HangingLines</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

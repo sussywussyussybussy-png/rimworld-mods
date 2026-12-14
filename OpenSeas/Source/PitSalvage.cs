@@ -618,6 +618,8 @@ namespace OpenSeas
             { "VentMussels",    new[] { Y("OS_SeaPearl", 0, 1), Y("Leather_Plain", 0, 1) } },    // round 519: the vents' mussels, by the rift
             { "RustMats",       new[] { Y("Steel", 1, 3) } },                                    // round 519: iron bacteria's rust, scraped up
             { "SurveyProbes",   new[] { Y("Steel", 3, 6), Y("ComponentIndustrial", 0, 1) } },    // round 519: an old survey's probe and its box
+            { "NetFloats",      new[] { Y("OS_PitGlass", 2, 4), Y("Cloth", 1, 2) } },            // round 521: glass floats in their nets, the underside
+            { "HangingLines",   new[] { Y("Cloth", 1, 2), Y("Steel", 0, 1) } },                  // round 521: somebody's fishing line, let down
             { "SoundingPlateLit", new[] { Y("Steel", 2, 4) } },                                   // round 359: its night twin
             { "HopperSalt",     new[] { Y("OS_SeaSalt", 2, 3) } },                               // round 336: hopper salt on the brine lake
             { "SaltPolygon",    new[] { Y("OS_SeaSalt", 2, 4) } },                               // round 365: salt polygons back from the brine lake

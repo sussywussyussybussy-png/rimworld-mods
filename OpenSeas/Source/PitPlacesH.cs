@@ -3722,6 +3722,52 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 521) the open surface was still bare in patches between the drift and the squalls, and so was the calm
+            // round the ships: from beside the ships, somebody's fishing lines let down through the surface, a red float's
+            // underside, the line, two hooks baited; out on the open surface, fleets of by-the-wind sailors, blue floats
+            // with clear sails up, and here and there glass net floats come loose in their knotted nets. Never on a hull or
+            // its shadow, nor by the hole, and only where little else lies near
+            ThingDef sailD = F("WindSailors"), floatD = F("NetFloats"), lineD = F("HangingLines");
+            for (int sx = 7; sailD != null && floatD != null && lineD != null && sx < p.W - 7; sx += 4)
+                for (int sz = 7; sz < p.H - 7; sz += 4)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-1, 1), 0, sz + Rand.RangeInclusive(-1, 1));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || !p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 4f)) continue;
+                    Vector3 v = p.V(c);
+                    bool byShip = false, onHull = false, nearHull = false;
+                    for (int i = 0; i < shipAt.Count; i++)
+                    {
+                        Vector3 r = v - shipAt[i];
+                        if (r.magnitude > shipLen[i] * 0.5f + 5f) continue;
+                        byShip = true;
+                        Vector3 sd = new Vector3(shipD[i].z, 0f, -shipD[i].x);
+                        float u = H_Dot(r, shipD[i]) / (shipLen[i] * 0.5f), w = H_Dot(r, sd);
+                        if (Mathf.Abs(u) < 1.1f && Mathf.Abs(w) < shipBeam[i] * 0.5f + 2.5f) onHull = true;
+                    }
+                    if (onHull) continue;
+                    if (!byShip) for (int i = 0; i < hullAt.Count; i++) if ((hullAt[i] - v).magnitude < hullR[i] + 2f) nearHull = true;
+                    if (nearHull) continue;
+                    if (!Chance(byShip ? 0.3f : 0.35f)) continue;
+                    ThingDef what = byShip ? lineD : (Chance(0.25f) ? floatD : sailD);
+                    int near = 0;
+                    for (int dx = -4; dx <= 4 && near < 2; dx++)
+                        for (int dz = -4; dz <= 4 && near < 2; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (q.InBounds(p.map) && q.GetEdifice(p.map) != null) near++;
+                        }
+                    if (near >= 2) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 n = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!p.In(n) || n.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
     }
 }
