@@ -464,6 +464,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events LXV: " + e, 81241675); }
             try { PitSpeciesEventsLXVI.Tick(map); } // species events LXVI: after hours, one for the road, overdue, midnight, the hatching, claimed, lullaby, last waltz (PitSpeciesEventsLXVI.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events LXVI: " + e, 81241684); }
+            try { PitSpeciesEventsLXVII.Tick(map); } // species events LXVII: handover, first batch, wrong room, quenched, the old knot, redeemed, last train, trimmed (PitSpeciesEventsLXVII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events LXVII: " + e, 81241693); }
             try { PitGaribaldi.Tick(map); }        // the garibaldi's patch (PitGaribaldi.cs, round 1137)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the garibaldi's patch: " + e, 81224393); }
             try { PitWhaleSong.Tick(map); }        // the mourning whale sings (PitWhaleSong.cs, round 1136)

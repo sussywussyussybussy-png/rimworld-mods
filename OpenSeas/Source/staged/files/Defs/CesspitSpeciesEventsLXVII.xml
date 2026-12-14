@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events LXVII (PitSpeciesEventsLXVII.cs, 14 Dec): wrong room, and trimmed. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Sleepwalker</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>put a sleepwalker to bed</label>
+        <description>Something white and woolly walked straight into me in a drowned hotel corridor, fast asleep, and lay down against me. I carried it back to its own room and tucked it in. It never woke up. I hope it stays put.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <HediffDef>
+    <defName>OS_PitWickTrimmed</defName>
+    <label>lamp trimmed</label>
+    <description>A wick-trimmer shrimp went over their lamp with its scissor claws. It burns clean and white, and they see further by it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.95, 0.7)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>0.08</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>
