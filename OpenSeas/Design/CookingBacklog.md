@@ -6605,6 +6605,7 @@ Backlog 62 (BarSettlingLanterns.cs): lanterns on settling up day make the evenin
 
 Backlog 316. One runner's note in ten (BarRunnerGossip.GossipIn) brings only gossip: the word of the town goes on the board as ever, but on the day nobody is in fact asking for it (Regulars.NewsTaste gives -1). The morning after, the board says it was only gossip, and the first bar to tick judges the cook once: a plate of that kind sold anyway gives its cook OS_GossipSoldAnyway (+2, 2 days); otherwise a plate of that kind still in a bar's stock ring gives its cook OS_GossipPotForNobody (-2, 2 days). BarWorld newsGossip/newsSold/newsCook/newsJudged, saved as osNewsGossip/osNewsSold/osNewsCook/osNewsJudged. ErrorOnce 81241368. Idea 367 added.
 369. **The card lost.** A keeper of a gold-stamped card who dies on the colony's land has it found on them: it is put up behind the bar in a little frame, and the regulars who knew them take a sad memory and a better opinion of the bar for keeping it.
+370. **The letter answered.** A bar that has had three letters from one regular may write back: the host writes, the next trader of their people takes it, and that regular's next visit comes a few days sooner, and they bring the letter with them to show.
 
 ### Cloud bar round (14 Dec), the child's red cup
 
@@ -6613,6 +6614,10 @@ Backlog 310. A visiting child given shaved ice red with berry syrup takes OS_The
 ### Cloud bar round (14 Dec), the card kept back
 
 Backlog 320. A regular whose card shows BarKeptCard.KeptAt (fifty, not a hundred: a visit is half a day or more apart) visits is given a card of their own to keep: a message, OS_TheCardKept (+5, 10 days). Kept cards are seated ahead of any queue (GoldInQueue). For KeptSeen (5000) ticks after a keeper is seated at a bar (keptSeenAt, not saved), a new diner there is keen in Regulars.Reviewed (4.5 stars, certain). BarWorld.keptCards saved as osKeptCards, tidied with the cards. ErrorOnce 81241371. Idea 369 added.
+
+### Cloud bar round (14 Dec), the trader's letter
+
+Backlog 314. A tab paid by post (PostTick) brings a letter (LetterSent: letterFrom, letterFaction, letterDay, saved as osLetterFrom/osLetterFaction/osLetterDay; a quiet message). The first diner of that faction (not the writer) served at that bar that day or the next is read it in the review (LetterRead): +0.25 star, the review names the writer, a mote. The backlog's "a little more patient" is a review bonus here, since PatienceAt is by seat. ErrorOnce 81241374. Idea 370 added.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
@@ -7022,7 +7027,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 311. ~~**The pot for a guest.**~~ Done 13 Dec (cloud).
 312. ~~**Warm stones.**~~ Done 13 Dec (cloud).
 313. ~~**The ice for the children.**~~ Done 13 Dec (cloud).
-314. **The trader's letter.** A tab paid by post comes with a few lines from the regular, read out at the bar: the first diner of their people that day is told how they are getting on, and is a little more patient for it.
+314. ~~**The trader's letter.**~~ Done 14 Dec (cloud): BarTradersLetter.cs; the first of their people served that day or the next is read it, a quarter star better (in the review: the bar's patience is by seat, not by diner). A tab paid by post comes with a few lines from the regular, read out at the bar: the first diner of their people that day is told how they are getting on, and is a little more patient for it.
 315. **The guest's own guest.** A regular won as a friend of the house's guest brings somebody of their own the next season, and the chain is remembered in the ledger: who brought whom, back to the first friend.
 316. ~~**The runner gets it wrong.**~~ Done 14 Dec (cloud): BarRunnerGossip.cs; the morning-after line on the board, OS_GossipSoldAnyway (+2) or OS_GossipPotForNobody (-2) for the cook. One time in ten the runner's news is only gossip: the board says so the morning after, and the cook who made a pot of it for nobody takes a small bad memory, or a small good one if it sold anyway.
 317. ~~**Rubbed off the slate.**~~ Done 14 Dec (cloud): BarRubbedOff.cs. A regular who settles a tab of 20 silver or more in full asks for their name rubbed off (OS_RubbedOffTheSlate, +2, a day); every other regular on the map with a tab running pays a tenth of it down on the spot (1 to 40 silver each). Once a day at each bar.

@@ -6328,6 +6328,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref iceBellSold, "osIceBellSold", 0);
             Scribe_Values.Look(ref iceBellSilver, "osIceBellSilver", 0);
             Scribe_Values.Look(ref postPaid, "osPostPaid", 0);
+            LetterExpose();      // THE TRADER'S LETTER (BarTradersLetter.cs)
             Scribe_Values.Look(ref postSilver, "osPostSilver", 0);
             Scribe_Values.Look(ref slateTopId, "osSlateTopId", -1);
             Scribe_Values.Look(ref slateTopSince, "osSlateTopSince", -1);
@@ -11871,6 +11872,7 @@ namespace OpenSeas
             Pay(silver);
             postPaid++; postSilver += silver;
             Messages.Message(r.LabelShort + " could not come to " + Label + ", but has sent the " + tab + " silver they owed with a trader of their people: " + silver + " of it reaches the bar, a tenth kept for the carrying. The tab is settled.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            LetterSent(r);      // THE TRADER'S LETTER (BarTradersLetter.cs, backlog 314)
         }
 
         // SOMEBODY AT THE STALL (backlog 35, cloud bar round, 13 Dec). On a festival night, an apprentice who is free (not
@@ -16001,6 +16003,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the two of them together: " + e, 81241295); }
             try { if (regular && !feast && Regulars.ThankWaived(diner)) { stars += 0.25f; why += ", grateful to have been let off a season's interest on their tab"; } }      // INTEREST WAIVED
             catch (Exception e) { Log.ErrorOnce("[Open Seas] thanks for the interest waived: " + e, 81241154); }
+            try { LetterRead(diner, ref stars, ref why); }      // THE TRADER'S LETTER (BarTradersLetter.cs, backlog 314)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the trader's letter: " + e, 81241374); }
             try
             {
                 // SWEETS FOR THE CHILDREN (backlog 45, cloud bar round, 13 Dec): a visiting child is given a matcha sweet
