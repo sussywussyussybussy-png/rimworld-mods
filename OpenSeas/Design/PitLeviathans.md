@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of twenty-four.
+  are a minority: two of twenty-five.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -811,6 +811,48 @@ before it. The leviathan's road was not given one, because it already has its ow
   gives its eater its warmth for a day (`OS_PitCinderIguanaWarmth`: ComfyTemperatureMin -20); the smoked side its calm
   (`OS_PitCinderIguanaCalm`: MentalBreakThreshold -0.06).
 - **Built (14 Dec, cloud):** `CinderIguana` in `PitCinderIguana.cs`. Art `tools/cesspit-art/art_cinderiguana.py`.
+
+
+### 23. The Chainmother — the glowing curtain
+
+- **What it is:** what rises through the glowing curtain at night: a siphonophore as long as a street, not one animal
+  but hundreds strung on one stem. A glass float full of gas at its head, lit blue from within; a run of swimming
+  bells that pulse it along; then stomach after stomach, each with its clear shield of a bract and its curtain of
+  stinging threads, all of it running with light, pink and blue. It is what the curtain's little chains would be if
+  they never stopped growing.
+- **Why it comes:** a natural leviathan, not summoned, and it rises at night. It stirs while divers are on the curtain,
+  0.012 a check, twice that from the 19th hour to the 5th; faster when the curtain's chains are broken (a siphon or a
+  drift of shed zooids taken apart, 1); fastest when its little kin are killed (a chain siphon, 2). At 6 (4 once it
+  has been driven off), the omen.
+- **Omen:** every light on the curtain goes out at once, every chain and bell and lantern-fish, and in the dark one
+  long line of light lights at the layer's edge, a link at a time, coming closer.
+- **How it moves, the stream:** when the nearest diver is more than 14 off, or one move in four, it streams along its
+  own length to them: a line of stings down the middle (discs of 0.85 every 1.4, 6 apart from 110: burns 3-6, a stun
+  of 15) and the curtain hanging either side of it a beat behind, and where it stops, 4 from them, its bells spread
+  round it (a ring 1.2 to 3.4: blunt 6-10, a stun of 25). Stand off the line, and not where it stops.
+- **Moves:** *the coil* (a diver within 5.5: the inner turn, a ring 2.4 to 5.6, warned 90; then 70 later the outer
+  turn, 5.6 to 8.6, and the middle, a disc of 2.4, together: burns 8-12, a stun of 30; out past the first turn, then
+  back inside the second), *the curtain* (a diver within 14: seven rows of threads, nine enraged, swept through them
+  1.5 apart, each 9 to either side, with a gap of three threads that wanders a thread aside row by row, 20 apart from
+  100: burns 4-8, a stun of 20; walk with the gap), *the bells* (further off: four bells, six enraged, jet at them
+  from round it in lanes that run 5 past them, 28 apart from 90: blunt 6-10, a stun of 25; sidestep each).
+- **Signature, the light runs down the chain:** a curtain of light falls across the water round the diver, thirteen
+  lanes 28 long and 2.2 apart, one after another from one side to the other, 20 apart from 140 (burns 6-10, a stun of
+  25); cross behind it. Enraged, a second curtain falls from the other side at the same time and they cross in the
+  middle; at its last stand it coils as they meet.
+- **Volley:** a trail, *the lights follow you*. **Desperation:** a spiral, *the chain whirls*. **Surge:** *it streams
+  at you along its whole length*. **Brood:** it flashes down its whole length, and the curtain's chains and veil
+  jellies drift in to it out of the dark.
+- **Fights to the end:** provoked as it comes, so it never leaves.
+- **Leaves:** its float (`OS_PitChainmotherFloat`: the glass bell full of gas, mouth down on a ring of driftwood, still
+  lit blue from within; it lights a room without fuel, glow 8; the trophy of its trophy night), and what was in it:
+  pit glass 10-20 (its bells), chemfuel 10-20 (its float's gas), silver 20-40.
+- **Dishes (14 Dec):** *chainmother jellyfish salad* (raw: its bells scalded clean, cut into ribbons as thin as noodles
+  and crisp as glass, dressed cold with sesame oil, rice vinegar and chilli) and *chainmother shabu-shabu* (cooked,
+  also on a stove, with two bell kelp for the broth: sliced as thin as paper and swished through the pot a slice at a
+  time). The salad gives its eater the curtain's light for a day (`OS_PitChainmotherLight`: sight +0.15); the
+  shabu-shabu its many hands (`OS_PitChainmotherHands`: global work speed +0.1).
+- **Built (14 Dec, cloud):** `Chainmother` in `PitChainmother.cs`. Art `tools/cesspit-art/art_chainmother.py`.
 
 ## The summoned
 

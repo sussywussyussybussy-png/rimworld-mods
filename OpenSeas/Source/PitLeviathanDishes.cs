@@ -151,6 +151,10 @@
 //    inside, sliced) gives its eater its warmth for a day (OS_PitCinderIguanaWarmth: ComfyTemperatureMin -20); cinder
 //    iguana smoked over smoke fern (OS_Dish_Signature_CinderIguanaSmoked, cooked, a stove too, with two smoke fern)
 //    gives them its basking calm (OS_PitCinderIguanaCalm: MentalBreakThreshold -0.06).
+//  - THE CHAINMOTHER (14 Dec): chainmother jellyfish salad (OS_Dish_Signature_Chainmother, its bells cut into ribbons,
+//    crisp, dressed cold) gives its eater the curtain's light for a day (OS_PitChainmotherLight: Sight +0.15);
+//    chainmother shabu-shabu (OS_Dish_Signature_ChainmotherShabu, cooked, a stove too, swished in a broth of two bell
+//    kelp) gives them its many hands (OS_PitChainmotherHands: WorkSpeedGlobal +0.1).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -214,6 +218,7 @@ namespace OpenSeas
         public const string ClearSashimiDef = "OS_Dish_Signature_Clearblood", SaltBakedDef = "OS_Dish_Signature_ClearbloodSalt", ClearColdDef = "OS_PitClearbloodCold", ClearHeartDef = "OS_PitClearbloodHeart";
         public const string PlumeSashimiDef = "OS_Dish_Signature_Fleeceworm", SpringBoiledDef = "OS_Dish_Signature_FleecewormBoiled", FleeceBreathDef = "OS_PitFleecewormBreath", FleeceHeatDef = "OS_PitFleecewormFleece";
         public const string TatakiDef = "OS_Dish_Signature_CinderIguana", FernSmokedDef = "OS_Dish_Signature_CinderIguanaSmoked", IguanaWarmDef = "OS_PitCinderIguanaWarmth", IguanaCalmDef = "OS_PitCinderIguanaCalm";
+        public const string KurageDef = "OS_Dish_Signature_Chainmother", ShabuDef = "OS_Dish_Signature_ChainmotherShabu", ChainLightDef = "OS_PitChainmotherLight", ChainHandsDef = "OS_PitChainmotherHands";
         public const string UniDef = "OS_Dish_Signature_Barrenmaker", TestSteamedDef = "OS_Dish_Signature_BarrenmakerSteamed", UrchinGripDef = "OS_PitBarrenmakerGrip", UrchinSpinesDef = "OS_PitBarrenmakerSpines";
         public const string CheekSashimiDef = "OS_Dish_Signature_Skygazer", StarCrustDef = "OS_Dish_Signature_SkygazerCrust", SkyEyesDef = "OS_PitSkygazerSight", SkySparkDef = "OS_PitSkygazerSpark";
         public const string JellySaladDef = "OS_Dish_Signature_Shroud", CurtainNoodlesDef = "OS_Dish_Signature_ShroudNoodles", ShroudDriftDef = "OS_PitShroudDrift", ShroudNumbDef = "OS_PitShroudNumb";
@@ -268,6 +273,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_BarrenmakerSteamed", "Barrenmaker" },
             { "OS_Dish_Signature_CinderIguana", "CinderIguana" },
             { "OS_Dish_Signature_CinderIguanaSmoked", "CinderIguana" },
+            { "OS_Dish_Signature_Chainmother", "Chainmother" },
+            { "OS_Dish_Signature_ChainmotherShabu", "Chainmother" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -357,6 +364,7 @@ namespace OpenSeas
             if (dn == CheekSashimiDef || dn == StarCrustDef) { SkygazerAte(p, dn == CheekSashimiDef); return; }
             if (dn == UniDef || dn == TestSteamedDef) { BarrenmakerAte(p, dn == UniDef); return; }
             if (dn == TatakiDef || dn == FernSmokedDef) { IguanaAte(p, dn == TatakiDef); return; }
+            if (dn == KurageDef || dn == ShabuDef) { ChainmotherAte(p, dn == KurageDef); return; }
             if (dn != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -667,6 +675,23 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Barrenmaker's dishes: " + e, 81241485); }
         }
 
+        // the Chainmother's dishes: the salad's light, the shabu-shabu's many hands
+        static void ChainmotherAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? ChainLightDef : ChainHandsDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten the Chainmother's bells, cut into ribbons and dressed cold, crisp as glass, and for a day they have the curtain's light: a faint glow behind the eyes, and they see further for it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten chainmother shabu-shabu, each slice swished through the bell kelp broth until it went pale, and for a day they have its many hands: everything they do goes quicker, as if a hundred of them were doing it together.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Chainmother's dishes: " + e, 81241506); }
+        }
+
         // the Cinder Iguana's dishes: the tataki's warmth, the fern-smoked side's calm
         static void IguanaAte(Pawn p, bool raw)
         {
@@ -934,7 +959,7 @@ namespace OpenSeas
             { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }, { "Lightcatcher", GlassSashimiDef },
             { "PitchWyrm", BlackSashimiDef }, { "Smasher", RainbowSashimiDef }, { "Shroud", JellySaladDef }, { "Vesper", VesperSashimiDef },
             { "Clearblood", ClearSashimiDef }, { "Fleeceworm", PlumeSashimiDef }, { "Skygazer", CheekSashimiDef },
-            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }
+            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 

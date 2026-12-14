@@ -5617,4 +5617,199 @@
     </recipeUsers>
   </RecipeDef>
 
+
+  <!-- ============================================================ the Chainmother (the glowing curtain, risen at night and sooner by breaking the curtain's chains or killing its little kin; PitChainmother.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Chainmother</defName>
+    <label>Chainmother</label>
+    <description>What rises through the glowing curtain at night: a siphonophore as long as a street, not one animal but hundreds strung on one stem, a glass float full of gas at its head lit blue from within, a run of swimming bells to pulse it along, then stomach after stomach, each trailing its own curtain of stinging threads, all of it running with light, pink and blue. Its bells are cut into ribbons and dressed cold, or sliced thin and swished through a bell kelp broth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Chainmother</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: its float, still lit -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitChainmotherFloat</defName>
+    <label>Chainmother's float</label>
+    <description>The Chainmother's float, come away whole: a glass bell as big as a barrel, full of gas, that once held the head of the chain up in the water, set mouth down on a ring of driftwood. It is still lit blue from within, and it will light a room without ever needing fuel. Now and then a ripple of pink runs round it, the way the light ran down the chain.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitChainmotherFloat</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>24</Beauty>
+      <Mass>8</Mass>
+      <MarketValue>1300</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>8</glowRadius>
+        <glowColor>(110,170,255,0)</glowColor>
+      </li>
+    </comps>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- the Chainmother's dishes, at either sushi counter, and the shabu-shabu on a stove too -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Chainmother</defName>
+    <label>chainmother jellyfish salad</label>
+    <description>The Chainmother's swimming bells, their stinging threads scalded off, cut into ribbons as thin as noodles and crisp as glass, dressed cold with sesame oil, rice vinegar and a little chilli, heaped on a blue plate with a scatter of sesame. It crunches. Whoever eats it has the curtain's light for a day: a faint glow behind the eyes, and they see further for it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureChainmother</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>0.7</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_ChainmotherShabu</defName>
+    <label>chainmother shabu-shabu</label>
+    <description>The Chainmother sliced as thin as paper and laid out in a fan, each slice to be swished through a pot of broth made from bell kelp until it goes from clear to pale and curls, and eaten straight off the chopsticks with a sesame sauce. It is eaten slowly, a slice at a time, together. Whoever eats it has its many hands for a day: everything they do goes quicker, as if a hundred of them were doing it together.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureChainmotherShabu</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitChainmotherLight</defName>
+    <label>the curtain's light</label>
+    <description>Chainmother jellyfish salad, and for a day the eater has a faint glow behind the eyes: they see further for it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.45, 0.75, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>0.15</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitChainmotherHands</defName>
+    <label>the Chainmother's many hands</label>
+    <description>Chainmother shabu-shabu, and for a day the eater works as if a hundred of them were working together.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.5, 0.75)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <WorkSpeedGlobal>0.1</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Chainmother</defName>
+    <label>make chainmother jellyfish salad</label>
+    <description>Scald the stinging threads off the Chainmother's bells, cut the bells into ribbons and dress them cold. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making chainmother jellyfish salad.</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Chainmother</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Chainmother</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Chainmother>1</OS_Dish_Signature_Chainmother>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_ChainmotherShabu</defName>
+    <label>make chainmother shabu-shabu</label>
+    <description>Slice the Chainmother as thin as paper and set it out with a pot of broth made from bell kelp. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making chainmother shabu-shabu.</jobString>
+    <workAmount>2200</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Chainmother</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_PitHarvest_BellKelp</li></thingDefs></filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Chainmother</li><li>OS_PitHarvest_BellKelp</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_ChainmotherShabu>1</OS_Dish_Signature_ChainmotherShabu>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

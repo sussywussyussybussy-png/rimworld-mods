@@ -54,6 +54,7 @@ namespace OpenSeas
                 case "Clearblood": return "it comes up through the salt";
                 case "Fleeceworm": return "it comes up a chimney";
                 case "CinderIguana": return "it comes up out of the cracks in a gout of steam";
+                case "Chainmother": return "it streams at you along its whole length";
                 case "Barrenmaker": return "it rolls in over a fallen trunk";
                 case "Skygazer": return "its jaws come up out of the dust";
                 default: return "it surges";
