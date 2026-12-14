@@ -9550,4 +9550,18 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE TASTING AT THE BAR (backlog 415, BarGrudgeJaw.Blinded) -->
+  <ThoughtDef>
+    <defName>OS_TheBlindTasting</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the tasting at the bar</label>
+        <description>The fishmonger's girl and the old man's man came to the bar the same winter night, each with one fish, and every plate that night had a piece of each and nobody was told which was which. The whole bar voted with its fish bones. The loser hung the winner's name under the old man's scales, and then they both laughed, and the round was on them.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

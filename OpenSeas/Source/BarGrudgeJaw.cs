@@ -119,6 +119,15 @@
 // by crate, whose fish is better. And on any winter day after, the first diner the house serves is told the argument
 // and asked to settle it, and says hers or his (GirlStars). Saved on the jaw (osGirlYear, osGirlDay, osGirlLetters).
 // ErrorOnce 81241653.
+//
+// The tasting at the bar (backlog 415, Blind, BlindNight, Blinded): once the diners' tally of hers against his reaches
+// BlindAt between them, the two of them come to the bar together one winter evening, each with one fish. The house
+// cooks both side by side, and for BlindHours every diner served gets a piece of each on the one plate, not told which
+// is which, and votes by leaving the bones of the better one on the left (BlindStars). When the night is over the votes
+// are counted (a tie goes to the host's casting vote), every colonist on the map remembers it (OS_TheBlindTasting), the
+// bar's name rises by BlindFame, and whoever lost has to hang the other's name under the old man's scales for a year,
+// which every diner sees (NameStars). Saved on the jaw (osBlindYear, osBlindUntil, osBlindHers, osBlindHis,
+// osBlindWinner, osNameUntil). ErrorOnce 81241660.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -189,6 +198,11 @@ namespace OpenSeas
         public int girlDay = -1;        // the last day a diner was asked to settle whose fish is better
         public int girlLetters;         // winters the two slabs' letters have argued it by crate
         public int girlHers, girlHis;   // and how the diners asked have voted
+        public int blindYear = -1;      // THE TASTING AT THE BAR: the winter the two of them came together
+        public int blindUntil;          // the tick the tasting night ends
+        public int blindHers, blindHis; // the bones on the left of the plate, that night
+        public int blindWinner;         // 1 hers, 2 his, once counted
+        public int nameUntil;           // the winner's name hangs under the scales until this tick
         public override void ExposeData()
         {
             base.ExposeData();
@@ -261,6 +275,12 @@ namespace OpenSeas
             Scribe_Values.Look(ref girlLetters, "osGirlLetters", 0);
             Scribe_Values.Look(ref girlHers, "osGirlHers", 0);
             Scribe_Values.Look(ref girlHis, "osGirlHis", 0);
+            Scribe_Values.Look(ref blindYear, "osBlindYear", -1);
+            Scribe_Values.Look(ref blindUntil, "osBlindUntil", 0);
+            Scribe_Values.Look(ref blindHers, "osBlindHers", 0);
+            Scribe_Values.Look(ref blindHis, "osBlindHis", 0);
+            Scribe_Values.Look(ref blindWinner, "osBlindWinner", 0);
+            Scribe_Values.Look(ref nameUntil, "osNameUntil", 0);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && visitLaughed && laughYear < 0) laughYear = visitYear;      // laughed before the year was kept
             if (Scribe.mode == LoadSaveMode.PostLoadInit && kept && turnedDown == 0) { turnedDown = 1; keptAt = Find.TickManager.TicksGame; }     // kept before he could come back
             Scribe_Values.Look(ref fish, "osFish");
@@ -356,6 +376,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the slab over the counter: " + e, 81241644); }
             try { stars += Argued(bar, j, ref why); }               // THE GIRL'S OWN SLAB (backlog 414)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the girl's own slab: " + e, 81241653); }
+            try { stars += BlindNight(bar, j, ref why); }           // THE TASTING AT THE BAR (backlog 415)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the tasting at the bar: " + e, 81241660); }
             why += his ? ", cooked by " + cook + " under the jaw of the " + j.fish + " that hunted them" : ", under the jaw of the legendary " + j.fish + (j.cook.NullOrEmpty() ? "" : " that hunted " + j.cook);
             Fame(bar, j);
             return stars;
@@ -440,6 +462,8 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the fishmonger's visit: " + e, 81241476); }
                 try { LastSupper(bar, j); }      // THE OLD MAN'S LAST CRATE (backlog 411)
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the old man's last crate: " + e, 81241637); }
+                try { Blind(bar, j); }      // THE TASTING AT THE BAR (backlog 415)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the tasting at the bar: " + e, 81241660); }
                 if (j.retired) return;      // THE KNIVES GO TO THE APPRENTICES (backlog 406): the old man has stopped coming
                 try { Tasting(bar, j); }      // TWO SLABS, ONE JAW (backlog 397)
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] two slabs, one jaw: " + e, 81241539); }
@@ -1263,6 +1287,78 @@ namespace OpenSeas
             return GirlStars;
         }
 
+        // THE TASTING AT THE BAR (backlog 415)
+        public const int BlindAt = 10, BlindHours = 7;
+        public const float BlindStars = 0.3f, BlindFame = 2f, NameStars = 0.1f;
+        public const string BlindThought = "OS_TheBlindTasting";
+
+        // from the bar's tick: the evening they both come, and the counting when it is over
+        static void Blind(Building_SushiBar bar, Building_GrudgeJaw j)
+        {
+            Map map = bar.Map;
+            int now = Find.TickManager.TicksGame;
+            if (j.blindUntil > 0 && now >= j.blindUntil && j.blindWinner == 0) { Blinded(bar, j); return; }
+            if (j.girlYear < 0 || j.blindYear >= 0 || j.girlHers + j.girlHis < BlindAt) return;
+            int year = GenLocalDate.Year(map);
+            if (year <= j.girlYear || BarProgress.SeasonIndex(map) != 3) return;
+            int h = GenLocalDate.HourOfDay(map);
+            if (h < 17 || h > 19) return;
+            j.blindYear = year;
+            j.blindUntil = now + BlindHours * GenDate.TicksPerHour;
+            j.blindHers = j.blindHis = 0;
+            ThingDef a = SecondBest(), b = SecondBest();
+            if (a != null) Drop(bar, a, 1);
+            if (b != null) Drop(bar, b, 1);
+            Messages.Message("They have both come to " + bar.LabelCap + " tonight, the girl from her slab by the sea and the old man's man, on the same winter evening and without arranging it, each with one fish wrapped in paper under an arm, because the diners' tally has reached " + (j.girlHers + j.girlHis) + " and somebody has to settle it. The house is to cook both side by side and serve every diner tonight a piece of each on the one plate, not saying which is which, and the bar votes by leaving the bones of the better one on the left. Whoever loses hangs the other's name under the old man's scales for a year. They are sitting at opposite ends of the counter, not looking at each other.",
+                new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // in the review, with the jaw: on the night, every diner votes; for a year after, the name under the scales
+        static float BlindNight(Building_SushiBar bar, Building_GrudgeJaw j, ref string why)
+        {
+            int now = Find.TickManager.TicksGame;
+            if (j.blindUntil > 0 && now < j.blindUntil && j.blindWinner == 0)
+            {
+                bool hers = Rand.Chance(0.5f);
+                if (hers) j.blindHers++; else j.blindHis++;
+                bool leftFirst = Rand.Chance(0.5f);
+                why += ", and was served the girl's fish and the old man's man's side by side on the one plate without being told which was which, and left the bones of the " + (leftFirst ? "first" : "second") + " piece on the left (" + (j.blindHers + j.blindHis) + " plate" + (j.blindHers + j.blindHis == 1 ? "" : "s") + " cleared so far; nobody is counting yet, out loud)";
+                return BlindStars;
+            }
+            if (j.blindWinner != 0 && j.nameUntil > now)
+            {
+                why += ", under the old man's scales, where " + (j.blindWinner == 1 ? "his man has had to hang the girl's name" : "the girl has had to hang his man's name") + " for a year after the tasting at the bar";
+                return NameStars;
+            }
+            return 0f;
+        }
+
+        // the night is over: the bones are counted
+        static void Blinded(Building_SushiBar bar, Building_GrudgeJaw j)
+        {
+            bool cast = j.blindHers == j.blindHis;
+            bool hers = cast ? Rand.Chance(0.5f) : j.blindHers > j.blindHis;
+            j.blindWinner = hers ? 1 : 2;
+            j.nameUntil = Find.TickManager.TicksGame + GenDate.TicksPerYear;
+            bar.reputation = Mathf.Min(100f, bar.reputation + BlindFame);
+            foreach (Pawn p in bar.Map.mapPawns.FreeColonistsSpawned) Remember(p, BlindThought);
+            string count = j.blindHers + j.blindHis == 0 ? "Nobody came to eat, so the host tasted both and decided it alone" : (cast ? "The bones came out even, " + j.blindHers + " and " + j.blindHis + ", and the host had the casting vote" : "The host counted the bones on the left of the plates, " + Mathf.Max(j.blindHers, j.blindHis) + " to " + Mathf.Min(j.blindHers, j.blindHis));
+            Messages.Message("The tasting at " + bar.LabelCap + " is over. " + count + ": " + (hers ? "hers" : "his") + ". " + (hers
+                ? "The old man's man went red, and then laughed, and shook her hand across the counter, and wrote her name out himself on a card in his best hand and hung it under the old man's scales, where it stays for a year. She bought the bar a round."
+                : "The girl said a word her mother would not have liked, and then laughed, and wrote his man's name out on a card and hung it under the old man's scales herself, a little crooked, where it stays for a year. He bought the bar a round.") + " The bar's name has risen.",
+                new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static string BlindLine(Building_GrudgeJaw j)
+        {
+            int now = Find.TickManager.TicksGame;
+            if (j.blindUntil > 0 && now < j.blindUntil && j.blindWinner == 0) return "; tonight they are both at the counter for a tasting, a piece of each on every plate and nobody told which (+" + BlindStars.ToString("0.0#") + " stars a diner)";
+            if (j.blindWinner == 0) return j.girlYear >= 0 && j.girlHers + j.girlHis >= BlindAt ? "; the tally has reached " + (j.girlHers + j.girlHis) + ", and they are to come and settle it at the counter one winter evening" : "";
+            string who = j.blindWinner == 1 ? "she" : "his man";
+            return "; they settled it at the counter one winter night with a piece of each on every plate, and " + who + " won, " + Mathf.Max(j.blindHers, j.blindHis) + " to " + Mathf.Min(j.blindHers, j.blindHis)
+                + (j.nameUntil > now ? ", and " + (j.blindWinner == 1 ? "her" : "his") + " name hangs under the scales for the year (+" + NameStars.ToString("0.0#") + " stars)" : "");
+        }
+
         // in the review, with the jaw, while the loser sulks under it
         static float Sulking(Building_SushiBar bar, Building_GrudgeJaw j, ref string why)
         {
@@ -1291,7 +1387,7 @@ namespace OpenSeas
             if (j.retired) return "; they held a tasting under it every summer, " + Tally(j) + rem
                 + "; the old man has stopped coming, and his knife has gone to " + (j.heirName ?? "the youngest cook") + " (+" + HeirStars.ToString("0.0#") + " stars on their dishes), his man's hangs alone under it (+" + KnivesStars.ToString("0.0#") + " stars)"
                 + (j.secondYear >= 0 ? "; a second apprentice carries the crate with him now, and it is bigger by half again" + (j.slabLeft ? "; the old man came back for one last supper, and the jaw clacked over him on a clear night, and he left the bar his slab's name, painted over the counter (+" + SlabStars.ToString("0.0#") + " stars)" : j.supperYear >= 0 ? (j.supperUntil > 0 && Find.TickManager.TicksGame < j.supperUntil ? "; the old man is here tonight, for his last supper under it (+" + SupperStars.ToString("0.0#") + " stars a diner)" : "; the old man came back for one last supper under it, and went home content") : j.noteYear >= 0 ? "; the old man has written that he would like one more supper under it, in the summer" : "")
-                + (j.scalesYear >= 0 ? "; he died the autumn after, and his brass scales hang over the counter now, and the first fish of every day is weighed on them before it is cut (+" + ScalesStars.ToString("0.0#") + " stars to that diner)" + (j.girlYear >= 0 ? "; the girl has a slab of her own by the sea, and her first fish was weighed on them, and her crate comes every winter beside his man's, with a letter arguing whose fish is better (" + j.girlLetters + " winter" + (j.girlLetters == 1 ? "" : "s") + " of letters; the diners say " + j.girlHers + " for her, " + j.girlHis + " for him; +" + GirlStars.ToString("0.0#") + " stars to the first winter diner a day who is asked)" : "") : "") : j.heirGood ? "; his man liked " + (j.heirName ?? "the young cook") + "'s plate, and something will come of it next winter" : j.heirTried ? "; his man ate " + (j.heirName ?? "the young cook") + "'s plate and said nothing" : "; his man waits for the first plate cut with it");
+                + (j.scalesYear >= 0 ? "; he died the autumn after, and his brass scales hang over the counter now, and the first fish of every day is weighed on them before it is cut (+" + ScalesStars.ToString("0.0#") + " stars to that diner)" + (j.girlYear >= 0 ? "; the girl has a slab of her own by the sea, and her first fish was weighed on them, and her crate comes every winter beside his man's, with a letter arguing whose fish is better (" + j.girlLetters + " winter" + (j.girlLetters == 1 ? "" : "s") + " of letters; the diners say " + j.girlHers + " for her, " + j.girlHis + " for him; +" + GirlStars.ToString("0.0#") + " stars to the first winter diner a day who is asked)" + BlindLine(j) : "") : "") : j.heirGood ? "; his man liked " + (j.heirName ?? "the young cook") + "'s plate, and something will come of it next winter" : j.heirTried ? "; his man ate " + (j.heirName ?? "the young cook") + "'s plate and said nothing" : "; his man waits for the first plate cut with it");
             return "; they hold a tasting under it every summer, " + Tally(j) + rem;
         }
 
