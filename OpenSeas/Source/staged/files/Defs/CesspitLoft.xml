@@ -138,4 +138,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 475: the Dandelions's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DandelionsLit</defName>
+    <label>dandelion clocks, like moons</label>
+    <description>Dandelions at night: the clocks hold the light like little moons, pale silver-blue, and the leaves and the closed yellow heads have gone dark round them. Nobody ever blew these ones to tell the time. Taken apart: a handful of leaves and stalks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DandelionsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(214,224,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

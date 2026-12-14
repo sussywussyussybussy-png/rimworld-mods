@@ -80,4 +80,24 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 475: the LimeBracts's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LimeBractsLit</defName>
+    <label>lime bracts, glow-worms on them</label>
+    <description>The fallen lime bracts at night: glow-worms have climbed up onto them, a little green-gold light at the tail of each, among the drowned bees. They are signalling for mates who are not coming. Taken apart: some dry stuff, and the glow-worms go back under.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LimeBractsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(190,255,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

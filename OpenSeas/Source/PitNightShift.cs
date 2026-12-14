@@ -383,6 +383,9 @@ namespace OpenSeas
             new Shift("Hubcaps", "HubcapsLit", 0.5f, false, null, null),                        // round 471: the chrome catches the pump globes' glow along one side
             new Shift("PondMussels", "PondMusselsLit", 0.5f, false, null, null),                // round 471: the open mussels' nacre shines faint blue-pink
             new Shift("BeeFlowers", "BeeFlowersLit", 0.5f, false, null, null),                  // round 471: the flowers show their nectar guides, violet, as bees see them
+            new Shift("CoalSpill", "CoalSpillLit", 0.5f, false, null, null),                    // round 475: a few lumps still alight, red in their cracks
+            new Shift("Dandelions", "DandelionsLit", 0.5f, false, null, null),                  // round 475: the clocks shine silver-blue, like little moons
+            new Shift("LimeBracts", "LimeBractsLit", 0.5f, false, null, null),                  // round 475: glow-worms have climbed onto the bracts, green-gold
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

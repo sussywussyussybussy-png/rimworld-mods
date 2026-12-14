@@ -42,4 +42,24 @@
     <passability>Standable</passability>
   </ThingDef>
 
+  <!-- Round 475: the CoalSpill's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CoalSpillLit</defName>
+    <label>coal spill, still alight</label>
+    <description>The coal spill at night: some of the lumps in it are still alight, red in their cracks, as if the tender had only just gone by and shaken them off. There is no warmth in them that a hand can feel. Taken apart: a little fuel, and the glow goes out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CoalSpillLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,120,50,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

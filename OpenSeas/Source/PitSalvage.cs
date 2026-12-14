@@ -994,9 +994,11 @@ namespace OpenSeas
             { "BeeFlowers",    new[] { Y("MedicineHerbal", 0, 1) } },                                       // round 470: the apiary's flower beds
             { "BeeFlowersLit", new[] { Y("MedicineHerbal", 0, 1) } },                                        // round 471: its night twin
             { "LimeBracts",    new[] { Y("Hay", 1, 2) } },                                                  // round 470: under the limes
+            { "LimeBractsLit", new[] { Y("Hay", 1, 2) } },                                                   // round 475: its night twin
             { "BlownSkeps",    new[] { Y("Hay", 2, 4), Y("InsectJelly", 0, 1) } },                          // round 470: the skeps blown over by the lane
             { "DroppedTickets", new[] { Y("Silver", 0, 2) } },                                          // round 472: the station concourse (the fare, refunded)
             { "CoalSpill",     new[] { Y("WoodLog", 1, 2) } },                                              // round 472: coal off the tenders, as fuel
+            { "CoalSpillLit", new[] { Y("WoodLog", 1, 2) } },                                                // round 475: its night twin
             { "PlaneLeaves",   new[] { Y("Hay", 0, 1) } },                                                  // round 472: the station approach
             { "PracticeKnots", new[] { Y("Cloth", 1, 2) } },                                                // round 473: the ropewalk yard's knots, picked apart
             { "LayingTops",    new[] { Y("WoodLog", 2, 4) } },                                              // round 473: the old laying tops
@@ -1004,6 +1006,7 @@ namespace OpenSeas
             { "Moult",         new[] { Y("Hay", 0, 1) } },                                                  // round 474: the lofts' feathers
             { "SpiltCorn",     new[] { Y("RawCorn", 1, 3) } },                                              // round 474: spilt from the scoop
             { "Dandelions",    new[] { Y("Hay", 1, 2) } },                                                  // round 474: the allotment grass
+            { "DandelionsLit", new[] { Y("Hay", 1, 2) } },                                                   // round 475: its night twin
             { "SpanglesLit", new[] { Y("Silver", 1, 4), Y("Gold", 0, 1) } },   // round 467: its night twin
             { "BrazierAsh",    new[] { Y("WoodLog", 0, 2) } },
             { "BrazierAshLit", new[] { Y("WoodLog", 0, 2) } }, // round 455: its night twin
