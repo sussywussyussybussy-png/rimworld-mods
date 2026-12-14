@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of twenty.
+  are a minority: two of twenty-one.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -649,6 +649,45 @@ before it. The leviathan's road was not given one, because it already has its ow
   sashimi gives its eater its cold blood for a day (`OS_PitClearbloodCold`: ComfyTemperatureMin -20); the salt-baked
   side its slow heart, which nothing hurries (`OS_PitClearbloodHeart`: mental break threshold -0.08).
 - **Built (14 Dec, cloud):** `Clearblood` in `PitClearblood.cs`. Art `tools/cesspit-art/art_clearblood.py`.
+
+### 19. The Fleeceworm — the sulphur springs
+
+- **What it is:** what comes up out of the sulphur springs' chimneys: a Pompeii worm the length of a whale, in pale
+  pinkish rings, its whole back grown over with a white fleece a foot deep (the bacteria that live on it and keep the
+  heat off), flecked yellow with sulphur, and at its head a crown of blood-red feathered gill plumes that it fans in
+  water hot enough to boil an egg. It smells of struck matches. The springs' chimneys are its burrows.
+- **Why it comes:** a natural leviathan, not summoned, and ruled by the season. It stirs while divers are in the
+  springs, 0.012 a check, twice that in summer, and faster when its chimneys and the crust round them are broken up:
+  brimstone, sulphur druses or a mud pot taken apart, 1; a stack of sulphur cakes cut out of its chimneys, 2. At 6 (4
+  once it has been driven off), the omen.
+- **Omen:** every spring in the place boils at once, the air goes yellow with the smell of struck matches, and every
+  brimstone shrimp leaves its chimney at the same moment.
+- **How it moves, the chimney:** when the nearest diver is more than 12 off, or one move in four, it goes down into the
+  floor where it is and bursts up out of it 3.2 from them, on a side chosen at random (a disc of 2.2 where it will come
+  up, warned 130: burns 10-16, a stun of 40). The hole it went down vents scalding steam three times, 50 apart (a disc
+  of 2.0: burns 3-6, a stun of 20). Move off the yellow when the floor bulges.
+- **Moves:** *the crown* (a diver within 5: its plumes flare in a fan of five lanes across 84 degrees, 7.5 long,
+  half-width 0.7, warned 90, and a second fan between the first's lanes 40 later: burns 8-14, a stun of 20; back away),
+  *the boil* (a diver within 12: a boil runs along the floor from it to them and 3 past, discs of 1.4 every 1.6, each
+  12 after the last from 80: burns 6-10, a stun of 25; enraged, two more chains 24 degrees either side; step out of the
+  line before it reaches you), *the sour rain* (further off: the springs come down sour all round them, 14 drops, 22
+  enraged, discs of 1.0 within 6, warned 100 and up to 120 later: burns 4-8, a stun of 20; keep moving).
+- **Signature, the struck match:** its fleece catches, and the flame runs in towards its target in four rings, outer to
+  inner, 1.4 wide with 1.6 between, 32 apart from 150 (burns 6-10, a stun of 30); at its last stand, a cross through the
+  middle as the last ring goes. Walk out through a ring once it has burnt, not in.
+- **Volley:** a fan, *the crown flares*. **Desperation:** a rain, *every spring boils*. **Surge:** *it comes up a
+  chimney*. **Brood:** it fans its red crown, and the springs' brimstone shrimp come in out of the steam to graze its
+  fleece.
+- **Fights to the end:** provoked as it comes, so it never leaves.
+- **Leaves:** its crown (`OS_PitFleecewormCrown`: the red plumes dried stiff as coral on a block of the springs' cream
+  travertine; the trophy of its trophy night), and what was in its fleece and its gut: brimstone shrimp 8-14, sulphur
+  crystals 6-10, silver 20-50, gold 2-5.
+- **Dishes (14 Dec):** *fleeceworm plume sashimi* (raw: the red gill plumes laid on shaved ice with lime) and
+  *spring-boiled fleeceworm* (cooked, also on a stove, with two sulphur crystals in a muslin bag in the pot, as the
+  bath-house keepers boiled their eggs: thick pale rings in their broth with spring onions). The sashimi gives its eater
+  its great breath for a day (`OS_PitFleecewormBreath`: breathing +0.15); the boiled rings its fleece, which keeps the
+  heat off (`OS_PitFleecewormFleece`: ComfyTemperatureMax +20).
+- **Built (14 Dec, cloud):** `Fleeceworm` in `PitFleeceworm.cs`. Art `tools/cesspit-art/art_fleeceworm.py`.
 
 ## The summoned
 

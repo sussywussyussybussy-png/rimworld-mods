@@ -4866,4 +4866,192 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ the Fleeceworm (the sulphur springs, brought by the heat and sooner by breaking up its chimneys; PitFleeceworm.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Fleeceworm</defName>
+    <label>Fleeceworm</label>
+    <description>What comes up out of the sulphur springs' chimneys: a Pompeii worm the length of a whale, in pale rings, its whole back grown over with a white fleece a foot deep (the bacteria that live on it, that keep the heat off), and at its head a crown of blood-red feathered gill plumes that it fans in water hot enough to boil an egg. It smells of struck matches. Its red plumes are eaten raw; a length of it is boiled in spring water with a bag of sulphur in the pot.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Fleeceworm</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: its crown -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitFleecewormCrown</defName>
+    <label>Fleeceworm's crown</label>
+    <description>The Fleeceworm's crown of gill plumes, come away whole and dried stiff as coral, still blood-red, a feathered fan as tall as a child, set in a block of the springs' cream travertine. On a warm day it smells faintly of struck matches.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitFleecewormCrown</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Beauty>22</Beauty>
+      <Mass>12</Mass>
+      <MarketValue>1300</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- the Fleeceworm's dishes, at either sushi counter, and the spring-boiled length on a stove too -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Fleeceworm</defName>
+    <label>fleeceworm plume sashimi</label>
+    <description>The Fleeceworm's gill plumes, cut from its crown and laid raw on shaved ice: blood-red, feathered like ferns, cold and crisp, with a squeeze of lime and a little salt. They taste of iron and of the sea and very faintly of a struck match. Whoever eats them has the Fleeceworm's great breath for a day, deep and slow, and never runs short.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureFleeceworm</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_FleecewormBoiled</defName>
+    <label>spring-boiled fleeceworm</label>
+    <description>A length of the Fleeceworm boiled in spring water with a muslin bag of the springs' sulphur in the pot, the way the bath-house keepers boiled their eggs, then cut in thick pale rings and served in a bowl of the broth with spring onions. The pot smells of struck matches; the meat tastes of nothing of the kind, but sweet, like crab. Whoever eats it has the Fleeceworm's fleece for a day, and the heat does not get at them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureFleecewormBoiled</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitFleecewormBreath</defName>
+    <label>the Fleeceworm's great breath</label>
+    <description>Fleeceworm plume sashimi, and for a day the eater has its great breath: they breathe deep and slow and never run short.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.5, 0.45)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Breathing</capacity>
+            <offset>0.15</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitFleecewormFleece</defName>
+    <label>the Fleeceworm's fleece</label>
+    <description>Spring-boiled fleeceworm, and for a day the eater has its fleece: the heat does not get at them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.92, 0.6)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ComfyTemperatureMax>20</ComfyTemperatureMax>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Fleeceworm</defName>
+    <label>make fleeceworm plume sashimi</label>
+    <description>Cut the red gill plumes from the Fleeceworm's crown and lay them raw on shaved ice. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making fleeceworm plume sashimi.</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Fleeceworm</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Fleeceworm</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Fleeceworm>1</OS_Dish_Signature_Fleeceworm>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_FleecewormBoiled</defName>
+    <label>make spring-boiled fleeceworm</label>
+    <description>Boil a length of the Fleeceworm in water with a bag of sulphur crystals in the pot, then cut it in rings and serve it in its broth. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making spring-boiled fleeceworm.</jobString>
+    <workAmount>2200</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Fleeceworm</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_PitSulphurCrystals</li></thingDefs></filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Fleeceworm</li><li>OS_PitSulphurCrystals</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_FleecewormBoiled>1</OS_Dish_Signature_FleecewormBoiled>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

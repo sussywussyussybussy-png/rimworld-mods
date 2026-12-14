@@ -133,6 +133,11 @@
 //    ComfyTemperatureMin -20); salt-baked clearblood (OS_Dish_Signature_ClearbloodSalt, cooked, a stove too, with two
 //    sea salt: a side baked whole in a crust of brine salt) gives them its slow heart, which nothing hurries
 //    (OS_PitClearbloodHeart: mental break threshold -0.08).
+//  - THE FLEECEWORM (14 Dec): fleeceworm plume sashimi (OS_Dish_Signature_Fleeceworm, raw: its blood-red gill plumes,
+//    feathered, laid on ice) gives its eater its great breath for a day (OS_PitFleecewormBreath: breathing +0.15);
+//    spring-boiled fleeceworm (OS_Dish_Signature_FleecewormBoiled, cooked, a stove too, with two sulphur crystals in a
+//    bag in the pot, as the bath-house keepers boiled their eggs) gives them its fleece, which keeps the heat off
+//    (OS_PitFleecewormFleece: ComfyTemperatureMax +20).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -194,6 +199,7 @@ namespace OpenSeas
         public const string RainbowSashimiDef = "OS_Dish_Signature_Smasher", ClubGrillDef = "OS_Dish_Signature_SmasherClaw", SixteenColoursDef = "OS_PitSixteenColours", SmasherFistDef = "OS_PitSmasherFist";
         public const string VesperSashimiDef = "OS_Dish_Signature_Vesper", BraisedCloakDef = "OS_Dish_Signature_VesperCloak", VesperEyesDef = "OS_PitVesperEyes", VesperSlowDef = "OS_PitVesperSlow";
         public const string ClearSashimiDef = "OS_Dish_Signature_Clearblood", SaltBakedDef = "OS_Dish_Signature_ClearbloodSalt", ClearColdDef = "OS_PitClearbloodCold", ClearHeartDef = "OS_PitClearbloodHeart";
+        public const string PlumeSashimiDef = "OS_Dish_Signature_Fleeceworm", SpringBoiledDef = "OS_Dish_Signature_FleecewormBoiled", FleeceBreathDef = "OS_PitFleecewormBreath", FleeceHeatDef = "OS_PitFleecewormFleece";
         public const string JellySaladDef = "OS_Dish_Signature_Shroud", CurtainNoodlesDef = "OS_Dish_Signature_ShroudNoodles", ShroudDriftDef = "OS_PitShroudDrift", ShroudNumbDef = "OS_PitShroudNumb";
         public const string SomenDef = "OS_Dish_Signature_Listener", EarCrispDef = "OS_Dish_Signature_EarCrisp", HushedDef = "OS_PitHushed", GoodListenerDef = "OS_PitGoodListener";
         static readonly Dictionary<string, string> owner = new Dictionary<string, string>
@@ -238,6 +244,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_VesperCloak", "Vesper" },
             { "OS_Dish_Signature_Clearblood", "Clearblood" },
             { "OS_Dish_Signature_ClearbloodSalt", "Clearblood" },
+            { "OS_Dish_Signature_Fleeceworm", "Fleeceworm" },
+            { "OS_Dish_Signature_FleecewormBoiled", "Fleeceworm" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -323,6 +331,7 @@ namespace OpenSeas
             if (dn == JellySaladDef || dn == CurtainNoodlesDef) { ShroudAte(p, dn == JellySaladDef); return; }
             if (dn == VesperSashimiDef || dn == BraisedCloakDef) { VesperAte(p, dn == VesperSashimiDef); return; }
             if (dn == ClearSashimiDef || dn == SaltBakedDef) { ClearbloodAte(p, dn == ClearSashimiDef); return; }
+            if (dn == PlumeSashimiDef || dn == SpringBoiledDef) { FleecewormAte(p, dn == PlumeSashimiDef); return; }
             if (dn != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -582,6 +591,23 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Clearblood's dishes: " + e, 81241455); }
         }
 
+        // the Fleeceworm's dishes: the plume sashimi's great breath, the spring-boiled length's fleece
+        static void FleecewormAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? FleeceBreathDef : FleeceHeatDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten the Fleeceworm's red plumes raw, feathered and cold on the ice, and for a day they have its great breath: they breathe deep and slow and never run short.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten spring-boiled fleeceworm, that smelt of struck matches in the pot and tastes of nothing of the kind, and for a day they have its fleece: the heat does not get at them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Fleeceworm's dishes: " + e, 81241465); }
+        }
+
         // the Old Jaw's dishes: the usuzukuri's deep time, the plate roast's hide
         static void JawAte(Pawn p, bool raw)
         {
@@ -831,7 +857,7 @@ namespace OpenSeas
             { "Listener", SomenDef }, { "ZodiacRay", HoshiDef }, { "TheOther", KagamiDef },
             { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }, { "Lightcatcher", GlassSashimiDef },
             { "PitchWyrm", BlackSashimiDef }, { "Smasher", RainbowSashimiDef }, { "Shroud", JellySaladDef }, { "Vesper", VesperSashimiDef },
-            { "Clearblood", ClearSashimiDef }
+            { "Clearblood", ClearSashimiDef }, { "Fleeceworm", PlumeSashimiDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 

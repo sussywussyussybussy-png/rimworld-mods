@@ -52,6 +52,7 @@ namespace OpenSeas
                 case "Shroud": return "it sinks over you";
                 case "Vesper": return "its eyes open beside you";
                 case "Clearblood": return "it comes up through the salt";
+                case "Fleeceworm": return "it comes up a chimney";
                 default: return "it surges";
             }
         }

@@ -63,6 +63,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Vesper's shelf: " + e, 81241437); }
             try { Clearblood.Taken(previousMap, parent.Position, parent.def.defName); }      // its larder robbed, or a fishing hole cut, on the brinicle field (PitClearblood.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Clearblood's field: " + e, 81241453); }
+            try { Fleeceworm.Taken(previousMap, parent.Position, parent.def.defName); }      // its chimneys broken up, in the sulphur springs (PitFleeceworm.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Fleeceworm's springs: " + e, 81241463); }
             try { BarThornCutter.Cut(previousMap, parent); }      // a moon thorn cut, counted for the thorn-cutter's apprentice (BarThornCutter.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's count: " + e, 81241444); }
             try
