@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 593 (14 Dec): four more drowned high-street shops that grew nothing get a plant of their own (Defs/Cesspit.xml's generators): wafer-cone weed for the drowned ice-cream parlour, shaving-brush weed for the drowned barber's, pill wrack for the drowned chemist's and pincushion weed for the drowned tailor's. -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_WaferConeWeed</defName>
+    <label>wafer-cone weed</label>
+    <description>Chalky fans of peacock's-tail weed growing up out of the drowned ice-cream parlour's pink and white tiles, each one rolled in on itself into a banded funnel exactly like a wafer cone. A round pastel sponge has settled in the mouth of about half of them, so that the counter stands in a little crowd of ices that nobody is going to eat.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>9</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/WaferConeWeed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_WaferConeWeed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_WaferConeWeed</defName>
+    <label>wafer-cone weed fans</label>
+    <description>A handful of the wafer-cone weed's rolled fans, chalky on the outside and soft within. Unrolled and fried they go crisp and faintly sweet, like a wafer that has been to sea; the sponges that sat in them are no good to eat at all.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/WaferConeWeed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_ShavingBrushWeed</defName>
+    <label>shaving-brush weed</label>
+    <description>Neptune's shaving brush: a white chalky stalk ringed like a brush handle, with a soft green tuft of fine filaments flaring out of the top. They stand in a row on the drowned barber's lino as if set out on the shelf for the next customer, and the tufts are just as soft as they look.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/ShavingBrushWeed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_ShavingBrushWeed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_ShavingBrushWeed</defName>
+    <label>shaving-brush weed tufts</label>
+    <description>A bunch of shaving-brush weed, the tufts still soft and green and the chalky handles snapped short. The tufts are tender and grassy; the handles are chalk and are thrown away.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/ShavingBrushWeed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_PillWrack</defName>
+    <label>pill wrack</label>
+    <description>Forked olive fronds of bladder wrack growing up between the drowned chemist's floorboards, with the air bladders paired along every frond as round and amber and glossy as gel capsules, a seam and all. Whoever kept the shop would have been pleased; the wrack has always been good for what ails you.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/PillWrack</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_PillWrack</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_PillWrack</defName>
+    <label>pill wrack fronds</label>
+    <description>A heap of the pill wrack's fronds with their amber bladders, which pop when pressed. Boiled down they make a salty, iodine broth that the old people swore by for a sore throat; the fronds themselves eat well enough chopped into a stew.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/PillWrack</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_PincushionWeed</defName>
+    <label>pincushion weed</label>
+    <description>Velvet-green sea balls of felt weed sitting on the drowned tailor's cutting-room floor, each one stuck all over with little stalked polyps whose bright round heads, red and yellow and blue and white, look exactly like dressmaker's pins. A loose thread or two still trails across the boards beside them.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>9</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/PincushionWeed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_PincushionWeed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_PincushionWeed</defName>
+    <label>pincushion weed</label>
+    <description>Half a velvet sea ball of pincushion weed with its polyps picked off, soft and spongy and green all the way through. It tastes mild and a little like cucumber, and soaks up a broth like bread does.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/PincushionWeed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
