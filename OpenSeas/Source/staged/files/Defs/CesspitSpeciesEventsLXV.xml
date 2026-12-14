@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events LXV (PitSpeciesEventsLXV.cs, 14 Dec): the audience and the other sock. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Gawped</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>had an audience</label>
+        <description>A whole crowd of grey fish in the upturned aquarium came to the glass and watched me, every eye, for as long as I stayed. Nobody has watched me that closely in years. I stood up straighter.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_OtherSock</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>found the other sock</label>
+        <description>A sea cucumber in the drowned launderette left its skin behind, and it was the pair to a sock I lost years ago. Pink, yellow spots. I'd know it anywhere. It's silly how glad I am.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
