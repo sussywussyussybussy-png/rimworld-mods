@@ -164,4 +164,44 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 490: round the tower's foot, out on the island, and on the sea floor (PitPlacesA.LighthouseLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WhitewashSplashes</defName>
+    <label>whitewash splashes</label>
+    <description>The keepers whitewashed the tower every summer, slung over the gallery rail on a bosun's chair with a pail and a long brush, and round its foot the ground is still spattered with it: white drips and splashes on the stone and the turf, a brush dropped with its bristles gone stiff as a board, a pail on its side with a white tide line inside. Taken apart: the brush's bristles, what is left of them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WhitewashSplashes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LimpetMiddens</defName>
+    <label>limpet midden</label>
+    <description>Where the keepers threw the shells of the limpets they knocked off the rocks at low water and boiled for their tea, years of them: a low heap of white and grey cones, ribbed and worn, each with its little hole, a few periwinkle shells and a crab's claw among them, and the knife they used for it lying on the top. Taken apart: nothing. They are shells.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LimpetMiddens</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.03</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RazorShells</defName>
+    <label>razor shells</label>
+    <description>A bed of razor shells on the sea floor off the island: long, narrow, straight shells like the handles of cut-throat razors, brown and olive with a sheen, lying all one way where the current laid them, some still closed and standing up out of the sand where the living ones keep their burrows. Taken apart: nothing worth keeping.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RazorShells</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

@@ -557,6 +557,45 @@ namespace OpenSeas
                         Put(p, turf, c.x, c.z);
                     }
                 }
+            // (round 490) still 0.07 bare: wide stretches of the sea floor between the oarweed, and the island's ground near
+            // the tower and out in its middle. The keepers whitewashed the tower every summer, and round its foot the ground
+            // is spattered white, a dropped brush, a pail; further out on the island, the middens of the limpets they ate,
+            // white cone shells in heaps; and on the sea floor the beds of razor shells, long and narrow, lying all one way
+            // in the current. On a step-4 grid, beside nothing standing, off the buoyed channel and the jetty
+            ThingDef washD = F("WhitewashSplashes"), middenD = F("LimpetMiddens"), razorD = F("RazorShells");
+            for (int gx = 6; gx < p.map.Size.x - 6; gx += 4)
+                for (int gz = 6; gz < p.map.Size.z - 6; gz += 4)
+                {
+                    IntVec3 c = new IntVec3(gx + Rand.RangeInclusive(-1, 1), 0, gz + Rand.RangeInclusive(-1, 1));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 6 || p.Solid(c) || c.GetEdifice(p.map) != null || p.Middle(c)) continue;
+                    float dm = (p.V(c) - p.MidV).magnitude;
+                    TerrainDef under = c.GetTerrain(p.map);
+                    ThingDef what = null;
+                    if (under == p.lo)
+                    {
+                        if (!Chance(0.12f)) continue;
+                        bool near = false;
+                        foreach (Vector3 q in buoys) if ((q - p.V(c)).magnitude < 5f) { near = true; break; }
+                        if (near || Mathf.Abs(c.x - (int)jetty.x) < 10 && c.z < jetty.z + 4f) continue;
+                        what = razorD;
+                    }
+                    else
+                    {
+                        if (dm < R + 6f || yard.ExpandedBy(2).Contains(c) || fog.ExpandedBy(2).Contains(c) || oil.ExpandedBy(2).Contains(c)) continue;
+                        if (dm < R + 22f) { if (Chance(0.35f)) what = washD; }
+                        else if (Chance(0.22f)) what = middenD;
+                    }
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // THE DROWNED DEPARTMENT STORE. "A great department store, sunk whole: six floors of it standing in the dark with the

@@ -599,6 +599,7 @@ namespace OpenSeas
             { "SaltStalagmitesLit", new[] { Y("OS_SeaSalt", 1, 2) } },                            // round 343: its night twin
             { "AmberPineStump", new[] { Y("WoodLog", 1, 3), Y("Jade", 0, 1) } },             // round 342: the amber trench's old forest
             { "WheelDrops",     new[] { Y("Cloth", 1, 3) } },                                   // round 487: a scarf, a hat
+            { "WhitewashSplashes", new[] { Y("Cloth", 0, 1) } },                                  // round 490: a whitewash brush, its bristles
             { "WatchersHides", new[] { Y("Leather_Plain", 1, 2) } },                              // round 489: the watchers' hides round the hole
             { "ResinSeeps",     new[] { Y("Jade", 0, 1) } },                                   // round 484: a bead hard enough to keep
             { "ResinSeepsLit", new[] { Y("Jade", 0, 1) } },                                     // round 485: its night twin
