@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events, LXXII (PitSpeciesEventsLXXII.cs, 14 Dec): the sabretooth fish's grin. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SabreGrin</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a sabretooth fish grinned at me</label>
+        <description>A sabretooth fish opened its mouth at me, all the way, wider than its head, to show its two long sabres, and its face went into a grin. At me. I can't stop grinning back.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
