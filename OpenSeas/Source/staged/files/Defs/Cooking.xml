@@ -9536,4 +9536,18 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE GIRL'S OWN SLAB (backlog 414, BarGrudgeJaw.GirlsSlab) -->
+  <ThoughtDef>
+    <defName>OS_HerFirstFishWeighed</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>her first fish, weighed</label>
+        <description>The fishmonger's girl came to the bar alone with her own first fish off her own slab, and asked for it to be weighed on the old man's scales over the counter so that it would start honest, and the whole bar went quiet while it was. She wrote the weight down in a little book and cried a bit. So did some of us.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

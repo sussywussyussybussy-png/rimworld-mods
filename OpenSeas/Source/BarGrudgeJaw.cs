@@ -109,6 +109,16 @@
 // jaw if not; the bar's name rises by ScalesFame. From then on the first fish a cook cuts each day is weighed on them
 // before it is cut, honest to the grain, and the diner who eats it is told what it weighed and by whose scales
 // (ScalesStars). Saved on the jaw (osScalesYear, osScalesDay). ErrorOnce 81241644.
+//
+// The girl's own slab (backlog 414, GirlsSlab, GirlsCrate, Argued): GirlWinters winters after the scales went up, the
+// second apprentice comes alone with the winter crate. She has a slab of her own now, in the town by the sea, and her
+// own first fish wrapped on its own, and before she opens her slab she would like it weighed on the old man's scales
+// over the counter, so that it starts honest. The host weighs it with the whole bar watching (every colonist on the map
+// remembers it, OS_HerFirstFishWeighed) and the bar's name rises by GirlFame. Every winter after, her own crate comes
+// alongside his man's (GirlCount of the best fish but one on the slabs), with a letter in each: the two of them arguing,
+// by crate, whose fish is better. And on any winter day after, the first diner the house serves is told the argument
+// and asked to settle it, and says hers or his (GirlStars). Saved on the jaw (osGirlYear, osGirlDay, osGirlLetters).
+// ErrorOnce 81241653.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -175,6 +185,10 @@ namespace OpenSeas
         public bool slabLeft;           // he left the bar his slab's name
         public int scalesYear = -1;     // THE SLAB OVER THE COUNTER: the winter his scales came, hung over the counter
         public int scalesDay = -1;      // the last day a fish was weighed on them
+        public int girlYear = -1;       // THE GIRL'S OWN SLAB: the winter she brought her first fish to be weighed
+        public int girlDay = -1;        // the last day a diner was asked to settle whose fish is better
+        public int girlLetters;         // winters the two slabs' letters have argued it by crate
+        public int girlHers, girlHis;   // and how the diners asked have voted
         public override void ExposeData()
         {
             base.ExposeData();
@@ -242,6 +256,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref slabLeft, "osSlabLeft", false);
             Scribe_Values.Look(ref scalesYear, "osScalesYear", -1);
             Scribe_Values.Look(ref scalesDay, "osScalesDay", -1);
+            Scribe_Values.Look(ref girlYear, "osGirlYear", -1);
+            Scribe_Values.Look(ref girlDay, "osGirlDay", -1);
+            Scribe_Values.Look(ref girlLetters, "osGirlLetters", 0);
+            Scribe_Values.Look(ref girlHers, "osGirlHers", 0);
+            Scribe_Values.Look(ref girlHis, "osGirlHis", 0);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && visitLaughed && laughYear < 0) laughYear = visitYear;      // laughed before the year was kept
             if (Scribe.mode == LoadSaveMode.PostLoadInit && kept && turnedDown == 0) { turnedDown = 1; keptAt = Find.TickManager.TicksGame; }     // kept before he could come back
             Scribe_Values.Look(ref fish, "osFish");
@@ -335,6 +354,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the old man's last crate: " + e, 81241637); }
             try { stars += Weighed(bar, j, cook, ref why); }        // THE SLAB OVER THE COUNTER (backlog 413)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the slab over the counter: " + e, 81241644); }
+            try { stars += Argued(bar, j, ref why); }               // THE GIRL'S OWN SLAB (backlog 414)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the girl's own slab: " + e, 81241653); }
             why += his ? ", cooked by " + cook + " under the jaw of the " + j.fish + " that hunted them" : ", under the jaw of the legendary " + j.fish + (j.cook.NullOrEmpty() ? "" : " that hunted " + j.cook);
             Fame(bar, j);
             return stars;
@@ -554,6 +575,12 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the old man's last crate: " + e, 81241637); }
             try { if (j.supperYear >= 0 && year > j.supperYear && j.scalesYear < 0) Scales(bar, j, year); }      // THE SLAB OVER THE COUNTER (backlog 413)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the slab over the counter: " + e, 81241644); }
+            try      // THE GIRL'S OWN SLAB (backlog 414): her first fish weighed, then her crate every winter after
+            {
+                if (j.scalesYear >= 0 && j.girlYear < 0 && year - j.scalesYear >= GirlWinters) GirlsSlab(bar, j, year);
+                else if (j.girlYear >= 0 && year > j.girlYear) GirlsCrate(bar, j);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the girl's own slab: " + e, 81241653); }
         }
 
         // THE FISHMONGER'S SLAB (backlog 382)
@@ -1166,6 +1193,76 @@ namespace OpenSeas
             return ScalesStars;
         }
 
+        // THE GIRL'S OWN SLAB (backlog 414)
+        public const int GirlWinters = 2, GirlCount = 12;
+        public const float GirlFame = 1.5f, GirlStars = 0.15f;
+        public const string GirlThought = "OS_HerFirstFishWeighed";
+
+        static ThingDef SecondBest()
+        {
+            List<ThingDef> fish = new List<ThingDef>();
+            foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+                if (FishKinds.IsFishItem(d) && !CesspitFish.IsPitFish(d) && !PitLeviathan.Is(d.defName) && d.defName != "Fish_Toxfish") fish.Add(d);
+            if (fish.Count == 0) return null;
+            fish.Sort(delegate(ThingDef a, ThingDef b) { return b.BaseMarketValue.CompareTo(a.BaseMarketValue); });
+            return fish[Mathf.Min(fish.Count - 1, Rand.Range(1, Mathf.Min(CrateBest + 1, fish.Count)))];
+        }
+
+        static void Drop(Building_SushiBar bar, ThingDef d, int n)
+        {
+            while (n > 0)
+            {
+                Thing t = ThingMaker.MakeThing(d);
+                t.stackCount = Mathf.Min(n, d.stackLimit);
+                n -= t.stackCount;
+                GenPlace.TryPlaceThing(t, bar.Position, bar.Map, ThingPlaceMode.Near);
+            }
+        }
+
+        // the winter she comes alone, with her own first fish to be weighed before she opens
+        static void GirlsSlab(Building_SushiBar bar, Building_GrudgeJaw j, int year)
+        {
+            j.girlYear = year;
+            bar.reputation = Mathf.Min(100f, bar.reputation + GirlFame);
+            ThingDef first = SecondBest();
+            if (first != null) Drop(bar, first, 1);
+            foreach (Pawn p in bar.Map.mapPawns.FreeColonistsSpawned) Remember(p, GirlThought);
+            int lb = Rand.RangeInclusive(2, 9), oz = Rand.RangeInclusive(0, 15);
+            if (j.Spawned) MoteMaker.ThrowText(j.DrawPos + new Vector3(0f, 0f, 0.8f), j.Map, "*" + lb + " lb " + oz + " oz*", new Color(0.85f, 0.8f, 0.6f), 4f);
+            Messages.Message("This winter the second apprentice came to " + bar.LabelCap + " alone, with the crate, and with a parcel of her own under her arm. She has a slab of her own now, she says, in the town by the sea, with her own name over it, and this is the first fish off her own boat, and before she opens she would like it weighed on the old man's scales over the counter, so that it starts honest. The host took the scales down, and set the fish" + (first != null ? ", a " + first.label + "," : "") + " in the pan, with the whole bar gone quiet to watch: " + lb + " lb " + oz + " oz, to the grain. She wrote it down in a little book, and cried a bit, and left the fish for the house. The bar's name has risen.",
+                new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // every winter after: her own crate alongside his man's, and a letter in each
+        static void GirlsCrate(Building_SushiBar bar, Building_GrudgeJaw j)
+        {
+            ThingDef d = SecondBest();
+            if (d == null) return;
+            Drop(bar, d, GirlCount);
+            j.girlLetters++;
+            string[] lines = {
+                "Hers says his man's fish are kept too long on the ice and he knows it. His says hers are caught too small and she knows it.",
+                "Hers says the old man would have laughed at his man's filleting. His says the old man did laugh at it, and then said it would do.",
+                "Hers encloses a scale off her best fish this autumn, as big as a coin, for the bar to judge. His encloses a bigger one, and no comment.",
+                "Hers says she has been told by a diner at the bar that her fish are better. His says he has been told the same, by the same diner.",
+                "Hers says nothing about fish at all, only asks after the scales. So does his. The host has written to both that they are well." };
+            Messages.Message("A second crate came to " + bar.LabelCap + " this winter beside his man's, under the girl's own mark: " + GirlCount + " " + d.label + " off her slab in the town by the sea. There is a letter in each crate, and they are about each other. " + lines[(j.girlLetters - 1) % lines.Length],
+                new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // in the review, with the jaw, any winter day after she came: the first diner is asked to settle it
+        static float Argued(Building_SushiBar bar, Building_GrudgeJaw j, ref string why)
+        {
+            if (j.girlYear < 0 || BarProgress.SeasonIndex(bar.Map) != 3) return 0f;
+            int day = Find.TickManager.TicksGame / GenDate.TicksPerDay;
+            if (j.girlDay == day) return 0f;
+            j.girlDay = day;
+            bool hers = Rand.Chance(0.5f);
+            if (hers) j.girlHers++; else j.girlHis++;
+            why += ", and was asked by the host to settle, once and for all, whose fish is better, the girl's off her own slab in the town by the sea or the old man's man's, and said " + (hers ? "hers" : "his") + " (that is " + j.girlHers + " for her and " + j.girlHis + " for him so far; both will be told)";
+            return GirlStars;
+        }
+
         // in the review, with the jaw, while the loser sulks under it
         static float Sulking(Building_SushiBar bar, Building_GrudgeJaw j, ref string why)
         {
@@ -1194,7 +1291,7 @@ namespace OpenSeas
             if (j.retired) return "; they held a tasting under it every summer, " + Tally(j) + rem
                 + "; the old man has stopped coming, and his knife has gone to " + (j.heirName ?? "the youngest cook") + " (+" + HeirStars.ToString("0.0#") + " stars on their dishes), his man's hangs alone under it (+" + KnivesStars.ToString("0.0#") + " stars)"
                 + (j.secondYear >= 0 ? "; a second apprentice carries the crate with him now, and it is bigger by half again" + (j.slabLeft ? "; the old man came back for one last supper, and the jaw clacked over him on a clear night, and he left the bar his slab's name, painted over the counter (+" + SlabStars.ToString("0.0#") + " stars)" : j.supperYear >= 0 ? (j.supperUntil > 0 && Find.TickManager.TicksGame < j.supperUntil ? "; the old man is here tonight, for his last supper under it (+" + SupperStars.ToString("0.0#") + " stars a diner)" : "; the old man came back for one last supper under it, and went home content") : j.noteYear >= 0 ? "; the old man has written that he would like one more supper under it, in the summer" : "")
-                + (j.scalesYear >= 0 ? "; he died the autumn after, and his brass scales hang over the counter now, and the first fish of every day is weighed on them before it is cut (+" + ScalesStars.ToString("0.0#") + " stars to that diner)" : "") : j.heirGood ? "; his man liked " + (j.heirName ?? "the young cook") + "'s plate, and something will come of it next winter" : j.heirTried ? "; his man ate " + (j.heirName ?? "the young cook") + "'s plate and said nothing" : "; his man waits for the first plate cut with it");
+                + (j.scalesYear >= 0 ? "; he died the autumn after, and his brass scales hang over the counter now, and the first fish of every day is weighed on them before it is cut (+" + ScalesStars.ToString("0.0#") + " stars to that diner)" + (j.girlYear >= 0 ? "; the girl has a slab of her own by the sea, and her first fish was weighed on them, and her crate comes every winter beside his man's, with a letter arguing whose fish is better (" + j.girlLetters + " winter" + (j.girlLetters == 1 ? "" : "s") + " of letters; the diners say " + j.girlHers + " for her, " + j.girlHis + " for him; +" + GirlStars.ToString("0.0#") + " stars to the first winter diner a day who is asked)" : "") : "") : j.heirGood ? "; his man liked " + (j.heirName ?? "the young cook") + "'s plate, and something will come of it next winter" : j.heirTried ? "; his man ate " + (j.heirName ?? "the young cook") + "'s plate and said nothing" : "; his man waits for the first plate cut with it");
             return "; they hold a tasting under it every summer, " + Tally(j) + rem;
         }
 
