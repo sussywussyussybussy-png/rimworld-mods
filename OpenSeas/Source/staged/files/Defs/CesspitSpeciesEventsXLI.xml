@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Species events XLI (PitSpeciesEventsXLI.cs): the tar pits and the lava gardens. -->
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ConchPath</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>took the snail's road</label>
+        <description>I crossed the tar behind a pitch conch, on the skin its slime leaves, which dries hard as card. A snail showed me the way over, and I went, one careful step after another.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_GlassRay</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the glass ray went over me</label>
+        <description>An obsidian ray came over me in the dark, so low the cracks in its back lit my faceplate orange. It could have cut me in half with that tail. It did not even look.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_PumiceRise</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw stones float</label>
+        <description>A dozen pumice fish over a hot crack puffed up all at once and rose on the heat like round grey stones going up through the water, and came down again further on as if nothing had happened.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
