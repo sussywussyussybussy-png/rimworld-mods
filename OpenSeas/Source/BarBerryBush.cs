@@ -34,6 +34,15 @@
 // new ones (if the bush still stands), and stands the cup to everyone at the bar: RoundSilver more on the bill for each
 // other diner or colonist within RoundNear cells (RoundMost at most), RibbonStars better, and every one of them takes
 // OS_TheRibbonRound. A message. ErrorOnce 81241517.
+// THE BUSH'S OWN BIRTHDAY (14 Dec, backlog 396): the bar remembers the day of the year the bush was planted (bushDay,
+// "osBushDay"; bushYear, "osBushYear"; for a bush planted before this, the day it was first seen after). On that day
+// every year, after LanternHour, the host hangs a paper lantern in it (lanternYear, "osLanternYear"; a message with the
+// bush's age). That night every name on a ribbon who is served at the bar is given a berry off it for nothing
+// (birthdayGiven, "osBirthdayGiven"): BirthdayStars better and OS_TheBushsBirthday (+3, two days). Any child who picks
+// from it on its birthday is told whose ribbons those are, and the first of them each year asks for a ribbon of their
+// own, years too early, and is let tie a little one on, low down (earlyRibbons, "osEarlyRibbons"; earlyAskedYear,
+// "osEarlyAskedYear"; a message). When that child comes back grown to tie their ribbon, their little one is still there:
+// EarlyStars more, and the message says so. ErrorOnce 81241536.
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -58,6 +67,11 @@ namespace OpenSeas
         public List<string> ribbonFaded = new List<string>(), ribbonDrawer = new List<string>();
         public List<string> bushRibbons = new List<string>(), ribbonKept = new List<string>();
         int ribbonSilver;          // carried down to the bill (not saved)
+        public const int LanternHour = 18;      // THE BUSH'S OWN BIRTHDAY (backlog 396)
+        public const float BirthdayStars = 0.3f, EarlyStars = 0.25f;
+        public const string BirthdayMemory = "OS_TheBushsBirthday";
+        public int bushDay = -1, bushYear = -1, lanternYear = -1, earlyAskedYear = -1;
+        public List<string> birthdayGiven = new List<string>(), earlyRibbons = new List<string>();
         public int harvestYear = -1, harvestJar, harvestCups;
         public string harvestNames;
         public List<string> bushPickers = new List<string>();
@@ -87,6 +101,17 @@ namespace OpenSeas
             Scribe_Collections.Look(ref ribbonSeen, "osRibbonSeen", LookMode.Value);      // THE RIBBON THAT FADES (backlog 393)
             Scribe_Collections.Look(ref ribbonFaded, "osRibbonFaded", LookMode.Value);
             Scribe_Collections.Look(ref ribbonDrawer, "osRibbonDrawer", LookMode.Value);
+            Scribe_Values.Look(ref bushDay, "osBushDay", -1);      // THE BUSH'S OWN BIRTHDAY (backlog 396)
+            Scribe_Values.Look(ref bushYear, "osBushYear", -1);
+            Scribe_Values.Look(ref lanternYear, "osLanternYear", -1);
+            Scribe_Values.Look(ref earlyAskedYear, "osEarlyAskedYear", -1);
+            Scribe_Collections.Look(ref birthdayGiven, "osBirthdayGiven", LookMode.Value);
+            Scribe_Collections.Look(ref earlyRibbons, "osEarlyRibbons", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (birthdayGiven == null) birthdayGiven = new List<string>();
+                if (earlyRibbons == null) earlyRibbons = new List<string>();
+            }
             if (ribbonSeen == null) ribbonSeen = new List<int>();
             if (ribbonFaded == null) ribbonFaded = new List<string>();
             if (ribbonDrawer == null) ribbonDrawer = new List<string>();
@@ -119,6 +144,8 @@ namespace OpenSeas
             bushChecked = now;
             try { ChildrenHarvest(); }      // THE CHILDREN'S HARVEST (backlog 387)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the children's harvest: " + e, 81241486); }
+            try { BushBirthday(); }      // THE BUSH'S OWN BIRTHDAY (backlog 396)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the bush's birthday: " + e, 81241536); }
             if (!Spawned || cuttingDue < 0 || GenDate.DaysPassed < cuttingDue) return;
             cuttingDue = -1;
             string who = cuttingFrom ?? "someone";
@@ -145,6 +172,7 @@ namespace OpenSeas
             bush.Growth = BushGrowth;
             GenSpawn.Spawn(bush, at, Map);
             bushId = bush.thingIDNumber;
+            bushDay = GenLocalDate.DayOfYear(Map); bushYear = GenLocalDate.Year(Map);      // THE BUSH'S OWN BIRTHDAY (backlog 396)
             Messages.Message(who + "'s people passed " + Label + " and brought the berry bush cutting " + who + " promised, from the bush at home, wrapped in wet moss, and planted it by the bar themselves. When it bears, the children will pick their berries off it for the top of their ice.",
                 new LookTargets(bush), MessageTypeDefOf.PositiveEvent, false);
         }
@@ -171,7 +199,62 @@ namespace OpenSeas
             if (bushCups == 1)
                 Messages.Message("The berry bush by the door of " + Label + " is bearing, and " + diner.LabelShort + " went out and picked a berry off it for the top of their ice, and was given the cup for nothing, the way the host says it will always be for anyone who picks their own.",
                     new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
-            return ", with a berry on top that the child went out and picked off the bush by the door themselves, so the cup was free";
+            string told = "";
+            try { told = EarlyRibbon(diner); }      // THE BUSH'S OWN BIRTHDAY (backlog 396)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the bush's birthday: " + e, 81241536); }
+            return ", with a berry on top that the child went out and picked off the bush by the door themselves, so the cup was free" + told;
+        }
+
+        // THE BUSH'S OWN BIRTHDAY (backlog 396)
+        bool BushBirthdayToday()
+        {
+            return Spawned && bushDay >= 0 && Bush() != null && GenLocalDate.DayOfYear(Map) == bushDay && GenLocalDate.Year(Map) > bushYear;
+        }
+
+        bool LanternLit() { return BushBirthdayToday() && lanternYear == GenLocalDate.Year(Map); }
+
+        void BushBirthday()
+        {
+            Plant b = Spawned ? Bush() : null;
+            if (b == null) return;
+            if (bushDay < 0) { bushDay = GenLocalDate.DayOfYear(Map); bushYear = GenLocalDate.Year(Map); return; }      // planted before the bar kept the day
+            int year = GenLocalDate.Year(Map);
+            if (!BushBirthdayToday() || lanternYear == year || GenLocalDate.HourOfDay(Map) < LanternHour) return;
+            lanternYear = year;
+            birthdayGiven.Clear();
+            int age = year - bushYear;
+            MoteMaker.ThrowText(b.DrawPos, Map, "*a paper lantern*", new Color(1f, 0.75f, 0.4f), 4f);
+            Messages.Message("It is " + age + " year" + (age == 1 ? "" : "s") + " today since the berry bush by the door of " + Label + " was planted, and after dark the host has hung a paper lantern in it" + (bushRibbons.Count > 0 ? ", among the ribbons. Every name on a ribbon who comes to the bar tonight will be given a berry off it for nothing." : ". There are no ribbons on it yet to light."),
+                new LookTargets(b), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // a name on a ribbon, served on the bush's birthday night: a berry off it for nothing
+        string BirthdayBerry(Pawn diner, ref float stars)
+        {
+            if (diner == null || !LanternLit() || !bushRibbons.Contains(diner.LabelShort) || birthdayGiven.Contains(diner.LabelShort)) return "";
+            birthdayGiven.Add(diner.LabelShort);
+            stars = Mathf.Min(5f, stars + BirthdayStars);
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(BirthdayMemory);
+            if (t != null && diner.needs != null && diner.needs.mood != null) diner.needs.mood.thoughts.memories.TryGainMemory(t);
+            Plant b = Bush();
+            if (b != null) MoteMaker.ThrowText(b.DrawPos, Map, "*a berry for " + diner.LabelShort + "*", new Color(1f, 0.75f, 0.4f), 3f);
+            return ", and because it was the berry bush's birthday and there was a paper lantern lit in it among the ribbons, the host went out and picked them a berry off it for nothing, from beside their own ribbon";
+        }
+
+        // a child picking on the bush's birthday is told whose ribbons those are; the first each year asks for one
+        string EarlyRibbon(Pawn diner)
+        {
+            if (!BushBirthdayToday() || bushRibbons.Count == 0) return "";
+            int year = GenLocalDate.Year(Map);
+            if (earlyAskedYear == year || earlyRibbons.Contains(diner.LabelShort))
+                return ", and was told whose names were on the ribbons, because it was the bush's birthday";
+            earlyAskedYear = year;
+            earlyRibbons.Add(diner.LabelShort);
+            Plant b = Bush();
+            if (b != null) MoteMaker.ThrowText(b.DrawPos, Map, "*a little ribbon*", new Color(0.9f, 0.3f, 0.45f), 3f);
+            Messages.Message("It is the berry bush's birthday at " + Label + ", and " + diner.LabelShort + ", picking their berry off it, asked whose ribbons those were, and was told: " + NameList(bushRibbons) + ", who picked from it when they were small. Then they asked for a ribbon of their own, years too early. The host let them tie a little one on, low down, with their name.",
+                new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+            return ", and asked whose ribbons those were, and then for one of their own, years too early, and was let tie a little one on, low down";
         }
 
         // One autumn day the children who picked from the bush pick the whole of it, and the berries go into their jar.
@@ -244,8 +327,10 @@ namespace OpenSeas
             while (ribbonSeen.Count < bushRibbons.Count - 1) ribbonSeen.Add(-1);
             ribbonSeen.Add(GenLocalDate.Year(Map));
             stars = Mathf.Min(5f, stars + RibbonStars);
+            bool early = earlyRibbons != null && earlyRibbons.Remove(name);      // THE BUSH'S OWN BIRTHDAY (backlog 396): their little ribbon is still there
+            if (early) stars = Mathf.Min(5f, stars + EarlyStars);
             MoteMaker.ThrowText(b.DrawPos, Map, "*a ribbon*", new Color(0.9f, 0.3f, 0.45f), 3.5f);
-            Messages.Message(name + " picked berries off the bush by the door of " + Label + " as a child, and was one of the names on the children's jar. They have come back grown, and asked to be shown the bush, and it still stands; they tied a ribbon on it with their name. " +
+            Messages.Message(name + " picked berries off the bush by the door of " + Label + " as a child, and was one of the names on the children's jar. They have come back grown, and asked to be shown the bush, and it still stands; they tied a ribbon on it with their name" + (early ? ", beside the little one they tied on low down, years too early, which is still there" : "") + ". " +
                 (bushRibbons.Count == 1 ? "Every autumn from now on a cup of the jar will be kept back for them." : "That is " + bushRibbons.Count + " ribbons on it: " + NameList(bushRibbons) + ", and a cup kept back each autumn for every one."),
                 new LookTargets(b), MessageTypeDefOf.PositiveEvent, false);
             return ", and afterwards they asked to be shown the berry bush by the door, which they picked from as a child, and tied a ribbon on it with their name";
@@ -373,6 +458,9 @@ namespace OpenSeas
                 sb.AppendLine("Ribbons on the bush: " + NameList(bushRibbons) + "." + (ribbonKept != null && ribbonKept.Count > 0 ? " Cups kept back for " + NameList(ribbonKept) + "." : "")
                     + (ribbonFaded != null && ribbonFaded.Count > 0 ? " Faded white: " + NameList(ribbonFaded) + "." : ""));
             if (ribbonDrawer != null && ribbonDrawer.Count > 0) sb.AppendLine("In the drawer behind the counter, the faded ribbons of " + NameList(ribbonDrawer) + ".");
+            if (b != null && bushDay >= 0)      // THE BUSH'S OWN BIRTHDAY (backlog 396)
+                sb.AppendLine((LanternLit() ? "It is the bush's birthday: a paper lantern is lit in it tonight, and every name on a ribbon gets a berry for nothing." : "The bush's birthday is day " + (bushDay + 1) + " of the year; a paper lantern is hung in it after dark.")
+                    + (earlyRibbons != null && earlyRibbons.Count > 0 ? " Little ribbons tied on low down, years too early: " + NameList(earlyRibbons) + "." : ""));
         }
     }
 }

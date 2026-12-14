@@ -9431,4 +9431,18 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE BUSH'S OWN BIRTHDAY (BarBerryBush.cs, backlog 396): a name on a ribbon, given a berry off the bush on its birthday night. -->
+  <ThoughtDef>
+    <defName>OS_TheBushsBirthday</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a berry on the bush's birthday</label>
+        <description>It was the birthday of the berry bush by the sushi bar's door, the one I picked from when I was small, and there was a paper lantern lit in it among the ribbons. The host went out and picked me a berry off it, from right beside my own ribbon, for nothing.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

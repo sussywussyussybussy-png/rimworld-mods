@@ -15986,6 +15986,8 @@ namespace OpenSeas
                 try
                 {
                     if (!feast && !rival) why += RibbonTied(diner, ref stars);      // THE NAMES ON THE BUSH (BarBerryBush.cs, backlog 390)
+                    try { if (!feast && !rival) why += BirthdayBerry(diner, ref stars); }      // THE BUSH'S OWN BIRTHDAY (BarBerryBush.cs, backlog 396)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the bush's birthday: " + e, 81241536); }
                     if (!feast && !rival && !fromJar && RibbonCupFor(diner))      // THE NAMES ON THE BUSH: their own cup, kept back
                     {
                         if (ice == null) ice = InReach(IceName);
