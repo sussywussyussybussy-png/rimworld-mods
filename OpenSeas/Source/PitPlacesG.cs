@@ -1643,6 +1643,35 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 537) the abyss's own floor was the barest of all, and patches between the things down on the shelves: at
+            // the lip of the abyss, the brisingid stars that hold their feathered arms up into the current coming over it;
+            // further out on it, the chains of anchors lost off the shelf above, run out along the floor towards the deep;
+            // and on the shelves, wherever nothing lay within six cells, the longlines lost there, hooks and floats and a
+            // fish or two still on. Flat on the floor: the shelf stays open
+            ThingDef starD = F("BrisingidStars"), chainD = F("AnchorChains"), lineD = F("DropLines");
+            for (int z = 6; z < p.H - 6; z += 4)
+                for (int x = 6; x < p.W - 6; x += 4)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-1, 1), 0, z + Rand.RangeInclusive(-1, 1));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 4f)) continue;
+                    ThingDef what;
+                    int room;
+                    if (c.GetTerrain(p.map) == abyss)
+                    {
+                        bool lip = false;                                                      // within four cells of the shelf
+                        for (int dx = -4; dx <= 4 && !lip; dx += 2)
+                            for (int dz = -4; dz <= 4 && !lip; dz += 2)
+                            {
+                                IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                                if (q.InBounds(p.map) && !p.Solid(q) && q.GetTerrain(p.map) != abyss) lip = true;
+                            }
+                        what = lip ? starD : chainD; room = lip ? 3 : 5;
+                    }
+                    else { what = lineD; room = 6; }
+                    if (what == null || H_Near(p, c, room) > 0 || !Chance(0.7f) || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the jellyfish bloom

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 537 (14 Dec): the twilight shelf's brisingid stars, anchor chains and lost longlines (PitPlacesG.cs, TwilightLayout). -->
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BrisingidStars</defName>
+    <label>brisingid stars</label>
+    <description>Sea stars with a small hard disc and a dozen arms as long and thin as whips, feathered all along with fine spines, sitting at the lip of the abyss where the current comes over the edge and holding their arms up into it, orange, like the ribs of a lamp, to catch what it carries. Taken up: their spawn, now and then.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BrisingidStars</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AnchorChains</defName>
+    <label>anchor chains</label>
+    <description>The chain of an anchor lost off the shelf above, every link as big as a hand, rusted red and furred with white, run out along the abyss floor towards the deep where the anchor went down and pulled it after. The other end is somewhere in the dark. Taken up: iron, a good deal of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AnchorChains</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.3,2.3)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DropLines</defName>
+    <label>lost longlines</label>
+    <description>A longline lost off a fishing boat a long way up, a cord with a hook every arm's length on short snoods, a float or two still tied on and gone flat, lying in loops across the shelf; on one or two of the hooks there is still a fish, or what is left of one. Taken up: cord and hooks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DropLines</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+</Defs>

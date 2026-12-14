@@ -652,6 +652,9 @@ namespace OpenSeas
             { "StonePews",      new[] { Y("BlocksGranite", 3, 6) } },                           // round 536: the sponge cathedral's pews
             { "ShellRose",      new[] { Y("Silver", 2, 6), Y("Gold", 0, 1) } },                  // round 536: the coins in the crossing's shell rosettes
             { "GlassRopeSponges", new[] { Y("OS_Spicules", 2, 4) } },                           // round 536: glass rope sponges in the dark outside
+            { "BrisingidStars", new[] { Y("OS_PitEggs", 0, 1) } },                              // round 537: the twilight shelf's abyss lip
+            { "AnchorChains",   new[] { Y("Steel", 4, 8) } },                                   // round 537: lost anchors' chains on the abyss floor
+            { "DropLines",      new[] { Y("Cloth", 1, 3), Y("Steel", 0, 1) } },                  // round 537: lost longlines on the shelves
             { "SurveyProbes",   new[] { Y("Steel", 3, 6), Y("ComponentIndustrial", 0, 1) } },    // round 519: an old survey's probe and its box
             { "NetFloats",      new[] { Y("OS_PitGlass", 2, 4), Y("Cloth", 1, 2) } },            // round 521: glass floats in their nets, the underside
             { "HangingLines",   new[] { Y("Cloth", 1, 2), Y("Steel", 0, 1) } },                  // round 521: somebody's fishing line, let down
