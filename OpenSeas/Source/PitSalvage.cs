@@ -1411,6 +1411,10 @@ namespace OpenSeas
             { "StreetLampOut",  new[] { Y("Steel", 3, 6) } },
             { "HouseTable",     new[] { Y("WoodLog", 2, 5) } },                                   // round 586: its houses
             { "FeedCart",       new[] { Y("Steel", 3, 6), Y("OS_PitHarvest_TankFern", 0, 3) } },   // round 588: the upturned aquarium's keepers
+            { "GlassSkep",      new[] { Y("Silver", 0, 2) } },   // round 589: the glass garden's keepers
+            { "GlassWateringCan", new[] { Y("Silver", 0, 1) } },
+            { "GlassBirdbath",  new[] { Y("Silver", 1, 3) } },
+            { "GlassblowerBench", new[] { Y("WoodLog", 4, 8), Y("Steel", 2, 4) } },
             { "SteppingStool",  new[] { Y("WoodLog", 1, 3) } },                                   // round 588: for the children
             { "GiftStand",      new[] { Y("WoodLog", 3, 6), Y("Silver", 2, 8) } },                // round 588: in the foyer
             { "ShellCase",      new[] { Y("WoodLog", 2, 4), Y("Cloth", 1, 2) } },                 // round 588: round the rotunda

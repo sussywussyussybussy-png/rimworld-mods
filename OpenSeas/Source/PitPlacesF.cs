@@ -1044,11 +1044,15 @@ namespace OpenSeas
         // path of sand down its midrib; at the heart a ring of bell jars, each over a flower; round the flower a ring walk
         // with columns and glass chimes hung on crooks; and out at the corners the old glasshouses, their frames mostly
         // fallen, cloches set out in rows on the staging, and glass flowers self-seeded all about.
+        // (round 589) Who kept it: a glass skep at the outer tip of each petal bed, its glass bees still inside; a glass
+        // watering can stood by each bench on the ring walk; a glass birdbath where each glasshouse path leaves the walk;
+        // and in every glasshouse, at its far end, the glassblower's bench, where the flowers were made.
         static void GlassGardenLayout(PitPlan p)
         {
             p.ownExtras = true;
             foreach (IntVec3 c in p.map.AllCells) p.Floor(c, p.main);
             ThingDef flower = F("GlassFlower"), cloche = F("GlassCloche"), chimes = F("GlassChimes");
+            ThingDef skep = F("GlassSkep"), can = F("GlassWateringCan"), bath = F("GlassBirdbath"), blower = F("GlassblowerBench");
             float a0 = Rand.Range(0f, 45f), petalAt = 38f, len = 24f, wid = 10f;
             for (int k = 0; k < 8; k++)
             {
@@ -1061,6 +1065,7 @@ namespace OpenSeas
                     if (Mathf.Abs(F_Dot(d, side)) < 0.8f) { p.Floor(c, p.main); return; }                   // the midrib path
                     if (e < 0.85f && c.z % 4 == 0 && (c.x + (c.z % 8 == 0 ? 0 : 2)) % 4 == 0) Most(p, flower, c.x, c.z, 0.9f);
                 });
+                if (skep != null && Chance(0.6f)) { IntVec3 t = (o + dir * (len + 3f)).ToIntVec3(); if (p.In(t) && !p.Middle(t)) Put(p, skep, t.x, t.z); }      // (round 589) the glass skep at the petal's tip
             }
             // the heart: a disc of mirror, bell jars in a ring
             p.Disc(p.MidV, 14f, delegate(IntVec3 c) { if (!p.Middle(c)) p.Floor(c, p.hi); });
@@ -1073,7 +1078,11 @@ namespace OpenSeas
                 IntVec3 c = At(p, a, ring + 3f);
                 if (Mathf.RoundToInt(a) % 30 == 0) Post(p, c); else if (Mathf.RoundToInt(a) % 10 == 5) Put(p, chimes, c.x, c.z);
             }
-            for (int k = 0; k < 8; k++) { IntVec3 c = At(p, a0 + 22.5f + k * 45f, ring - 3f); Put(p, F("Bench"), c.x, c.z); }
+            for (int k = 0; k < 8; k++)
+            {
+                IntVec3 c = At(p, a0 + 22.5f + k * 45f, ring - 3f); Put(p, F("Bench"), c.x, c.z);
+                if (can != null) { IntVec3 w = At(p, a0 + 22.5f + k * 45f + 2.5f, ring - 3f); Put(p, can, w.x, w.z); }       // (round 589) its watering can
+            }
             // the old glasshouses at the corners, their frames mostly fallen
             foreach (int sx in new[] { -1, 1 })
                 foreach (int sz in new[] { -1, 1 })
@@ -1083,6 +1092,7 @@ namespace OpenSeas
                     int w = alongX ? 26 : 12, h = alongX ? 12 : 26;
                     IntVec3 cc = F_C(p, sx * 84, sz * 84);
                     Strip(p, p.MidV + new Vector3(sx, 0f, sz).normalized * ring, p.V(cc), 2f, p.hi);                  // the path out to it
+                    if (bath != null) { IntVec3 b = (p.MidV + new Vector3(sx, 0f, sz).normalized * (ring + 9f) + new Vector3(sz, 0f, -sx).normalized * 3f).ToIntVec3(); if (p.In(b)) Put(p, bath, b.x, b.z); }     // (round 589) the birdbath beside it
                     CellRect gh = new CellRect(cc.x - w / 2, cc.z - h / 2, w, h);
                     foreach (IntVec3 c in gh) F_Floor(p, c, p.hi);
                     foreach (IntVec3 c in gh.EdgeCells) if ((c.x + c.z) % 3 == 0 && Chance(0.55f)) Post(p, c);
@@ -1092,6 +1102,7 @@ namespace OpenSeas
                             IntVec3 c = alongX ? new IntVec3(gh.minX + t, 0, cc.z + o) : new IntVec3(cc.x + o, 0, gh.minZ + t);
                             if (Chance(0.7f)) Put(p, Chance(0.75f) ? cloche : flower, c.x, c.z);
                         }
+                    if (blower != null) { IntVec3 bb = alongX ? new IntVec3(sx > 0 ? gh.maxX - 2 : gh.minX + 2, 0, cc.z) : new IntVec3(cc.x, 0, sz > 0 ? gh.maxZ - 2 : gh.minZ + 2); Put(p, blower, bb.x, bb.z); }     // (round 589) the glassblower's bench at its far end
                     // broken panes: a scatter of the mirror floor round it, a column or two lying where it fell
                     p.Disc(p.V(cc), 18f, delegate(IntVec3 c) { if (!gh.Contains(c) && Chance(0.12f)) F_Floor(p, c, p.hi); });
                 }

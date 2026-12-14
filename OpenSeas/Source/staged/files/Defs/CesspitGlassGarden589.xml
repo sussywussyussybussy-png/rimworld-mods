@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 589 of the perfect cesspit: the glass garden's skeps, watering cans, birdbaths and glassblower's benches (PitPlacesF.cs, GlassGardenLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassSkep</defName>
+    <label>glass skep</label>
+    <description>A beehive in the old straw-skep shape blown in pale gold glass, every coil of the straw copied in it, with a little glass landing board at the door. Inside, the glass garden's glass bees are still at work on a glass comb, a lit speck in each, and one sits on the landing board as if it had just come home. Taken apart: a little silver, from the lead in the glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassSkep</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <Beauty>3</Beauty>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassWateringCan</defName>
+    <label>glass watering can</label>
+    <description>A long-spouted watering can in clear green glass, the rose on the end of the spout a little pierced disc, stood down by a bench on the ring walk where the gardener left it. It is full, of course. Taken apart: a little silver.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassWateringCan</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <Beauty>3</Beauty>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassBirdbath</defName>
+    <label>glass birdbath</label>
+    <description>A fluted glass bowl on a twisted stem, where a glass path leaves the ring walk for the old glasshouses, and on its rim a little glass bird with a light inside it, bent down to drink. Nothing down here needs a birdbath. Somebody wanted one. Taken apart: silver, from the lead in the glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassBirdbath</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <Beauty>3</Beauty>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassblowerBench</defName>
+    <label>glassblower's bench</label>
+    <description>The bench at the far end of an old glasshouse where the glass garden's flowers were made: a long wooden bench with a steel marver plate let into it, blowpipes laid across it, offcuts and drips of coloured glass scattered on the boards, and at one end a little firebrick furnace, cold for longer than anyone knows. On the end of one pipe, a half-made flower. Taken apart: wood and steel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassblowerBench</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <Beauty>3</Beauty>
+    </statBases>
+  </ThingDef>
+</Defs>
