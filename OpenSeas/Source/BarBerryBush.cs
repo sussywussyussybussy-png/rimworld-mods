@@ -373,6 +373,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pen friend comes: " + e, 81241711); }
             try { s += LettersHomeStory(diner, ref stars); }      // THE LETTERS GO HOME (backlog 423)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the letters go home: " + e, 81241729); }
+            try { s += PlaceStory(diner, ref stars); }      // THE PRESSED THING'S PLACE (backlog 425)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the pressed thing's place: " + e, 81241738); }
             return s;
         }
 

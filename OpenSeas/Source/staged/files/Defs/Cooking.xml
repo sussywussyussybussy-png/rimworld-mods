@@ -9550,6 +9550,19 @@
   </ThoughtDef>
 
   <ThoughtDef>
+    <defName>OS_ThePressedThingTended</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>tended the pressed thing's place</label>
+        <description>A year to the day since it came back from the far house with no letter. I straightened it on its pin and dusted round the pale square where the letters were, the way the host always did. I wrote the last one. I was small.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
     <defName>OS_TheTravellersChild</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>

@@ -28,6 +28,15 @@
 // up alone where the bundle was (letHomeReturn): every reader of the colony still here has OS_TheLettersCameHome (+4,
 // three days), and every diner served that day is told what it is (LetHomeStars better). The pane says so ever after.
 // Saved per bar (osHomeFor, osHomeWriter, osHomeBundle, osHomeKey, osHomeReturn, osHomeDay). ErrorOnce 81241729.
+//
+// THE PRESSED THING'S PLACE (14 Dec, backlog 425). The pale square on the wall where the letters were never quite fades,
+// and the one pressed thing stays pinned in the middle of it. Every year after, on the day of the year it came, in the
+// morning (PlaceFrom to PlaceTo o'clock, one check in PlaceOdds, once a year), it is straightened on its pin and the
+// frame round it dusted (a message): by the host, until the child who wrote the last letter is grown and here (found by
+// id, letHomeWriterId, or else by name), and by them ever after, who have OS_ThePressedThingTended (+3, a day). Every
+// diner served that day who asks about it is told the whole of it, from the berry by the door to the blank fold of
+// paper (PlaceStars better). The pane counts the years it has been tended and by whom last. Saved per bar
+// (osHomeWriterId, osPlaceYear, osPlaceTended, osPlaceBy, osPlaceDay). ErrorOnce 81241738.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -57,6 +66,11 @@ namespace OpenSeas
         public const string LetHomeMemory = "OS_TheLettersCameHome";
         public string letHomeFor, letHomeWriter, letHomeReturn;
         public int letHomeBundle, letHomeKey = -1, letHomeDay = -1;
+        public const int PlaceFrom = 8, PlaceTo = 12, PlaceOdds = 4;
+        public const float PlaceStars = 0.1f;
+        public const string PlaceMemory = "OS_ThePressedThingTended";
+        public int letHomeWriterId = -1, placeYear = -1, placeTended, placeDay = -1;
+        public string placeBy;
 
         void LettersExpose()
         {
@@ -77,6 +91,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref letHomeKey, "osHomeKey", -1);
             Scribe_Values.Look(ref letHomeReturn, "osHomeReturn");
             Scribe_Values.Look(ref letHomeDay, "osHomeDay", -1);
+            Scribe_Values.Look(ref letHomeWriterId, "osHomeWriterId", -1);     // THE PRESSED THING'S PLACE (backlog 425)
+            Scribe_Values.Look(ref placeYear, "osPlaceYear", -1);
+            Scribe_Values.Look(ref placeTended, "osPlaceTended", 0);
+            Scribe_Values.Look(ref placeBy, "osPlaceBy");
+            Scribe_Values.Look(ref placeDay, "osPlaceDay", -1);
             if (kidsPressed == null) kidsPressed = new List<string>();
             if (kidsReaders == null) kidsReaders = new List<int>();
             if (penCame == null) penCame = new List<int>();
@@ -214,7 +233,7 @@ namespace OpenSeas
                 List<Pawn> cols = Map.mapPawns.FreeColonistsSpawned;
                 for (int i = kidsReaders.Count - 1; i >= 0 && writer == null; i--)
                     for (int j = 0; j < cols.Count; j++)
-                        if (cols[j].thingIDNumber == kidsReaders[i] && cols[j].DevelopmentalStage == DevelopmentalStage.Child) { writer = cols[j].LabelShort; break; }
+                        if (cols[j].thingIDNumber == kidsReaders[i] && cols[j].DevelopmentalStage == DevelopmentalStage.Child) { writer = cols[j].LabelShort; letHomeWriterId = cols[j].thingIDNumber; break; }
                 letHomeFor = gone;
                 letHomeWriter = writer;
                 letHomeBundle = kidsLetters;
@@ -227,7 +246,12 @@ namespace OpenSeas
                     new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
                 return;
             }
-            if (letHomeReturn != null) return;
+            if (letHomeReturn != null)
+            {
+                try { PlaceTick(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the pressed thing's place: " + e, 81241738); }
+                return;
+            }
             int s = BarProgress.SeasonIndex(Map);
             if (s < 0) return;
             int key = GenLocalDate.Year(Map) * 4 + s;
@@ -258,12 +282,60 @@ namespace OpenSeas
             return ", and asked what the one pressed thing was, pinned up alone in the middle of a pale square on the wall behind the counter, and the host told them about the letters, and where they had gone, and that this had come back today with no letter at all, and that none was needed";
         }
 
+        // THE PRESSED THING'S PLACE (backlog 425): on the day of the year it came, it is straightened and its frame dusted
+        void PlaceTick()
+        {
+            if (!Spawned || letHomeDay < 0 || letHomeReturn == null) return;
+            int today = GenDate.DaysPassed;
+            if (today <= letHomeDay || (today - letHomeDay) % GenDate.DaysPerYear != 0) return;
+            int year = GenLocalDate.Year(Map);
+            if (year == placeYear) return;
+            int hour = GenLocalDate.HourOfDay(Map);
+            if (hour < PlaceFrom || hour > PlaceTo || !Rand.Chance(1f / PlaceOdds)) return;
+            Pawn writer = null;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Dead || p.Downed || p.DevelopmentalStage == DevelopmentalStage.Child || p.DevelopmentalStage == DevelopmentalStage.Baby || p.DevelopmentalStage == DevelopmentalStage.Newborn) continue;
+                if ((letHomeWriterId >= 0 && p.thingIDNumber == letHomeWriterId) || (letHomeWriterId < 0 && letHomeWriter != null && p.LabelShort == letHomeWriter)) { writer = p; break; }
+            }
+            placeYear = year;
+            placeDay = today;
+            placeTended++;
+            int years = (today - letHomeDay) / GenDate.DaysPerYear;
+            string ago = years == 1 ? "a year" : years + " years";
+            if (writer != null)
+            {
+                placeBy = writer.LabelShort;
+                ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(PlaceMemory);
+                if (t != null && writer.needs != null && writer.needs.mood != null) writer.needs.mood.thoughts.memories.TryGainMemory(t);
+                MoteMaker.ThrowText(DrawPos, Map, "*straightened*", new Color(0.9f, 0.85f, 0.7f), 4f);
+                Messages.Message("It is " + ago + " today since " + letHomeReturn + " came back to " + Label + " from " + (travelFrom ?? "the far house") + "'s hedge with no letter. This morning " + writer.LabelShort + ", who wrote the last letter that went with the bundle when they were small, came in before the bar opened and straightened it on its pin and dusted the frame round the pale square, the way the host always did, and the host let them.",
+                    new LookTargets(writer), MessageTypeDefOf.PositiveEvent, false);
+            }
+            else
+            {
+                placeBy = "the host";
+                MoteMaker.ThrowText(DrawPos, Map, "*straightened*", new Color(0.9f, 0.85f, 0.7f), 4f);
+                Messages.Message("It is " + ago + " today since " + letHomeReturn + " came back to " + Label + " from " + (travelFrom ?? "the far house") + "'s hedge with no letter. This morning the host straightened it on its pin and dusted the frame round the pale square on the wall, which has never quite faded.",
+                    new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
+        // every diner served on that day who asks about it is told the whole of it
+        string PlaceStory(Pawn diner, ref float stars)
+        {
+            if (diner == null || placeDay < 0 || GenDate.DaysPassed != placeDay || letHomeReturn == null || !Spawned) return "";
+            stars = Mathf.Min(5f, stars + PlaceStars);
+            return ", and asked why the frame round the pale square on the wall was dusted so carefully today, and was told the whole of it, from the berry the traveller's child picked off the bush by the door to the blank fold of paper " + letHomeReturn + " came back in";
+        }
+
         void HomePane(StringBuilder sb)
         {
             if (letHomeFor == null) return;
             sb.AppendLine("The letters from " + (travelFrom ?? "the far house") + "'s house went home, " + letHomeBundle + " of them in a bundle with a ribbon, when " + letHomeFor + " was gone"
                 + (letHomeWriter != null ? ", with a last letter from " + letHomeWriter + " on top." : ".")
                 + (letHomeReturn != null ? " Pinned alone where they were, " + letHomeReturn + ", that came back with no letter." : ""));
+            if (placeTended > 0) sb.AppendLine("The pressed thing's place has been tended " + placeTended + " year" + (placeTended == 1 ? "" : "s") + " on its day, last by " + (placeBy ?? "the host") + ".");
         }
     }
 }
