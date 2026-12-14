@@ -248,4 +248,44 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 488: the PearlOfferings's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PearlOfferingsLit</defName>
+    <label>pearl offerings, moonlit</label>
+    <description>The pearl offerings at night: every pearl in the rings holds a little moon of its own, cold white with a blush of rose at the edge, so the circles round the hole are drawn in points of light, as if whoever laid them meant them to be seen from above. Taken apart: a pearl or two, cool to the hand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PearlOfferingsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(225,230,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 488: the OysterSpat's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_OysterSpatLit</defName>
+    <label>oyster spat, glowing</label>
+    <description>The oyster spat at night: the young shells clinging to the old ones glow a faint sea green, a whole nursery of them lit like a shoal, while the old shell they grow on stays dark. Taken apart: nothing worth keeping. They are too young.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/OysterSpatLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(110,255,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

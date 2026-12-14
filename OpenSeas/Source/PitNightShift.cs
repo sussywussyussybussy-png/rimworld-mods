@@ -395,6 +395,9 @@ namespace OpenSeas
             new Shift("ResinSeeps", "ResinSeepsLit", 0.5f, false, null, null),                  // round 485: the resin glows from inside, a coal under ash
             new Shift("FernPrints", "FernPrintsLit", 0.5f, false, null, null),                  // round 485: foxfire in the old fronds, cold green
             new Shift("SplitGeodes", "SplitGeodesLit", 0.5f, false, null, null),                // round 485: the crystal hollows glow violet
+            new Shift("PearlOfferings", "PearlOfferingsLit", 0.5f, false, null, null),          // round 488: every pearl a little moon, the rings drawn in light
+            new Shift("OysterSpat", "OysterSpatLit", 0.5f, false, null, null),                  // round 488: the young shells glow sea green
+            new Shift("DodgemScuffs", "DodgemScuffsLit", 0.5f, false, null, null),              // round 488: the spark-scorches still spit blue
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

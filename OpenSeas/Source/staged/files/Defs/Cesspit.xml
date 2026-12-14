@@ -37680,4 +37680,24 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 488: the DodgemScuffs's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DodgemScuffsLit</defName>
+    <label>dodgem scuffs, sparking</label>
+    <description>The dodgem floor at night: where the poles sparked against the old ceiling net the scorches still spit, little blue stars that crackle and go out and come again, as though the cars were still running somewhere above the water. The tyre arcs stay black. Taken apart: nothing. It is the floor.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DodgemScuffsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,170,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
