@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XXXVIII (PitStratumLifeXXXVIII.cs, 14 Dec): four creatures by night. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PinsetterCrab</defName>
+    <label>pinsetter crab</label>
+    <description>A pinsetter crab of the drowned bowling alley: a squat crab white as a bowling pin, with a red stripe painted round its middle, two of them, exactly where a pin has them. At night it goes up and down behind the lanes setting the pins up again, ten at a time, in its claws, for games nobody comes to finish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PinsetterCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>11.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ForecastFlounder</defName>
+    <label>forecast flounder</label>
+    <description>A forecast flounder of the drowned weather station: a big flat grey flounder, both eyes on top, with the sea areas of the shipping forecast drawn on its back in fine dark lines, every one named in tiny capitals, Viking, Forties, Dogger, Fisher, German Bight. At night it lies in the yard among the instrument screens, waiting to be read out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ForecastFlounder</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_OilCanPuffer</defName>
+    <label>oil-can puffer</label>
+    <description>An oil-can puffer of the drowned motor garage: a round puffer the dull grey of an old tin oil can, with a long thin spout of a snout and a little thumb-lever of a fin on its back. At night it goes round the car on the ramp squirting a drop of oil into anything that squeaks. Blown up it is a ball of tin spines, and its flesh tastes of machine oil, and is poison.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OilCanPuffer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CaulkingEel</defName>
+    <label>caulking eel</label>
+    <description>A caulking eel of the drowned boatyard: a thin eel black and sticky with tar, a wisp of oakum always caught on its snout. At night it runs along the seams of the half-built boat in her frames, pressing oakum into every gap between the planks and sealing it over with tar from its own skin, so tight the sea cannot find the way in.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CaulkingEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_BowledAStrike</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>bowled a strike</label>
+        <description>A crab striped like a bowling pin set the pins up at the end of a drowned lane, and I bowled a ball down it, slowly, under the water, and every pin went down.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

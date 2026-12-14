@@ -591,6 +591,10 @@ namespace OpenSeas
             { "Fish_Pit_Razorfish", Curious },               // it comes to give you a shave
             { "Fish_Pit_DarningEel", Curious },              // it comes to mend what is worn
             { "Fish_Pit_NocturneCarp", Curious },            // it comes to play you something slow
+            { "Fish_Pit_PinsetterCrab", Shy },               // back into the dark behind the pins
+            { "Fish_Pit_ForecastFlounder", Curious },        // it comes to be read
+            { "Fish_Pit_OilCanPuffer", Spines | Venom },     // a puffer: it blows up into a ball of tin spines, and its flesh is poison
+            { "Fish_Pit_CaulkingEel", Shy },                 // into the seam it came out of
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison

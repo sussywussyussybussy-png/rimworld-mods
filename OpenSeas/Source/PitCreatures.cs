@@ -86,6 +86,7 @@ namespace OpenSeas
             "Fish_Pit_BargeHorse", "Fish_Pit_Tumbler", "Fish_Pit_Pupilfish", "Fish_Pit_FortuneJelly",
             "Fish_Pit_FeejeeMermaid", "Fish_Pit_SafelightShrimp", "Fish_Pit_TurndownRay", "Fish_Pit_RailPipefish",
             "Fish_Pit_UpfallJelly", "Fish_Pit_Razorfish", "Fish_Pit_DarningEel", "Fish_Pit_NocturneCarp",
+            "Fish_Pit_PinsetterCrab", "Fish_Pit_ForecastFlounder", "Fish_Pit_OilCanPuffer", "Fish_Pit_CaulkingEel",
             "Fish_Pit_Garibaldi", "Fish_Pit_HornShark", "Fish_Pit_Orthocone", "Fish_Pit_Liopleurodon", "Fish_Pit_SpikeSalmon", "Fish_Pit_PitchLamprey",
             "Fish_Pit_HarpSeal", "Fish_Pit_SnowCrab", "Fish_Pit_Icefish", "Fish_Pit_GiantSeaSpider", "Fish_Pit_Bowhead", "Fish_Pit_GlimmerSquid",
             "Fish_Pit_SquatLobster", "Fish_Pit_Rattail", "Fish_Pit_VentOctopus", "Fish_Pit_Eelpout", "Fish_Pit_Lanternfish", "Fish_Pit_Loosejaw",
@@ -579,6 +580,10 @@ namespace OpenSeas
                 case "Fish_Pit_Razorfish": return i == 0 ? "silver edge" : "black spine";
                 case "Fish_Pit_DarningEel": return i == 0 ? "little jaw" : "needle's eye";
                 case "Fish_Pit_NocturneCarp": return i == 0 ? "barbels" : "gold tail";
+                case "Fish_Pit_PinsetterCrab": return i == 0 ? "white claw" : "red-striped leg";
+                case "Fish_Pit_ForecastFlounder": return i == 0 ? "crooked mouth" : "charted fin";
+                case "Fish_Pit_OilCanPuffer": return i == 0 ? "spout" : "tin spines";
+                case "Fish_Pit_CaulkingEel": return i == 0 ? "tarry snout" : "tail";
                 case "Fish_Pit_Snailfish": return i == 0 ? "soft mouth" : "tadpole head";
                 case "Fish_Pit_BaskingShark": return i == 0 ? "great mouth" : "tail";
                 case "Fish_Pit_CirclePuffer": return i == 0 ? "beak" : "spines";
