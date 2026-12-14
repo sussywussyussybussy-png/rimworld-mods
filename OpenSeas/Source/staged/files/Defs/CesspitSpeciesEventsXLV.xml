@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XLV (PitSpeciesEventsXLV.cs, 14 Dec): the lion's mane's nursery, the box jelly's eyes. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ManeNursery</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw the little fish in the mane</label>
+        <description>A whole school of tiny fish living in among a lion's mane's stings, where nothing can get at them. The worst place in the sea, and they have made it home.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_BoxEyes</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>looked at by a box jelly</label>
+        <description>A box jelly turned round and looked at me. Jellyfish do not have faces. This one had twenty-four eyes, and it looked at me with all of them, and then it went round me the long way.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
