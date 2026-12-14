@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XXI (PitSpeciesEventsXXI.cs, 14 Dec). -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Eclipse</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw an eclipse</label>
+        <description>I looked down the great telescope in the drowned observatory and a round fish went across the light and covered it exactly, a burning ring left all round its edge, like the moon over the sun. I had never seen one. I have now, at the bottom of the sea.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
