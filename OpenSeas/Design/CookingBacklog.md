@@ -6597,6 +6597,10 @@ Backlog 308 (BarCupLeftOut.cs): the honoured regular's own cup is set out on the
 
 Backlog 317 (BarRubbedOff.cs): a full settling at the bar is rubbed off in front of everyone, and the other names on the slate pay a little down. Idea 365 added.
 
+### Cloud bar round (14 Dec), settling up lanterns
+
+Backlog 62 (BarSettlingLanterns.cs): lanterns on settling up day make the evening a small festival, an hour longer, a quarter star better, the stall open to the guests. Idea 366 added.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6699,7 +6703,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 59. ~~**The slate on the wall.**~~ Done 13 Dec (cloud).
 60. ~~**Interest waived.**~~ Done 13 Dec (cloud).
 61. ~~**The clean slate drink.**~~ Done in round 1627. A regular who clears their slate on settling up day is stood a cup of sake if one is in reach: a good memory for them, and they come back sooner next quadrum.
-62. **Settling up lanterns.** If festival lanterns are up on settling up day the evening counts as a small festival: guests stay an hour longer and the stall, if there is one, sells to them.
+62. ~~**Settling up lanterns.**~~ Done 14 Dec (cloud): BarSettlingLanterns.cs. Lanterns in reach on settling up day: open an hour past closing, reviews +0.25 star under them, the stall sells to guests from five with no trader, a message once a day.
 63. ~~**Find a regular.**~~ Done in round 1588. A small text box over the regulars' table filters the rows by name or usual as it is typed.
 64. ~~**The card in the hand.**~~ Done 13 Dec (cloud).
 65. **The note in the post.** The cook really writes the note: a short job at the bar's counter with a brush, a little Social experience, and the letter leaves with the next caravan or visitor of that faction.
@@ -7057,6 +7061,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 363. **A jaw for the fishmonger.** A grudge jaw that has clacked on three stormy nights is asked after by a passing trader, who offers a good price for it ("a jaw that bites back"): sell it and the bar loses the story, keep it and the regulars like the bar the better for not selling.
 364. **The stool kept.** The stool where a regular's cup was left out is not sat on by strangers for a season: a diner who takes it is told whose it was and moves along, and a regular who sits there on purpose on the anniversary is stood a drink by the house.
 365. **The slate's last name.** When the last name on a bar's slate is rubbed off and nobody owes anything at all, the host writes PAID UP across it in big letters and leaves it a week: diners who see it think the bar honest, and a regular who runs a new tab in that week is chaffed for it by the others.
+366. **The lantern walk home.** On a settling up evening under the lanterns, the regulars who settled their slate leave together at closing, each taking a lantern from the bar to light the way: the lanterns come back the next morning, left on the step, with a few silver in one of them.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

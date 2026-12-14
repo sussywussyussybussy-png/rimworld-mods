@@ -6367,6 +6367,7 @@ namespace OpenSeas
             }
             Scribe_Values.Look(ref ownCups, "ownCups", 0);
             Scribe_Values.Look(ref rubbedDay, "osRubbedDay", -1);         // RUBBED OFF THE SLATE (BarRubbedOff.cs)
+            Scribe_Values.Look(ref lanternSettleDay, "osLanternSettleDay", -1);      // SETTLING UP LANTERNS (BarSettlingLanterns.cs)
             Scribe_Values.Look(ref chilledSakes, "chilledSakes", 0);
             Scribe_Values.Look(ref boxSeason, "boxSeason", -1);
             Scribe_Values.Look(ref marketSilver, "marketSilver", 0);
@@ -6999,7 +7000,7 @@ namespace OpenSeas
 
         public bool Hours
         {
-            get { if (devAllHours) return true; if (DayOffToday) return false; int h = GenLocalDate.HourOfDay(Map); return (h >= openHour && h < closeHour) || LateShiftNow || BarNightOfTheDeep.Late(this); }
+            get { if (devAllHours) return true; if (DayOffToday) return false; int h = GenLocalDate.HourOfDay(Map); return (h >= openHour && h < closeHour) || LateShiftNow || BarNightOfTheDeep.Late(this) || (h == closeHour && SettlingLanterns); }
         }
 
         // ---- DEV ACTIONS (Debug actions menu > Open Seas > "Sushi bar: ..."): skip the waiting, to see the bar work.
@@ -10293,6 +10294,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the jaw that bites back: " + e, 81241345); }
             try { BarCupLeftOut.Tick(this); }      // A CUP LEFT OUT (BarCupLeftOut.cs, backlog 308)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a cup left out: " + e, 81241351); }
+            try { SettlingLanternsTold(); }      // SETTLING UP LANTERNS (BarSettlingLanterns.cs, backlog 62)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] settling up lanterns: " + e, 81241361); }
             try { MarketStall(now); }      // STALL ON MARKET DAY
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stall on market day: " + e, 81241041); }
             try { IceBell(now); }          // THE ICE SELLER'S BELL
@@ -11757,7 +11760,7 @@ namespace OpenSeas
             bool traders = false;
             foreach (Lord lord in Map.lordManager.lords)
                 if (lord != null && lord.LordJob is LordJob_TradeWithColony && lord.ownedPawns.Count > 0) { traders = true; break; }
-            if (!traders) return;
+            if (!traders && !(SettlingLanterns && GenLocalDate.HourOfDay(Map) >= 17)) return;      // SETTLING UP LANTERNS: it sells to the evening's guests
             List<Thing> stock = Stock();
             Thing plate = null;
             for (int i = 0; i < stock.Count; i++)
@@ -14702,7 +14705,7 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the spotless year in a review: " + e, 81238082); }
                 stars -= lose; why += wait;
             }
-            if (BarProgress.LanternNear(this)) { stars += 0.5f; if (FestivalNow) { stars += 0.5f; why += ", under the festival lanterns"; } }
+            if (BarProgress.LanternNear(this)) { stars += 0.5f; if (FestivalNow) { stars += 0.5f; why += ", under the festival lanterns"; } else if (SettlingLanterns) { stars += SettlingLanternStars; why += ", under the lanterns on settling up day"; } }      // SETTLING UP LANTERNS (backlog 62)
             int social = host != null && host.skills != null ? host.skills.GetSkill(SkillDefOf.Social).Level : 0;
             if (social >= 14) stars += 1f; else if (social >= 8) stars += 0.5f;
             if (TraitDegree(host, "Kind") != 0 && Rand.Chance(0.5f)) { stars += 0.5f; why += ", with a kind word from the host"; }
