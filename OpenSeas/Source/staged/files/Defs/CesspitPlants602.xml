@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 602 (14 Dec): a second plant for four more natural layers (GenStep_CesspitLayer.plant2, Defs/Cesspit.xml's generators): feather boa kelp in the kelp cathedral, frostbeard in the ice grotto, saltbead on the brinicle flats and hydroid plumes in the jellyfish bloom. -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_FeatherBoa</defName>
+    <label>feather boa kelp</label>
+    <description>Long golden-brown stipes standing up out of the kelp bed, each one lined from root to tip on both sides with small paired blades, close as the plumes of a feather boa, and a little round float tucked in among them every hand's width to hold it up. It is Egregia, feather boa kelp, and it grows in the gaps of the cathedral where the big bell kelp lets the light through.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/FeatherBoa</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_FeatherBoa</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_FeatherBoa</defName>
+    <label>a bundle of feather boa kelp</label>
+    <description>A bundle of feather boa stipes, the little blades still on them like a fringe. The blades strip off with a thumb and fry crisp in a hot pan, salty and sweet, like the best of the bell kelp in a quarter the time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/FeatherBoa</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Frostbeard</defName>
+    <label>frostbeard</label>
+    <description>A clump of fine golden-brown strands standing up off a frosted mound of ice, hundreds of them, each bowed over at the top and beaded at the tip with a white grain of rime, like the beard of an old man come in out of a blizzard. It is ice algae, the brown film that grows on the underside of the sea ice where nothing else can, here grown long in the still cold of the grotto; it is the first link of the whole polar food chain.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Frostbeard</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Frostbeard</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Frostbeard</defName>
+    <label>a hank of frostbeard</label>
+    <description>A hank of frostbeard strands, cold to hold and gritty with rime. Rinsed, it melts down into a thin brown broth that tastes of the sea and very slightly of iron, and does a cold colonist more good than it ought to.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Frostbeard</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Saltbead</defName>
+    <label>saltbead</label>
+    <description>Low rosettes of plump, glassy leaves, sea-green and translucent like a jade plant held up to a lamp, every leaf tipped with a hard white cube of salt it has wept out of itself. It lives on the brine flats where the water is too salty for anything to drink, and pumps the salt out at its tips to keep alive; the cubes knock off at a touch and grow back in a week.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Saltbead</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Saltbead</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Saltbead</defName>
+    <label>a handful of saltbead</label>
+    <description>A handful of saltbead leaves, glassy and plump, with salt cubes rattling loose among them. The leaves are crisp and wet as cucumber and the salt is the best on the flats: the cooks keep it in a pot of its own.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Saltbead</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_HydroidPlume</defName>
+    <label>hydroid plume</label>
+    <description>Feathery plumes, pale lilac and white, a fine stem with branches running out both sides like the vanes of a quill, a tiny white polyp at every joint, waving in the jellyfish water. They are hydroids, and they are the nursery of the bloom: the polyps bud baby jellies off themselves, clear little bells the size of a fingernail, and let them drift up into the swarm.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/HydroidPlume</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_HydroidPlume</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_HydroidPlume</defName>
+    <label>a sheaf of hydroid plumes</label>
+    <description>A sheaf of hydroid plumes, soft as feathers and faintly stinging to the touch. Blanched, the sting goes and leaves a delicate, briny, almost floral green that the bar uses as a garnish on anything pale.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/HydroidPlume</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
