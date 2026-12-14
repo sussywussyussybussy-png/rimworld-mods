@@ -2392,6 +2392,40 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 482) the wide outer lanes, far out between the great rows where the teeth stand furthest apart, were
+            // still bare: there the floor of the maw is a tongue's, raised in clusters of taste buds, pale pink papillae
+            // standing up like a field of little mushrooms; and nearer in, where the lanes narrow toward the throat, the
+            // skeletons of the fish it had, picked clean and spat out, lying where they fell. Both only well away from any
+            // tooth, on the lanes' own floor, beside nothing standing
+            ThingDef buds = F("TasteBuds"), bones = F("PickedSkeletons");
+            for (int z = 6; z < p.H - 6; z += 5)
+                for (int x = 6; x < p.W - 6; x += 5)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) != p.main || c.GetEdifice(p.map) != null || c.InHorDistOf(p.mid, 22f)) continue;
+                    bool far = true;
+                    for (int dx = -5; dx <= 5 && far; dx++)
+                        for (int dz = -5; dz <= 5 && far; dz++)
+                        {
+                            IntVec3 n = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!p.In(n)) continue;
+                            Building e = n.GetEdifice(p.map);
+                            if (e != null && e.def == tooth) far = false;
+                        }
+                    if (!far) continue;
+                    bool outer = !c.InHorDistOf(p.mid, p.Reach * 0.7f);
+                    ThingDef what = outer ? buds : bones;
+                    if (!Chance(outer ? 0.3f : 0.6f)) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 n = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!p.In(n) || n.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the drowned sky

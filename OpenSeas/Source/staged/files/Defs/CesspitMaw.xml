@@ -99,6 +99,33 @@
     <fillPercent>0.02</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- round 482: the black maw's outer lanes, and the lanes nearer in -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TasteBuds</defName>
+    <label>taste buds</label>
+    <description>Far out in the maw's wide lanes, where the great rows stand furthest apart, the floor is a tongue's: raised in clusters of papillae, pale pink and the size of a thumb, standing up out of the black like a field of little mushrooms, each with a pore in its cap. They lean after anything that moves over them, slowly, and the water above them tastes faintly of salt and iron. It is tasting you. Taken apart: nothing. It is the floor, and it is still tasting.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TasteBuds</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PickedSkeletons</defName>
+    <label>picked skeletons</label>
+    <description>The skeletons of fish the maw had, picked clean to the last fine rib and spat back out into the lanes nearer the throat, lying where they fell: whole spines with the heads still on, the ribs in fans, white against the black floor, and a little drift of scales round each. Nothing else in the cesspit leaves a fish so clean. Taken apart: now and then a hook, still in a jaw.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PickedSkeletons</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
   <!-- Round 343: the BittenOars's night twin (PitNightShift.cs). -->
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_BittenOarsLit</defName>
