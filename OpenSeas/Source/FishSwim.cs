@@ -307,6 +307,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] Old Midnight's kind: " + e, 81241631); }
             try { OldBlue.Killed(this); }                          // a cleaver prawn killed, in the drowned kitchen (PitOldBlue.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] Old Blue's kind: " + e, 81241638); }
+            try { LastExpress.Killed(this); }                        // a coal eel, which keeps its fire, killed in the drowned station (PitLastExpress.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Last Express's fireman: " + e, 81241645); }
             try { BarGrudgeJaw.Killed(this); }                      // the grudge's jaw, for a bar's wall (BarGrudgeJaw.cs, backlog 296)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the grudge jaw: " + e, 81241329); }
             try { PitGrudge.Killed(this); }                         // the grudge ends with her (PitGrudge.cs)

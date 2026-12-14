@@ -1395,6 +1395,39 @@ among the kitchen's pots ever since, and has never forgiven a cook.
 - **Slain:** its crusher claw mounted on a copper pot lid (OS_PitOldBlueClaw), and what had settled in its gut from the
   kitchen: steel (pot handles, spoons), silver (the good cutlery), a lavish meal or two.
 
+### 38. The Last Express — the drowned railway station
+
+An oarfish as long as a train, that runs the drowned lines at night: a ribbon of a fish, silver and soot-black, its
+flanks marked off in long panels like carriages with a lit window in each where its photophores burn, a crimson crest
+of dorsal rays the whole length of it like a funnel's smoke, and on its blunt black head a lamp, the lure of a deep-sea
+fish grown into a headlamp, over a jaw of teeth set like a cowcatcher. It still keeps the timetable. (The station's rare
+comb-jelly chain is the night mail; this is the express.)
+
+- **Why it comes:** by itself while divers are in the station, more at night and most at the mail hour (midnight to
+  2:00); sooner when they take the mail sacks or luggage trolleys (the mail is being got ready); soonest when they kill
+  the coal eels of the bunkers, which keep its fire. Omen: the departure board clacks over, every line of it, to one
+  train, THE LAST EXPRESS, ALL STATIONS, ON TIME, and a whistle comes up out of the tunnel.
+- **The express:** far off, it runs at the diver the whole length of it at once along a lane through them and 8 past
+  (blunt, a stun), and it is at the end. Enraged, its carriages follow it down the same lane a moment later. Get off the
+  line, and stay off.
+- **The mailbags:** near, six sacks off the hooks (eight enraged), the first where the diver stands and the rest
+  scattered round them (blunt). Keep moving.
+- **The other lines:** six parallel lanes across the diver, one left empty, fired one after another from one side to
+  the other (blunt). Stand on the empty line. Enraged, a second pass with the empty line moved.
+- **The whistle:** four rings of sound out from it (six enraged), wide apart and quick (blunt, a long stun). Stand
+  between them.
+- **Signature, the last train:** four waves of seven lines across the diver from alternate ends, each wave leaving one
+  line empty, the empty line moving over one each wave: step across with it. Enraged, a crossing set the other way
+  after. At its last stand, the whistle too. Volley: it runs the line. Last stand: every line in the station runs at
+  once.
+- **It fights to the end.**
+- **Dishes:** last express kabayaki (cooked; MoveSpeed +0.4 for a day) and last express usuzukuri (raw; Sight +0.1 for
+  a day).
+- **Slain:** its headlamp, still faintly burning, mounted on the station's enamel name board (OS_PitLastExpressLamp; it
+  glows), and what had settled in its gut from the station: steel (rail chairs, buffers), silver (the mail's postal
+  orders), components (the signal box's).
+- **Built (14 Dec, cloud):** `LastExpress` in `PitLastExpress.cs`. Art: `tools/cesspit-art/art_lastexpress.py`.
+
 ### The Zodiac Ray (the drowned planetarium, summoned)
 
 - **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
@@ -1488,5 +1521,5 @@ among the kitchen's pots ever since, and has never forgiven a cook.
 5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
    fossil bed (13 Dec); the eighth's is still to come.
 6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec); the drowned library's is the Shusher
-   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec). The rest of the strata (the drowned hall, the glass garden, the bell field, the orchard, the underside, the salt cathedral...)
+   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec). The rest of the strata (the drowned hall, the glass garden, the bell field, the orchard, the underside, the salt cathedral...)
    are still without one.

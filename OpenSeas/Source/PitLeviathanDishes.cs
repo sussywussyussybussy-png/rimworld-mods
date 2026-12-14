@@ -216,6 +216,10 @@
 //    a mustard cream, browned; cooked, a stove too) and its eater cooks a third faster for a day (OS_PitOldBlueThermidor:
 //    CookSpeed +0.3); old blue odori (OS_Dish_Signature_OldBlueOdori, the tail raw, sliced in the shell, still blue;
 //    raw) and its eater has a shell of their own for a day (OS_PitOldBlueShell: ArmorRating_Blunt +0.15).
+//  - THE LAST EXPRESS (14 Dec): last express kabayaki (OS_Dish_Signature_LastExpress, long pieces on skewers, grilled and
+//    glazed dark, laid like sleepers; cooked, a stove too) and its eater keeps to time for a day (OS_PitLastExpressTime:
+//    MoveSpeed +0.4); last express usuzukuri (OS_Dish_Signature_LastExpressUsu, sliced thin as tickets and fanned on a black
+//    plate; raw) and its eater has its headlamp for a day (OS_PitLastExpressHeadlamp: Sight +0.1).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -289,6 +293,7 @@ namespace OpenSeas
         public const string SounderAspicDef = "OS_Dish_Signature_Sounder", SounderSashimiDef = "OS_Dish_Signature_SounderSashimi", SounderSleepDef = "OS_PitSounderSleep", SounderYieldDef = "OS_PitSounderYield";
         public const string RoadRoastDef = "OS_Dish_Signature_RoadMother", RoadTartareDef = "OS_Dish_Signature_RoadMotherTartare", RoadJoyDef = "OS_PitRoadMotherJoy", RoadTameDef = "OS_PitRoadMotherTame";
         public const string OldBlueThermidorDef = "OS_Dish_Signature_OldBlue", OldBlueOdoriDef = "OS_Dish_Signature_OldBlueOdori", OldBlueCookDef = "OS_PitOldBlueThermidor", OldBlueShellDef = "OS_PitOldBlueShell";
+        public const string LastExpressKabayakiDef = "OS_Dish_Signature_LastExpress", LastExpressUsuDef = "OS_Dish_Signature_LastExpressUsu", LastExpressTimeDef = "OS_PitLastExpressTime", LastExpressLampDef = "OS_PitLastExpressHeadlamp";
         public const string MidnightBraiseDef = "OS_Dish_Signature_Midnight", MidnightSashimiDef = "OS_Dish_Signature_MidnightSashimi", MidnightWorkDef = "OS_PitMidnightBraise", MidnightAwakeDef = "OS_PitMidnightAwake";
         public const string ShusherTempuraDef = "OS_Dish_Signature_Shusher", ShusherSashimiDef = "OS_Dish_Signature_ShusherSashimi", ShusherLearnDef = "OS_PitShusherTempura", ShusherHushDef = "OS_PitShusherHush";
         public const string PuddingDef = "OS_Dish_Signature_Bloodletter", CarpaccioDef = "OS_Dish_Signature_BloodletterCarpaccio", BloodPuddingDef = "OS_PitBloodletterPudding", BloodThinDef = "OS_PitBloodletterThin";
@@ -369,6 +374,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_Midnight", "Midnight" },
             { "OS_Dish_Signature_OldBlue", "OldBlue" },
             { "OS_Dish_Signature_OldBlueOdori", "OldBlue" },
+            { "OS_Dish_Signature_LastExpress", "LastExpress" },
+            { "OS_Dish_Signature_LastExpressUsu", "LastExpress" },
             { "OS_Dish_Signature_MidnightSashimi", "Midnight" },
             { "OS_Dish_Signature_Sounder", "Sounder" },
             { "OS_Dish_Signature_SounderSashimi", "Sounder" },
@@ -478,6 +485,7 @@ namespace OpenSeas
             if (dn == ShusherTempuraDef || dn == ShusherSashimiDef) { ShusherAte(p, dn == ShusherSashimiDef); return; }
             if (dn == MidnightBraiseDef || dn == MidnightSashimiDef) { MidnightAte(p, dn == MidnightSashimiDef); return; }
             if (dn == OldBlueThermidorDef || dn == OldBlueOdoriDef) { OldBlueAte(p, dn == OldBlueOdoriDef); return; }
+            if (dn == LastExpressKabayakiDef || dn == LastExpressUsuDef) { LastExpressAte(p, dn == LastExpressUsuDef); return; }
             if (dn == SounderAspicDef || dn == SounderSashimiDef) { SounderAte(p, dn == SounderSashimiDef); return; }
             if (dn == SkySearedDef || dn == MuktukDef) { SkyhornAte(p, dn == MuktukDef); return; }
             if (dn == DressedDef || dn == ClawSashimiDef) { GroundskeeperAte(p, dn == ClawSashimiDef); return; }
@@ -893,6 +901,23 @@ namespace OpenSeas
                 else Messages.Message(p.LabelShort + " has eaten old blue thermidor in its own half-shell, and for a day they cook a third faster, as if the whole kitchen were behind them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] Old Blue's dishes: " + e, 81241641); }
+        }
+
+        // the Last Express's dishes: the kabayaki's keeping to time, the usuzukuri's headlamp
+        static void LastExpressAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? LastExpressLampDef : LastExpressTimeDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten last express usuzukuri, sliced thin as tickets, and for a day they have its headlamp: they see further, and clearer.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten last express kabayaki, grilled and glazed and laid like sleepers, and for a day they keep to time: they get everywhere quicker.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Last Express's dishes: " + e, 81241648); }
         }
 
         // Old Midnight's dishes: the braise's good time, the sashimi's late night
@@ -1314,7 +1339,7 @@ namespace OpenSeas
             { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }, { "Lightcatcher", GlassSashimiDef },
             { "PitchWyrm", BlackSashimiDef }, { "Smasher", RainbowSashimiDef }, { "Shroud", JellySaladDef }, { "Vesper", VesperSashimiDef },
             { "Clearblood", ClearSashimiDef }, { "Fleeceworm", PlumeSashimiDef }, { "Skygazer", CheekSashimiDef },
-            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }, { "Quern", UsuDef }, { "Glory", TokorotenDef }, { "Undertaker", HakarlDef }, { "Fourlegs", RollmopsDef }, { "Widower", AmaebiDef }, { "RoadMother", RoadTartareDef }, { "Bloodletter", CarpaccioDef }, { "Shusher", ShusherSashimiDef }, { "Midnight", MidnightSashimiDef }, { "OldBlue", OldBlueOdoriDef }, { "Sounder", SounderSashimiDef }, { "Skyhorn", MuktukDef }, { "Groundskeeper", ClawSashimiDef }, { "Tongue", TongueNigiriDef }
+            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }, { "Quern", UsuDef }, { "Glory", TokorotenDef }, { "Undertaker", HakarlDef }, { "Fourlegs", RollmopsDef }, { "Widower", AmaebiDef }, { "RoadMother", RoadTartareDef }, { "Bloodletter", CarpaccioDef }, { "Shusher", ShusherSashimiDef }, { "Midnight", MidnightSashimiDef }, { "OldBlue", OldBlueOdoriDef }, { "LastExpress", LastExpressUsuDef }, { "Sounder", SounderSashimiDef }, { "Skyhorn", MuktukDef }, { "Groundskeeper", ClawSashimiDef }, { "Tongue", TongueNigiriDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 

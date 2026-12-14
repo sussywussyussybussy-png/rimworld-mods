@@ -8350,4 +8350,194 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ The Last Express (the drowned railway station, sooner by taking the mail sacks and luggage trolleys or killing the coal eels; PitLastExpress.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LastExpress</defName>
+    <label>the Last Express</label>
+    <description>An oarfish as long as a train, that runs the drowned railway station's lines at night: a ribbon of a fish, silver and soot-black, its flanks marked off in long panels like a train's carriages with a lit window in each where its photophores burn, a crimson crest of dorsal rays down the whole length of it like a funnel's smoke, and on its blunt black head a lamp, the lure of a deep-sea fish grown into a headlamp, over a jaw of teeth set like a cowcatcher. It still keeps the timetable. Its flesh makes kabayaki, grilled and glazed in long pieces laid like sleepers; raw, it is sliced thin as tickets.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LastExpress</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitLastExpressLamp</defName>
+    <label>the Last Express's headlamp</label>
+    <description>The Last Express's headlamp, the great lure off its head, a glassy bulb as big as a bucket on its fleshy stalk, mounted on the drowned station's enamel name board as a plaque. It has not gone quite out, and never will: on a dark night it glows a little, warm and yellow, like a train's lamp a long way down the line. A brass plate under it gives the date, and the depth, and says: on time to the end.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLastExpressLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>10</Mass>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,210,120,0)</glowColor>
+      </li>
+    </comps>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_LastExpress</defName>
+    <label>last express kabayaki</label>
+    <description>Long pieces of the Last Express, skewered flat and grilled over charcoal, basted again and again with a dark sweet glaze until it shines like varnished wood, and laid side by side on a long board like the sleepers of a line, with a dusting of sansho down the middle like the rail. Whoever eats it keeps to time for a day: they get everywhere quicker.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureLastExpress</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_LastExpressUsu</defName>
+    <label>last express usuzukuri</label>
+    <description>The Last Express raw, sliced so thin the black plate shows through, each slice the size of a ticket, fanned round the plate in a ring like a timetable's clock face, with a dab of grated radish and chilli at the centre for the lamp. Whoever eats it has its headlamp for a day: they see further, and clearer.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureLastExpressUsu</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitLastExpressTime</defName>
+    <label>keeping to time</label>
+    <description>Last express kabayaki, and for a day the eater gets everywhere quicker.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.8, 0.4)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.4</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitLastExpressHeadlamp</defName>
+    <label>the headlamp</label>
+    <description>Last express usuzukuri, and for a day the eater sees further and clearer.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.9, 0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>0.1</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_LastExpress</defName>
+    <label>make last express kabayaki</label>
+    <description>Skewer long pieces of the Last Express flat, grill them over charcoal and baste them dark and shining, and lay them like sleepers. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making last express kabayaki.</jobString>
+    <workAmount>2400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LastExpress</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_LastExpress</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_LastExpress>1</OS_Dish_Signature_LastExpress>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_LastExpressUsu</defName>
+    <label>make last express usuzukuri</label>
+    <description>Slice the Last Express raw, thin as tickets, and fan the slices round a black plate like a clock face. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making last express usuzukuri.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LastExpress</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_LastExpress</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_LastExpressUsu>1</OS_Dish_Signature_LastExpressUsu>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

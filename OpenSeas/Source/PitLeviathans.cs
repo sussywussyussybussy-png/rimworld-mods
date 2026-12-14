@@ -247,7 +247,7 @@ namespace OpenSeas
             return LeviathanHealth;
         }
         public const int GraceTicks = 2500, OmenTicks = 2500;
-        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief(), new GrottoBull(), new Ironfoot(), new AmberSleeper(), new WreckBorer(), new LashViper(), new SteepleCrab(), new OldJaw(), new Listener(), new ZodiacRay(), new TheOther(), new Hoardmother(), new Stormwing(), new Cantor(), new Lightcatcher(), new PitchWyrm(), new Smasher(), new Shroud(), new Vesper(), new Clearblood(), new Fleeceworm(), new Skygazer(), new Barrenmaker(), new CinderIguana(), new Chainmother(), new Quern(), new Glory(), new Undertaker(), new Fourlegs(), new Widower(), new Tongue(), new Groundskeeper(), new Skyhorn(), new Sounder(), new RoadMother(), new Bloodletter(), new Shusher(), new Midnight(), new OldBlue() };
+        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief(), new GrottoBull(), new Ironfoot(), new AmberSleeper(), new WreckBorer(), new LashViper(), new SteepleCrab(), new OldJaw(), new Listener(), new ZodiacRay(), new TheOther(), new Hoardmother(), new Stormwing(), new Cantor(), new Lightcatcher(), new PitchWyrm(), new Smasher(), new Shroud(), new Vesper(), new Clearblood(), new Fleeceworm(), new Skygazer(), new Barrenmaker(), new CinderIguana(), new Chainmother(), new Quern(), new Glory(), new Undertaker(), new Fourlegs(), new Widower(), new Tongue(), new Groundskeeper(), new Skyhorn(), new Sounder(), new RoadMother(), new Bloodletter(), new Shusher(), new Midnight(), new OldBlue(), new LastExpress() };
 
         public abstract string Key { get; }          // the record's key
         public abstract string Biome { get; }        // PitBiomes key of the one layer it lives on
@@ -2441,6 +2441,7 @@ namespace OpenSeas
                 case "Bloodletter": kind = VolTrail; name = "the clots follow you"; how = DamageDefOf.Blunt; col = new Color(0.6f, 0.08f, 0.1f); return;
                 case "Shusher": kind = VolFan; name = "the pages fly"; how = DamageDefOf.Cut; col = new Color(0.95f, 0.92f, 0.8f); return;
                 case "OldBlue": kind = VolFan; name = "the lids fly"; how = DamageDefOf.Blunt; col = new Color(0.85f, 0.5f, 0.25f); return;
+                case "LastExpress": kind = VolTrail; name = "it runs the line"; how = DamageDefOf.Blunt; col = new Color(1f, 0.85f, 0.45f); return;
                 case "Midnight": kind = VolTrail; name = "the seconds follow you"; how = DamageDefOf.Blunt; col = new Color(0.9f, 0.75f, 0.35f); return;
                 case "Sounder": kind = VolFan; name = "the floor drops away"; how = DamageDefOf.Blunt; col = new Color(1f, 0.7f, 0.75f); return;
                 case "Skyhorn": kind = VolTrail; name = "the lights fall"; how = DamageDefOf.Frostbite; col = new Color(0.4f, 1f, 0.6f); return;
@@ -2572,6 +2573,7 @@ namespace OpenSeas
                 case "Bloodletter": kind = DespRipples; name = "the heart starts again"; how = DamageDefOf.Blunt; col = new Color(0.85f, 0.15f, 0.15f); return;
                 case "Shusher": kind = DespCross; name = "the whole library falls"; how = DamageDefOf.Blunt; col = new Color(0.2f, 0.22f, 0.32f); return;
                 case "OldBlue": kind = DespRain; name = "everything on the stove boils over"; how = DamageDefOf.Burn; col = new Color(0.9f, 0.3f, 0.2f); return;
+                case "LastExpress": kind = DespCross; name = "every line in the station runs at once"; how = DamageDefOf.Blunt; col = new Color(0.25f, 0.25f, 0.3f); return;
                 case "Midnight": kind = DespRipples; name = "every bell at once"; how = DamageDefOf.Blunt; col = new Color(0.75f, 0.85f, 1f); return;
                 case "Sounder": kind = DespCross; name = "every lead at once"; how = DamageDefOf.Blunt; col = new Color(0.7f, 0.72f, 0.78f); return;
                 case "Skyhorn": kind = DespRipples; name = "the whole song at once"; how = DamageDefOf.Blunt; col = new Color(0.7f, 0.5f, 1f); return;
