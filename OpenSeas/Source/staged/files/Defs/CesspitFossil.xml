@@ -139,4 +139,32 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 527: the fossil bed's dig grid and trace fossils (PitPlacesH.cs, the end of FossilLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DigGrid</defName>
+    <label>dig grid</label>
+    <description>A square of the diggers' grid pegged out on the stone beside the great skeleton: four iron pegs and white string stretched between them, the stone inside picked down an inch and brushed clean, a numbered card weighted with a pebble, and their things left lying as if they had only stepped away: a pointing trowel, a soft brush, a sieve with the grit still in it. Taken apart: the pegs and the trowel, and a scrap of cloth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DigGrid</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 527: the fossil bed's dig grid and trace fossils (PitPlacesH.cs, the end of FossilLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TraceFossils</defName>
+    <label>trace fossils</label>
+    <description>Not the things themselves but what they did: a trackway of little paired prints wandering across the bedding plane where something with too many legs walked the old sea floor, and the looping tunnels of worms that ate their way through the mud, all of it turned to stone and weathering out in relief. One trackway stops at a scuffed hollow, as if what made it had been caught there. Taken apart: stone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TraceFossils</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

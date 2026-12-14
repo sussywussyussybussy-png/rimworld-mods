@@ -1482,6 +1482,29 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 527) still bare: the stone round the great skeleton and the shells, which round 429 keeps clear of, and
+            // stretches of the grey band. Round the bones and the shells, the diggers' grid: squares of string pegged out
+            // on the stone, a trowel, a brush, a sieve, never on a bone; out on the grey, the trace fossils, the tracks of
+            // things that walked the old sea floor and the burrows of worms in it. Never beside anything standing
+            ThingDef gridD = F("DigGrid"), traceD = F("TraceFossils");
+            for (int sx = 9; gridD != null && traceD != null && sx < p.W - 7; sx += 5)
+                for (int sz = 9; sz < p.H - 7; sz += 5)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-1, 1), 0, sz + Rand.RangeInclusive(-1, 1));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 4f)) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    if (tf == p.hi) continue;                                                          // a bone, or the pale band
+                    Vector3 cv = p.V(c);
+                    float tb = Mathf.Clamp01(G_Dot(cv - tail, bone) / G_Dot(bone, bone));
+                    float toBone = (tail + bone * tb - cv).magnitude, toShell = 999f;
+                    foreach (Vector3 o in shells) toShell = Mathf.Min(toShell, (o - cv).magnitude);
+                    ThingDef what = null;
+                    if ((toBone >= 3f && toBone < 14f) || (toShell >= 7f && toShell < 14f)) { if (Chance(0.5f)) what = gridD; }
+                    else if (toBone >= 14f && toShell >= 14f && tf == p.main && Chance(0.3f)) what = traceD;
+                    if (what == null || H_Near(p, c, 1) > 0 || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the fallen stars
