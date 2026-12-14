@@ -23,6 +23,9 @@ namespace OpenSeas
         //  - between the streets, blocks of houses, back to back, each with its doorway on the street and often a room
         //    behind, some fallen in, some only foundations; a cold hearth in many; a little square or two with a statue
         //    whose name has worn off its plinth, and one great pillared hall that nobody knows the use of.
+        //  - (round 586) the market is still set out: stalls under rotted awnings round the square, a drinking trough
+        //    for the carters' horses inside every gate, iron lamp posts down the two high streets (one in three still
+        //    lit), and a table with its stools in many of the houses, set for a meal nobody came back to.
         static void CityLayout(PitPlan p)
         {
             p.ownExtras = true;      // the old City case fell through into the lava's basalt columns
@@ -83,6 +86,14 @@ namespace OpenSeas
             PutBig(p, F("TownWell"), new IntVec3(cx + 12, 0, cz + 12));
             Put(p, bench, cx + 8, cz + 17); Put(p, bench, cx + 16, cz + 8); Put(p, bench, cx + 16, cz + 17);
             Put(p, sign, cx - 4, cz + 4);
+            // (round 586) the market stalls round the square, inside the colonnade, the high streets kept clear
+            ThingDef stall = F("CityStall"), trough = F("HorseTrough"), lamp = F("StreetLamp"), lampOut = F("StreetLampOut");
+            foreach (IntVec3 c in sq.ContractedBy(4).EdgeCells)
+                if ((c.x * 3 + c.z) % 7 == 0 && Mathf.Abs(c.x - cx) > 4 && Mathf.Abs(c.z - cz) > 4 && Chance(0.7f)) Put(p, stall, c.x, c.z);
+            // a horse trough inside every gate, beside the way in
+            int side = Chance(0.5f) ? 1 : -1;
+            Put(p, trough, cx + side * 6, town.minZ + 3); Put(p, trough, cx - side * 6, town.maxZ - 3);
+            Put(p, trough, town.minX + 3, cz + side * 6); Put(p, trough, town.maxX - 3, cz - side * 6);
             // the rest: houses, a little square or two, the pillared hall
             List<int> others = new List<int>();
             for (int k = 0; k < blocks.Count; k++) if (!square[k]) others.Add(k);
@@ -114,6 +125,17 @@ namespace OpenSeas
                 if (Chance(0.55f)) { Put(p, column, cx - 3, cz + t); Put(p, column, cx + 3, cz + t); }
                 if (Chance(0.55f)) { Put(p, column, cx + t, cz - 3); Put(p, column, cx + t, cz + 3); }
             }
+            // (round 586) the lamp posts, between the columns, on alternate sides, one in three still lit
+            int lit = 0;
+            for (int t = -half + 4, n = 0; t < half; t += 18, n++)
+            {
+                if (Mathf.Abs(t) < sq.Width / 2 + 2) continue;
+                int s = n % 2 == 0 ? 3 : -3;
+                ThingDef a = Chance(0.34f) ? lamp : lampOut, b = Chance(0.34f) ? lamp : lampOut;
+                if (a == lamp) lit++; if (b == lamp) lit++;
+                Put(p, a, cx + s, cz + t); Put(p, b, cx + t, cz - s);
+            }
+            if (lit == 0) Put(p, lamp, cx + 3, cz + sq.Height / 2 + 6);
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
@@ -191,6 +213,14 @@ namespace OpenSeas
                 IntVec3 h = back.AsInt == 0 ? new IntVec3(inner.minX + 2, 0, inner.maxZ) : back.AsInt == 2 ? new IntVec3(inner.minX + 2, 0, inner.minZ)
                     : back.AsInt == 1 ? new IntVec3(inner.maxX, 0, inner.minZ + 2) : new IntVec3(inner.minX, 0, inner.minZ + 2);
                 Put(p, hearth, h.x, h.z);
+            }
+            if (Chance(0.45f) && inner.Width >= 5 && inner.Height >= 5)
+            {
+                // (round 586) the table with its stools, in the middle of the front room, off the partition wall
+                IntVec3 m = inner.CenterCell;
+                if (sx > 0 && Mathf.Abs(m.x - sx) <= 1) m.x = (face.AsInt == 1 ? sx + 2 : sx - 2);
+                if (sz > 0 && Mathf.Abs(m.z - sz) <= 1) m.z = (face.AsInt == 0 ? sz + 2 : sz - 2);
+                if (inner.Contains(m)) Put(p, F("HouseTable"), m.x, m.z);
             }
         }
 

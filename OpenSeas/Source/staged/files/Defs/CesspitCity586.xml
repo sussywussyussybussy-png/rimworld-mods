@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 586 of the perfect cesspit: the sunken city's market stalls, horse troughs, lamp posts and house tables (PitPlacesE.cs, CityLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CityStall</defName>
+    <label>market stall</label>
+    <description>A stall in the sunken city's market square, still set out: a plank counter of round baskets full of fruit gone hard as stone, apples and pears and plums you could break a tooth on, under a striped awning on four poles, the stripes faded and the cloth rotted through in places so the water shows through. Nobody packed it up. Taken apart: the planks, and a little cloth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CityStall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <Beauty>2</Beauty>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HorseTrough</defName>
+    <label>horse trough</label>
+    <description>A long trough of cut stone just inside one of the sunken city's gates, where the carters stopped to water their horses on the way in to market, with a spout block at one end and an iron ring in it for the reins. It is full, of course; everything down here is. There is a coin in the bottom that somebody threw in for luck. Taken apart: stone blocks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HorseTrough</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StreetLamp</defName>
+    <label>lit lamp post</label>
+    <description>An iron lamp post on one of the sunken city's high streets, a square lantern on a scrolled bracket, and this one is still lit: a small steady yellow flame behind the glass, under all that water, that nobody has trimmed or filled in longer than anyone can say. The street is a little less dark around it. Taken apart: iron.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StreetLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,200,110,0)</glowColor>
+      </li>
+    </comps>
+    <statBases>
+      <Beauty>3</Beauty>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StreetLampOut</defName>
+    <label>dark lamp post</label>
+    <description>An iron lamp post on one of the sunken city's high streets, a square lantern on a scrolled bracket, gone out, its glass cracked across. Most of them are like this. Taken apart: iron.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StreetLampOut</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HouseTable</defName>
+    <label>laid table</label>
+    <description>A round wooden table in the front room of one of the sunken city's houses with three stools round it, set for a meal: three plates, a jug in the middle, a knife put down by one plate. Whoever it was for never sat down to it. Silt has settled on the plates. Taken apart: wood.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HouseTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <Beauty>1</Beauty>
+    </statBases>
+  </ThingDef>
+</Defs>

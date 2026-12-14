@@ -1401,6 +1401,11 @@ namespace OpenSeas
             { "BroodingStove",  new[] { Y("Steel", 4, 8) } },                                     // round 585: the egg orchard's heaters
             { "ScareThief",     new[] { Y("Cloth", 2, 4), Y("Steel", 1, 3) } },                   // round 585: its scarecrows
             { "CandlingBooth",  new[] { Y("Cloth", 4, 8), Y("WoodLog", 2, 4) } },                 // round 585: by the packing shed
+            { "CityStall",      new[] { Y("WoodLog", 3, 6), Y("Cloth", 1, 3) } },                 // round 586: the sunken city's market
+            { "HorseTrough",    new[] { Y("BlocksGranite", 6, 12) } },                           // round 586: inside its gates
+            { "StreetLamp",     new[] { Y("Steel", 3, 6) } },                                     // round 586: its high streets
+            { "StreetLampOut",  new[] { Y("Steel", 3, 6) } },
+            { "HouseTable",     new[] { Y("WoodLog", 2, 5) } },                                   // round 586: its houses
             { "DoughMixer",     new[] { Y("Steel", 20, 35), Y("ComponentIndustrial", 1, 2) } },   // round 583: the drowned bakery's mixers
             { "FaggotStack",    new[] { Y("WoodLog", 3, 6) } },                                   // round 583: brushwood for the ovens
             { "BakersBarrow",   new[] { Y("WoodLog", 2, 4), Y("OS_PitDrownedLoaf", 1, 3) } },           // round 583: loaded for the morning round
