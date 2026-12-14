@@ -547,6 +547,10 @@ namespace OpenSeas
             { "Fish_Pit_TelescopeOctopus", Shy },            // it turns its eyes up from the page and drifts off the shelf
             { "Fish_Pit_CockatooSquid", Shy },               // it pulls its head down into its mantle and is a glass ball
             { "Fish_Pit_Bloodbelly", Shy },                  // it beats its combs and drifts off among the eggs
+            { "Fish_Pit_Lanternshark", Shy },                // it puts its lights out and is gone round the next turn of the stairs
+            { "Fish_Pit_Needlefish", Shy },                  // it skims off across the pool in a line of little leaps
+            { "Fish_Pit_WatchmanGoby", Curious },            // it goes ahead of a diver along the row, an usherette
+            { "Fish_Pit_Cowfish", Shy },                     // it paddles off behind the toys, slowly, a toy wound down
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison

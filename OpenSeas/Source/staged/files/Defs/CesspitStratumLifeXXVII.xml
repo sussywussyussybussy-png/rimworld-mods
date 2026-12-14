@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XXVII (PitStratumLifeXXVII.cs, 14 Dec): one creature more by day for four more places of the cesspit. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Lanternshark</defName>
+    <label>lanternshark</label>
+    <description>A lanternshark of the drowned lighthouse: a little dark-brown shark no longer than an arm, with big green eyes, a pale spine before each dorsal fin and a black belly lit in rows of blue lights. It goes round and round the upside-down stairs of the lighthouse, the way the beam once went round over the sea.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Lanternshark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Needlefish</defName>
+    <label>needlefish</label>
+    <description>A needlefish of the drowned lido: a long thin silver fish, green-blue along the back, its jaws drawn out into a beak lined with needle teeth. In the lido it has taken to the diving boards, and goes off the top one into the pool without a splash, over and over.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Needlefish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WatchmanGoby</defName>
+    <label>watchman goby</label>
+    <description>A watchman goby of the drowned cinema: a stout yellow goby flecked with blue, its big eyes set high, with two sails of dorsal fin. It sits up on its fins at the end of a row of seats with a blind pistol shrimp under it, keeping watch for the both of them, and shows divers to the empty seats.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WatchmanGoby</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Cowfish</defName>
+    <label>cowfish</label>
+    <description>A cowfish of the drowned toyshop: a little yellow box of a fish, plated all over in hexagons and dotted blue, with two horns forward over its eyes and two more back from its tail end, a pouting mouth, and fins that go like a wind-up toy's. It paddles along the shelves among the toys and is taken for one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Cowfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ShownToASeat</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>shown to a seat</label>
+        <description>A little yellow fish in the drowned cinema showed me along the row to an empty seat, like an usherette, and I sat down and watched whatever was on the screen. It was very good. I could not tell you what it was.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
