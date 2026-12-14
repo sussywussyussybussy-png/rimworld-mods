@@ -21,6 +21,17 @@
 // drink (joy +BarTrophyNight.StoodJoy and OS_Bar_StoodADrink); then the hook goes to the next. Kept in
 // PitLeviathans.barServed ("Hook:<bar id>:<key>" for the hook, "Hooked:<bar id>:<key>" for each filled). ErrorOnce as
 // the hall's.
+//
+// BAR 429, THE CHALK LEFT (14 Dec): when the whole deep is on a bar's walls, the host never wipes the chalked names off
+// under the hooks. A new cook's first job is to go over them again in fresh chalk, one name a night, reading each out,
+// until they can tell the story of every one. Each evening (from ChalkFrom o'clock), the first review at the bar has
+// the night's cook go over the next name (the leviathans in the order they were met in the cesspit's book): the cook is
+// whoever at the colony can cook and has started and not finished, or else the newest who can cook and has not done it.
+// Every diner reviewed that evening hears the name read out (ChalkStars). The first night, and the night the last name
+// is done, a message; the night it is done the cook remembers it (OS_Bar_TellsTheDeep, +5, three days) and the bar's
+// name rises by ChalkFame. Ever after, while one who can tell the story of every one is on the map, every diner reviewed
+// there is told one of them (ToldStars). Kept in PitLeviathans.barServed ("Chalk:<bar>:<cook id>:<names done>" for
+// each cook, "ChalkNight:<bar>:<day>:<leviathan>:<cook>" for the night's). ErrorOnce as the hall's.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -31,7 +42,9 @@ namespace OpenSeas
 {
     public static class BarHallOfTheDeep
     {
-        public const float HallStars = 0.3f, HallEach = 0.1f, HallCap = 1.5f, HallFame = 1f, WholeFame = 3f, HookStars = 0.05f, HookFame = 1f;
+        public const float HallStars = 0.3f, HallEach = 0.1f, HallCap = 1.5f, HallFame = 1f, WholeFame = 3f, HookStars = 0.05f, HookFame = 1f, ChalkStars = 0.05f, ChalkFame = 1f, ToldStars = 0.05f;
+        public const int ChalkFrom = 17;
+        public const string ToldThought = "OS_Bar_TellsTheDeep";
         public const int HallFrom = 3;
         static readonly int[] Milestones = { 3, 5, 8, 12, 16, 20, 25, 30, 40 };
         static string[] trophies;
@@ -77,6 +90,7 @@ namespace OpenSeas
             Fame(bar, n);
             stars += Bonus(n);
             if (n < All.Length) Hook(bar, ref stars, ref why);
+            else Chalk(bar, ref stars, ref why);
             return stars;
         }
 
@@ -165,6 +179,111 @@ namespace OpenSeas
                 slayer != null ? new LookTargets(slayer) : new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // THE CHALK LEFT: the names gone over in fresh chalk, one a night, and the stories told after
+        static List<PitLeviathan> Names()
+        {
+            List<PitLeviathan> l = new List<PitLeviathan>();
+            for (int i = 0; i < PitLeviathan.All.Count; i++) if (BarTrophyNight.TrophyOf(PitLeviathan.All[i].Key) != null) l.Add(PitLeviathan.All[i]);
+            return l;
+        }
+
+        static bool CanCook(Pawn p)
+        {
+            return p != null && !p.Dead && p.RaceProps.Humanlike && p.skills != null && p.skills.GetSkill(SkillDefOf.Cooking) != null && !p.skills.GetSkill(SkillDefOf.Cooking).TotallyDisabled;
+        }
+
+        static int Done(PitLeviathans g, Building_SushiBar bar, Pawn p)
+        {
+            string pre = "Chalk:" + bar.thingIDNumber + ":" + p.thingIDNumber + ":";
+            for (int i = 0; i < g.barServed.Count; i++)
+            {
+                if (!g.barServed[i].StartsWith(pre, StringComparison.Ordinal)) continue;
+                int v;
+                if (int.TryParse(g.barServed[i].Substring(pre.Length), out v)) return v;
+            }
+            return 0;
+        }
+
+        static void SetDone(PitLeviathans g, Building_SushiBar bar, Pawn p, int n)
+        {
+            string pre = "Chalk:" + bar.thingIDNumber + ":" + p.thingIDNumber + ":";
+            g.barServed.RemoveAll(delegate(string k) { return k.StartsWith(pre, StringComparison.Ordinal); });
+            g.barServed.Add(pre + n);
+        }
+
+        static string Night(PitLeviathans g, Building_SushiBar bar)
+        {
+            string pre = "ChalkNight:" + bar.thingIDNumber + ":";
+            for (int i = 0; i < g.barServed.Count; i++) if (g.barServed[i].StartsWith(pre, StringComparison.Ordinal)) return g.barServed[i].Substring(pre.Length);
+            return null;
+        }
+
+        static void Chalk(Building_SushiBar bar, ref float stars, ref string why)
+        {
+            PitLeviathans g = PitLeviathans.Get;
+            if (g == null || bar.Map == null) return;
+            if (g.barServed == null) g.barServed = new List<string>();
+            List<PitLeviathan> names = Names();
+            if (names.Count == 0) return;
+            List<Pawn> ours = bar.Map.mapPawns.FreeColonistsSpawned;
+            // one who can tell the story of every one, on the map
+            Pawn teller = null;
+            for (int i = 0; i < ours.Count; i++) if (CanCook(ours[i]) && Done(g, bar, ours[i]) >= names.Count) { teller = ours[i]; break; }
+            int day = GenDate.DaysPassed, hour = GenLocalDate.HourOfDay(bar.Map);
+            string night = Night(g, bar);
+            string[] parts = night == null ? null : night.Split(new[] { ':' }, 3);
+            bool tonight = parts != null && parts.Length == 3 && parts[0] == day.ToString();
+            if (!tonight && hour >= ChalkFrom)
+            {
+                // the night's cook: one who has started and not finished, else the newest who has not done it
+                Pawn cook = null; int best = -1;
+                for (int i = 0; i < ours.Count; i++)
+                {
+                    Pawn p = ours[i];
+                    if (!CanCook(p)) continue;
+                    int d = Done(g, bar, p);
+                    if (d >= names.Count) continue;
+                    if (cook == null || d > best || (d == best && p.thingIDNumber > cook.thingIDNumber)) { cook = p; best = d; }
+                }
+                if (cook != null)
+                {
+                    int n = best + 1;
+                    PitLeviathan l = names[n - 1];
+                    SetDone(g, bar, cook, n);
+                    string pre = "ChalkNight:" + bar.thingIDNumber + ":";
+                    g.barServed.RemoveAll(delegate(string k) { return k.StartsWith(pre, StringComparison.Ordinal); });
+                    night = day + ":" + l.Key + ":" + cook.LabelShort;
+                    g.barServed.Add(pre + night);
+                    parts = night.Split(new[] { ':' }, 3);
+                    tonight = true;
+                    if (n == 1)
+                        Messages.Message("Under the hooks of " + bar.LabelCap + " the chalked names have never been wiped off. Tonight " + cook.LabelShort + ", new behind the counter, has been given the chalk and told to go over them, one a night, reading each one out, starting with " + l.Name + ", until they can tell the story of every one.", new LookTargets(cook), MessageTypeDefOf.PositiveEvent, false);
+                    else if (n == names.Count)
+                    {
+                        bar.reputation = Mathf.Min(100f, bar.reputation + ChalkFame);
+                        ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(ToldThought);
+                        if (t != null && cook.needs != null && cook.needs.mood != null) cook.needs.mood.thoughts.memories.TryGainMemory(t);
+                        Messages.Message(cook.LabelShort + " has gone over the last chalked name under the hooks of " + bar.LabelCap + ", " + l.Name + "'s, and read it out, and the room clapped. They have been over all " + names.Count + " of them now, and can tell the story of every one, and do, to anyone who asks. The bar's name has risen.", new LookTargets(cook), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                }
+            }
+            if (tonight)
+            {
+                PitLeviathan l = ByKey(parts[1]);
+                if (l != null)
+                {
+                    stars += ChalkStars;
+                    why += ", and heard " + parts[2] + " read out " + l.Name + "'s name going over it under its hook in fresh chalk";
+                }
+            }
+            if (teller != null && (!tonight || parts[2] != teller.LabelShort))
+            {
+                PitLeviathan l = names[Rand.Range(0, names.Count)];
+                stars += ToldStars;
+                why += ", and was told by " + teller.LabelShort + " the whole story of " + l.Name;
+            }
+        }
+
         static void Fame(Building_SushiBar bar, int n)
         {
             PitLeviathans g = PitLeviathans.Get;
@@ -212,7 +331,24 @@ namespace OpenSeas
             string hook = n < total ? HookKey(PitLeviathans.Get, bar) : null;
             PitLeviathan l = hook != null ? ByKey(hook) : null;
             return (n >= total ? "All " + total + " leviathans' trophies are in reach: the whole deep" : n + " of the " + total + " leviathans' trophies are in reach: a hall of the deep, talked of further at " + next) + " (+" + Bonus(n).ToString("0.0#") + " stars)."
-                + (l != null ? " An empty hook waits for " + l.Name + "'s." : "");
+                + (l != null ? " An empty hook waits for " + l.Name + "'s." : "") + (n >= total ? ChalkLine(bar) : "");
+        }
+
+        static string ChalkLine(Building_SushiBar bar)
+        {
+            PitLeviathans g = PitLeviathans.Get;
+            if (g == null || g.barServed == null || bar.Map == null) return "";
+            int names = Names().Count, most = 0; string who = null, tellers = null;
+            List<Pawn> ours = bar.Map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < ours.Count; i++)
+            {
+                if (!CanCook(ours[i])) continue;
+                int d = Done(g, bar, ours[i]);
+                if (d >= names) tellers = tellers == null ? ours[i].LabelShort : tellers + ", " + ours[i].LabelShort;
+                else if (d > most) { most = d; who = ours[i].LabelShort; }
+            }
+            return (tellers != null ? " " + tellers + " can tell the story of every leviathan on the walls." : "")
+                + (who != null ? " " + who + " has gone over " + most + " of the " + names + " chalked names." : "");
         }
     }
 }

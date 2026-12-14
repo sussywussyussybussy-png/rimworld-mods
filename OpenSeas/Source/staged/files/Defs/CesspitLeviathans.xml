@@ -3060,6 +3060,19 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- The chalk left (BarHallOfTheDeep.cs, backlog 429). -->
+  <ThoughtDef>
+    <defName>OS_Bar_TellsTheDeep</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>went over every name</label>
+        <description>One a night, in fresh chalk, under every hook on the bar's wall, reading each one out. Tonight I did the last one and the room clapped. I could tell you the story of any of them now. Ask me.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <!-- The slayer's bowl (PitDeepBowl.cs, backlog 355). -->
   <ThoughtDef>
     <defName>OS_Bar_SlayersBowl</defName>
