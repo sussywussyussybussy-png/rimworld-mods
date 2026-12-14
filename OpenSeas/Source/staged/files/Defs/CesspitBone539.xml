@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 539 (14 Dec): the bone choir's listeners' candles, jawbones and whale skulls (PitPlacesF.cs, BoneLayout). -->
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ListenersCandles</defName>
+    <label>listeners' candles</label>
+    <description>A ring of candle stubs burnt down into the bone sand, a hand apart, where someone who came down to hear the hum sat in the middle of them all night with their eyes shut; a coin or two pressed into the sand among them, for the choir, or for luck. The wax has gone hard and white as the bone round it. Taken up: the coins.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ListenersCandles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Jawbones</defName>
+    <label>jawbones</label>
+    <description>The jawbone of one of the great dead, longer than a person, lying teeth up at the foot of the white stone where it came to rest when the rest of it went to sand, every tooth still in its socket and worn flat on top. The hum makes the teeth buzz, very faintly, if a hand is laid on them. Taken up: bone that cuts like stone, and the teeth, which someone will buy.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Jawbones</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.3,2.3)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WhaleSkulls</defName>
+    <label>whale skulls</label>
+    <description>The skull of one of the great dead, half sunk in the bone sand far out from the choir, as big as a boat turned over, its eye holes full of drift. The hum goes round and round inside it and comes out of its blowhole a little louder than it went in. Taken up: bone as heavy and white as marble.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WhaleSkulls</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.3,2.3)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+</Defs>

@@ -754,6 +754,36 @@ namespace OpenSeas
                 }
                 if (laid >= 4) nSpine++;
             }
+            // (round 539) the open bone sand was still the barest thing on the layer (887 of its 1093 bare cells): near the
+            // choir, rings of candle stubs where listeners sat in the sand to hear the hum, a coin or two pressed in among
+            // them; at the feet of the white outcrops, the jawbones of the great dead, teeth up; and far out, their skulls,
+            // half sunk, the hum going round inside them. Flat on the sand, never in the choir, nor by the hole, nor beside
+            // anything standing
+            ThingDef candleD = F("ListenersCandles"), jawD = F("Jawbones"), skullD = F("WhaleSkulls");
+            for (int z = 6; candleD != null && jawD != null && skullD != null && z < p.H - 6; z += 4)
+                for (int x = 6; x < p.W - 6; x += 4)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-1, 1), 0, z + Rand.RangeInclusive(-1, 1));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 4f) || c.GetTerrain(p.map) != p.main) continue;
+                    int ox = Mathf.Max(0, Mathf.Abs(c.x - mx) - 25), oz = Mathf.Max(0, Mathf.Abs(c.z - mz) - half);
+                    if (ox == 0 && oz == 0) continue;                                       // the choir itself
+                    float fromChoir = Mathf.Sqrt(ox * ox + oz * oz);
+                    bool foot = false;                                                      // white stone within three cells
+                    for (int dx = -3; dx <= 3 && !foot; dx++)
+                        for (int dz = -3; dz <= 3 && !foot; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (q.InBounds(p.map) && q.GetTerrain(p.map) == p.hi && !(Mathf.Abs(q.x - mx) <= 25 && Mathf.Abs(q.z - mz) <= half)) foot = true;
+                        }
+                    ThingDef what;
+                    int room;
+                    if (foot) { what = jawD; room = 4; }
+                    else if (fromChoir < 22f) { what = candleD; room = 3; }
+                    else { what = skullD; room = 5; }
+                    if (H_Near(p, c, room) > 0 || !Chance(0.7f) || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- THE DROWNED GARDEN
