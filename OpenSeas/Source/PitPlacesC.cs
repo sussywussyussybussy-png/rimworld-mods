@@ -786,6 +786,36 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 468) the square, the garage and the open ground past the shops were bare: the newsagent's papers blown
+            // out across the square's cobbles; oil dropped from the sumps of cars that stood on the garage's concrete, its
+            // forecourt, workshop, back lane and yard; and out past the shops, hubcaps come off and rolled away. Never on
+            // the inspection pit, nor beside anything standing. After the rim, so the rim is drawn as it was before
+            ThingDef paperD = F("Newspapers"), oilD = F("OilStains"), capD = F("Hubcaps");
+            CellRect square = Span(mx - G(44), mz - G(44), mx + G(44), mz + G(42));
+            CellRect fore = Span(mx + G(8), mz + G(35), mx + G(60), mz + G(52)), lane = Span(mx + G(37), mz + G(27), mx + G(100), mz + G(34));
+            for (int sx = 8; paperD != null && oilD != null && capD != null && sx < p.map.Size.x - 7; sx += 6)
+                for (int sz = 8; sz < p.map.Size.z - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    TerrainDef t = c.GetTerrain(p.map);
+                    int dx = c.x - mx, dz = c.z - mz;
+                    ThingDef what;
+                    if (square.Contains(c) && t == cobbles) { what = paperD; if (!Chance(0.45f)) continue; }
+                    else if ((fore.Contains(c) || ws.Contains(c) || yard.Contains(c) || lane.Contains(c)) && (t == concrete || t == cobbles)) { what = oilD; if (!Chance(0.4f)) continue; }
+                    else if (Mathf.Abs(dx) > G(98) || dz > G(86) || dz < -G(90)) { what = capD; if (!Chance(0.22f)) continue; }
+                    else continue;
+                    bool ok = true;
+                    for (int ox = -1; ox <= 1 && ok; ox++)
+                        for (int oz = -1; oz <= 1 && ok; oz++)
+                        {
+                            IntVec3 q = c + new IntVec3(ox, 0, oz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
     }
 }

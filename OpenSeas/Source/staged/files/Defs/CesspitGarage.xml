@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 468: the drowned garage town's newspapers, oil stains and hubcaps (PitPlacesC.cs, GarageLayout). -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Newspapers</defName>
+    <label>newspapers</label>
+    <description>The newsagent's papers, blown out of the shop across the square's cobbles when the sea came in: sheets of grey print with a black headline and a photograph, some still folded, one balled up. The headline is the same on every one of them, and nobody who has read it can say afterwards what it said. Taken apart: a little rag, if anything.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Newspapers</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_OilStains</defName>
+    <label>oil stain</label>
+    <description>Oil dropped on the garage's concrete from the sump of a car that stood there: black at the middle and rainbowed round the edge where it thins, with a trail of drips off one side where the car was pushed. It has not spread since, nor dried. Taken apart: a little fuel, scraped up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/OilStains</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Hubcaps</defName>
+    <label>hubcaps</label>
+    <description>Hubcaps come off the town's cars and rolled away out past the shops, the way hubcaps do, and lying there in the open ground where they fell: chrome rings and a boss in the middle, a little rust, one dented, one face down with its dark inside showing. Taken apart: steel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Hubcaps</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
+</Defs>
