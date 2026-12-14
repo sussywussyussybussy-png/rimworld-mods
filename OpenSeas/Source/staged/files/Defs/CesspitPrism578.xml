@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 578 of the perfect cesspit: the prism caves' great prisms, the spectrum each casts on the floor, and the surveyors' tripods (PitPlacesH.cs, PrismLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GreatPrism</defName>
+    <label>great prism</label>
+    <description>A single crystal as tall as a house standing on its own in the middle of a chamber, three-sided, clear as water and perfectly straight, as if it had been cut. The thin light that runs through the prism caves goes into one face of it white and comes out of the other in colours, a fan of red and gold and green and blue laid out across the floor behind it like a dropped scarf. Fish swim through the fan on purpose, to see themselves change colour. Taken apart: it rings like a bell for a long time, and then is only glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GreatPrism</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.6,3.6)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <statBases>
+      <Beauty>18</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(235,245,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef Name="OS_PitSpectrumBase" ParentName="OS_PitFeatureBase" Abstract="True">
+    <description>A patch of coloured light lying on the floor of the prism caves, thrown there by a great prism: one band of the fan it casts. Stand in it and you turn its colour. It cannot be picked up, or taken apart; only walked through.</description>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0</fillPercent>
+    <passability>Standable</passability>
+    <statBases>
+      <Beauty>6</Beauty>
+    </statBases>
+    <building>
+      <deconstructible>false</deconstructible>
+      <alwaysDeconstructible>false</alwaysDeconstructible>
+    </building>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitSpectrumBase">
+    <defName>OS_PitFeature_SpectrumRed</defName>
+    <label>red light</label>
+    <graphicData><texPath>OpenSeas/Cesspit/Features/SpectrumRed</texPath></graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,80,70,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitSpectrumBase">
+    <defName>OS_PitFeature_SpectrumGold</defName>
+    <label>gold light</label>
+    <graphicData><texPath>OpenSeas/Cesspit/Features/SpectrumGold</texPath></graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,210,70,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitSpectrumBase">
+    <defName>OS_PitFeature_SpectrumGreen</defName>
+    <label>green light</label>
+    <graphicData><texPath>OpenSeas/Cesspit/Features/SpectrumGreen</texPath></graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(90,240,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitSpectrumBase">
+    <defName>OS_PitFeature_SpectrumBlue</defName>
+    <label>blue light</label>
+    <graphicData><texPath>OpenSeas/Cesspit/Features/SpectrumBlue</texPath></graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(90,120,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SurveyTripod</defName>
+    <label>surveyor's tripod</label>
+    <description>A brass surveyor's tripod standing on the striped floor a few paces in front of a great prism, its legs splayed and weighted with stones, a lens on top in a brass collar pointed straight at the crystal, and a notebook in oilcloth tied to one leg. The notebook is full of angles and the names of colours, more colours than there are, and on the last page: "it is not splitting the light. It is sorting it." Taken apart: the brass, and the lens.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SurveyTripod</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+</Defs>

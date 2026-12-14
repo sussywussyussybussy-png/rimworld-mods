@@ -406,6 +406,7 @@ namespace OpenSeas
             { "OldestSpire",    new[] { Y("OS_PitGlass", 20, 34) } },                            // round 572: the glass forest
             { "CuttersCairn",   new[] { Y("OS_PitGlass", 3, 6) } },
             { "CaughtDiver",    new[] { Y("Steel", 10, 18), Y("Silver", 20, 45) } },      // round 577, the glowing curtain
+            { "SurveyTripod",   new[] { Y("Steel", 6, 12), Y("ComponentIndustrial", 0, 1) } },      // round 578, the prism caves
             { "SpireStumpLit", new[] { Y("OS_PitGlass", 4, 8), Y("Steel", 1, 2) } },        // round 255: its night twin
             { "GlassLitter",    new[] { Y("OS_PitGlass", 1, 3) } },                              // the glass forest's shed flakes (taking them wakes the Lightcatcher)
             { "SpireShoots",    new[] { Y("OS_PitGlass", 2, 4) } },                              // new spires, broken off at the root

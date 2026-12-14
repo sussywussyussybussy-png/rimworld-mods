@@ -1360,10 +1360,57 @@ namespace OpenSeas
                 for (int i = 0; i < 4; i++) { IntVec3 o = c + GenAdj.CardinalDirections[i]; if (o.InBounds(p.map) && p.Solid(o) && (o.GetEdifice(p.map) == null || o.GetEdifice(p.map).def != prism)) wall = true; }
                 if (wall && (p.V(c) - p.MidV).magnitude > p.keep + 3f) Put(p, prism, c.x, c.z);
             }
+            // (round 578) in one or two of the biggest chambers, far from the middle, a great prism stands where the cluster
+            // of crystals would be
+            List<int> greatIn = new List<int>();
+            for (int i = 1; i < rooms.Count; i++) if (sizes[i] > 16f && (rooms[i] - p.MidV).magnitude > p.keep + 20f) greatIn.Add(i);
+            greatIn.Shuffle();
+            int wantGreat = Rand.RangeInclusive(1, 2);
+            if (greatIn.Count > wantGreat) greatIn.RemoveRange(wantGreat, greatIn.Count - wantGreat);
             for (int i = 1; i < rooms.Count; i++)
-                if (sizes[i] > 10f) for (int k = 0; k < 5; k++) H_Put(p, prism, rooms[i] + Vector3Utility.FromAngleFlat(k * 72f + Rand.Range(-20f, 20f)) * Rand.Range(0.5f, 2.2f));
+                if (sizes[i] > 10f && !greatIn.Contains(i)) for (int k = 0; k < 5; k++) H_Put(p, prism, rooms[i] + Vector3Utility.FromAngleFlat(k * 72f + Rand.Range(-20f, 20f)) * Rand.Range(0.5f, 2.2f));
+            ThingDef greatD = F("GreatPrism"), tripodD = F("SurveyTripod");
+            ThingDef[] spectrum = { F("SpectrumRed"), F("SpectrumGold"), F("SpectrumGreen"), F("SpectrumBlue") };
+            List<IntVec3> greatAt = new List<IntVec3>();
+            foreach (int i in greatIn)
+            {
+                IntVec3 c = rooms[i].ToIntVec3();
+                if (greatD == null || !c.InBounds(p.map) || p.Middle(c)) continue;
+                bool clear = true;
+                foreach (IntVec3 q in GenAdj.OccupiedRect(c, Rot4.North, greatD.size)) if (!q.InBounds(p.map) || p.Solid(q) || q.GetEdifice(p.map) != null) clear = false;
+                if (!clear) continue;
+                Put(p, greatD, c.x, c.z);
+                greatAt.Add(c);
+            }
             Unshut(p);
             p.Rim(3f);
+            // (round 578) what it does with the light: the beam that bands every chamber goes into the great prism and comes
+            // out of the far side split, a fan of coloured light lying across the floor, red at one edge and blue at the
+            // other, and on the near side, a surveyor's tripod somebody set up to look at it through a lens and left
+            for (int g = 0; g < greatAt.Count; g++)
+            {
+                IntVec3 c = greatAt[g];
+                Vector3 cv = p.V(c);
+                Vector3 side = Vector3Utility.FromAngleFlat(Vector3Utility.AngleFlat(beam) + 90f);
+                float flip = Rand.Bool ? 1f : -1f;
+                for (float d = 4f; d <= 15f; d += 2.6f)
+                    for (int band = 0; band < spectrum.Length; band++)
+                    {
+                        if (spectrum[band] == null) continue;
+                        float off = (band - (spectrum.Length - 1) * 0.5f) * (0.9f + d * 0.16f);      // the fan opens as it goes
+                        IntVec3 q = (cv + beam * d * flip + side * off + new Vector3(Rand.Range(-0.4f, 0.4f), 0f, Rand.Range(-0.4f, 0.4f))).ToIntVec3();
+                        if (!p.In(q) || p.Solid(q) || p.Middle(q) || q.GetEdifice(p.map) != null || q.InHorDistOf(p.mid, p.keep + 4f)) continue;
+                        Put(p, spectrum[band], q.x, q.z);
+                    }
+                if (tripodD == null) continue;
+                for (int t = 0; t < 10; t++)
+                {
+                    IntVec3 q = (cv - beam * flip * Rand.Range(5f, 7.5f) + side * Rand.Range(-2f, 2f)).ToIntVec3();
+                    if (!p.In(q) || q.InHorDistOf(p.mid, p.keep + 6f) || !G_Room(p, tripodD, q, 1) || !G_Joined(p, q, 60)) continue;
+                    Put(p, tripodD, q.x, q.z);
+                    break;
+                }
+            }
             // (round 189) the lens grinders' workshops: in two or three of the bigger chambers, a treadle grinder off to one
             // side of the crystals in the middle, and a crate or two of lenses packed beside it
             ThingDef grinder = F("LensGrinder"), packed = F("PackedLenses");
