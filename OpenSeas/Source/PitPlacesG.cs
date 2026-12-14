@@ -1055,6 +1055,34 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 501) the far silt was the barest of it: out where the feeders carried what they tore off, rags of blubber
+            // dropped and left, white and ragged and crawling with the little amphipods (30 to 50 out from the ribs); and
+            // further, the shallow pits the scavengers dug where a scrap fell in and was buried (beyond 50). On a step-5 grid,
+            // never beside a thing down, never near the middle
+            ThingDef blubberD = F("BlubberScraps"), pitD = F("FeedingPits");
+            for (int z = 9; ribs.Count > 0 && z < p.H - 9; z += 5)
+                for (int x = 9; x < p.W - 9; x += 5)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 1.5f)) continue;
+                    Vector3 v = p.V(c);
+                    float nearR = 1e9f;
+                    foreach (Thing r in ribs) { float m = (p.V(r.Position) - v).magnitude; if (m < nearR) nearR = m; }
+                    ThingDef what = null;
+                    if (nearR >= 30f && nearR < 50f) { if (Chance(0.3f)) what = blubberD; }
+                    else if (nearR >= 50f && Chance(0.25f)) what = pitD;
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the brinicle field

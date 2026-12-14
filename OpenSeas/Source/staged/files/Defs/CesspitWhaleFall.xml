@@ -210,4 +210,31 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 501: the far silt of the whale fall (PitPlacesG.cs WhaleFallLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BlubberScraps</defName>
+    <label>blubber scraps</label>
+    <description>Rags of blubber torn off the whale by the sleeper sharks and carried out over the silt and dropped: white and ragged, gone grey at the edges, and crawling with the little pale amphipods that clean a scrap to nothing in a week. Some of these have been here longer than a week.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BlubberScraps</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FeedingPits</defName>
+    <label>feeding pits</label>
+    <description>Shallow pits dug in the far silt, a rim of thrown-up mud round each, where something fell from the whale and was buried, and something else came after it and dug it up again. The bottoms are darker than the silt; the scavengers out here go by the smell.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FeedingPits</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
