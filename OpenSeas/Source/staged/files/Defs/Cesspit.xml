@@ -13071,7 +13071,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BungEel</defName>
     <label>bung nuthatch</label>
-    <description>A nuthatch, blue-grey with a black mask, that roosts inside the empty casks in the cellar of the drowned brewery and pokes its head out of the bung holes at night. Like all its kind it plasters mud round any hole it lives in until it fits exactly.</description>
+    <description>A nuthatch, blue-grey with a black mask, that roosts inside the empty casks in the cellar of the drowned brewery and pokes its head out of the bung holes at night. Like all its kind it plasters mud round any hole it lives in until it fits exactly. Down here it has grown long as an eel, with a low fin the length of its back running into a pointed tail and gills behind its mask.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BungEel</texPath>
     </graphicData>
@@ -13335,7 +13335,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SwarmCuttle</defName>
     <label>swarm budgerigar</label>
-    <description>A budgerigar, green and yellow barred black like a bee, that flies in great wheeling flocks that turn all together like a swarm. At dusk they settle in the lime trees of the drowned apiary, crowding in, and the branches bend with them.</description>
+    <description>A budgerigar, green and yellow barred black like a bee, that flies in great wheeling flocks that turn all together like a swarm. At dusk they settle in the lime trees of the drowned apiary, crowding in, and the branches bend with them. Down here its wings are two long rayed fins like a flying fish's, its tail is a blue forked fin, and gill slits open behind its eye.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SwarmCuttle</texPath>
     </graphicData>
@@ -13503,7 +13503,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BasketCuttle</defName>
     <label>basket pika</label>
-    <description>A pika, a small round tailless cousin of the rabbit with a wicker-brown coat, that gathers the spilt corn from round the bins of the drowned pigeon loft at night and packs it into neat heaps under cover, like a basket packed for the train, against a winter that never comes.</description>
+    <description>A pika, a small round tailless cousin of the rabbit with a wicker-brown coat, that gathers the spilt corn from round the bins of the drowned pigeon loft at night and packs it into neat heaps under cover, like a basket packed for the train, against a winter that never comes. Down here its round body has hardened into a boxfish's plates, woven like wicker, with grains of corn caught in the weave, and it sculls about on four little fan fins.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BasketCuttle</texPath>
     </graphicData>
