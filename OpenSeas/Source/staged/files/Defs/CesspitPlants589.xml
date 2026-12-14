@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 589 (14 Dec): four more drowned places that grew nothing get a plant of their own (Defs/Cesspit.xml's generators): marble sea grapes for the drowned toyshop, suds bubble weed for the drowned launderette, chalkweed for the drowned school and spiral wrack for the drowned clockworks. -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_MarbleGrapes</defName>
+    <label>marble sea grapes</label>
+    <description>Sea grapes grown up out of a split bag of marbles on the drowned toyshop's floor: creeping green runners with upright stalks crowded with glassy green beads, round and shining as the marbles under them, so that it is hard to tell at a glance which are which. The children who came in here would have filled their pockets with both.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/MarbleGrapes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_MarbleGrapes</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_MarbleGrapes</defName>
+    <label>marble sea grapes</label>
+    <description>A handful of sea grapes' bead-crowded stalks. They pop in the mouth, salty and cool, like the sea in a bubble; eaten as they are with a little vinegar, or over rice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/MarbleGrapes</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_SudsBubbleWeed</defName>
+    <label>suds bubble weed</label>
+    <description>Bubble algae grown over the drowned launderette's machines in heaps of glossy green bubbles, each one a single cell as big as a marble and filled with seawater, crowded together like the suds that once came over the tops of the drums. Pressed, they squeak.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>7</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/SudsBubbleWeed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_SudsBubbleWeed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_SudsBubbleWeed</defName>
+    <label>suds bubble weed</label>
+    <description>A heap of bubble weed's glossy green bubbles. Salty and crisp; eaten pickled, a few at a time, they burst like grapes.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/SudsBubbleWeed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Nutrition>0.04</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Chalkweed</defName>
+    <label>chalkweed</label>
+    <description>Coralline seaweed grown along the drowned school's chalk ledges: stiff, jointed, branching fronds of pink and white, hard with the chalk they lay down in themselves, like little pink antlers, that crunch underfoot and leave white smears on everything, as the chalk did. The board behind it has a sum on it nobody finished.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Chalkweed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Chalkweed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>7</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Chalkweed</defName>
+    <label>chalkweed</label>
+    <description>A bundle of chalkweed's stiff pink fronds. Dried and ground it makes a white, mineral salt; the old cooks put a pinch of it in the bread.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Chalkweed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.04</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_SpiralWrack</defName>
+    <label>spiral wrack</label>
+    <description>Spiral wrack grown up the drowned clockworks' iron in olive-brown fronds that twist as they grow, tighter and tighter, each one coiled like a watch spring, with knobbed swollen tips. When the clocks were going, the divers say, it wound and unwound with them.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>7</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/SpiralWrack</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_SpiralWrack</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>7</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_SpiralWrack</defName>
+    <label>spiral wrack</label>
+    <description>A bunch of spiral wrack's twisted olive fronds. Chewy and salty; boiled into a broth, or dried and crumbled over fish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/SpiralWrack</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Nutrition>0.04</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
