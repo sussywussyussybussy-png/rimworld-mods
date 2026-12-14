@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LIII (PitStratumLifeLIII.cs, 14 Dec): a fifth creature by day for the drowned post office, the drowned fairground, the drowned menagerie and the drowned station. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FrankedRemora</defName>
+    <label>franked remora</label>
+    <description>A franked remora of the drowned post office: a long grey remora whose sucker-disc is ridged in rings like a postmark, with a sodden parcel stuck fast to its back, still tied with string and sealed with red wax. Nobody knows where it picks the parcels up. It brings them to whoever comes near, lets go of them at their feet, and goes off to fetch another. Lean, and a little papery.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FrankedRemora</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_StrongmanGrouper</defName>
+    <label>strongman grouper</label>
+    <description>A strongman grouper of the drowned fairground: a great brown grouper mottled like old leather, banded across the middle red and white like a strongman's leotard, with a moustache of pink barbels it seems rather proud of. It keeps by the old high striker, and when anyone is watching it swings round and slams its tail down on the pad, and the bell at the top rings. Thick white flakes; a feast for a table.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StrongmanGrouper</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ZebraShark</defName>
+    <label>zebra shark</label>
+    <description>A zebra shark of the drowned menagerie: a long tawny shark spotted all over like a leopard, with ridges down its back and a tail as long again as its body. It was striped when it was a pup, which is why the keepers' sign on its cage still says ZEBRA. It is as gentle as a dog, and rests its chin on the bottom for anyone who wants to stroke it. Firm meat, if anyone could bring themselves to.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ZebraShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SignalmanJack</defName>
+    <label>signalman jack</label>
+    <description>A signalman jack of the drowned station: a silver jack with a row of scutes down its tail like sleepers on a line, bright yellow fins, and one red eye and one green, like a signal lamp. It swims the length of the platforms, turns at the buffers and swims back, on a timetable nobody has been able to fault. Rich dark meat, good grilled.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SignalmanJack</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_StrokedTheShark</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>stroked a shark</label>
+        <description>A big spotted shark came up to me, put its chin on the bottom and waited, like a dog, until I stroked it. Its skin goes smooth one way and rough the other. I stroked a shark.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

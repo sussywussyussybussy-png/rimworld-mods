@@ -72,7 +72,7 @@ namespace OpenSeas
                     else if (d == Puffer) Starred(f, divers, now);
                     else if (d == Discus) Taught(f, divers, now, 4, SkillDefOf.Social, DiscusXp, "*hush*", Milk, ref discusTold, "Among the cradles of the drowned nursery a round discus wormed with turquoise was shepherding its fry, which grazed on its sides; it never hurried them and it never lost one. {0} watched it a long while, and has learnt something of patience with people.");
                 }
-                catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LI (" + d + "): " + e, 81241511); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LII (" + d + "): " + e, 81241528); }
             }
         }
 

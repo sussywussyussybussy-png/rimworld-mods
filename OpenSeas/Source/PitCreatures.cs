@@ -101,6 +101,7 @@ namespace OpenSeas
             "Fish_Pit_CandlingGoby", "Fish_Pit_Halfbeak", "Fish_Pit_LatticeFlounder", "Fish_Pit_SaltPuffer",
             "Fish_Pit_TributeDory", "Fish_Pit_NestGourami", "Fish_Pit_FinderGurnard", "Fish_Pit_SteamBlenny",
             "Fish_Pit_MatineeIdol", "Fish_Pit_MetronomeSquirrelfish", "Fish_Pit_StarPuffer", "Fish_Pit_NurseDiscus",
+            "Fish_Pit_FrankedRemora", "Fish_Pit_StrongmanGrouper", "Fish_Pit_ZebraShark", "Fish_Pit_SignalmanJack",
             "Fish_Pit_Garibaldi", "Fish_Pit_HornShark", "Fish_Pit_Orthocone", "Fish_Pit_Liopleurodon", "Fish_Pit_SpikeSalmon", "Fish_Pit_PitchLamprey",
             "Fish_Pit_HarpSeal", "Fish_Pit_SnowCrab", "Fish_Pit_Icefish", "Fish_Pit_GiantSeaSpider", "Fish_Pit_Bowhead", "Fish_Pit_GlimmerSquid",
             "Fish_Pit_SquatLobster", "Fish_Pit_Rattail", "Fish_Pit_VentOctopus", "Fish_Pit_Eelpout", "Fish_Pit_Lanternfish", "Fish_Pit_Loosejaw",
@@ -654,6 +655,10 @@ namespace OpenSeas
                 case "Fish_Pit_MetronomeSquirrelfish": return i == 0 ? "gill spine" : "white-tipped spines";
                 case "Fish_Pit_StarPuffer": return i == 0 ? "beak" : "freckled belly";
                 case "Fish_Pit_NurseDiscus": return i == 0 ? "mouth" : "rim fins";
+                case "Fish_Pit_FrankedRemora": return i == 0 ? "mouth" : "franked sucker";
+                case "Fish_Pit_StrongmanGrouper": return i == 0 ? "jaw" : "tail";
+                case "Fish_Pit_ZebraShark": return i == 0 ? "mouth" : "spotted tail";
+                case "Fish_Pit_SignalmanJack": return i == 0 ? "mouth" : "yellow fins";
                 case "Fish_Pit_Snailfish": return i == 0 ? "soft mouth" : "tadpole head";
                 case "Fish_Pit_BaskingShark": return i == 0 ? "great mouth" : "tail";
                 case "Fish_Pit_CirclePuffer": return i == 0 ? "beak" : "spines";
