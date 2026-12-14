@@ -65,6 +65,16 @@
 // (TastingScoreStars more). Each summer after, again. Saved on the jaw (osStallRun, osMasterFish, osManFish,
 // osTastingYear, osTastingUntil, osTastingMaster, osTastingMan, osMasterWins, osManWins, osTastingDraws).
 // ErrorOnce 81241539.
+// The rematch nobody asked for (backlog 400, Rematch): when one of them has won RematchRun tastings in a row, the other
+// turns up one winter morning (RematchFrom to RematchTo o'clock, one check in OfferOdds) with the crate and a challenge
+// chalked on its lid: a whole fish each, cut at the counter by their own hand, the host to judge alone. The host chooses
+// (a dialog) whom to give it to. The bar's name rises (RematchFame); whichever way it goes the other sulks under the jaw
+// until midnight over something hot on the house, and every diner reviewed under the jaw meanwhile enjoys it
+// (SulkStars); and the next summer's tasting is the best-attended of all: its votes count for CrowdStars more each, the
+// round is twice as big, and the bar's name rises by CrowdFame more. Given to the challenger, the run is broken; given
+// to the champion, the run goes on, but no second challenge until it is broken. Saved on the jaw (osLastWinner,
+// osWinRun, osRematchAsked, osRematchYear, osSulkUntil, osSulker, osRematchMaster, osRematchMan, osCrowdNext,
+// osTastingCrowd). ErrorOnce 81241566.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -110,6 +120,12 @@ namespace OpenSeas
         public int tastingUntil;        // the tasting goes on until then
         public int tastingMaster, tastingMan;   // tonight's votes
         public int masterWins, manWins, tastingDraws;     // the tally
+        public int lastWinner, winRun;  // THE REMATCH NOBODY ASKED FOR: who won the last tasting (1 the old man, 2 his man), and how many running
+        public bool rematchAsked;       // the challenge has been made for this run
+        public int rematchYear = -1;    // the winter it was
+        public int sulkUntil, sulker;   // the loser sulks under the jaw until then (1 the old man, 2 his man)
+        public int rematchMaster, rematchMan;     // the host's verdicts
+        public bool crowdNext, tastingCrowd;      // the next tasting is the best-attended of all; tonight's is
         public override void ExposeData()
         {
             base.ExposeData();
@@ -151,6 +167,16 @@ namespace OpenSeas
             Scribe_Values.Look(ref masterWins, "osMasterWins", 0);
             Scribe_Values.Look(ref manWins, "osManWins", 0);
             Scribe_Values.Look(ref tastingDraws, "osTastingDraws", 0);
+            Scribe_Values.Look(ref lastWinner, "osLastWinner", 0);
+            Scribe_Values.Look(ref winRun, "osWinRun", 0);
+            Scribe_Values.Look(ref rematchAsked, "osRematchAsked", false);
+            Scribe_Values.Look(ref rematchYear, "osRematchYear", -1);
+            Scribe_Values.Look(ref sulkUntil, "osSulkUntil", 0);
+            Scribe_Values.Look(ref sulker, "osSulker", 0);
+            Scribe_Values.Look(ref rematchMaster, "osRematchMaster", 0);
+            Scribe_Values.Look(ref rematchMan, "osRematchMan", 0);
+            Scribe_Values.Look(ref crowdNext, "osCrowdNext", false);
+            Scribe_Values.Look(ref tastingCrowd, "osTastingCrowd", false);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && visitLaughed && laughYear < 0) laughYear = visitYear;      // laughed before the year was kept
             if (Scribe.mode == LoadSaveMode.PostLoadInit && kept && turnedDown == 0) { turnedDown = 1; keptAt = Find.TickManager.TicksGame; }     // kept before he could come back
             Scribe_Values.Look(ref fish, "osFish");
@@ -234,6 +260,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the apprentice's stall: " + e, 81241520); }
             try { stars += TastingVote(bar, j, ref why); }          // TWO SLABS, ONE JAW (backlog 397)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] two slabs, one jaw: " + e, 81241539); }
+            try { stars += Sulking(bar, j, ref why); }              // THE REMATCH NOBODY ASKED FOR (backlog 400)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the rematch: " + e, 81241566); }
             why += his ? ", cooked by " + cook + " under the jaw of the " + j.fish + " that hunted them" : ", under the jaw of the legendary " + j.fish + (j.cook.NullOrEmpty() ? "" : " that hunted " + j.cook);
             Fame(bar, j);
             return stars;
@@ -318,6 +346,8 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the fishmonger's visit: " + e, 81241476); }
                 try { Tasting(bar, j); }      // TWO SLABS, ONE JAW (backlog 397)
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] two slabs, one jaw: " + e, 81241539); }
+                try { Rematch(bar, j); }      // THE REMATCH NOBODY ASKED FOR (backlog 400)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the rematch: " + e, 81241566); }
                 return;
             }
             bool back = j.kept && j.turnedDown == 1;
@@ -719,10 +749,12 @@ namespace OpenSeas
             j.tastingYear = year;
             j.tastingUntil = now + TastingHours * GenDate.TicksPerHour;
             j.tastingMaster = j.tastingMan = 0;
+            j.tastingCrowd = j.crowdNext; j.crowdNext = false;      // THE REMATCH NOBODY ASKED FOR (backlog 400): the best-attended of all
             MoteMaker.ThrowText(j.DrawPos + new Vector3(0f, 0f, 0.8f), map, "*the tasting*", new Color(0.9f, 0.85f, 0.7f), 3.5f);
             Messages.Message((first
                 ? "The old fishmonger and his man have come to " + bar.LabelCap + " together, in their good coats, and sat down side by side under the jaw of the legendary " + j.fish + ", drawn over both their slabs. Three winters running both crates have come, and the regulars have argued about them every one of them; tonight it is to be settled. Everyone at the counter until midnight gets a piece from each crate, side by side, and votes. The loser buys the round."
                 : "The old fishmonger and his man are back at " + bar.LabelCap + " for the summer's tasting, side by side under the jaw, " + Tally(j) + ". Everyone at the counter until midnight gets a piece from each crate, and votes. The loser buys the round.")
+                + (j.tastingCrowd ? " After the winter's rematch, the whole coast has heard of it: there are people standing three deep at the counter, and more outside." : "")
                 + " (" + Fish(j.masterFish, "the old shop's best") + " against " + Fish(j.manFish, "the stall's own pick") + ".)",
                 new LookTargets(j), MessageTypeDefOf.PositiveEvent, false);
         }
@@ -734,6 +766,7 @@ namespace OpenSeas
             bool old = Rand.Chance(0.5f);
             if (old) j.tastingMaster++; else j.tastingMan++;
             why += ", and tasted a piece from each crate side by side, the old fishmonger's " + Fish(j.masterFish, "fish") + " and his man's " + Fish(j.manFish, "fish") + ", and voted for the " + (old ? "old man's" : "young man's");
+            if (j.tastingCrowd) { why += ", three deep at the counter in the best-attended tasting of all"; return TastingStars + CrowdStars; }
             return TastingStars;
         }
 
@@ -744,6 +777,9 @@ namespace OpenSeas
             int m = j.tastingMaster, n = j.tastingMan;
             j.tastingUntil = 0;
             int round = Mathf.Max(TastingRoundMin, (m + n) * TastingRoundPer);
+            bool crowd = j.tastingCrowd;
+            j.tastingCrowd = false;
+            if (crowd) { round *= 2; bar.reputation = Mathf.Min(100f, bar.reputation + CrowdFame); }
             Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
             silver.stackCount = round;
             GenPlace.TryPlaceThing(silver, bar.Position, map, ThingPlaceMode.Near);
@@ -752,9 +788,69 @@ namespace OpenSeas
             if (m > n) { j.masterWins++; how = "The old fishmonger's slab has it, " + m + " to " + n + ". His man paid for the round, " + round + " silver on the counter, and took it well, mostly."; }
             else if (n > m) { j.manWins++; how = "His man's stall has it, " + n + " to " + m + ". The old fishmonger paid for the round, " + round + " silver on the counter, and said he had taught the lad everything he knows, which is true."; }
             else { j.tastingDraws++; how = (m == 0 ? "Nobody came to the counter to vote, and they argued it out between themselves until they were hoarse, and called it a draw." : "It came out even, " + m + " to " + n + ".") + " They went halves on the round, " + round + " silver on the counter, and neither of them will admit it."; }
+            int won = m > n ? 1 : n > m ? 2 : 0;      // THE REMATCH NOBODY ASKED FOR (backlog 400): the run of wins
+            if (won != 0 && won == j.lastWinner) j.winRun++;
+            else { j.winRun = won == 0 ? 0 : 1; j.rematchAsked = false; }
+            j.lastWinner = won;
             MoteMaker.ThrowText(j.DrawPos + new Vector3(0f, 0f, 1.4f), map, "*CLACK*", new Color(0.9f, 0.9f, 1f), 4f);
-            Messages.Message("Midnight at " + bar.LabelCap + ", and the tasting is over. " + how + " As the votes were counted the jaw of the legendary " + j.fish + " clacked shut over the two of them, once, with not a cloud in the sky, and the regulars will never let either of them forget it. The bar's name has risen. (" + Tally(j) + ".)",
+            Messages.Message("Midnight at " + bar.LabelCap + ", and the tasting is over. " + (crowd ? "It was the best-attended tasting there has ever been, and the round was twice the size. " : "") + how + " As the votes were counted the jaw of the legendary " + j.fish + " clacked shut over the two of them, once, with not a cloud in the sky, and the regulars will never let either of them forget it. The bar's name has risen. (" + Tally(j) + ".)",
                 new LookTargets(j), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // THE REMATCH NOBODY ASKED FOR (backlog 400): a challenge chalked on a crate lid, one winter morning, the host to judge
+        public const int RematchRun = 3, RematchFrom = 7, RematchTo = 11;
+        public const float RematchFame = 1f, SulkStars = 0.1f, CrowdStars = 0.1f, CrowdFame = 1f;
+        static void Rematch(Building_SushiBar bar, Building_GrudgeJaw j)
+        {
+            Map map = bar.Map;
+            int now = Find.TickManager.TicksGame;
+            if (j.sulkUntil > 0) { if (now >= j.sulkUntil) j.sulkUntil = 0; return; }
+            if (j.winRun < RematchRun || j.rematchAsked || j.tastingUntil > 0 || now < j.visitUntil) return;
+            int year = GenLocalDate.Year(map);
+            if (j.rematchYear == year || BarProgress.SeasonIndex(map) != 3) return;
+            int h = GenLocalDate.HourOfDay(map);
+            if (h < RematchFrom || h > RematchTo || !Rand.Chance(1f / OfferOdds)) return;
+            j.rematchAsked = true; j.rematchYear = year;
+            bool champOld = j.lastWinner == 1;
+            string champ = champOld ? "the old fishmonger" : "his man", chall = champOld ? "his man" : "the old fishmonger";
+            string champFish = champOld ? Fish(j.masterFish, "his best") : Fish(j.manFish, "his own pick"), challFish = champOld ? Fish(j.manFish, "his own pick") : Fish(j.masterFish, "his best");
+            int until = now + (24 - h) * GenDate.TicksPerHour;
+            DiaNode root = new DiaNode("Early on a winter morning, before the counter is open, " + chall + " is at the door of " + bar.LabelCap + " with a crate under his arm, and chalked on its lid in big letters: REMATCH. " + (champOld ? "The old man" : "The lad") + " has won " + j.winRun + " tastings in a row and " + chall + " has had enough of hearing about it. Behind him, already, comes " + champ + ", who heard about it at the harbour.\n\n"
+                + "The challenge is this: a whole fish each, cut at the counter by their own hand, and no votes, no regulars: the host to judge alone. " + (champOld ? "The old man" : "The lad") + " cuts " + champFish + " the way he always has; " + chall + " cuts " + challFish + " as if his life hung on it. Both plates are set in front of the host. Both of them are watching.");
+            DiaOption toOld = new DiaOption("Give it to the old fishmonger");
+            toOld.action = delegate { Verdict(bar, j, 1, champOld, until); };
+            toOld.link = new DiaNode("The host pushes the young man's plate back an inch and nods at the old man's. The old fishmonger says nothing at all, which from him is a great deal, and wipes his knife. His man takes his crate and sits down under the jaw and will not say a word to anyone until midnight; the house brings him something hot, on the house, and the regulars come in all day to have a look at him. The bar's name has risen, and the next summer's tasting, everyone says, will be the best-attended there has ever been.");
+            toOld.link.options.Add(DiaOption.DefaultOK);
+            DiaOption toMan = new DiaOption("Give it to his man");
+            toMan.action = delegate { Verdict(bar, j, 2, champOld, until); };
+            toMan.link = new DiaNode("The host pushes the old man's plate back an inch and nods at the young man's. His man goes red to the ears. The old fishmonger looks at the plate for a long time, and says he taught the lad that cut, and sits down under the jaw and will not say another word until midnight; the house brings him something hot, on the house, and the regulars come in all day to have a look at him. The bar's name has risen, and the next summer's tasting, everyone says, will be the best-attended there has ever been.");
+            toMan.link.options.Add(DiaOption.DefaultOK);
+            root.options.Add(toOld);
+            root.options.Add(toMan);
+            Find.WindowStack.Add(new Dialog_NodeTree(root, true, false, "The rematch nobody asked for"));
+        }
+
+        static void Verdict(Building_SushiBar bar, Building_GrudgeJaw j, int to, bool champOld, int until)
+        {
+            try
+            {
+                if (to == 1) j.rematchMaster++; else j.rematchMan++;
+                j.sulker = to == 1 ? 2 : 1;
+                j.sulkUntil = until;
+                j.crowdNext = true;
+                if (to != (champOld ? 1 : 2)) { j.winRun = 0; j.rematchAsked = false; }      // the challenger has it: the run is broken
+                bar.reputation = Mathf.Min(100f, bar.reputation + RematchFame);
+                if (j.Spawned) MoteMaker.ThrowText(j.DrawPos + new Vector3(0f, 0f, 1.4f), j.Map, "*the host has spoken*", new Color(0.9f, 0.85f, 0.7f), 4f);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the rematch: " + e, 81241566); }
+        }
+
+        // in the review, with the jaw, while the loser sulks under it
+        static float Sulking(Building_SushiBar bar, Building_GrudgeJaw j, ref string why)
+        {
+            if (j.sulkUntil <= 0 || Find.TickManager.TicksGame >= j.sulkUntil) return 0f;
+            why += ", and had a good look at " + (j.sulker == 1 ? "the old fishmonger" : "his man") + ", sulking under the jaw over something hot on the house since the host gave the rematch against him";
+            return SulkStars;
         }
 
         static string Fish(string label, string otherwise) { return label.NullOrEmpty() ? otherwise : label; }
@@ -769,7 +865,11 @@ namespace OpenSeas
         {
             if (j.tastingUntil > 0 && Find.TickManager.TicksGame < j.tastingUntil) return "; tonight they are both here, side by side under it, for a tasting (+" + TastingStars.ToString("0.0#") + " stars a diner)";
             if (j.masterWins + j.manWins + j.tastingDraws == 0) return j.stallRun >= TastingRun ? "; both crates have come " + j.stallRun + " winters running, and a tasting is talked of for the summer" : "";
-            return "; they hold a tasting under it every summer, " + Tally(j);
+            int re = j.rematchMaster + j.rematchMan;
+            string rem = re == 0 ? "" : "; the host has judged " + (re == 1 ? "a rematch" : re + " rematches") + " between them, the old man " + j.rematchMaster + ", his man " + j.rematchMan
+                + (j.sulkUntil > 0 && Find.TickManager.TicksGame < j.sulkUntil ? ", and " + (j.sulker == 1 ? "the old man" : "his man") + " is sulking under it now (+" + SulkStars.ToString("0.0#") + " stars a diner)" : "")
+                + (j.crowdNext ? ", and next summer's tasting will be the best-attended of all" : "");
+            return "; they hold a tasting under it every summer, " + Tally(j) + rem;
         }
 
         static void Remember(Pawn p, string def)
