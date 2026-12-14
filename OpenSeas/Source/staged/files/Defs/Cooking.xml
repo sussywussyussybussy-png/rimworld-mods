@@ -9053,4 +9053,18 @@
     </stages>
   </ThoughtDef>
 
+  <!-- RUBBED OFF THE SLATE (BarRubbedOff.cs, backlog 317). -->
+  <ThoughtDef>
+    <defName>OS_RubbedOffTheSlate</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rubbed off the slate</label>
+        <description>I paid what I owed at the bar, all of it, and asked the host to rub my name off the slate there and then, with everybody watching. It came off clean.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

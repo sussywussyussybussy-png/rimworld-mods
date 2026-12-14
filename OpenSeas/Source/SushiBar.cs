@@ -6366,6 +6366,7 @@ namespace OpenSeas
                 if (steadyHands == null) steadyHands = new List<int>();
             }
             Scribe_Values.Look(ref ownCups, "ownCups", 0);
+            Scribe_Values.Look(ref rubbedDay, "osRubbedDay", -1);         // RUBBED OFF THE SLATE (BarRubbedOff.cs)
             Scribe_Values.Look(ref chilledSakes, "chilledSakes", 0);
             Scribe_Values.Look(ref boxSeason, "boxSeason", -1);
             Scribe_Values.Look(ref marketSilver, "marketSilver", 0);
@@ -16352,6 +16353,11 @@ namespace OpenSeas
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] the clean slate drink: " + e, 81237910); }
                     }
                     if (carryTabs && due < owed) why += ", with " + (owed - due) + " silver left running on their tab";
+                    if (due >= owed)
+                    {
+                        try { if (RubbedOff(diner, owed)) why += ", and asked for their name to be rubbed off the slate there and then"; }       // RUBBED OFF THE SLATE (backlog 317)
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] rubbed off the slate: " + e, 81241356); }
+                    }
                 }
                 int room = Mathf.Max(0, Mathf.Clamp(tabLimit, 50, 500) - Regulars.Tab(diner));
                 int cash = Mathf.Max(0, silver - room);

@@ -6593,6 +6593,10 @@ Backlog 360. A grudge jaw clacks shut in a night thunderstorm, scares whoever is
 
 Backlog 308 (BarCupLeftOut.cs): the honoured regular's own cup is set out on the counter the evening after they are gone for good, and the regulars who see it drink to them together. Idea 364 added.
 
+### Cloud bar round (14 Dec), rubbed off the slate
+
+Backlog 317 (BarRubbedOff.cs): a full settling at the bar is rubbed off in front of everyone, and the other names on the slate pay a little down. Idea 365 added.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -7004,7 +7008,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 314. **The trader's letter.** A tab paid by post comes with a few lines from the regular, read out at the bar: the first diner of their people that day is told how they are getting on, and is a little more patient for it.
 315. **The guest's own guest.** A regular won as a friend of the house's guest brings somebody of their own the next season, and the chain is remembered in the ledger: who brought whom, back to the first friend.
 316. **The runner gets it wrong.** One time in ten the runner's news is only gossip: the board says so the morning after, and the cook who made a pot of it for nobody takes a small bad memory, or a small good one if it sold anyway.
-317. **Rubbed off the slate.** A regular who settles at the bar asks the host to rub their name off the slate there and then: a small good memory for them, and the other names on it look a little longer at their sums.
+317. ~~**Rubbed off the slate.**~~ Done 14 Dec (cloud): BarRubbedOff.cs. A regular who settles a tab of 20 silver or more in full asks for their name rubbed off (OS_RubbedOffTheSlate, +2, a day); every other regular on the map with a tab running pays a tenth of it down on the spot (1 to 40 silver each). Once a day at each bar.
 318. **The waiver remembered.** A regular let off a season's interest who later becomes a friend of the house brings it up at the toast: the bar's name rises a point, once.
 319. ~~**The two of them together.**~~ Done 14 Dec (cloud), the teller's half star at any bar that day. A lapsed regular told by another who comes in with them on the same evening takes the stool beside them: half a star each for the company.
 320. **The card kept back.** A regular whose card shows a hundred visits is given a card of their own to keep, the bar's name stamped on it in gold: they show it at any bar of the colony's and are seated first there too, and a guest who sees it asks how to get one.
@@ -7052,6 +7056,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 362. **The crate that did not go up.** A crate of fireworks pulled out of a burning store before it caught is cheered at the bar that evening: the colonist who carried it out is stood a drink by every regular there, and takes a good memory for it ("I got the crate out").
 363. **A jaw for the fishmonger.** A grudge jaw that has clacked on three stormy nights is asked after by a passing trader, who offers a good price for it ("a jaw that bites back"): sell it and the bar loses the story, keep it and the regulars like the bar the better for not selling.
 364. **The stool kept.** The stool where a regular's cup was left out is not sat on by strangers for a season: a diner who takes it is told whose it was and moves along, and a regular who sits there on purpose on the anniversary is stood a drink by the house.
+365. **The slate's last name.** When the last name on a bar's slate is rubbed off and nobody owes anything at all, the host writes PAID UP across it in big letters and leaves it a week: diners who see it think the bar honest, and a regular who runs a new tab in that week is chaffed for it by the others.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.
