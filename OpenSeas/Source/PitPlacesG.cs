@@ -619,6 +619,51 @@ namespace OpenSeas
                     Put(p, bellsD, c.x, c.z); n--;
                 }
             }
+            // (round 603) the wild kelp outside the church was nothing but trunks, three thousand of them and not a thing
+            // between: now, in clearings the otters keep open, their anvil stones, each ringed with the shells they have
+            // cracked on it; on the fallen fronds among the trunks, the tangled yellow egg strings of the sea hares; and
+            // where the light bars come through the canopy into the wild kelp, the sunflecks, dappled pools of light
+            // swaying on the bed. Never inside the church, never by the hole, never beside a trunk or anything standing
+            ThingDef otterD = F("OtterAnvils"), hareD = F("SeaHareEggs"), fleckD = F("Sunflecks");
+            if (otterD != null && hareD != null && fleckD != null)
+            {
+                List<IntVec3> otters = new List<IntVec3>();
+                for (int t = 0; t < 300 && otters.Count < 9; t++)
+                {
+                    IntVec3 c = PlaceSpot(p, 12, 26f).ToIntVec3();
+                    if (!c.InBounds(p.map) || inside(c) || c.DistanceToEdge(p.map) < 10) continue;
+                    bool near = false;
+                    foreach (IntVec3 o in otters) if (o.InHorDistOf(c, 18f)) near = true;
+                    foreach (IntVec3 o in anchors) if (o.InHorDistOf(c, 8f)) near = true;
+                    foreach (IntVec3 o in hulls) if (o.InHorDistOf(c, 10f)) near = true;
+                    if (near) continue;
+                    foreach (IntVec3 q in CellRect.CenteredOn(c, 2))           // the otters' clearing
+                    {
+                        if (!q.InBounds(p.map)) continue;
+                        Building e = q.GetEdifice(p.map);
+                        if (e != null && e.def == trunk) e.Destroy(DestroyMode.Vanish);
+                    }
+                    if (!G_Room(p, otterD, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, otterD, c.x, c.z);
+                    otters.Add(c);
+                }
+                for (int z = 6; z < p.H - 6; z += 4)
+                    for (int x = 6; x < p.W - 6; x += 4)
+                    {
+                        IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-1, 1), 0, z + Rand.RangeInclusive(-1, 1));
+                        if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                        if (inside(c) || c.InHorDistOf(p.mid, p.keep + 4f) || H_Near(p, c, 1) > 0) continue;
+                        TerrainDef tf = c.GetTerrain(p.map);
+                        ThingDef what;
+                        if (tf == p.hi) { if (!Chance(0.4f)) continue; what = fleckD; }
+                        else if (tf == p.lo) { if (!Chance(0.3f)) continue; what = hareD; }
+                        else continue;
+                        bool otterNear = false;
+                        foreach (IntVec3 o in otters) if (o.InHorDistOf(c, 4f)) otterNear = true;
+                        if (otterNear || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                        Put(p, what, c.x, c.z);
+                    }
+            }
             G_End(p, 3f);
         }
 

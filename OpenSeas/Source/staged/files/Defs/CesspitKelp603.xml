@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 603 of the perfect cesspit: the kelp cathedral's wild kelp, which was nothing but trunks (PitPlacesG.cs, the end of KelpLayout): otters' anvil stones in their clearings, sea hares' egg strings on the fallen fronds, and sunflecks where the light bars come down through the canopy. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_OtterAnvils</defName>
+    <label>otters' anvil</label>
+    <description>A flat grey stone in a little clearing of the wild kelp, its top worn smooth and pitted in the middle where the sea otters bring their urchins and abalone and crabs up to it and crack them, one on another. All round it lie the broken shells, purple urchin tests in halves, the pearly insides of abalone turned up, crab claws, a drift of them as deep as a hand. The otters wrap themselves in the kelp to sleep, but they eat in the open. Taken apart: the stone, and a handful of the pearliest shell.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/OtterAnvils</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SeaHareEggs</defName>
+    <label>sea hare eggs</label>
+    <description>Tangles of thin yellow-orange string laid in loops and knots over the fallen fronds among the kelp trunks, like a skein of wool a cat has had, every inch of it millions of eggs. The sea hares, slow soft brown sea slugs as big as a loaf, come together in chains to lay it and wander off. Sailors called it sea noodles. Taken apart: nothing worth the having but a little slime.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SeaHareEggs</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>4</pathCost>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Sunflecks</defName>
+    <label>sunfleck</label>
+    <description>A pool of dappled light on the kelp bed where a bar of light comes down through a gap in the canopy far above, broken by the moving fronds into bright quivering scraps that slide over the bed and over anyone standing in them, and never stay still. Little fish hang in it to warm. There is nothing here to take; it is only light.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Sunflecks</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,230,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>
