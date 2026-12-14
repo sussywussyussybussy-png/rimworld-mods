@@ -56,19 +56,30 @@ namespace OpenSeas
             H_AllFloor(p, p.main);
             ThingDef chain = F("Siphon");
             List<IntVec3> under = new List<IntVec3>();
+            List<IntVec3> partings = new List<IntVec3>(), floats = new List<IntVec3>();      // round 577: parting ends in pairs
+            IntVec3 gapFrom = IntVec3.Invalid;
             int lines = 8;
+            int floatA = Rand.Range(0, lines), floatB = Chance(0.5f) ? Rand.Range(0, lines) : -1;
             for (int i = 0; i < lines; i++)
             {
                 float z0 = 18f + i * (p.H - 36f) / (lines - 1) + Rand.Range(-5f, 5f);
                 float amp = Rand.Range(5f, 13f), wave = Rand.Range(45f, 95f), ph = Rand.Range(0f, 6.3f);
                 float nextGap = Rand.Range(8f, 30f);
+                bool inGap = false;
+                int fx = i == floatA || i == floatB ? Rand.RangeInclusive(22, Mathf.Max(23, p.W - 22)) : -99;
                 for (int x = 5; x < p.W - 5; x++)
                 {
                     float z = z0 + amp * Mathf.Sin(x / wave * 6.283f + ph);
                     IntVec3 c = new IntVec3(x, 0, Mathf.FloorToInt(z));
                     // the light that falls from it: a soft band of the paler silt under each curtain
                     for (int k = 1; k <= 4; k++) if (Chance(0.75f - k * 0.15f)) H_Floor(p, c + new IntVec3(0, 0, -k), p.hi);
-                    if (x > nextGap) { if (x > nextGap + Rand.Range(4, 7)) nextGap = x + Rand.Range(18f, 40f); continue; }      // a parting
+                    if (Mathf.Abs(x - fx) <= 2 && !c.InHorDistOf(p.mid, p.keep + 8f)) { if (x == fx) floats.Add(c); continue; }      // (round 577) where the float hangs in the line
+                    if (x > nextGap)      // a parting; (round 577) its two ends are marked
+                    {
+                        if (!inGap) { inGap = true; gapFrom = c; }
+                        if (x > nextGap + Rand.Range(4, 7)) { nextGap = x + Rand.Range(18f, 40f); inGap = false; partings.Add(gapFrom); partings.Add(c); }
+                        continue;
+                    }
                     if (c.InHorDistOf(p.mid, p.keep + 5f)) continue;
                     if (x % 2 == 0 && Chance(0.88f)) { Put(p, chain, c.x, c.z); if (x % 10 == 0) under.Add(c + new IntVec3(0, 0, -2)); }
                     // a fainter fold behind it
@@ -86,11 +97,43 @@ namespace OpenSeas
             for (int k = 0; k < 10; k++) { Vector3 at = PlaceSpot(p, 14, 12f); p.Disc(at, Rand.Range(0.8f, 2f), delegate(IntVec3 c) { p.Rock(c); }); }
             Unshut(p);
             p.Rim(3f);
+            // (round 577) the floats the curtains hang from: one or two come down so low they rest in the line itself,
+            // great bladders of gas, glowing; and at both ends of every parting, a pair of cork floats tied to the last
+            // links by divers, so the way through can be found again
+            ThingDef floatD = F("GreatFloat"), partD = F("PartingFloats");
+            foreach (IntVec3 c in floats)
+            {
+                if (floatD == null || !G_Room(p, floatD, c, 0)) continue;
+                bool clear = true;
+                foreach (IntVec3 q in GenAdj.OccupiedRect(c, Rot4.North, floatD.size)) if (q.GetEdifice(p.map) != null) clear = false;
+                if (clear) Put(p, floatD, c.x, c.z);
+            }
+            for (int k = 0; k + 1 < partings.Count; k += 2)      // a quarter of the partings, both ends
+            {
+                if (partD == null || !Chance(0.25f)) continue;
+                for (int e = 0; e < 2; e++)
+                {
+                    IntVec3 c = partings[k + e];
+                    if (c.InHorDistOf(p.mid, p.keep + 6f) || !Free(p, c) || p.Middle(c) || !G_Joined(p, c, 40)) continue;
+                    Put(p, partD, c.x, c.z);
+                }
+            }
             // (round 181) what sank from the ships far above and came down through the curtain: a crate with a length of the
             // chain still wound round it, lying under the curtain it came through, and its bottles spilled round it
             ThingDef crate = F("CaughtCrate"), bottles = F("CrustedBottles");
             under.Shuffle();
             int crates = Rand.RangeInclusive(3, 5);
+            // (round 577) and one or two who came through a parting as it closed: a diving suit wound in the chain,
+            // hanging just under the curtain
+            ThingDef caught = F("CaughtDiver");
+            int divers = Chance(0.6f) ? 2 : 1;
+            foreach (IntVec3 c0 in under)
+            {
+                if (divers <= 0 || caught == null) break;
+                IntVec3 c = c0 + new IntVec3(0, 0, 1);
+                if (c.InHorDistOf(p.mid, p.keep + 10f) || !G_Room(p, caught, c, 0) || c.GetEdifice(p.map) != null || !G_Joined(p, c, 60)) continue;
+                Put(p, caught, c.x, c.z); divers--;
+            }
             foreach (IntVec3 c in under)
             {
                 if (crates <= 0) break;

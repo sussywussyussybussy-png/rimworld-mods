@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 577 of the perfect cesspit: the glowing curtain's great floats, parting floats and caught divers (PitPlacesH.cs, CurtainLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GreatFloat</defName>
+    <label>great float</label>
+    <description>One of the floats the glowing curtains hang from, come down so low it rests in the line of the curtain on the silt: a bladder of gas as big as a boat, clear and faintly violet, with a crest along its top like a sail, and from either end of it the living chain running off, glowing, into the dark. It is all one animal, float and chain and every link. It breathes, very slowly, and the light runs down the chain from it when it does. Taken apart: it sighs, and the gas goes up out of sight, and the chain lies down on the floor.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GreatFloat</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.6,3.6)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <statBases>
+      <Beauty>16</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>7</glowRadius>
+        <glowColor>(190,150,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PartingFloats</defName>
+    <label>parting floats</label>
+    <description>A pair of cork floats, painted orange once, tied on a short line to the last link at the edge of a parting in the glowing curtain, by divers who wanted to find the way through again in the dark: there is another pair at the far side of the gap, and between the two is the way. The chain does not seem to mind them. Taken apart: the cork has gone soft; there is nothing worth keeping.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PartingFloats</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CaughtDiver</defName>
+    <label>caught diver</label>
+    <description>A diving suit, canvas and brass, hanging upright just under the glowing curtain with a length of the living chain wound round and round it, as if whoever was in it had been swimming through a parting when the parting closed. The helmet's faceplate is lit violet from outside. There is nobody in it now; the chain has been patient. Its weights are still on its belt, and in the pouch, a few coins. Taken apart: the brass of the helmet and the coins.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CaughtDiver</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.35</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+</Defs>
