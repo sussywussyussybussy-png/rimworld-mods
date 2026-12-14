@@ -3032,6 +3032,36 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 538) the open pale blue was still the barest thing on the layer (960 of its 1151 bare cells): out past
+            // the foot of each curtain of rain, beyond its puddles, the little silver fish a waterspout took up somewhere
+            // and let fall here, lying where they came down; in the lee of the cloudbanks, sky lanterns come down with
+            // their candles burnt out; and everywhere else out in the open, small black stones with a fused skin that
+            // fell from higher than the sky. Flat on the floor, never by the hole, nor beside anything standing
+            ThingDef fishD = F("FishRain"), lanternD = F("SkyLanterns"), stoneD = F("Meteorites");
+            for (int z = 6; fishD != null && lanternD != null && stoneD != null && z < p.H - 6; z += 4)
+                for (int x = 6; x < p.W - 6; x += 4)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-1, 1), 0, z + Rand.RangeInclusive(-1, 1));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 4f) || c.GetTerrain(p.map) != p.main) continue;
+                    Vector3 v = p.V(c);
+                    bool past = false;
+                    for (int r = 0; r < rainy.Count && !past; r++)
+                    {
+                        Vector3 d = v - (rainy[r] + new Vector3(0f, 0f, -5f));
+                        float alongR = d.x * rainDir.x + d.z * rainDir.z, acrossR = Mathf.Abs(d.x * rainDir.z - d.z * rainDir.x);
+                        if (alongR > 14f && alongR < 28f && acrossR < rainW[r] + 3f) past = true;
+                    }
+                    bool lee = false;                                                  // downwind of a bank, near it
+                    foreach (Vector3 o in clouds) { Vector3 dv = v - o; float dm = dv.magnitude; if (dm > 0.1f && dm < 24f && (dv.x * rainDir.x + dv.z * rainDir.z) / dm > 0.55f) { lee = true; break; } }
+                    ThingDef what;
+                    int room;
+                    if (past) { what = fishD; room = 3; }
+                    else if (lee) { what = lanternD; room = 4; }
+                    else { what = stoneD; room = 4; }
+                    if (H_Near(p, c, room) > 0 || !Chance(0.7f) || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the beating heart

@@ -655,6 +655,9 @@ namespace OpenSeas
             { "BrisingidStars", new[] { Y("OS_PitEggs", 0, 1) } },                              // round 537: the twilight shelf's abyss lip
             { "AnchorChains",   new[] { Y("Steel", 4, 8) } },                                   // round 537: lost anchors' chains on the abyss floor
             { "DropLines",      new[] { Y("Cloth", 1, 3), Y("Steel", 0, 1) } },                  // round 537: lost longlines on the shelves
+            { "FishRain",       new[] { Y("OS_FishScraps", 1, 3) } },                             // round 538: fish fallen out of the drowned sky
+            { "SkyLanterns",    new[] { Y("Cloth", 1, 2), Y("WoodLog", 0, 1) } },                // round 538: sky lanterns come down in the lee of the clouds
+            { "Meteorites",     new[] { Y("Steel", 2, 5), Y("Plasteel", 0, 1) } },               // round 538: fusion-crusted stones out in the open
             { "SurveyProbes",   new[] { Y("Steel", 3, 6), Y("ComponentIndustrial", 0, 1) } },    // round 519: an old survey's probe and its box
             { "NetFloats",      new[] { Y("OS_PitGlass", 2, 4), Y("Cloth", 1, 2) } },            // round 521: glass floats in their nets, the underside
             { "HangingLines",   new[] { Y("Cloth", 1, 2), Y("Steel", 0, 1) } },                  // round 521: somebody's fishing line, let down

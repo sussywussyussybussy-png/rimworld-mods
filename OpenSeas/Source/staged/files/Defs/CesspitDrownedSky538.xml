@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 538 (14 Dec): the drowned sky's fish rain, sky lanterns and meteorites (PitPlacesH.cs, DrownedSkyLayout). -->
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FishRain</defName>
+    <label>fish rain</label>
+    <description>Little silver fish, a few dozen of them, lying in a scatter on the pale floor out past the foot of a curtain of rain: a waterspout took them up out of some other sea and the sky let them fall here, far from any water of their own, and here they lie, bright and stiff, eyes to the sky. Taken up: a handful worth cooking.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FishRain</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SkyLanterns</defName>
+    <label>sky lanterns</label>
+    <description>Paper lanterns sent up on some festival night, a little bamboo hoop and a cup of wax under each, that rose and rose until the drowned sky took them and laid them here in the lee of the cloudbanks, the paper soft and the candles long burnt out. Taken up: their paper and a few sticks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SkyLanterns</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Meteorites</defName>
+    <label>meteorites</label>
+    <description>Small heavy stones out on the open pale blue, far from any cloud, black and dimpled like a thumb pressed into clay, with a glassy skin fused on them by the fall: they came from higher than the sky, and the sky could not stop them. Taken up: iron, and now and then something harder.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Meteorites</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+</Defs>
