@@ -716,6 +716,10 @@ namespace OpenSeas
             { "Fish_Pit_CinderBlenny", Curious }, // over here
             { "Fish_Pit_SeepSnailfish", Curious }, // hold on
             { "Fish_Pit_SpringNudibranch", Curious }, // there there
+            { "Fish_Pit_SnipeEel", Curious }, // in and out
+            { "Fish_Pit_Ribbonfish", Curious }, // watch me
+            { "Fish_Pit_IceWorm", Curious }, // for you
+            { "Fish_Pit_Tripodfish", Curious }, // be still
             { "Fish_Pit_HopPipefish", Curious },       // shut your eyes
             { "Fish_Pit_SpinnersGunnel", Curious },    // walk it backwards
             { "Fish_Pit_HoneycombMoray", Curious },    // come in out of the cold

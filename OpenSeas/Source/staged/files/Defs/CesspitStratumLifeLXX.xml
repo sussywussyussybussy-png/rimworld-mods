@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LXX (PitStratumLifeLXX.cs, 14 Dec): a fifth creature by night for the dark, the glowing curtain, the brine lake and the sponge cathedral. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SnipeEel</defName>
+    <label>snipe eel</label>
+    <description>A snipe eel of the dark: a bronze eel as thin as a bootlace and as long as a rope, with a row of pale pores along its flank and a thread for a tail. Its two jaws curve apart at the tips like a snipe's bill, hooked inside to catch shrimp by the legs. At night it threads itself through the tears in divers' clothes and draws them shut. All bone and no meat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SnipeEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Ribbonfish</defName>
+    <label>ribbonfish</label>
+    <description>A ribbonfish of the curtain: a long silver ribbon of a fish, deep at the head and running down to a thread, with a crimson fin the whole length of its back, a crest of long red rays streaming off its head and its tail fin turned straight up. It swims standing on its tail, rippling. At night it dances for a diver who needs cheering. Soft, watery meat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Ribbonfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_IceWorm</defName>
+    <label>methane ice worm</label>
+    <description>A methane ice worm of the brine lake: a fat pink bristle worm the length of a hand, in rings, with a paddle foot on every ring fringed in golden bristles. It lives in burrows in the white methane ice on the lake's shore and grazes the bacteria that eat the gas. At night it pushes lumps of the ice out at divers; the ice fizzes away and leaves a fuel. Do not eat it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_IceWorm</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Tripodfish</defName>
+    <label>tripodfish</label>
+    <description>A tripodfish of the sponges: a dark lizard-headed fish that stands among the glass sponges on three long pale stilts of fin ray, two under its belly and one under its tail, facing into the current with its long pectoral rays held out over its head to feel for what drifts by. It is so still it seems not to breathe. Divers who stand and watch it grow steadier. Soft grey meat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Tripodfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>
