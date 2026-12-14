@@ -37551,6 +37551,59 @@
     <passability>Standable</passability>
   </ThingDef>
 
+  <!-- (round 487) round the helter-skelter, under the big wheel and on the dodgem floor: PitPlaces2.cs, the end of FairLayout -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HelterMats</defName>
+    <label>helter-skelter mats</label>
+    <description>The coir mats the riders sat on to come down the helter-skelter, round and out at the bottom so fast they shot off the end of the slide, lying where they slid to a stop: rough brown mats, bristly, one on top of another, worn smooth in the middle by a whole summer of the town's backsides. A few have a name chalked on the back. Taken apart: nothing worth keeping; the coir has rotted soft.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HelterMats</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WheelDrops</defName>
+    <label>dropped from the wheel</label>
+    <description>What fell from the cars of the big wheel when they stopped at the top and rocked, and somebody leant out to see the whole fair at once: a straw hat, a long knitted scarf, a single shoe, a paper bag of sweets burst open, a pair of spectacles. All of it lying where it came down, under the wheel. Nobody went back for any of it. Taken apart: a little cloth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WheelDrops</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DodgemScuffs</defName>
+    <label>dodgem scuffs</label>
+    <description>The steel floor of the dodgem track, scuffed black in long curving arcs where the tyres went round and round and slid and bumped, and scorched in little stars where the poles sparked against the ceiling net. You can read the evening's driving in it: somebody went the wrong way the whole time. Taken apart: nothing. It is the floor.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DodgemScuffs</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ConfettiDrifts</defName>
+    <label>confetti drifts</label>
+    <description>Confetti and paper streamers from the fair's last night, thrown off the big wheel and the gallopers at midnight when the town still thought there would be another summer, drifted by the water into the hollows of the open ground: little discs of every colour, a curl of pink streamer, a paper hat flattened. The colours have hardly run at all. Taken apart: nothing. It is paper.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ConfettiDrifts</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
   <!-- (round 420) on the drowned school's playground: PitPlaces3.cs, the end of SchoolLayout -->
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Conkers</defName>

@@ -611,6 +611,35 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 487) still 0.07 bare, in the very places round 417 kept its litter out of: at the foot of the
+            // helter-skelter, the coir mats the riders came down on, left where they slid off; under the big wheel, what
+            // fell from the cars at the top (a hat, a scarf, a shoe, a bag of sweets); and on the dodgem track's floor, the
+            // black scuffs of the tyres and the scorches where the poles sparked; and on the pale patches of the open ground,
+            // where nothing had lain, the confetti and streamers of the fair's last night drifted into the hollows. Beside
+            // nothing standing
+            ThingDef matD = F("HelterMats"), dropD = F("WheelDrops"), scuffD = F("DodgemScuffs"), confD = F("ConfettiDrifts");
+            for (int sx = 6; sx < p.W - 6; sx += 4)
+                for (int sz = 6; sz < p.H - 6; sz += 4)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-1, 1), 0, sz + Rand.RangeInclusive(-1, 1));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 6 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null || c.InHorDistOf(p.mid, 9f)) continue;
+                    ThingDef what = null;
+                    if (track.ContractedBy(1).Contains(c)) { if (Chance(0.45f)) what = scuffD; }
+                    else if (track.ExpandedBy(1).Contains(c) || tent.ExpandedBy(1).Contains(c)) continue;
+                    else if (c.InHorDistOf(hs.ToIntVec3(), 14f)) { if (Chance(0.4f)) what = matD; }
+                    else if (c.InHorDistOf(wheel, 18f)) { if (Chance(0.45f)) what = dropD; }
+                    else if (c.GetTerrain(p.map) == p.hi && !c.InHorDistOf(car.ToIntVec3(), 18f) && !c.InHorDistOf(p.mid, 14f)) { if (Chance(0.3f)) what = confD; }
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // THE DROWNED MENAGERIE. "A travelling menagerie, sunk with all its wagons: iron cages on great wooden wheels
