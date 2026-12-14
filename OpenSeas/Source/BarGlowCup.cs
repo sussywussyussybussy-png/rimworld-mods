@@ -45,9 +45,15 @@ namespace OpenSeas
             UseNote(ice);
             Thing oneIce = ice.stackCount > 1 ? ice.SplitOff(1) : ice;
             if (!oneIce.Destroyed) oneIce.Destroy(DestroyMode.Vanish);
-            UseNote(glow);
-            Thing oneJar = glow.stackCount > 1 ? glow.SplitOff(1) : glow;
-            if (!oneJar.Destroyed) oneJar.Destroy(DestroyMode.Vanish);
+            bool mended = false;
+            try { mended = CutOnMended(); }      // THE STONE'S TWO HALVES (BarThornCutter.cs, backlog 404): tonight the cup spares its jar
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stone's two halves: " + e, 81241603); }
+            if (!mended)
+            {
+                UseNote(glow);
+                Thing oneJar = glow.stackCount > 1 ? glow.SplitOff(1) : glow;
+                if (!oneJar.Destroyed) oneJar.Destroy(DestroyMode.Vanish);
+            }
             glowCups++;
             stars = Mathf.Min(5f, stars + GlowStars);
             ThoughtDef memory = DefDatabase<ThoughtDef>.GetNamedSilentFail(GlowMemory);
@@ -56,7 +62,7 @@ namespace OpenSeas
             if (glowCups == 1)
                 Messages.Message("The first glow cup has gone out at " + Label + ": shaved ice with the moon sloes' syrup on it, shining blue on the counter in the dark. " + diner.LabelShort + " drank it slowly, and says the lanterns have rings of light round them now.",
                     new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
-            return ", and a cup of shaved ice after with the glow syrup on it, shining blue in the dark, so that the lanterns had rings of light round them";
+            return ", and a cup of shaved ice after with the glow syrup on it, shining blue in the dark, so that the lanterns had rings of light round them" + (mended ? ", the sloes cut on the mended whetstone so fine that the cup took no jar of its own" : "");
         }
 
         void GlowCupPane(StringBuilder sb)

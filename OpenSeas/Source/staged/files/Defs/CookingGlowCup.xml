@@ -186,4 +186,17 @@
     </stages>
   </ThoughtDef>
 
+  <ThoughtDef>
+    <defName>OS_PitStoneMended</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>mended the whetstone for a night</label>
+        <description>We set our two halves of the old whetstone together under the blade tonight, and the crack all but vanished. Every glow cup was cut on it. Then we each took our half home again.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

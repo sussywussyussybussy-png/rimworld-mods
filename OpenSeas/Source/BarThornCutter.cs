@@ -61,6 +61,11 @@
 // (hones; honedUntil): for HoneDays after, a thicket cut with it loses no sloes at all (HoneSloes more again, a mote).
 // After HoneCrack honings the stone cracks clean across, and goes up under the old blade (stoneHung; a message): a diner
 // asking about the frames then hears of the stone too (StoneStars more). The pane shows the stone. ErrorOnce 81241575.
+// THE STONE'S TWO HALVES (14 Dec, backlog 404): when the stone cracks, if the keeper and whoever holds the knife that night
+// are two people, the host gives them a half each (BarWorld.halfA, halfB) instead of hanging it. The first winter night
+// both are at the bar after dark, they set the halves together on the counter under the old blade (mendedYear,
+// mendedNight; a message, OS_PitStoneMended for each): every glow cup that night is cut on the mended stone and spares its
+// jar of glow (BarGlowCup.cs; mendedCups). The pane and the frame story tell of it. ErrorOnce 81241603.
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -556,6 +561,8 @@ namespace OpenSeas
                 if (w.stoneHung)      // THE WHETSTONE'S TURN (backlog 401): the cracked stone under the blade
                 {
                     stars = Mathf.Min(5f, stars + StoneStars);
+                    if (w.halfA != null)      // THE STONE'S TWO HALVES (backlog 404)
+                        return ", and asked about the thin old blade hung bare across the frames over the syrup, and the place under it where " + w.halfA + " and " + w.halfB + " set the two halves of the cracked whetstone together every winter, and the " + w.knifeHandles + " notched handles beside the gloves, and whose names were burnt into the frames, and heard about the thorn and the gloves and the knife and the stone";
                     return ", and asked about the thin old blade hung bare across the frames over the syrup, and the cracked whetstone under it that wore it thin, and the " + w.knifeHandles + " notched handles beside the gloves, and whose names were burnt into the frames, and heard about the thorn and the gloves and the knife and the stone";
                 }
                 return ", and asked about the thin old blade hung bare across the frames over the syrup, and the " + w.knifeHandles + " notched handles beside the gloves, and whose names were burnt into the frames, and heard about the thorn and the gloves and the knife that outlived them";
@@ -635,14 +642,58 @@ namespace OpenSeas
             if (w.hones >= HoneCrack)
             {
                 w.stoneHung = true;
-                s += " On the last stroke the stone cracked clean across, worn through at last after all those blades; the host has put the two halves up on the shelf under the old blade, where they belong.";
+                string holder = to != null ? to.LabelShort : w.knifeName;
+                if (holder != null && holder != k.LabelShort)      // THE STONE'S TWO HALVES (backlog 404)
+                {
+                    w.halfA = k.LabelShort; w.halfB = holder;
+                    s += " On the last stroke the stone cracked clean across, worn through at last after all those blades. The host gave one half to " + k.LabelShort + ", who kept it, and the other to " + holder + ", who held the knife that night; the first winter night they are both at the bar, they are to set the halves together under the old blade.";
+                }
+                else
+                    s += " On the last stroke the stone cracked clean across, worn through at last after all those blades; the host has put the two halves up on the shelf under the old blade, where they belong.";
                 MoteMaker.ThrowText(DrawPos + new Vector3(0f, 0f, 1f), Map, "*the stone cracks*", new Color(0.75f, 0.8f, 0.9f), 4f);
             }
             return s;
         }
 
+        // THE STONE'S TWO HALVES (backlog 404): the first winter night both halves are at the bar, the stone is mended for a night
+        public const string MendedMemory = "OS_PitStoneMended";
+        void StoneMended(Pawn diner)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.halfA == null || !Spawned || !GlowHour() || BarProgress.SeasonIndex(Map) != 3) return;
+            int year = GenLocalDate.Year(Map);
+            if (w.mendedYear == year) return;
+            Pawn a = null, b = null;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+            {
+                if (!AtBar(p, diner)) continue;
+                if (p.LabelShort == w.halfA) a = p;
+                else if (p.LabelShort == w.halfB) b = p;
+            }
+            if (a == null || b == null) return;
+            w.mendedYear = year;
+            w.mendedNight = GlowNight();
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(MendedMemory);
+            foreach (Pawn p in new Pawn[] { a, b })
+                if (t != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(t);
+            MoteMaker.ThrowText(DrawPos + new Vector3(0f, 0f, 1f), Map, "*the stone mended*", new Color(0.75f, 0.8f, 0.9f), 4f);
+            Messages.Message("It is a winter night at " + Label + " and " + a.LabelShort + " and " + b.LabelShort + " are both at the bar, so each took out their half of the cracked whetstone and they set the two together on the counter under the old blade, where the crack all but vanished. Tonight every glow cup is cut on the mended stone, in their honour, and the edge is so true that each one spares a jar of glow.",
+                new LookTargets(a), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // a glow cup tonight, cut on the mended stone: it spares its jar
+        bool CutOnMended()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.halfA == null || w.mendedNight < 0 || !Spawned || w.mendedNight != GlowNight()) return false;
+            w.mendedCups++;
+            return true;
+        }
+
         string WhetPane(BarWorld w)
         {
+            if (w.stoneHung && w.halfA != null)
+                return " The cracked whetstone's halves are kept by " + w.halfA + " and " + w.halfB + "; the first winter night both are at the bar they set them together under the blade, and every glow cup that night is cut on it and spares a jar of glow" + (w.mendedYear == (Spawned ? GenLocalDate.Year(Map) : -2) ? " (mended this winter)" : "") + (w.mendedCups > 0 ? ", " + w.mendedCups + " cut on it" : "") + ".";
             if (w.stoneHung) return " The cracked whetstone sits under it" + (w.whetName != null ? " (kept by " + w.whetName + ", " + w.hones + " blades honed)" : "") + ".";
             if (w.whetKeeper >= 0) return " " + w.whetName + " keeps the whetstone (" + w.hones + " of " + HoneCrack + " honings before it cracks)" + (w.honedUntil > Find.TickManager.TicksGame ? "; the knife has a fresh edge" : "") + ".";
             return " The whetstone is under the counter, for the most notches and Crafting " + WhetSkill + ".";
