@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of twenty-six.
+  are a minority: two of twenty-seven.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -891,6 +891,46 @@ before it. The leviathan's road was not given one, because it already has its ow
   charcoal until it curls, torn into strips, with mayonnaise and shichimi). The usuzukuri gives its eater its glide for
   a day (`OS_PitQuernGlide`: move speed +0.3); the eihire its grind (`OS_PitQuernGrind`: mining speed +0.2).
 - **Built (14 Dec, cloud):** `Quern` in `PitQuern.cs`. Art `tools/cesspit-art/art_quern.py`.
+
+### 25. The Glory — the prism caves
+
+- **What it is:** what drinks the light in the prism caves: a comb jelly as big as a chapel, clear as the crystal and
+  nearly as hard to see, a great bell of a body with a mouth across the whole of one end and eight rows of comb plates
+  down its sides that beat in waves; every wave splits the caves' light into every colour, so that it runs with rainbows
+  when it moves. Two long sticky tentacles trail behind it. The caves' comb jellies are its kind, and it eats them whole.
+  Divers call it the Glory, for the ring of colours that stands round a shadow in mist.
+- **Why it comes:** a natural leviathan, not summoned. It drifts in by itself while divers are in the caves, 0.01 a
+  check; sooner when they break the crystal (a prism, the crystal shards, the split geodes, the packed or the rejected
+  lenses taken apart, 1); soonest when they kill its kind (a comb jelly, 2). At 6 (4 once it has been driven off), the
+  omen.
+- **Omen:** every crystal in the caves throws its colours the same way, inward to one place, like water to a drain, and
+  the rainbow each diver walks in goes with them. The caves go grey.
+- **How it moves, the engulf:** a diver within 4.5, or more than 18 off: it comes at them mouth first, a lane from it
+  toward them as far as 12 (2.5 past them), 1.7 to either side, warned 100 (blunt 8-12, a stun of 30), and it is where
+  the lane ends. Get out of its way, sideways.
+- **Moves:** *the comb wave* (a diver within 16, three times in five: the eight comb rows beat one after another round
+  its body, a lane of light 15 long down each, 12 apart round the circle from 90 (burn 6-10, a stun of 20), starting
+  just past the diver; then back the other way; enraged a third wave, turned half a row and quicker; walk round with
+  the wave), *the tentacles* (otherwise: two sticky tentacles 22 long swept across from either side of the diver to
+  cross in the middle, seven lanes each 12 apart from 100, nine and wider and longer enraged: blunt 3-6, a stun of 60;
+  stand where one has passed and the other will not reach).
+- **Signature, the glory:** rings of colour round the diver, as round a shadow in mist: seven bands 1.5 wide from the
+  middle out, red at the heart to violet at the rim; the odd bands burn, then the even, and back, three changes 60
+  apart from 130 (four enraged): burn 6-10, a stun of 25. Step from band to band as they change. At its last stand its
+  combs beat a wave as the last rings go.
+- **Volley:** a trail, *the colours follow you*. **Desperation:** rain, *every crystal lets go its light*. **Surge:**
+  *it comes at you mouth first, running every colour*. **Brood:** it ripples every colour down its eight rows, and the
+  caves' comb jellies drift out of the crystal to it.
+- **Fights to the end:** provoked as it comes, so it never leaves.
+- **Leaves:** one of its comb rows (`OS_PitGloryComb`: a curved strip of glassy paddles on a driftwood stand that runs
+  with every colour when the air moves; beauty 30; the trophy of its trophy night), and what the light had led into it:
+  silver 20-40, gold 4-10.
+- **Dishes (14 Dec):** *glory tokoroten* (raw: its clear flesh pushed through a wooden press into cold noodles, in
+  vinegar and soy with hot mustard and nori) and *glory nikogori* (cooked, also on a stove: simmered until it gives up
+  its jelly and set cold, cut in clear amber cubes, yuzu peel). The tokoroten gives its eater its colours for a day
+  (`OS_PitGloryColours`: social impact +0.25); the nikogori its clear sight of how light bends (`OS_PitGloryClear`:
+  research speed +0.25).
+- **Built (14 Dec, cloud):** `Glory` in `PitGlory.cs`. Art `tools/cesspit-art/art_glory.py`.
 
 ## The summoned
 

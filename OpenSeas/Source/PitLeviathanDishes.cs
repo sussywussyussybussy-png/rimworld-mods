@@ -159,6 +159,10 @@
 //    fanned on a plate) gives its eater its glide for a day (OS_PitQuernGlide: MoveSpeed +0.3); quern eihire
 //    (OS_Dish_Signature_QuernEihire, its wing fin dried and grilled over charcoal, cooked, a stove too) gives them
 //    its grind (OS_PitQuernGrind: MiningSpeed +0.2).
+//  - THE GLORY (14 Dec): glory tokoroten (OS_Dish_Signature_Glory, its clear flesh pushed through a wooden press into
+//    cold noodles, raw) gives its eater its colours for a day (OS_PitGloryColours: SocialImpact +0.25); glory nikogori
+//    (OS_Dish_Signature_GloryNikogori, simmered and set cold in its own clear jelly, cooked, a stove too) gives them its
+//    clear sight of how light bends (OS_PitGloryClear: ResearchSpeed +0.25).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -224,6 +228,7 @@ namespace OpenSeas
         public const string TatakiDef = "OS_Dish_Signature_CinderIguana", FernSmokedDef = "OS_Dish_Signature_CinderIguanaSmoked", IguanaWarmDef = "OS_PitCinderIguanaWarmth", IguanaCalmDef = "OS_PitCinderIguanaCalm";
         public const string KurageDef = "OS_Dish_Signature_Chainmother", ShabuDef = "OS_Dish_Signature_ChainmotherShabu", ChainLightDef = "OS_PitChainmotherLight", ChainHandsDef = "OS_PitChainmotherHands";
         public const string UsuDef = "OS_Dish_Signature_Quern", EihireDef = "OS_Dish_Signature_QuernEihire", QuernGlideDef = "OS_PitQuernGlide", QuernGrindDef = "OS_PitQuernGrind";
+        public const string TokorotenDef = "OS_Dish_Signature_Glory", NikogoriDef = "OS_Dish_Signature_GloryNikogori", GloryColoursDef = "OS_PitGloryColours", GloryClearDef = "OS_PitGloryClear";
         public const string UniDef = "OS_Dish_Signature_Barrenmaker", TestSteamedDef = "OS_Dish_Signature_BarrenmakerSteamed", UrchinGripDef = "OS_PitBarrenmakerGrip", UrchinSpinesDef = "OS_PitBarrenmakerSpines";
         public const string CheekSashimiDef = "OS_Dish_Signature_Skygazer", StarCrustDef = "OS_Dish_Signature_SkygazerCrust", SkyEyesDef = "OS_PitSkygazerSight", SkySparkDef = "OS_PitSkygazerSpark";
         public const string JellySaladDef = "OS_Dish_Signature_Shroud", CurtainNoodlesDef = "OS_Dish_Signature_ShroudNoodles", ShroudDriftDef = "OS_PitShroudDrift", ShroudNumbDef = "OS_PitShroudNumb";
@@ -282,6 +287,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_ChainmotherShabu", "Chainmother" },
             { "OS_Dish_Signature_Quern", "Quern" },
             { "OS_Dish_Signature_QuernEihire", "Quern" },
+            { "OS_Dish_Signature_Glory", "Glory" },
+            { "OS_Dish_Signature_GloryNikogori", "Glory" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -373,6 +380,7 @@ namespace OpenSeas
             if (dn == TatakiDef || dn == FernSmokedDef) { IguanaAte(p, dn == TatakiDef); return; }
             if (dn == KurageDef || dn == ShabuDef) { ChainmotherAte(p, dn == KurageDef); return; }
             if (dn == UsuDef || dn == EihireDef) { QuernAte(p, dn == UsuDef); return; }
+            if (dn == TokorotenDef || dn == NikogoriDef) { GloryAte(p, dn == TokorotenDef); return; }
             if (dn != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -684,6 +692,23 @@ namespace OpenSeas
         }
 
         // the Quern's dishes: the usuzukuri's glide, the eihire's grind
+        // the Glory's dishes: the tokoroten's colours, the nikogori's clear sight
+        static void GloryAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? GloryColoursDef : GloryClearDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten glory tokoroten, the Glory's clear flesh pushed through a press into cold noodles, and for a day its colours run over them when they move: everyone they speak to watches the rainbows and listens.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten glory nikogori, the Glory's flesh set cold in its own clear jelly, and for a day they see as it saw: how light bends, and why, and what that means for everything else.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Glory's dishes: " + e, 81241524); }
+        }
+
         static void QuernAte(Pawn p, bool raw)
         {
             try
@@ -984,7 +1009,7 @@ namespace OpenSeas
             { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }, { "Lightcatcher", GlassSashimiDef },
             { "PitchWyrm", BlackSashimiDef }, { "Smasher", RainbowSashimiDef }, { "Shroud", JellySaladDef }, { "Vesper", VesperSashimiDef },
             { "Clearblood", ClearSashimiDef }, { "Fleeceworm", PlumeSashimiDef }, { "Skygazer", CheekSashimiDef },
-            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }, { "Quern", UsuDef }
+            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }, { "Quern", UsuDef }, { "Glory", TokorotenDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 

@@ -5993,4 +5993,185 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ the Glory (the prism caves, sooner by breaking the crystal or killing its kind the comb jellies; PitGlory.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Glory</defName>
+    <label>Glory</label>
+    <description>What drinks the light in the prism caves: a comb jelly as big as a chapel, clear as the crystal and nearly as hard to see, a great bell of a body with a mouth across the whole of one end and eight rows of comb plates down its sides that beat in waves, every wave splitting the light into every colour there is, so that it runs with rainbows when it moves. Divers call it the Glory, for the ring of colours that stands round a shadow in mist. Its clear flesh is pushed through a wooden press into cold noodles and eaten raw; or simmered and set cold in its own clear jelly.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Glory</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: one of its comb rows -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitGloryComb</defName>
+    <label>Glory's comb row</label>
+    <description>One of the eight comb rows down the Glory's sides, come away whole: a curved strip of glassy paddles as long as a boat, each paddle a fringe of hairs fused into a plate so fine it is barely there, set on a stand of driftwood. When the air moves over it the paddles stir, one after another down the row, and every colour there is runs along it, and the room is full of little rainbows. People stand in front of it and wave their hands to make it go.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitGloryComb</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>30</Beauty>
+      <Mass>25</Mass>
+      <MarketValue>1300</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- the Glory's dishes, at either sushi counter, and the nikogori on a stove too -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Glory</defName>
+    <label>glory tokoroten</label>
+    <description>The Glory's clear flesh, pushed through a wooden press so it comes out in long cold noodles as clear as glass, heaped in a dark bowl in a little vinegar and soy with a dab of hot mustard and a scatter of nori; the light goes through the heap and comes out the other side in colours. It is slurped, cold, on a hot day. Whoever eats it has the Glory's colours for a day: rainbows run over them when they move, and everyone they speak to watches and listens.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureGlory</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>0.7</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_GloryNikogori</defName>
+    <label>glory nikogori</label>
+    <description>The Glory's flesh, simmered slow in a little dashi and soy until it gives up all its jelly, then left to set cold in a tray, so that the pieces hang in clear amber like flies in glass; cut in neat cubes and served on a cold plate with a twist of yuzu peel. Whoever eats it has the Glory's clear sight for a day: they see how light bends, and why, and what that means for everything else.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureGloryNikogori</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitGloryColours</defName>
+    <label>the Glory's colours</label>
+    <description>Glory tokoroten, and for a day rainbows run over the eater when they move, and everyone they speak to watches and listens.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.8, 0.5, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <SocialImpact>0.25</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitGloryClear</defName>
+    <label>the Glory's clear sight</label>
+    <description>Glory nikogori, and for a day the eater sees how light bends, and why.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.95, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ResearchSpeed>0.25</ResearchSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Glory</defName>
+    <label>make glory tokoroten</label>
+    <description>Push the Glory's clear flesh through a wooden press into cold noodles and dress them with vinegar and mustard. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making glory tokoroten.</jobString>
+    <workAmount>1800</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Glory</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Glory</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Glory>1</OS_Dish_Signature_Glory>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_GloryNikogori</defName>
+    <label>make glory nikogori</label>
+    <description>Simmer the Glory's flesh until it gives up its jelly, set it cold in a tray and cut it in cubes. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making glory nikogori.</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Glory</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Glory</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_GloryNikogori>1</OS_Dish_Signature_GloryNikogori>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>
