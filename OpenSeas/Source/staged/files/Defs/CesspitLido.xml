@@ -59,4 +59,46 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 477: the lido's pools and front (PitPlaces28.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LostInPool</defName>
+    <label>lost in the pool</label>
+    <description>What was lost in the water when there was water, lying on the pale blue tiles of the pool's floor now the pool is full of air: a rubber ring gone flat, a pair of goggles, one sandal, hair grips, pennies, a wristwatch stopped. Somebody dived for each of these once, and came up without it. Taken apart: the pennies and a scrap of rubber.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LostInPool</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 477: the lido's pools and front (PitPlaces28.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DroppedTowels</defName>
+    <label>dropped towels</label>
+    <description>Towels dropped on the white terrace by the pools and never picked up: a striped one spread out as if somebody were still lying on it, a white one in a heap, a child's with a duck on it. They have dried stiff in the shape they fell in. Taken apart: some cloth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DroppedTowels</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 477: the lido's pools and front (PitPlaces28.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WrackLine</defName>
+    <label>wrack on the front</label>
+    <description>Wrack blown up off the beach onto the front past the lido wall: bladder wrack and kelp in a black tangle, razor shells, a crab's back, a bit of rope, a cuttlebone, all of it lying in a line along where the last high tide reached the promenade. Taken apart: dried weed.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WrackLine</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
