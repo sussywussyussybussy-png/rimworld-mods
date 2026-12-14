@@ -295,6 +295,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Groundskeeper's kind: " + e, 81241567); }
             try { Skyhorn.Killed(this); }                       // one of its narwhals killed, on the aurora shelf (PitSkyhorn.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Skyhorn's kind: " + e, 81241577); }
+            try { Sounder.Killed(this); }                       // one of its snailfish killed, in the unbottom (PitSounder.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Sounder's kind: " + e, 81241586); }
             try { BarGrudgeJaw.Killed(this); }                      // the grudge's jaw, for a bar's wall (BarGrudgeJaw.cs, backlog 296)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the grudge jaw: " + e, 81241329); }
             try { PitGrudge.Killed(this); }                         // the grudge ends with her (PitGrudge.cs)

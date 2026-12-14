@@ -411,6 +411,7 @@ namespace OpenSeas
             { "Fish_Pit_Tongue", new[] { 0.955f, 0.955f, 0.312f, 0.527f, 0.955f } },
             { "Fish_Pit_Groundskeeper", new[] { 0.946f, 0.946f, 0.688f, 0.938f, 0.875f } },
             { "Fish_Pit_Skyhorn", new[] { 0.951f, 0.951f, 0.339f, 0.357f, 0.951f } },
+            { "Fish_Pit_Sounder", new[] { 0.942f, 0.942f, 0.491f, 0.571f, 0.938f } },
             { "Fish_Pit_Barrenmaker", new[] { 0.946f, 0.946f, 0.625f, 0.902f, 0.946f } },
             { "Fish_Pit_ZodiacRay", new[] { 0.946f, 0.911f, 0.946f, 0.946f, 0.911f } },
             { "Fish_Pit_SleeperSkate", new[] { 0.946f, 0.946f, 0.786f, 0.786f, 0.946f } },

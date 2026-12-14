@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of thirty-three.
+  are a minority: two of thirty-four.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -1191,6 +1191,53 @@ before it. The leviathan's road was not given one, because it already has its ow
   - *Skyhorn muktuk* (raw): its skin and the fat under it, cut raw in cubes on ice, the old food of the far north. For a
     day its eater hunts unseen, the way the watchers did (`OS_PitSkyhornStealth`: HuntingStealth +0.3).
 - **Built (14 Dec, cloud):** `Skyhorn` in `PitSkyhorn.cs`. Art `tools/cesspit-art/art_skyhorn.py`.
+
+### 32. The Sounder — the unbottom
+
+- **What it is:** a hadal snailfish as long as a ship, the deepest of all fish grown to the size of the deepest water.
+  It is soft and pink and half see-through, so that its spine shows through it like a string of beads, and its slow
+  heart, and the last things it swallowed. It has no scales, a great soft tadpole's head with eyes like pinheads, a
+  sucker disc under its chin and a long tail fringed all round with fin. The surveyors who came down to find the
+  bottom of the unbottom let their leads down on thousands of fathoms of line, and one day a lead came back up sucked
+  clean, the line slimed pink. What their soundings found instead of a floor, divers call the Sounder.
+- **Why it comes:** a natural leviathan, not summoned. It comes by itself while divers are in the unbottom, 0.01 a
+  check. It comes sooner when they take the surveyors' things or break the floor (a sounding reel, a survey stake, a
+  risen lead, a lifted slab: 1). It comes soonest when they kill one of its snailfish (2). At 6 (4 once it has been
+  driven off), the omen.
+- **Omen:** every line left hanging down the holes goes taut at once, singing, and then slack. A moment after, the
+  floor under the divers gives a finger's breadth and holds, as if something underneath had let go of it.
+- **How it moves, the fall:** a diver more than 17 off, about one time in two, and the floor round them gives way in
+  five holes, one every 26 from 100, each 2 across, scattered up to 6 from them (blunt 7-11, a stun of 30). It comes
+  up through the last hole, drawn pink. Watch where the holes go and keep off the last.
+- **Moves:**
+  - *The pressure* (a diver within 9, three times in five): the weight of the water closes on them in five rings, from
+    11 out to close in, one every 28 from 100 (blunt 5-9, a stun of 40). Step out across each ring after it passes.
+    Enraged, a second closing after the first.
+  - *The leads* (a diver within 22): the surveyors' leads come down on their lines in a row across the diver, 24 long,
+    one every 12 from one end to the other, then a row across that (blunt 8-12, a stun of 30). Keep moving off the
+    line. Enraged, both rows at once, a cross.
+  - *The depths* (otherwise): holes open all round it, ten a wave, out to 14, three waves 55 apart from 110, and one
+    under the diver a moment late in each (blunt 4-8, a long stun of 50). Read each wave and stand where it is not.
+    Enraged, a fourth wave.
+- **Signature, the next floor:** the floor round the diver gives way all at once, a grid of holes seven by seven, 2.5
+  apart, but for three places, from 150 (frostbite 6-10, a stun of 35, chilled by the deep water under). Get onto one
+  of the three. Enraged, the floor goes again 90 later with three new places. At its last stand the pressure closes
+  on the diver too.
+- **Volley:** a fan, *the floor drops away*. **Desperation:** a cross, *every lead at once*. **Surge:** *the floor
+  goes from under you and it comes up through the hole*. **Brood:** it lets the floor go under itself for a moment,
+  and the things of the unbottom come up out of the holes to it.
+- **Fights to the end:** it is provoked as it comes, so it never leaves.
+- **Leaves:** the last lead it swallowed (`OS_PitSounderLead`: a bell of lead still on its tarred line, sucked shining
+  clean, the print of a sucker pink in its tallow cup; the trophy of its trophy night), and what was in it: silver
+  15-30, steel 10-16 (the surveyors' leads and reels), uranium 1-2 (off the sunk slabs).
+- **Dishes (14 Dec):**
+  - *Sounder aspic* (cooked, also on a stove): its flesh simmered down into its own clear jelly and set cold in a mould
+    with slivers of its meat and skin, turned out and sliced. For a day its eater sleeps as deep as the unbottom
+    (`OS_PitSounderSleep`: RestRateMultiplier +0.25).
+  - *Sounder sashimi* (raw): its flesh so soft and clear you can read through it, cut thick and laid on chilled slate
+    with salt and oil before it melts. For a day whatever its eater digs out of the rock gives more
+    (`OS_PitSounderYield`: MiningYield +0.15).
+- **Built (14 Dec, cloud):** `Sounder` in `PitSounder.cs`. Art `tools/cesspit-art/art_sounder.py`.
 
 ## The summoned
 

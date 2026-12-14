@@ -189,6 +189,10 @@
 //    a stove too) and its eater's aim is quick for a day (OS_PitSkyhornAim: AimingDelayFactor -0.25); skyhorn muktuk
 //    (OS_Dish_Signature_SkyhornMuktuk, the skin and the fat under it raw in cubes; raw) and they hunt unseen for a day
 //    (OS_PitSkyhornStealth: HuntingStealth +0.3).
+//  - THE SOUNDER (14 Dec): sounder aspic (OS_Dish_Signature_Sounder, its flesh simmered down into its own clear jelly and
+//    set cold; cooked, a stove too) and its eater sleeps as deep as the unbottom for a day (OS_PitSounderSleep:
+//    RestRateMultiplier +0.25); sounder sashimi (OS_Dish_Signature_SounderSashimi, raw on chilled slate; raw) and whatever
+//    they dig out of the rock gives more for a day (OS_PitSounderYield: MiningYield +0.15).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -259,6 +263,7 @@ namespace OpenSeas
         public const string TongueNigiriDef = "OS_Dish_Signature_Tongue", MawRamenDef = "OS_Dish_Signature_TongueRamen", TongueSilverDef = "OS_PitTongueSilver", TongueAppetiteDef = "OS_PitTongueAppetite";
         public const string DressedDef = "OS_Dish_Signature_Groundskeeper", ClawSashimiDef = "OS_Dish_Signature_GroundskeeperClaw", GroundskeeperFingersDef = "OS_PitGroundskeeperFingers", GroundskeeperYieldDef = "OS_PitGroundskeeperYield";
         public const string SkySearedDef = "OS_Dish_Signature_Skyhorn", MuktukDef = "OS_Dish_Signature_SkyhornMuktuk", SkyhornAimDef = "OS_PitSkyhornAim", SkyhornStealthDef = "OS_PitSkyhornStealth";
+        public const string SounderAspicDef = "OS_Dish_Signature_Sounder", SounderSashimiDef = "OS_Dish_Signature_SounderSashimi", SounderSleepDef = "OS_PitSounderSleep", SounderYieldDef = "OS_PitSounderYield";
         public const string AmaebiDef = "OS_Dish_Signature_Widower", WidowerHeadsDef = "OS_Dish_Signature_WidowerHeads", WidowerWarmDef = "OS_PitWidowerWarm", WidowerShellDef = "OS_PitWidowerShell";
         public const string HakarlDef = "OS_Dish_Signature_Undertaker", ThriceBoiledDef = "OS_Dish_Signature_UndertakerBoiled", UndertakerStomachDef = "OS_PitUndertakerStomach", UndertakerYearsDef = "OS_PitUndertakerYears";
         public const string UniDef = "OS_Dish_Signature_Barrenmaker", TestSteamedDef = "OS_Dish_Signature_BarrenmakerSteamed", UrchinGripDef = "OS_PitBarrenmakerGrip", UrchinSpinesDef = "OS_PitBarrenmakerSpines";
@@ -327,6 +332,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_FourlegsPotted", "Fourlegs" },
             { "OS_Dish_Signature_Widower", "Widower" },
             { "OS_Dish_Signature_WidowerHeads", "Widower" },
+            { "OS_Dish_Signature_Sounder", "Sounder" },
+            { "OS_Dish_Signature_SounderSashimi", "Sounder" },
             { "OS_Dish_Signature_Skyhorn", "Skyhorn" },
             { "OS_Dish_Signature_SkyhornMuktuk", "Skyhorn" },
             { "OS_Dish_Signature_Groundskeeper", "Groundskeeper" },
@@ -428,6 +435,7 @@ namespace OpenSeas
             if (dn == HakarlDef || dn == ThriceBoiledDef) { UndertakerAte(p, dn == HakarlDef); return; }
             if (dn == RollmopsDef || dn == PottedDef) { FourlegsAte(p, dn == RollmopsDef); return; }
             if (dn == AmaebiDef || dn == WidowerHeadsDef) { WidowerAte(p, dn == AmaebiDef); return; }
+            if (dn == SounderAspicDef || dn == SounderSashimiDef) { SounderAte(p, dn == SounderSashimiDef); return; }
             if (dn == SkySearedDef || dn == MuktukDef) { SkyhornAte(p, dn == MuktukDef); return; }
             if (dn == DressedDef || dn == ClawSashimiDef) { GroundskeeperAte(p, dn == ClawSashimiDef); return; }
             if (dn == TongueNigiriDef || dn == MawRamenDef) { TongueAte(p, dn == TongueNigiriDef); return; }
@@ -810,6 +818,23 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Skyhorn's dishes: " + e, 81241580); }
         }
 
+        // the Sounder's dishes: the sashimi's yield, the aspic's deep sleep
+        static void SounderAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? SounderYieldDef : SounderSleepDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten sounder sashimi, the raw flesh so soft and clear it melted on the slate, and for a day whatever they dig out of the rock gives them more.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten sounder aspic, the leviathan set in its own clear jelly, trembling on the plate, and for a day they will sleep as deep as the unbottom.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Sounder's dishes: " + e, 81241589); }
+        }
+
         // the Widower's dishes: the amaebi's warmth, the fried heads' shell
         static void WidowerAte(Pawn p, bool raw)
         {
@@ -1161,7 +1186,7 @@ namespace OpenSeas
             { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }, { "Lightcatcher", GlassSashimiDef },
             { "PitchWyrm", BlackSashimiDef }, { "Smasher", RainbowSashimiDef }, { "Shroud", JellySaladDef }, { "Vesper", VesperSashimiDef },
             { "Clearblood", ClearSashimiDef }, { "Fleeceworm", PlumeSashimiDef }, { "Skygazer", CheekSashimiDef },
-            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }, { "Quern", UsuDef }, { "Glory", TokorotenDef }, { "Undertaker", HakarlDef }, { "Fourlegs", RollmopsDef }, { "Widower", AmaebiDef }, { "Skyhorn", MuktukDef }, { "Groundskeeper", ClawSashimiDef }, { "Tongue", TongueNigiriDef }
+            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }, { "Quern", UsuDef }, { "Glory", TokorotenDef }, { "Undertaker", HakarlDef }, { "Fourlegs", RollmopsDef }, { "Widower", AmaebiDef }, { "Sounder", SounderSashimiDef }, { "Skyhorn", MuktukDef }, { "Groundskeeper", ClawSashimiDef }, { "Tongue", TongueNigiriDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 

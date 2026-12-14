@@ -7264,4 +7264,185 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ The Sounder (the unbottom, sooner by taking the surveyors' things or killing its snailfish; PitSounder.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Sounder</defName>
+    <label>the Sounder</label>
+    <description>What the surveyors' leads found instead of a bottom: a snailfish as long as a ship, soft and pink and half see-through, so that its spine shows through it like a string of beads, and its slow heart, and the last things it swallowed. No scales, a great soft tadpole's head with eyes like pinheads, a sucker disc under its chin and a long tail fringed all round with fin. Its flesh is soft and clear as jelly: simmer it down into its own aspic, or cut it raw and lay it on chilled slate before it melts.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Sounder</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitSounderLead</defName>
+    <label>the Sounder's lead</label>
+    <description>The last lead the Sounder swallowed off the surveyors' lines, a great bell of grey metal still on a few fathoms of tarred line, sucked so clean it shines like silver. The tallow in the cup at its foot, where the surveyors pressed it to bring up a sample of the bottom, holds no sand: only a ring, the print of a sucker, pink.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSounderLead</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>20</Mass>
+      <MarketValue>1100</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Sounder</defName>
+    <label>sounder aspic</label>
+    <description>The Sounder's soft flesh simmered down for hours until it gave itself up into its own clear jelly, then set cold in a mould with slivers of its pale meat and its pink skin suspended in it like things in deep water, turned out and sliced, every slice trembling on the plate. Whoever eats it sleeps for a day as deep as the unbottom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureSounder</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_SounderSashimi</defName>
+    <label>sounder sashimi</label>
+    <description>The Sounder's raw flesh, so soft and clear you can read through it, cut in thick slices and laid quickly on a slab of chilled slate before the warmth of the air melts it, with salt and a drop of oil. It tastes of nothing and then of the deepest sea. Whoever eats it, whatever they dig out of the rock gives them more for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureSounderSashimi</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitSounderSleep</defName>
+    <label>the deep sleep</label>
+    <description>Sounder aspic, and for a day the eater sleeps as deep as the unbottom.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1, 0.7, 0.75)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <RestRateMultiplier>0.25</RestRateMultiplier>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitSounderYield</defName>
+    <label>the surveyor's luck</label>
+    <description>Sounder sashimi, and for a day whatever the eater digs out of the rock gives more.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 0.72, 0.78)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MiningYield>0.15</MiningYield>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Sounder</defName>
+    <label>make sounder aspic</label>
+    <description>Simmer the Sounder's flesh down into its own jelly for hours and set it cold in a mould with slivers of its meat, then turn it out and slice it. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making sounder aspic.</jobString>
+    <workAmount>2200</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Sounder</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Sounder</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Sounder>1</OS_Dish_Signature_Sounder>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_SounderSashimi</defName>
+    <label>make sounder sashimi</label>
+    <description>Cut the Sounder's raw flesh in thick slices and lay them on chilled slate with salt and oil, quickly, before they melt. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making sounder sashimi.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Sounder</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Sounder</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_SounderSashimi>1</OS_Dish_Signature_SounderSashimi>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

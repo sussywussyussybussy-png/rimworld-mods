@@ -59,6 +59,7 @@ namespace OpenSeas
                 case "Glory": return "it comes at you mouth first, running every colour";
                 case "Undertaker": return "it comes at you slow, and then not slow, its jaw rolling";
                 case "Fourlegs": return "it rears up on its four fins and walks straight through you";
+                case "Sounder": return "the floor goes from under you and it comes up through the hole";
                 case "Skyhorn": return "it breaches straight up through you, tusk first";
                 case "Groundskeeper": return "it scuttles straight through you, shears open";
                 case "Tongue": return "it curls into a ball and rolls straight through you";

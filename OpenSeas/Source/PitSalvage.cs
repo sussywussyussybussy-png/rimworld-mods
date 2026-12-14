@@ -91,6 +91,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Groundskeeper's garden: " + e, 81241568); }
             try { Skyhorn.Taken(previousMap, parent.Position, parent.def.defName); }      // the watchers' camp robbed, or the floes broken (PitSkyhorn.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Skyhorn's shelf: " + e, 81241578); }
+            try { Sounder.Taken(previousMap, parent.Position, parent.def.defName); }      // the surveyors' things taken, or the floor broken (PitSounder.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Sounder's floor: " + e, 81241587); }
             try { BarThornCutter.Cut(previousMap, parent); }      // a moon thorn cut, counted for the thorn-cutter's apprentice (BarThornCutter.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's count: " + e, 81241444); }
             try
