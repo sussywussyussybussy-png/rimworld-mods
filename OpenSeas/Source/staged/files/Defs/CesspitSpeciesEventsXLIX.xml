@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XLIX (PitSpeciesEventsXLIX.cs, 14 Dec): the thoughts. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_WhaleSang</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard a blue whale sing</label>
+        <description>A blue whale sang somewhere in the dark, so low I felt it in my chest, for an hour. I stopped everything to listen. I think everyone did.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_DragonSting</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>stung by a blue dragon</label>
+        <description>I picked up the prettiest little blue thing in the sea and it stung me worse than a man-o'-war. My hand is still burning. I feel stupid.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
