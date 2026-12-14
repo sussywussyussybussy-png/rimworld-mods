@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Species events LXII (PitSpeciesEventsLXII.cs): the memories three of them leave. -->
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LastWinding</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>wound the music box</label>
+        <description>A clockwork seahorse brought me the key to the music box in the drowned toyshop, and I wound it the way the shopkeeper would have, opening up, and it played its tune through once, slow and flat, to nobody but me. I keep humming it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SatForPortrait</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>sat for a portrait</label>
+        <description>I sat for my portrait in the drowned photographer's studio, beside a puffer fish blown up round, and we both held still for as long as an old plate takes. Nobody took it. I sat very well.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_RangTheBell</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rang the bell</label>
+        <description>The big grouper at the drowned funfair handed me the mallet at the high striker, and I rang the bell, right at the top, past STRONGMAN. Under the sea. With a mallet a fish gave me.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
