@@ -6010,8 +6010,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CobbleCrab</defName>
-    <label>cobble guineafowl</label>
-    <description>A round, hunched guineafowl the grey of the sunken city's paving, dotted with white like worn stones, with a bony casque on its crown like a helmet. By day it walks the cesspit's streets in twos and threes, all in a line, as if it had errands.</description>
+    <label>cobble crab</label>
+    <description>A round crab the grey of the sunken city's paving, its domed shell set with slate-grey stones with white between them like a worn street, with a bony casque on its brow like a helmet, blue gill-wattles under its stalked red eyes, swimming paddles for its last legs and a fan of tail fin behind. By day it walks the cesspit's streets in twos and threes, all in a line, as if it had errands, and shrieks at anything in its way.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CobbleCrab</texPath>
     </graphicData>
@@ -6711,7 +6711,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GargoyleRay</defName>
     <label>gargoyle flying dragon</label>
-    <description>A slender stone-grey flying dragon, a lizard with a wing of skin along each side. All day it sits flat on the roofs of the cesspit's sunken city looking exactly like a carving; at night it spreads its wings and glides from roof to roof. Its tail ends in a stone-grey fin, its wings of skin are fins now and it breathes through gills; on the roofs it is a carving, in the water a ray.</description>
+    <description>A broad stone-grey ray with a horned lizard's head, the ribs of a flying dragon showing through its wings of skin, its back cracked and spotted with lichen like an old carving. All day it sits flat on the roofs of the cesspit's sunken city looking exactly like a carving; at night it spreads its wings and glides from roof to roof. Its tail ends in a stone-grey fin, its wings of skin are fins now and it breathes through gills; on the roofs it is a carving, in the water a ray.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GargoyleRay</texPath>
     </graphicData>
@@ -7371,7 +7371,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_RainJelly</defName>
     <label>rain pitohui</label>
-    <description>A jay-sized songbird, rain-grey with a black hood and red eyes, with a pale blue sheen that shows at night like rain in a lamp. Its feathers are poison, and flocks of them go calling through the cesspit's drowned sky with nothing to hunt them.</description>
+    <description>A jay-sized fish-bird, rain-grey and finely scaled, with a black hood, a short songbird's bill and red eyes, broad black wing fins and a forked tail, and a pale blue sheen that shows at night like rain in a lamp. Its feathers became a jelly's stinging threads, trailing pale blue under its wings, and they are poison; flocks of them go calling through the cesspit's drowned sky with nothing to hunt them.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RainJelly</texPath>
     </graphicData>
