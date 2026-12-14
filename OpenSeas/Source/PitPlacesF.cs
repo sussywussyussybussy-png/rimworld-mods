@@ -410,6 +410,32 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 496) still 0.07 bare, nearly all of it the rose at the crossing, which the floor between kept clear of
+            // as near the middle. On the inner rose, the kneelers the pilgrims knelt on to look down through the glass at the
+            // hole, embroidered hassocks set in rings facing in; on the outer rose, where the censers swung, spilt incense
+            // and ash, now and then a censer itself on its chains. On a step-4 grid, off the middle, beside nothing standing
+            ThingDef kneelD = F("Kneelers"), ashD = F("CenserAsh");
+            for (int z = mz - 22; kneelD != null && ashD != null && z <= mz + 22; z += 4)
+                for (int x = mx - 22; x <= mx + 22; x += 4)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-1, 1), 0, z + Rand.RangeInclusive(-1, 1));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    float r = (p.V(c) - p.MidV).magnitude;
+                    if (r < p.keep + 1.5f || r > 21f) continue;
+                    ThingDef what = null;
+                    if (r < 15f) { if (Chance(0.4f)) what = kneelD; }
+                    else if (Chance(0.25f)) what = ashD;
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- THE BONE CHOIR

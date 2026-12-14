@@ -160,4 +160,32 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 496: kneelers (PitPlacesF.cs, SaltLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Kneelers</defName>
+    <label>kneelers</label>
+    <description>Kneelers on the rose at the crossing: hassocks the pilgrims knelt on to look down through the salt-glass at the hole, set in rings facing in, each a fat little cushion covered in wool embroidery, a cross or a lamb or a salt crystal worked on top in red and blue and gold, gone stiff and white at the seams with the brine. Some are still dented where knees were. Taken apart: an embroidered cover or two.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Kneelers</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 496: censer ash (PitPlacesF.cs, SaltLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CenserAsh</defName>
+    <label>censer ash</label>
+    <description>Spilt incense on the outer rose, where the censers swung: grey ash in long smears the way the swing went, unburnt grains of resin among it red-brown and amber, and now and then the censer itself lying on its side at the end of its chains, a little silver-plated pierced lantern of a thing with its lid hanging open. It still smells, very faintly, of church. Taken apart: the censer, if there is one, for its plate.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CenserAsh</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
