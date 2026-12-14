@@ -228,6 +228,41 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, saplingD, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, saplingD, c.x, c.z);
                 }
+            // (round 536) the church itself was the barest of it: down the nave, either side of the way up it, the pews the
+            // divers who keep it have laid, low benches of flat stones stacked dry, in rows facing the apse; on the crossing
+            // round the hole, rosettes of shells pressed into the pale sand like a rose window laid on the floor, with coins
+            // in them for luck; and in the dark outside, where nothing lay within five cells, glass rope sponges standing up
+            // on their twisted ropes of spicules. All flat or low: the church stays open
+            ThingDef pewD = F("StonePews"), roseD = F("ShellRose"), ropeD = F("GlassRopeSponges");
+            for (int u = -west + 4; pewD != null && u <= -23; u += 4)
+                foreach (int s in new[] { -1, 1 })
+                {
+                    IntVec3 c = new IntVec3(mx + u, 0, mz + s * 3);
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null || c.GetTerrain(p.map) != p.hi) continue;
+                    if (!Chance(0.85f) || !G_Room(p, pewD, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, pewD, c.x, c.z);
+                }
+            for (int ring = 0; roseD != null && ring < 2; ring++)
+            {
+                float rad = ring == 0 ? 12.5f : 15.5f, step = ring == 0 ? 30f : 22.5f, off = ring == 0 ? 15f : 11.25f;
+                for (float a = off; a < 360f; a += step)
+                {
+                    if (Mathf.Abs(Mathf.DeltaAngle(a, Mathf.Round(a / 90f) * 90f)) < 12f) continue;      // the ways up the four arms stay clear
+                    IntVec3 c = At(p, a, rad);
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null || c.InHorDistOf(p.mid, p.keep + 3f)) continue;
+                    if (H_Near(p, c, 2) > 0 || !G_Room(p, roseD, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, roseD, c.x, c.z);
+                }
+            }
+            for (int z = 6; ropeD != null && z < p.H - 6; z += 4)
+                for (int x = 6; x < p.W - 6; x += 4)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-1, 1), 0, z + Rand.RangeInclusive(-1, 1));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 4f) || F_InCross(p, c, west + 3, east + 3, arm + 3) || c.GetTerrain(p.map) == p.hi) continue;
+                    if (H_Near(p, c, 5) > 0 || !Chance(0.7f) || !G_Room(p, ropeD, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, ropeD, c.x, c.z);
+                }
         }
         static bool F_InCross(PitPlan p, IntVec3 c, int west, int east, int arm)
         {

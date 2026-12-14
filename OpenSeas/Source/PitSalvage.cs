@@ -647,6 +647,9 @@ namespace OpenSeas
             { "FacedownMirrors", new[] { Y("Silver", 1, 2), Y("OS_PitGlass", 0, 1) } },        // round 524: hand mirrors laid face down, their silver backs
             { "EmptyFrames",    new[] { Y("WoodLog", 1, 2), Y("Gold", 0, 1) } },                   // round 535: gilt frames laid on the mirror, framing nothing
             { "TarnishedPlates", new[] { Y("Silver", 1, 3) } },                                 // round 535: the first mirror-makers' silvered plates, tarnished
+            { "StonePews",      new[] { Y("BlocksGranite", 3, 6) } },                           // round 536: the sponge cathedral's pews
+            { "ShellRose",      new[] { Y("Silver", 2, 6), Y("Gold", 0, 1) } },                  // round 536: the coins in the crossing's shell rosettes
+            { "GlassRopeSponges", new[] { Y("OS_Spicules", 2, 4) } },                           // round 536: glass rope sponges in the dark outside
             { "SurveyProbes",   new[] { Y("Steel", 3, 6), Y("ComponentIndustrial", 0, 1) } },    // round 519: an old survey's probe and its box
             { "NetFloats",      new[] { Y("OS_PitGlass", 2, 4), Y("Cloth", 1, 2) } },            // round 521: glass floats in their nets, the underside
             { "HangingLines",   new[] { Y("Cloth", 1, 2), Y("Steel", 0, 1) } },                  // round 521: somebody's fishing line, let down

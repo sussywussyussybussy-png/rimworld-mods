@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 536 (14 Dec): the sponge cathedral's pews, shell rosettes and glass rope sponges (PitPlacesF.cs, SpongesLayout). -->
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StonePews</defName>
+    <label>stone pews</label>
+    <description>Low benches of flat grey stones stacked dry, without mortar, in rows either side of the way up the sponge cathedral's nave, facing the apse. The divers who keep the church laid them, a stone at a time, over years; someone has worn a hollow in the end of one sitting on it. Taken up: stone blocks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StonePews</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.3,2.3)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShellRose</defName>
+    <label>shell rosette</label>
+    <description>A rosette of shells pressed into the pale sand of the crossing, cockles and scallops laid in rings round a whelk, the way a rose window is laid out in coloured glass, so that from the gallery of sponges the floor round the hole is a ring of flowers. There are coins pushed in among the shells, for luck. Taken up: the coins.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShellRose</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassRopeSponges</defName>
+    <label>glass rope sponges</label>
+    <description>Glass sponges standing up out of the silt on long twisted ropes of their own spicules, like the stalks of lamps, a cup of lace at the top of each that the current hums through; the ropes are glass, finer than hair and stronger than wire, and catch the light all the way down. Taken up: spicules.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassRopeSponges</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+</Defs>
