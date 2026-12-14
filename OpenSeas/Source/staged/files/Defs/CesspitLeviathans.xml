@@ -9832,4 +9832,188 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ The Orchard Father (the egg orchard, sooner when its ripe eggs fall to divers, by taking apart its crates, grading tables, candling booth, brooding stoves or scare-thieves, or killing a hatchling; PitOrchardFather.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_OrchardFather</defName>
+    <label>the Orchard Father</label>
+    <description>A sea spider as tall as the egg orchard's trees: a body hardly thicker than a diver's arm, in four pale segments, on eight legs so long and grey and knobbly that when he stands still among the rows you cannot tell which are legs and which are trees. A long proboscis goes out in front, a little tower of eyes stands on his head, and slung under him on two short egg-carrying legs are great balls of pink eggs in jelly. Among sea spiders it is the father who carries the eggs; the orchard was his, and the eggs on its trees are the ones he could not carry. His legs are full of sweet white meat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OrchardFather</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitOrchardFatherHead</defName>
+    <label>the Orchard Father's head</label>
+    <description>The Orchard Father's head, proboscis and little tower of eyes, set on a stand made of his own grey leg joints, with one ball of his pink eggs held under it in a glass dome. The eggs do not move any more. People who have been to the egg orchard keep turning to look at it, as if one of them might.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitOrchardFatherHead</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>24</Beauty>
+      <Mass>12</Mass>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_OrchardFather</defName>
+    <label>orchard father legs, steamed</label>
+    <description>The Orchard Father's long legs steamed in the shell and cracked at the joints, the sweet white meat pulled out of each in one long length and laid on crushed ice with ponzu and a little heap of grated daikon. Whoever eats it has the long reach of a thing that tends a whole orchard for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureOrchardFather</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>415</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_OrchardFatherGunkan</defName>
+    <label>orchard father roe gunkan</label>
+    <description>The pink eggs off the Orchard Father's egg-legs, rinsed of their jelly, heaped on little ovals of rice in a band of nori so that they stand up like a crown. They pop on the tongue, sweet and salt. Whoever eats them shrugs off what would lay them low for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureOrchardFatherGunkan</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitOrchardFatherReach</defName>
+    <label>long reach</label>
+    <description>Orchard father legs, steamed, and for a day the eater has the long reach of a thing that tends a whole orchard: their hands are surer.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.86, 0.84, 0.8)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.06</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitOrchardFatherBrood</defName>
+    <label>the father's brood</label>
+    <description>Orchard father roe gunkan, and for a day the eater shrugs off what would lay them low: they fight off sickness faster.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.55, 0.6)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ImmunityGainSpeed>0.15</ImmunityGainSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_OrchardFather</defName>
+    <label>make orchard father legs, steamed</label>
+    <description>Steam the Orchard Father's legs in the shell, crack them at the joints and pull the meat out of each in one length, and lay it on ice with ponzu and grated daikon. Only his legs will do, and only a practised cook should try.</description>
+    <jobString>Steaming orchard father legs.</jobString>
+    <workAmount>2400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_OrchardFather</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_OrchardFather</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_OrchardFather>1</OS_Dish_Signature_OrchardFather>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_OrchardFatherGunkan</defName>
+    <label>make orchard father roe gunkan</label>
+    <description>Rinse the jelly off the Orchard Father's eggs and heap them on ovals of rice in bands of nori. Only his eggs will do, and only a practised cook should try.</description>
+    <jobString>Making orchard father roe gunkan.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_OrchardFather</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_OrchardFather</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_OrchardFatherGunkan>1</OS_Dish_Signature_OrchardFatherGunkan>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

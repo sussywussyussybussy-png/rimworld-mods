@@ -238,6 +238,8 @@ namespace OpenSeas
                 clutch.stackCount = Rand.RangeInclusive(2, 5) + (bill != null ? CrossbillExtra : 0);
                 int fell = clutch.stackCount;
                 GenPlace.TryPlaceThing(clutch, d.Position, map, ThingPlaceMode.Near);
+                try { OrchardFather.Picked(map, d.Position); }      // the eggs are his (PitOrchardFather.cs)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the Orchard Father's eggs: " + e, 81241713); }
                 if (bill != null)
                 {
                     try { Snipped(bill, d, tree, fell, map); }

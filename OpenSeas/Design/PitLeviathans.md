@@ -1647,6 +1647,40 @@ under she got down off her pole and swam. (The barker cormorants, who call the p
   (OS_PitPaintedMareHead), and steel 40-70, silver 40-70, gold 2-5 and cloth 20-35 (brass poles and the big wheel's
   bolts, the fair's takings, the carousel's gilt, the stalls' striped canopies).
 
+### 46. The Orchard Father — the egg orchard
+
+A sea spider as tall as the egg trees: a body hardly thicker than a diver's arm, in four pale segments, on eight legs
+so long and grey and knobbly that when he stands still among the rows you cannot tell which are legs and which are
+trees; a long ringed proboscis in front, a little tower of eyes on his head, and slung under him on the two short
+egg-carrying legs that only the fathers of his kind have, great balls of pink eggs in jelly. Among sea spiders it is
+the father who carries the eggs; the orchard was his, and the eggs on its trees are the ones he could not carry. (The
+hatchlings are his.)
+
+- **Why he comes:** by himself while divers are on the layer, more at dusk (five to eight), when the eggs are warmest;
+  sooner when a clutch of ripe eggs falls from a tree to a diver; sooner when they take apart the packing shed's crates
+  and grading tables, the candling booth, the brooding stoves or the scare-thieves; soonest when they kill a hatchling.
+  Omen: every egg in the orchard stops moving at once, all turned the same way, and one row of trees is one tree longer
+  than it was.
+- **The walk:** a diver within 14, three times in five: he walks at them, his feet coming down in two tracks either side
+  of the line through them, left and right in turn (stab, a stun); enraged, a second walk across the first. Step out of
+  the tracks sideways.
+- **The clutch:** a diver within 28, three times in five: three egg balls, one on the diver and two about them (blunt,
+  a stun), and a beat later each hatches, a ring bursting out of it (cut); enraged, a second ring further out. Stand
+  where an egg landed, once it has hatched.
+- **The proboscis:** otherwise: a lane from him through the diver (stab, a long stun), then swept a lane either side,
+  and wider again; enraged, back down the middle. Get to the side, and come back in behind the sweep.
+- **Signature, the orchard walks:** a five by five grid of trees round the diver, every other one coming down (a
+  checkerboard, stab, a long stun), and then the others; from the second phase his eggs hatch out of him in rings; at
+  his last stand, the walk as well. Stand on the squares that have just come down.
+- **Volley:** "his feet come down behind him", a trail (stab). **Desperation:** "every egg in the orchard drops at
+  once", the rain (blunt).
+- **He fights to the end.**
+- **Dishes:** orchard father legs, steamed (cooked; manipulation +0.06 for a day, long reach) and orchard father roe
+  gunkan (raw; immunity gain speed +0.15 for a day, the father's brood).
+- **Slain:** his head, proboscis and tower of eyes on a stand of his own leg joints, with a ball of his eggs under a
+  glass dome (OS_PitOrchardFatherHead), and steel 40-70, wood 40-60, cloth 20-35 and silver 30-50 (the brooding stoves'
+  iron, crates and ladders, the candling booth's canvas, the packing shed's till).
+
 ### The Zodiac Ray (the drowned planetarium, summoned)
 
 - **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
@@ -1740,5 +1774,5 @@ under she got down off her pole and swam. (The barker cormorants, who call the p
 5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
    fossil bed (13 Dec); the eighth's is still to come.
 6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec); the drowned library's is the Shusher
-   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec); the drowned fairground's is the Painted Mare (14 Dec). The rest of the strata (the drowned hall, the glass garden, the orchard, the underside, the salt cathedral...)
+   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec); the drowned fairground's is the Painted Mare (14 Dec); the egg orchard's is the Orchard Father (14 Dec). The rest of the strata (the drowned hall, the glass garden, the underside, the salt cathedral...)
    are still without one.
