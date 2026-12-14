@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events, LXIX (PitSpeciesEventsLXIX.cs, 14 Dec): the spider crab's decorating. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_DecoratedByCrab</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>decorated by a crab</label>
+        <description>A spider crab taller than me planted sponge and weed and a little anemone on me, one bit at a time, standing back to look between each. I think it was making me look nice. I left it all on.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
