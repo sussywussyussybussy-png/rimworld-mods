@@ -407,6 +407,10 @@ namespace OpenSeas
             int split = north.minX + north.Width * 3 / 5;
             VWall(p, split, north.minZ, north.maxZ); Gap(p, new IntVec3(split, 0, north.CenterCell.z), false, 3);
             CellRect day = Span(north.minX, north.minZ, split, north.maxZ), kit = Span(split, north.minZ, north.maxX, north.maxZ);
+            // (round 532) the back doors: the garden door of the day nursery and the kitchen's tradesmen's door. Without
+            // them, where the rock came in against both ends of the nursery, the lane behind it and the terraces along it
+            // were shut off from the street
+            Gap(p, new IntVec3(day.CenterCell.x + 18, 0, north.maxZ), true, 3); Gap(p, new IntVec3(kit.CenterCell.x - 6, 0, north.maxZ), true, 3);
             Fill(p, day.ContractedBy(6), p.main);                                                // the rug
             Along(p, chest, day, 4, 0.8f);
             Put(p, F("DollsHouse"), day.CenterCell.x, day.maxZ - 3); Put(p, F("TrainTable"), day.CenterCell.x - 8, day.CenterCell.z); Put(p, F("TrainTable"), day.CenterCell.x + 8, day.CenterCell.z);
@@ -437,6 +441,26 @@ namespace OpenSeas
             for (int x = linen.minX + 4; x <= linen.maxX - 4; x += 5) Most(p, F("WashingLine"), x, linen.minZ + 4, 0.85f);
             Put(p, F("UmbrellaStand"), cx + 3, south.minZ + 2); Put(p, F("PottedPalm"), cx - 4, south.minZ + 2); Put(p, F("PottedPalm"), cx + 5, south.minZ + 2);
             Put(p, F("Gasolier"), cx, south.CenterCell.z);
+            // (round 532) a twentieth of the nursery was still bare: the middle of the day nursery's rug round the train
+            // tables, the nursery kitchen's floor, the hall and the linen room. On the rug, the alphabet blocks the children
+            // left where they built with them; in the hall, the prams lined up as they were wheeled in; in the kitchen and
+            // the linen room, wicker baskets of folded napkins. Wherever nothing stands within four cells
+            ThingDef blocksDef = F("ToyBlocks"), pramDef = F("Pram"), basketDef = F("NappyBasket");
+            CellRect hall = Span(s1, south.minZ, s2, south.maxZ), rug = day.ContractedBy(6);
+            for (int z = south.minZ + 2; blocksDef != null && pramDef != null && basketDef != null && z <= north.maxZ - 2; z += 4)
+                for (int x = night.minX + 2; x <= night.maxX - 2; x += 4)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-1, 1), 0, z + Rand.RangeInclusive(-1, 1));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 4f)) continue;
+                    ThingDef what = null;
+                    if (rug.Contains(c)) what = blocksDef;
+                    else if (kit.ContractedBy(1).Contains(c) || linen.ContractedBy(1).Contains(c)) what = basketDef;
+                    else if (hall.ContractedBy(1).Contains(c)) what = pramDef;
+                    if (what == null || H_Near(p, c, 4) > 0 || !Chance(0.7f)) continue;
+                    if (!G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
             // (round 83) the nursery stands in its town: the street past its door, the terraces round about, every house with its own cradle
             tVillas = true;                                                                        // (round 147) the nursery stands among villas
             T_Around(p, new List<CellRect> { Span(night.minX, south.minZ, night.maxX, north.maxZ) });
