@@ -8540,4 +8540,192 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ The Old Light (the drowned lighthouse, sooner by taking the oil cans and lantern panes or killing the wrecker anglers; PitOldLight.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_OldLight</defName>
+    <label>the Old Light</label>
+    <description>A giant squid as tall as the drowned lighthouse's tower, that stands up on its arms among the rocks: its mantle banded red and white like the tower itself, its fins spread at the tip like the lantern room's roof, and under them one great eye ringed in glass like a lighthouse's Fresnel lens, with the lamp lit in it; when it turns its eye, its beam sweeps the rocks. It has kept the light since the light went under. Its flesh makes ikayaki, grilled in rings and brushed with soy; raw, it is cut into threads as fine as rays of light.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OldLight</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitOldLightLens</defName>
+    <label>the Old Light's lens</label>
+    <description>The Old Light's eye: a lens as big as a cartwheel, ringed in glass prisms like a lighthouse's Fresnel lens, the lamp still lit a little at its heart, set in the cradle of a brass lamp stand with a band of its red and white mantle bound round under it, as a plaque. On a dark night it glows, and if it is turned, a faint beam goes round the room. A brass plate on the foot gives the date, and the depth, and says: it kept the light.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitOldLightLens</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>10</Mass>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,236,170,0)</glowColor>
+      </li>
+    </comps>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_OldLight</defName>
+    <label>old light ikayaki</label>
+    <description>Thick rings of the Old Light's mantle threaded on skewers and grilled over charcoal, brushed with soy and mirin until they char at the edges and shine, laid three skewers to a white plate banded red at the rim, scattered with aonori and sesame. Whoever eats it keeps the night watch for a day: they tire slower, the way a keeper does who sits up with the lamp.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureOldLight</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_OldLightSomen</defName>
+    <label>old light ika somen</label>
+    <description>The Old Light's mantle raw, cut into threads so fine they catch the light, fanned out from the middle of a dark blue plate like the rays of a lamp, with a raw quail yolk at the centre for the lamp itself, tsuyu to dip in, and a dab of wasabi. Whoever eats it has its eye for a day: they see further, and clearer, the way a keeper does from the gallery.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureOldLightSomen</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitOldLightWatch</defName>
+    <label>keeping the night watch</label>
+    <description>Old light ikayaki, and for a day the eater keeps the night watch: they tire slower.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.4, 0.35)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <restFallFactor>0.6</restFallFactor>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitOldLightEye</defName>
+    <label>the Old Light's eye</label>
+    <description>Old light ika somen, and for a day the eater has its eye: they see further and clearer.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.95, 0.7)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>0.12</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_OldLight</defName>
+    <label>make old light ikayaki</label>
+    <description>Cut the Old Light's mantle into thick rings, skewer them, and grill them over charcoal, brushing with soy and mirin. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making old light ikayaki.</jobString>
+    <workAmount>2400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_OldLight</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_OldLight</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_OldLight>1</OS_Dish_Signature_OldLight>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_OldLightSomen</defName>
+    <label>make old light ika somen</label>
+    <description>Cut the Old Light's mantle raw into threads as fine as rays of light and fan them round a quail yolk. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making old light ika somen.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_OldLight</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_OldLight</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_OldLightSomen>1</OS_Dish_Signature_OldLightSomen>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

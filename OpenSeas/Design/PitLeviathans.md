@@ -1428,6 +1428,35 @@ comb-jelly chain is the night mail; this is the express.)
   orders), components (the signal box's).
 - **Built (14 Dec, cloud):** `LastExpress` in `PitLastExpress.cs`. Art: `tools/cesspit-art/art_lastexpress.py`.
 
+### 39. The Old Light — the drowned lighthouse
+
+A giant squid as tall as the drowned lighthouse's tower, that stands up on its arms among the rocks: its mantle banded
+red and white like the tower, its fins spread at the tip like the lantern room's roof, and under them one great eye
+ringed in glass like a Fresnel lens, the lamp lit in it. When it turns its eye, its beam sweeps the rocks. It has kept
+the light since the light went under. (The lighthouse's wrecker anglers are the false lights it hunts.)
+
+- **Why it comes:** by itself while divers are on the layer, more at night and most in the hours a keeper lit the lamp
+  (18:00 to 21:00); sooner when they take the oil cans or lantern panes (the light is being let go out); soonest when
+  they kill the wrecker anglers, the false lights only it may kill. Omen: the dead lamp at the top of the drowned tower
+  turns once, all the way round, and a beam goes out past every diver on the layer.
+- **The sweep:** a diver further than 9, three times in five: its eye turns and the beam sweeps through a 140° arc
+  (220° enraged) centred on the diver, a lane out from it every 10°, one after another (burn, a short stun). Get behind
+  where it started, or close in under it.
+- **The wreckers' lights:** a diver within 12, three times in five: nine false lights in a ring of 5 round the diver,
+  one dark, and a moment later the rocks under the diver (blunt). Wait for the ring, then out through the dark one.
+  Enraged, a second, wider ring after, its dark light elsewhere.
+- **The foghorn:** five rings of sound coming in from 19 towards it, slow and wide (blunt, a long stun). Step out across
+  each as it passes.
+- **Signature, the light is lit:** two beams (three, then four, at the later phases) evenly spaced, a full turn about it,
+  a step every 6 ticks: walk round with the dark between them. At its last stand the foghorn too.
+- **Volley:** "the lens throws its light", a fan (burn). **Desperation:** "the lamp turns and turns", the spiral (burn).
+- **It fights to the end.**
+- **Dishes:** old light ikayaki (cooked; rest falls at 0.6 for a day, the night watch) and old light ika somen (raw;
+  Sight +0.12 for a day, its eye).
+- **Slain:** its lens on a brass lamp stand, still lit a little (OS_PitOldLightLens; it glows), and from its gut steel
+  20-40, silver 20-40 and chemfuel 20-40 (the lantern frame, the keeper's brass and plate, lamp oil).
+- **Built (14 Dec, cloud):** `OldLight` in `PitOldLight.cs`. Art: `tools/cesspit-art/art_oldlight.py`.
+
 ### The Zodiac Ray (the drowned planetarium, summoned)
 
 - **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
@@ -1521,5 +1550,5 @@ comb-jelly chain is the night mail; this is the express.)
 5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
    fossil bed (13 Dec); the eighth's is still to come.
 6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec); the drowned library's is the Shusher
-   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec). The rest of the strata (the drowned hall, the glass garden, the bell field, the orchard, the underside, the salt cathedral...)
+   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec). The rest of the strata (the drowned hall, the glass garden, the bell field, the orchard, the underside, the salt cathedral...)
    are still without one.
