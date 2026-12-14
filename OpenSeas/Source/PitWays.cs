@@ -583,6 +583,10 @@ namespace OpenSeas
             { "Fish_Pit_Tumbler", Shy },                     // up and over and away
             { "Fish_Pit_Pupilfish", Curious },               // it comes to look at you
             { "Fish_Pit_FortuneJelly", Curious },            // it comes to tell your fortune
+            { "Fish_Pit_FeejeeMermaid", Curious },           // it comes to be looked at, as it was made to be
+            { "Fish_Pit_SafelightShrimp", Shy },             // it goes dark and is gone
+            { "Fish_Pit_TurndownRay", Curious },             // it comes to turn down your bed
+            { "Fish_Pit_RailPipefish", Shy },                // it holds on to the rail
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison

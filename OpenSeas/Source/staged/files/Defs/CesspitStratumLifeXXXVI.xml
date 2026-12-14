@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XXXVI (PitStratumLifeXXXVI.cs, 14 Dec): four creatures by night. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FeejeeMermaid</defName>
+    <label>feejee mermaid</label>
+    <description>A feejee mermaid of the drowned menagerie: the showman's MERMAID (GENUINE), a shrivelled brown monkey's top half, grinning, its little hands up by its face, sewn on to the back half of a big silver fish with black stitches as thick as bootlaces. It should not be able to swim. At night it comes out of its cage and swims anyway, and it likes to be looked at, as it was made to be.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FeejeeMermaid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SafelightShrimp</defName>
+    <label>safelight shrimp</label>
+    <description>A safelight shrimp of the drowned photographer's studio: a little shrimp that glows all through the deep dull red of a darkroom safelight, the one light a picture cannot see. It hangs over the developing trays at night, and in its light the faces in the trays come up out of the paper, slowly, people nobody knows.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SafelightShrimp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TurndownRay</defName>
+    <label>turndown ray</label>
+    <description>A turndown ray of the drowned grand hotel: a broad white ray, smooth as a pressed sheet, with one front corner of it folded back on itself exactly like a bed turned down for the night, and a little foil-wrapped mint lying on its back. It goes down the corridors at night from one numbered door to the next.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TurndownRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RailPipefish</defName>
+    <label>rail pipefish</label>
+    <description>A rail pipefish of the drowned roller rink: a long thin pink pipefish with a tube of a snout, that clings to the rink's rail by the tip of its tail all night, upright and very still, while the couples go round, waiting to be asked.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RailPipefish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SkatedThePipefish</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>skated the rail pipefish round</label>
+        <description>There was a pipefish holding on to the rail of the drowned roller rink as if it had been waiting all evening to be asked. So I asked it. We went round once, slowly. It was nice.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
