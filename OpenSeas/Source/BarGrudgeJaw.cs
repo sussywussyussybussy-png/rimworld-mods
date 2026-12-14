@@ -102,6 +102,13 @@
 // SlabFame, and he leaves the bar his slab's name, painted over the counter from then on (SlabStars every review). If
 // the night passes quiet, he goes home content, and the bar's name rises by SupperFame. Saved on the jaw (osNoteYear,
 // osNoteAt, osSupperYear, osSupperUntil, osSupperLaughed, osSlabLeft). ErrorOnce 81241637.
+//
+// The slab over the counter (backlog 413, Scales, Weighed): the winter after the old man's last supper, the crate comes
+// with a black band round the lid, his man and the girl both under it, and his old brass scales off the slab on top of
+// the fish. He has died. They ask to hang the scales over the counter, under his slab's name if he left it, under the
+// jaw if not; the bar's name rises by ScalesFame. From then on the first fish a cook cuts each day is weighed on them
+// before it is cut, honest to the grain, and the diner who eats it is told what it weighed and by whose scales
+// (ScalesStars). Saved on the jaw (osScalesYear, osScalesDay). ErrorOnce 81241644.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -166,6 +173,8 @@ namespace OpenSeas
         public int supperUntil;         // he is at it until then
         public bool supperLaughed;      // the jaw clacked over him that night
         public bool slabLeft;           // he left the bar his slab's name
+        public int scalesYear = -1;     // THE SLAB OVER THE COUNTER: the winter his scales came, hung over the counter
+        public int scalesDay = -1;      // the last day a fish was weighed on them
         public override void ExposeData()
         {
             base.ExposeData();
@@ -231,6 +240,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref supperUntil, "osSupperUntil", 0);
             Scribe_Values.Look(ref supperLaughed, "osSupperLaughed", false);
             Scribe_Values.Look(ref slabLeft, "osSlabLeft", false);
+            Scribe_Values.Look(ref scalesYear, "osScalesYear", -1);
+            Scribe_Values.Look(ref scalesDay, "osScalesDay", -1);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && visitLaughed && laughYear < 0) laughYear = visitYear;      // laughed before the year was kept
             if (Scribe.mode == LoadSaveMode.PostLoadInit && kept && turnedDown == 0) { turnedDown = 1; keptAt = Find.TickManager.TicksGame; }     // kept before he could come back
             Scribe_Values.Look(ref fish, "osFish");
@@ -322,6 +333,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the knives go to the apprentices: " + e, 81241625); }
             try { stars += LastSupperNight(bar, j, ref why); }      // THE OLD MAN'S LAST CRATE (backlog 411)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the old man's last crate: " + e, 81241637); }
+            try { stars += Weighed(bar, j, cook, ref why); }        // THE SLAB OVER THE COUNTER (backlog 413)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the slab over the counter: " + e, 81241644); }
             why += his ? ", cooked by " + cook + " under the jaw of the " + j.fish + " that hunted them" : ", under the jaw of the legendary " + j.fish + (j.cook.NullOrEmpty() ? "" : " that hunted " + j.cook);
             Fame(bar, j);
             return stars;
@@ -539,6 +552,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the knives go to the apprentices: " + e, 81241625); }
             try { if (!second && j.secondYear >= 0 && year > j.secondYear && j.noteYear < 0) LastNote(bar, j, year); }      // THE OLD MAN'S LAST CRATE (backlog 411)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the old man's last crate: " + e, 81241637); }
+            try { if (j.supperYear >= 0 && year > j.supperYear && j.scalesYear < 0) Scales(bar, j, year); }      // THE SLAB OVER THE COUNTER (backlog 413)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the slab over the counter: " + e, 81241644); }
         }
 
         // THE FISHMONGER'S SLAB (backlog 382)
@@ -1126,6 +1141,31 @@ namespace OpenSeas
             return add;
         }
 
+        // THE SLAB OVER THE COUNTER (backlog 413)
+        public const float ScalesFame = 2f, ScalesStars = 0.2f;
+
+        // the winter after his last supper: the crate with a black band round it, and his scales
+        static void Scales(Building_SushiBar bar, Building_GrudgeJaw j, int year)
+        {
+            j.scalesYear = year;
+            bar.reputation = Mathf.Min(100f, bar.reputation + ScalesFame);
+            if (j.Spawned) MoteMaker.ThrowText(j.DrawPos + new Vector3(0f, 0f, 0.8f), j.Map, "*his scales*", new Color(0.85f, 0.8f, 0.6f), 4f);
+            Messages.Message("This winter's crate came to " + bar.LabelCap + " with a black band painted round the lid, carried by the fishmonger's man and the girl both, in their good coats. The old man has died, in the autumn, in his sleep. On top of the fish, wrapped in a clean apron, they have brought his brass scales off the slab, the pans worn thin and bright, and they ask if the house will hang them over the counter, " + (j.slabLeft ? "under his slab's name" : "under the jaw") + ". The crates will keep coming, under his man's mark now. From now on the first fish cut at the bar each day will be weighed on his scales first. The bar's name has risen.",
+                new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // in the review, with the jaw: the first fish a cook cuts each day is weighed on his scales first
+        static float Weighed(Building_SushiBar bar, Building_GrudgeJaw j, string cook, ref string why)
+        {
+            if (j.scalesYear < 0 || cook.NullOrEmpty()) return 0f;
+            int day = Find.TickManager.TicksGame / GenDate.TicksPerDay;
+            if (j.scalesDay == day) return 0f;
+            j.scalesDay = day;
+            int lb = Rand.RangeInclusive(1, 6), oz = Rand.RangeInclusive(0, 15);
+            why += ", the first fish of the day, weighed on the old fishmonger's scales over the counter before " + cook + " cut it, honest to the grain: " + lb + " lb " + oz + " oz";
+            return ScalesStars;
+        }
+
         // in the review, with the jaw, while the loser sulks under it
         static float Sulking(Building_SushiBar bar, Building_GrudgeJaw j, ref string why)
         {
@@ -1153,7 +1193,8 @@ namespace OpenSeas
                 + (j.knivesUp && !j.retired ? "; their two rematch knives hang crossed under it (+" + KnivesStars.ToString("0.0#") + " stars)" : "");
             if (j.retired) return "; they held a tasting under it every summer, " + Tally(j) + rem
                 + "; the old man has stopped coming, and his knife has gone to " + (j.heirName ?? "the youngest cook") + " (+" + HeirStars.ToString("0.0#") + " stars on their dishes), his man's hangs alone under it (+" + KnivesStars.ToString("0.0#") + " stars)"
-                + (j.secondYear >= 0 ? "; a second apprentice carries the crate with him now, and it is bigger by half again" + (j.slabLeft ? "; the old man came back for one last supper, and the jaw clacked over him on a clear night, and he left the bar his slab's name, painted over the counter (+" + SlabStars.ToString("0.0#") + " stars)" : j.supperYear >= 0 ? (j.supperUntil > 0 && Find.TickManager.TicksGame < j.supperUntil ? "; the old man is here tonight, for his last supper under it (+" + SupperStars.ToString("0.0#") + " stars a diner)" : "; the old man came back for one last supper under it, and went home content") : j.noteYear >= 0 ? "; the old man has written that he would like one more supper under it, in the summer" : "") : j.heirGood ? "; his man liked " + (j.heirName ?? "the young cook") + "'s plate, and something will come of it next winter" : j.heirTried ? "; his man ate " + (j.heirName ?? "the young cook") + "'s plate and said nothing" : "; his man waits for the first plate cut with it");
+                + (j.secondYear >= 0 ? "; a second apprentice carries the crate with him now, and it is bigger by half again" + (j.slabLeft ? "; the old man came back for one last supper, and the jaw clacked over him on a clear night, and he left the bar his slab's name, painted over the counter (+" + SlabStars.ToString("0.0#") + " stars)" : j.supperYear >= 0 ? (j.supperUntil > 0 && Find.TickManager.TicksGame < j.supperUntil ? "; the old man is here tonight, for his last supper under it (+" + SupperStars.ToString("0.0#") + " stars a diner)" : "; the old man came back for one last supper under it, and went home content") : j.noteYear >= 0 ? "; the old man has written that he would like one more supper under it, in the summer" : "")
+                + (j.scalesYear >= 0 ? "; he died the autumn after, and his brass scales hang over the counter now, and the first fish of every day is weighed on them before it is cut (+" + ScalesStars.ToString("0.0#") + " stars to that diner)" : "") : j.heirGood ? "; his man liked " + (j.heirName ?? "the young cook") + "'s plate, and something will come of it next winter" : j.heirTried ? "; his man ate " + (j.heirName ?? "the young cook") + "'s plate and said nothing" : "; his man waits for the first plate cut with it");
             return "; they hold a tasting under it every summer, " + Tally(j) + rem;
         }
 
