@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 545 (14 Dec): sea basil for the drowned kitchen, resin bloom for the amber trench, paper fern for the drowned library, each its biome's own plant instead of the ink moss they shared (Defs/Cesspit.xml's generators). -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_SeaBasil</defName>
+    <label>sea basil</label>
+    <description>A bushy herb with broad glossy leaves in pairs up every stem and spikes of little white flowers at the tops, growing in the cracks between the drowned kitchen's tiles. Bruise a leaf and the whole kitchen smells of it, warm and sweet and a little like aniseed, as if somebody had just started cooking.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>3</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/SeaBasil</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_SeaBasil</harvestedThingDef>
+      <harvestYield>4</harvestYield>
+      <growDays>5</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_SeaBasil</defName>
+    <label>sea basil</label>
+    <description>A bunch of sea basil from the drowned kitchen, tied with string: glossy leaves that smell warm and sweet with a breath of aniseed. Good with fish, raw or cooked.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/SeaBasil</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22</MarketValue>
+      <Nutrition>0.04</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_ResinBloom</defName>
+    <label>resin bloom</label>
+    <description>A low flower like a lotus made of amber: fleshy pointed petals, orange and gold and see-through, in rings round a pale heart, glowing faintly, with beads of resin dripping off the petal tips and hardening as they fall. It grows on the amber trench's floor, and now and then there is a fly in one of the beads.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>5</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/ResinBloom</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_ResinBloom</harvestedThingDef>
+      <harvestYield>3</harvestYield>
+      <growDays>7</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_ResinBloom</defName>
+    <label>resin bead</label>
+    <description>Beads of resin from the amber trench's resin blooms, hard and clear as drops of honey gone to glass. They are sweet, and children suck them like sweets, and a few have something caught inside.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/ResinBloom</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>34</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_PaperFern</defName>
+    <label>paper fern</label>
+    <description>A fern whose fronds are made of little pages: every leaflet cream-coloured and thin, with faint ruled lines across it, and the tip of each frond still curled up like a scroll. It grows between the drowned library's shelves, and when the current moves through it, it rustles like someone turning pages.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>3</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/PaperFern</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_PaperFern</harvestedThingDef>
+      <harvestYield>3</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_PaperFern</defName>
+    <label>paper fern fiddleheads</label>
+    <description>The young curled tips of paper fern from the drowned library, coiled up tight like scrolls. Blanched and buttered they taste of asparagus and, faintly, of old books.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/PaperFern</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24</MarketValue>
+      <Nutrition>0.06</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
