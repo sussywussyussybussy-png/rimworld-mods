@@ -46,6 +46,14 @@
 // is no room on the handle for the next notches (NotchRoom), the host has a new handle fitted and the old one goes up in
 // the frame beside the gloves (knifeHandles; a message); while one hangs there, a diner who asks about the frames hears
 // about it too (HandleStars more). The pane counts the notches. ErrorOnce 81241527.
+// THE BLADE OUTLIVES THEM ALL (14 Dec, backlog 398): the bar keeps who cut how many notches, across every handle
+// (BarWorld.notchesBy). When the BladeHandles-th handle goes up in the frame, the blade itself is worn so thin from the
+// whetstone that the host retires it (bladeHung; a message): it is hung bare across the two frames, and a new blade is
+// fitted to the new handle, so the knife goes on. From then on the first glow cup of every winter, after dark, is cut
+// with the old blade one last time (bladeYear), one jar of glow, by the name with the most notches (at the bar, or the
+// host cuts it in their name), and goes out on the house to the oldest regular at the bar (the diner, if no regular is
+// near): BladeJoy joy, and a memory (OS_PitBladeCup, +4, three days). A message; bladeCups counts them.
+// A diner asking about the frames then hears of the blade too. The pane shows it. ErrorOnce 81241548.
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -414,6 +422,9 @@ namespace OpenSeas
         string Notch(BarWorld w, Pawn from, int year)
         {
             int n = Mathf.Max(1, year - w.knifeYear + w.knifeKept);
+            int had;
+            w.notchesBy.TryGetValue(from.LabelShort, out had);      // THE BLADE OUTLIVES THEM ALL (backlog 398)
+            w.notchesBy[from.LabelShort] = had + n;
             string s = " First they took their own knife to its handle and cut " + (n == 1 ? "a notch" : n + " notches") + " in it, one for each winter they had it";
             if (w.knifeNotches > 0 && w.knifeNotches + n > NotchRoom)
             {
@@ -421,10 +432,72 @@ namespace OpenSeas
                 Messages.Message("There was no room left on the old pruning knife's handle for " + from.LabelShort + "'s notches: " + w.knifeNotches + " were cut in it already, end to end. So the host had a new handle fitted to the blade, and the old one has gone up in the frame beside the gloves over the glow syrup" + (w.knifeHandles > 1 ? ", the " + Ordinal(w.knifeHandles) + " handle to go there" : "") + ". " + from.LabelShort + " cut their notches in the new one.",
                     new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
                 w.knifeNotches = n;
+                if (w.knifeHandles >= BladeHandles && !w.bladeHung) RetireBlade(w);      // THE BLADE OUTLIVES THEM ALL (backlog 398)
                 return s + ", the first in a new handle.";
             }
             w.knifeNotches += n;
             return s + "; there are " + w.knifeNotches + " in it now.";
+        }
+
+        // THE BLADE OUTLIVES THEM ALL (backlog 398)
+        public const int BladeHandles = 3;
+        public const float BladeJoy = 0.25f;
+        public const string BladeMemory = "OS_PitBladeCup";
+
+        // the third handle framed: the blade is worn too thin, and goes up bare across the frames
+        void RetireBlade(BarWorld w)
+        {
+            w.bladeHung = true;
+            string most = NotchLeader(w);
+            MoteMaker.ThrowText(DrawPos + new Vector3(0f, 0f, 1f), Map, "*the old blade*", new Color(0.6f, 0.78f, 1f), 4f);
+            Messages.Message("That is the " + Ordinal(w.knifeHandles) + " handle gone up beside the gloves at " + Label + ", and the blade of the old pruning knife has outlived all of them: it has been on the whetstone so many winters it is worn thin as a leaf. The host has taken it off and hung it bare across the two frames over the glow syrup, and fitted a new blade to the new handle. From now on the first glow cup of every winter will be cut with the old blade one last time, by whoever has cut the most notches in its handles" + (most != null ? " (" + most + ", for now)" : "") + ", and go out to the oldest regular at the bar, on the house.",
+                new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static string NotchLeader(BarWorld w)
+        {
+            string best = null; int most = 0;
+            foreach (KeyValuePair<string, int> kv in w.notchesBy)
+                if (kv.Value > most) { most = kv.Value; best = kv.Key; }
+            return best != null ? best : w.knifeName;
+        }
+
+        // the first glow cup of winter, after dark, cut with the old blade and sent to the oldest regular at the bar
+        void BladeCup(Pawn diner)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || !w.bladeHung || !Spawned || !GlowHour() || BarProgress.SeasonIndex(Map) != 3) return;
+            int year = GenLocalDate.Year(Map);
+            if (w.bladeYear == year) return;
+            Thing glow = InReach(GlowName);
+            if (glow == null) return;
+            UseNote(glow);
+            Thing oneJar = glow.stackCount > 1 ? glow.SplitOff(1) : glow;
+            if (!oneJar.Destroyed) oneJar.Destroy(DestroyMode.Vanish);
+            w.bladeYear = year;
+            w.bladeCups++;
+            string name = NotchLeader(w);
+            int notches = 0;
+            if (name != null) w.notchesBy.TryGetValue(name, out notches);
+            Pawn cutter = null;
+            if (name != null)
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                    if (p.LabelShort == name && AtBar(p, diner)) { cutter = p; break; }
+            Pawn old = null;
+            foreach (Pawn p in Map.mapPawns.AllPawnsSpawned)
+            {
+                if (p.RaceProps == null || !p.RaceProps.Humanlike || p == cutter || !Regulars.Is(p) || !AtBar(p, diner)) continue;
+                if (old == null || p.ageTracker.AgeBiologicalYearsFloat > old.ageTracker.AgeBiologicalYearsFloat) old = p;
+            }
+            if (old == null) old = diner;
+            if (old.needs != null && old.needs.joy != null) old.needs.joy.CurLevel = Mathf.Min(1f, old.needs.joy.CurLevel + BladeJoy);
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(BladeMemory);
+            if (t != null && old.needs != null && old.needs.mood != null) old.needs.mood.thoughts.memories.TryGainMemory(t);
+            MoteMaker.ThrowText((cutter != null ? cutter : old).DrawPos, Map, "*the old blade*", new Color(0.6f, 0.78f, 1f), 4f);
+            string by = cutter != null ? cutter.LabelShort + " took it down and cut the sloes with it" + (notches > 0 ? ", whose " + notches + " notches are more than anyone's" : "")
+                : "the host took it down and cut the sloes with it in " + (name != null ? name + "'s name, since the most notches are theirs and they were not there" : "the name of every thorn-cutter before them");
+            Messages.Message("The first glow cup of winter at " + Label + " has been cut with the old blade, one last time: " + by + ", and hung it back across the frames. The cup went out on the house to " + old.LabelShort + (old == diner && !Regulars.Is(old) ? ", since there was no older regular at the bar" : ", the oldest regular at the bar") + (w.bladeCups > 1 ? ". That is " + w.bladeCups + " winters of it." : "."),
+                new LookTargets(old), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // a glow-cup diner watches the holder cut the sloes with the old knife and counts the notches
@@ -458,6 +531,11 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the second frame: " + e, 81241499); }
             if (!Rand.Chance(1f / (lit ? LitFrameOdds : FrameOdds))) return "";
             stars = Mathf.Min(5f, stars + FrameStars);
+            if (w.bladeHung)      // THE BLADE OUTLIVES THEM ALL (backlog 398): the old blade hung bare across the frames
+            {
+                stars = Mathf.Min(5f, stars + HandleStars * 2f);
+                return ", and asked about the thin old blade hung bare across the frames over the syrup, and the " + w.knifeHandles + " notched handles beside the gloves, and whose names were burnt into the frames, and heard about the thorn and the gloves and the knife that outlived them";
+            }
             if (w.knifeHandles > 0)      // THE KNIFE'S NOTCHES (backlog 395): an old handle in the frame beside the gloves
             {
                 stars = Mathf.Min(5f, stars + HandleStars);
@@ -482,6 +560,13 @@ namespace OpenSeas
             return p.Spawned && p.Map == Map && !p.Dead && !p.Downed && p.Awake() && p.Position.InHorDistOf(Position, ThornCutterNear);
         }
 
+        string BladePane(BarWorld w)
+        {
+            if (!w.bladeHung) return w.knifeHandles > 0 ? " The blade is retired when the " + Ordinal(BladeHandles) + " handle is framed." : "";
+            string name = NotchLeader(w);
+            return " The old blade hangs across the frames; the first glow cup of winter is cut with it" + (name != null ? " (most notches: " + name + ")" : "") + (w.bladeYear == (Spawned ? GenLocalDate.Year(Map) : -2) ? ", poured this winter" : "") + (w.bladeCups > 0 ? ", " + w.bladeCups + " poured" : "") + ".";
+        }
+
         void ThornCutterPane(StringBuilder sb)
         {
             Pawn a = Spawned ? BarThornCutter.Apprentice(Map) : null;
@@ -490,7 +575,7 @@ namespace OpenSeas
                 + (thornCups > 0 ? " Cups on the house: " + thornCups + "." : ""));
             BarWorld w = BarWorld.Get;
             if (w != null && (w.knifeHolder >= 0 || w.toastRun > 0))      // THE THORN-CUTTER'S KNIFE (backlog 392)
-                sb.AppendLine(w.knifeHolder >= 0 ? "The old pruning knife: " + w.knifeName + " has it" + (w.knifeHanded > 0 ? " (handed on " + w.knifeHanded + " times)" : "") + "." + (w.knifeNotches > 0 ? " " + w.knifeNotches + " of " + NotchRoom + " notches cut in its handle (+" + Mathf.Min(NotchTipMax, NotchTip * w.knifeNotches).ToString("0.00") + " tip to a glow-cup diner who sees it used)." : "") + (w.knifeHandles > 0 ? " Old handles framed beside the gloves: " + w.knifeHandles + "." : "")
+                sb.AppendLine(w.knifeHolder >= 0 ? "The old pruning knife: " + w.knifeName + " has it" + (w.knifeHanded > 0 ? " (handed on " + w.knifeHanded + " times)" : "") + "." + (w.knifeNotches > 0 ? " " + w.knifeNotches + " of " + NotchRoom + " notches cut in its handle (+" + Mathf.Min(NotchTipMax, NotchTip * w.knifeNotches).ToString("0.00") + " tip to a glow-cup diner who sees it used)." : "") + (w.knifeHandles > 0 ? " Old handles framed beside the gloves: " + w.knifeHandles + "." : "") + BladePane(w)
                     : "The old pruning knife hangs behind the bar" + (w.toastName != null && w.toastRun > 0 ? "; the winter toast has gone to " + w.toastName + " " + w.toastRun + " winter" + (w.toastRun == 1 ? "" : "s") + " running (" + KnifeAfter + " to earn it)" : "") + ".");
             if (w != null && (w.glovesHung || w.glovesGiven > 0))
                 sb.AppendLine((w.glovesHung ? "The old apprentice's torn gloves hang by the glow syrup (+" + GlovesPrice.ToString("0") + " silver a glow cup) until they are handed on." : "No gloves hang by the syrup.")

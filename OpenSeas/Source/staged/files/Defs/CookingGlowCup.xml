@@ -160,4 +160,17 @@
     </stages>
   </ThoughtDef>
 
+  <ThoughtDef>
+    <defName>OS_PitBladeCup</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the first cup of winter</label>
+        <description>On the first night of winter they took the old blade down from across the frames and cut the sloes for one cup with it, the last cup it will cut this year, and sent it to me, because I am the oldest at the bar. I have been coming here longer than that blade has been thin.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
