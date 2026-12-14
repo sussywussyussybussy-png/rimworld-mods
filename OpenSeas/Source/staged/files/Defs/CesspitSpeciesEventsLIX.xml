@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events LIX (PitSpeciesEventsLIX.cs, 14 Dec): the thought. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LoachPrint</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>found my own thumbprints</label>
+        <description>A loach led me to a pot at the back of a shelf in the drowned pottery, and the prints in its clay were mine. Every whorl. Somebody down there, long ago, had my hands. It is a strange thing to feel kin to a pot, but I do.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
