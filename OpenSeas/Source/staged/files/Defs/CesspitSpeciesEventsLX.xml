@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Species events LX (PitSpeciesEventsLX.cs): the memories two of them leave. -->
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LastEdition</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>read the last edition</label>
+        <description>The little blennies in the drowned printing works set a whole front page at dusk, backwards, and I read it in an ink slab: the paper that was on the press the night the works went under. A lost dog. A wedding. The price of eggs. Somebody should have read it, and now somebody has.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_RanTheBell</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ran the bell with the station dog</label>
+        <description>The bell of the drowned fire station rang once at dusk and the spotted molly was off round the engine like the station dog, and I ran after it, all the way round, like a child. I have not laughed like that in a long time.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
