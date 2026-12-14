@@ -6,7 +6,7 @@
 //  - THE HOT SPRING (the bubble-eye, the drowned bathhouse): a bubble-eye within five cells of a diver, one check in
 //    eight: bumping along the tiles it finds the one crack where warm water still comes up from under the town, and
 //    sits in it with its eyes turned up, and every diver within eight cells comes and puts their hands in the warm
-//    (OS_PitThought_HotSpring, +3, half a day). A message.
+//    (OS_PitThought_BathhouseWarmWater, +3, half a day). A message.
 //  - THE BEDTIME STORY (the pyjama shark, the drowned nursery): a pyjama shark within five cells of a diver, one check
 //    in eight: the nearest diver finds the nursery's story book, swollen but readable, and reads it out to the little
 //    sharks curled up in the cots, doing the voices (Social +StoryXp), and everyone else within eight cells listens
@@ -30,7 +30,7 @@ namespace OpenSeas
     public static class PitSpeciesEventsXXII
     {
         public const string Bubble = "Fish_Pit_BubbleEye", Pyjama = "Fish_Pit_PyjamaShark", Moth = "Fish_Pit_Seamoth", Biscuit = "Fish_Pit_BiscuitStar";
-        public const string SpringThought = "OS_PitThought_HotSpring";
+        public const string SpringThought = "OS_PitThought_BathhouseWarmWater";
         public const float StoryXp = 250f, StoryJoy = 0.1f, ChartXp = 250f, KneadXp = 250f, Wide = 8f;
         public const int Every = 2500;
         static readonly HashSet<string> seen = new HashSet<string>();

@@ -6576,6 +6576,16 @@ Ranked. Build the top one fully, strike it, add new ones each round.
     bar, worth beauty, with its name and the score in its description.
 10. ~~**A rival comes to eat.**~~ Done 13 Dec (cloud). A quadrum after a feud ends, the old rival's owner comes as an ordinary diner: five
     stars from them is written on the scroll beside their bar's name and doubles its beauty there.
+11. **Asked to stay.** On the poached cook's last day, if their mood has been good, a letter offers to keep them for good for more silver; refusing sends them home with a kind word for the bar.
+12. **The cook's old recipe.** A poached cook brings one dish style from the rival: while they work here, plates of that style score a little higher, and a colonist cook who works beside them keeps half of it after they leave.
+13. **Name over the door.** A cook loyal to the house can be given the bar's sign: a gizmo adds "kitchen of NAME" under the bar's label, their plates there score a little higher, and they take it hard if another cook is named instead.
+14. **The loyal cook vouches.** While a loyal cook works the bar, a new colonist cook with less skill learns Cooking a little faster there, and is never the one the rival picks.
+15. **The inspector's usual.** An inspector who has written three lines on the certificate asks for the same dish each time: have it on the board on inspection day and one fault is overlooked.
+16. **Word from the inspector.** After a line on the certificate, the inspector tells the next bar along: for five days one extra diner a day comes saying the inspector sent them, and tips a little more.
+17. **The certificate travels.** A gilt certificate moved to a second bar counts half its clean bills there for a season, so a new bar opens with some of the old one's name with the inspector.
+18. ~~**The spotless year.**~~ Done in round 1662. Four clean bills inside one year with no fine between them: a message at the last, and the bar's diners are a little less put out by a long wait for the rest of the year.
+19. **The slop pail.** A small pail building by the back door: food cleared from the ring goes into it in place of a stockpile, and the cat or a pen animal within reach eats from it.
+20. **Ready for the visit.** When the ring has no filth and nothing going off on the eve of the inspection, a quiet message says so once, and the host goes into the day a little calmer.
 11. ~~**Asked to stay.**~~ Done 13 Dec (cloud). On the poached cook's last day, if their mood has been good, a letter offers to keep them for good for more silver; refusing sends them home with a kind word for the bar.
 12. ~~**The cook's old recipe.**~~ Done 13 Dec (cloud). A poached cook brings one dish style from the rival: while they work here, plates of that style score a little higher, and a colonist cook who works beside them keeps half of it after they leave.
 13. ~~**Name over the door.**~~ Done 13 Dec (cloud). A cook loyal to the house can be given the bar's sign: a gizmo adds "kitchen of NAME" under the bar's label, their plates there score a little higher, and they take it hard if another cook is named instead.
@@ -6610,6 +6620,22 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 42. **Ceremony day.** Once a season the host may hold the ceremony for all honoured regulars at once (a gizmo): they are invited for one evening, the tea is poured for each, and the bar's name rises a point for every one who came.
 43. ~~**Running low.**~~ Done 13 Dec (cloud). When a side the bar sets out (wasabi, soy, matcha, pickles) is down to its last three in the stock ring the board alert names it once a day, so it can be made before it runs out.
 44. ~~**The last of the matcha.**~~ Done in round 1620. The diner who gets the very last matcha in the bar's reach is told so by the host: a small good memory for them, and a message to the colony that there is none left.
+45. **Sweets for the children.** A child who comes in with a family party is given a matcha sweet without charge when there is one: the parents tip a little more and the child remembers the bar.
+46. **A box to take home.** A magnate who had a matcha sweet may buy a box of six to take away, if the bar has them: a tidy sale, and word of the bar travels (a point of reputation, once a season).
+47. **The cook's cup.** A cook who has had tea before opening five days running asks for their own cup: a small lasting good mood while tea is in the ring at opening, and a small bad one the first day it is not.
+48. **Tea for the apprentice.** With a third cup in the ring the apprentice drinks too, and for that evening learns from the host half as fast again.
+49. ~~**A word from a regular.**~~ Done in round 1671. A regular seated while the host is rattled notices and says something kind: the host is steadied for the rest of the night, and the regular's bond with the bar grows.
+50. ~~**The apprentice steps in.**~~ Done in round 1672. When the host is rattled and there is an apprentice, the apprentice takes the first long wait of the night themselves: no extra half star, and a little Social learnt.
+51. **The warming pot.** A small pot stand for the counter that keeps sake warm without a fire in the ring, in any cold weather (outdoors under 5 degrees), burning a little wood a day.
+52. **Cold sake in summer.** In summer a bar with an ice block in its ice box serves its sake chilled: the review says so, and diners with rich purses tip a little more for it.
+53. **Syrup on the ice.** With a jar of berry syrup (a new small recipe from berries) in reach the shaved ice goes out red: every purse is offered it, and it sells for double.
+54. **The ice seller's bell.** With the festival stall in the yard, shaved ice is sold from it on any summer afternoon to passers-by, a cup an hour, with a small bell sound.
+55. **Friends at the door.** A friend of the house is never kept in the queue: they are seated before strangers, and a full bar finds them a stool at the end if there is one free anywhere within reach.
+56. **The friend brings a guest.** Once a season a friend of the house brings somebody new, who orders what the friend orders and becomes a regular after one good visit in place of the usual run.
+57. **The runner's news.** The runner who carries a note comes back with word of the town: the catch board gains a line for a day naming which kind of diner is most likely tomorrow.
+58. **Paid by post.** A regular reminded who cannot come within the five days sends the silver by the next trader of their people: the tab is settled without a visit, less a tenth for the trader.
+59. **The slate on the wall.** A small chalk slate building by the bar lists the running tabs by name; guests who read it tip a little more, and a regular whose name is top of it for a season is embarrassed into settling.
+60. **Interest waived.** A button in the ledger waives a season's interest for one regular: they come back sooner for a season and say so in their next review.
 45. ~~**Sweets for the children.**~~ Done 13 Dec (cloud). A child who comes in with a family party is given a matcha sweet without charge when there is one: the parents tip a little more and the child remembers the bar.
 46. ~~**A box to take home.**~~ Done 13 Dec (cloud). A magnate who had a matcha sweet may buy a box of six to take away, if the bar has them: a tidy sale, and word of the bar travels (a point of reputation, once a season).
 47. ~~**The cook's cup.**~~ Done 13 Dec (cloud). A cook who has had tea before opening five days running asks for their own cup: a small lasting good mood while tea is in the ring at opening, and a small bad one the first day it is not.
@@ -6676,7 +6702,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 108. **Do not touch.** A colonist who would haul away or eat raw a fish that is spoken for leaves it be, the same as the cooks do.
 109. **The bell for feeding.** A minute before the feeding hour the bar's bell is rung: diners in the queue are seated first if there is room, and colonists at leisure nearby stroll over to watch.
 110. **The big one takes it.** At a feeding show the best specimen in the tank is named in the message, and the diner who pointed at that fish is the more pleased with it.
-111. **Thin fish.** A tank left starved for a week does the opposite of fattening: the fish in it drop a specimen grade, once, and say so.
+111. ~~**Thin fish.**~~ Done in round 1661. A tank left starved for a week does the opposite of fattening: the fish in it drop a specimen grade, once, and say so.
 112. **The fat one on the slate.** A fattened fish that is made the specimen of the day is written on the slate as "tank-fattened", and its plate tips a little more.
 113. **Light on the water.** The ripple on a tank is drawn live by the bar's map drawing: two faint bands that drift slowly across the water, brighter on a show tank with its lamp.
 114. **An empty tank says so.** A tank by a bar with no fish in it for a day gets a line in the bar's text and takes nothing from prices, but a diner who looks at it gives no half star for the tank either.

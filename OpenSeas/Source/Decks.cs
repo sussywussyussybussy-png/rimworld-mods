@@ -325,6 +325,8 @@ namespace OpenSeas
             }
             notes.Add("abilities and jumps from the sea reach decks past the hull (" + verbs + " attack kinds)");
             DeckAim.Patch(h, notes);
+            try { Flights.Patch(h, notes); } catch (Exception e) { Log.Warning("[Open Seas] aimed flights and teleports: " + e.Message); }
+            try { PrismAtSea.Patch(h, notes); } catch (Exception e) { Log.Warning("[Open Seas] last prism at sea: " + e.Message); }
             MethodInfo skipOk = AccessTools.Method(typeof(CompAbilityEffect_WithDest), "CanTeleportThingTo");
             if (skipOk != null) h.Patch(skipOk, null, new HarmonyMethod(typeof(Decks), "SkipOk_Post"));
             // And whatever flies there (jump packs, jump abilities, Hammerfall, any pawn flyer) lands on the deck.

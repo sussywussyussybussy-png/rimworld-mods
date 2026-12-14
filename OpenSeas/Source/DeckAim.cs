@@ -315,6 +315,10 @@ namespace OpenSeas
                     // A caster on a deck aiming at its own deck: that deck's own cell under the cursor, on that deck
                     // (the framework then draws the aim on the deck, and the cast happens on the caster's own map).
                     // At another ship's deck: the aimed-spot stand-in there (see AimOff).
+                    // A jump at another ship's deck aims at the sea under it, like a jump from the sea, and lands on the
+                    // deck (Decks.Respawn_Post): the deck's own cell, read by the jump as a cell of the sea, sent the
+                    // jumper to the sea's far corner and off the map (the user, 13 Dec).
+                    if (d != map && IsLeap(VerbOf(src))) { Remember(root, sea); AimOff(caster, src, root, sea, ref __result); return; }
                     if (d != map) { AimOff(caster, src, d, dc, ref __result); return; }
                     if (__result.IsValid && __result.Cell == dc) return;
                     __result = new LocalTargetInfo(dc);
@@ -363,6 +367,31 @@ namespace OpenSeas
 
         // Jumps (jump packs, jump abilities) are aimed like abilities: at a spot, within range, whatever the hull hides.
         static bool IsJump(Verb v) { return v is Verb_Jump || v is Verb_CastAbilityJump; }
+        static Verb VerbOf(ITargetingSource src) { try { return src == null ? null : src.GetVerb; } catch { return null; } }
+
+        // A jump of any kind: the game's own, or any mod's ability that leaps or jumps (Vanilla Psycasts Expanded's
+        // Power Leap is a Vanilla Expanded ability, not a jump verb): by the verb's, the ability's or its def's name.
+        static bool IsLeap(Verb v)
+        {
+            if (v == null) return false;
+            if (IsJump(v)) return true;
+            try
+            {
+                if (Leapy(v.GetType().Name)) return true;
+                FieldInfo af = AccessTools.Field(v.GetType(), "ability");
+                object ab = af == null ? null : af.GetValue(v);
+                if (ab == null) return false;
+                if (Leapy(ab.GetType().Name)) return true;
+                FieldInfo df = AccessTools.Field(ab.GetType(), "def");
+                Def def = df == null ? null : df.GetValue(ab) as Def;
+                return def != null && Leapy(def.defName);
+            }
+            catch { return false; }
+        }
+        static bool Leapy(string n)
+        {
+            return n != null && (n.IndexOf("Leap", StringComparison.OrdinalIgnoreCase) >= 0 || n.IndexOf("Jump", StringComparison.OrdinalIgnoreCase) >= 0);
+        }
 
         static int lineLogged = -9999;
         static void Line_Post(Verb __instance, IntVec3 root, LocalTargetInfo targ, ref ShootLine resultingLine, ref bool __result, bool ignoreRange)

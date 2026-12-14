@@ -2325,3 +2325,83 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-12, round 539: a longer bench, a longer queue (phase 2, parallel batch 9)
 - Design round 1654. With two waiting benches within six cells of a bar, its queue holds six instead of four: the first three wait at the nearer bench and the rest at the other, with bench tea poured wherever each waits (with numbered tickets on, only the first two sit, as before).
 - Files: Source/SushiBar.cs, Source/BarProgress.cs, Source/BarTables.cs Compiled clean.
+
+## 2026-12-12, round 540: the drunk glass flowers look dark (phase 2, parallel batch 10)
+- Design round 1645. A glass flower a light-eater aye-aye has drunk is now drawn dark until dawn: smoky glass, dimmed petals, a black cup with one glint (Building_PitGlassFlower, GlassFlowerDark art matching each lit twin).
+- Files: Source/PitLightEater.cs, Source/PitGlow.cs, Defs (Cesspit.xml OS_PitFeature_GlassFlower), Source/AudioGen/cloud/PitArt_LightEater.py, Textures/OpenSeas/Cesspit/Features/GlassFlowerDark/ Compiled clean.
+
+## 2026-12-12, round 541: the black maw's milk teeth and the tooth fairy (phase 2, parallel batch 10)
+- Design round 1646. When the black maw closes, the new teeth push out two or three old milk teeth beside the new rows (OS_PitMawMilkTooth, a small find).
+- Files: Source/PitMaw.cs, Defs (Pending_LightEater), Source/AudioGen/cloud/PitArt_LightEater.py, Textures/OpenSeas/Cesspit/PitMawMilkTooth.png Compiled clean.
+
+## 2026-12-12, round 542: the clockwork snail is heard ticking (phase 2, parallel batch 10)
+- Design round 1655. A diver within 10 cells of a clockwork snail still counting down hears it tick, a slow brass tick-tock (OS_Pit_SnailTick); in its last stretch it ticks fast (OS_Pit_SnailHurry), with a message once as it starts to hurry ("Out on the field the bells are very still.").
+- Files: Source/PitTricks.cs, Source/PitStir.cs, Defs (Pending_StirTricks), Source/AudioGen/cloud/PitStirTricksAudio.py, Sounds/OpenSeas/Cesspit/SnailTick*.wav, SnailHurry1.wav, SnailStop1.wav Compiled clean.
+
+## 2026-12-12, round 543: the snow crab march is heard and watched (phase 2, parallel batch 10)
+- Design round 1656. A diver near the marching snow crabs hears hundreds of legs pattering across the ice (OS_Pit_CrabMarch).
+- Files: Source/PitMarch.cs, Source/PitMapMemory.cs, Source/PitStir.cs, Defs (Pending_StirTricks), Source/AudioGen/cloud/PitStirTricksAudio.py, Sounds/OpenSeas/Cesspit/CrabMarch*.wav Compiled clean.
+
+## 2026-12-12, round 544: what the cesspit remembers, its own page (phase 2, parallel batch 10)
+- Design round 1657. The pit log window has a third tab, "Remembered": the pieces of the cesspit's history learned so far, each with a small grey note of how it was learned, by whom and on what day ("Made out, in the mosaics, by Ana, ..."), saved as PitLog.historyBy.
+- Files: Source/PitHistory.cs, Source/PitLog.cs Compiled clean.
+
+## 2026-12-12, round 545: pictures of what the cesspit remembers (phase 2, parallel batch 10)
+- Design round 1658. Each of the fourteen history pieces now has a little mosaic picture beside it on the "Remembered" page, laid in tiles with a terracotta border as if lifted from the drowned hall's floor (the town and its well, fish down the well, the first diver, the bell beside an empty chain, the bowed statues, the egg orchard's lilac hand, the open eye, the whirlpool off the white beach and the rest).
+- Files: Source/PitHistory.cs, Source/PitLog.cs, Source/AudioGen/cloud/PitArt_BiomesHistory.py, Textures/OpenSeas/Cesspit/History/ Compiled clean.
+
+## 2026-12-12, round 546: the fish rise to the rain (phase 2, parallel batch 10)
+- Design round 1659. In ordinary daytime rain on the cesspit's own sea (not snow, not a thunderstorm), the shallows' five fish come up to it: ripples where they rise, a small splash now and then and a glassy plink (OS_Pit_RainRise).
+- Files: Source/PitRainRise.cs, Source/PitHunt.cs, Source/PitShoreFishing.cs, Defs (Pending_Surface3) Compiled clean.
+
+## 2026-12-12, round 547: a rainbow into the cesspit (phase 2, parallel batch 10)
+- Design round 1660. When daytime rain stops on the cesspit's sea and the sky is bright again, one time in two (at most once a day) a rainbow stands over the crystal water for an hour, one foot on the sand and the other straight down the whirlpool, fading in and out.
+- Files: Source/PitRainbow.cs, Source/PitHunt.cs, Defs (Pending_Surface3), Source/AudioGen/cloud/PitArt_Surface3.py, Textures/OpenSeas/Cesspit/PitRainbow.png Compiled clean.
+
+## 2026-12-12, round 548: thin fish (phase 2, parallel batch 10)
+- Design round 1661. The other way from fat fish: a tank by the bar left unfed seven days running, while the bar is open, drops every fish stack in the tanks near the bar one specimen grade (ordinary and legendary are left alone; a look the lower grade cannot have goes plain, and fattened fish lose their fat).
+- Files: Source/SushiBar.cs Compiled clean.
+
+## 2026-12-12, round 549: the spotless year (phase 2, parallel batch 10)
+- Design round 1662. At the fourth clean bill inside a year with no fine between, an "A spotless year" letter comes, and until the next fine a long wait costs a quarter star less ("though a house with a spotless year behind it is given some patience"; not at banquets or with the host rattled).
+- Files: Source/SushiBar.cs, Source/BarCertificate.cs, Source/AudioGen/cloud/PitArt_SushiBar.py, Textures/OpenSeas/Cooking/CertificateRibbon.png Compiled clean.
+
+## 2026-12-12, round 550: the lamprey's ring (phase 2, parallel batch 10)
+- Design round 1665. The first time a pitch lamprey comes off a diver it leaves a ring of small pale tooth marks on the torso for good (OS_PitLampreyRing, harmless), with a message.
+- Files: Source/PitScars.cs, Source/PitLamprey.cs, Defs (Pending_ScarsThoughts) Compiled clean.
+
+## 2026-12-12, round 551: moods from the deep, looked over (phase 2, parallel batch 10)
+- Design round 1666. Seen moods now need a diver awake with working eyes (the general dive thoughts, the looking-glass arowana and everything through PitThoughts.Near); the stockpot donkey's smell still reaches a blind or sleeping diver.
+- Files: Source/PitThoughts.cs, Source/PitKitchen.cs, Defs (Pending_ScarsThoughts) Compiled clean.
+
+## 2026-12-12, round 552: the bends on the Surface button, and the ears popping (phase 2, parallel batch 10)
+- Design round 1667. On layer 3 or deeper, the Surface button's description names the divers who would get the bends if the party came up now, and how many seconds more on the layer lets the pressure out (or that everyone has lingered long enough).
+- Files: Source/PitBends.cs, Source/CesspitDive.cs, Source/PitHunt.cs Compiled clean.
+
+## 2026-12-12, round 553: the crownfish's favour (phase 2, parallel batch 10)
+- Design round 1668. When a crownfish's look finds a diver worth keeping, it now also lets fall one of its gold-tipped spines at their feet with a few sparks, and the diver keeps it (OS_PitCrownSpine, a curio); a diver is only looked at once in their life.
+- Files: Source/PitCrown.cs, Defs (Pending_CrownBends2), Source/AudioGen/cloud/PitArt_CrownBends2.py, Textures/OpenSeas/Cesspit/PitCrownSpine.png Compiled clean.
+
+## 2026-12-12, round 554: the leedsichthys goes over (phase 2, parallel batch 10)
+- Design round 1669. At night on the fossil bed a diver near the leedsichthys may hear the water going through it like wind through a barn (OS_Pit_LeedsPass, a low slow rush with the beat of the gill covers, at most once an hour).
+- Files: Source/PitFossils.cs, Defs (Pending_Creatures2), Source/AudioGen/cloud/PitAudio_Creatures2.py, Sounds/OpenSeas/Cesspit/LeedsPass*.wav Compiled clean.
+
+## 2026-12-12, round 555: the trilobites moult (phase 2, parallel batch 10)
+- Design round 1670. By day on the fossil bed a wild trilobite now and then creeps out of its old shell, leaving it on the floor with a "*crick*" (OS_PitTrilobiteMoult, a small curio, at most two a visit); the first time on a visit a message says it left the shell whole, down to the eyes, and empty.
+- Files: Source/PitFossils.cs, Defs (Pending_Creatures2), Source/AudioGen/cloud/PitArt_Creatures2.py, Textures/OpenSeas/Cesspit/PitTrilobiteMoult.png Compiled clean.
+
+## 2026-12-12, round 556: a word from a regular (phase 2, parallel batch 10)
+- Design round 1671. While the host is rattled and at their post, a regular seated at the bar says something kind ("Rough day? You're doing fine"), and the host is steadied for the rest of the night: the extra half star for a rattled long wait is not charged, and the bar's pane says who steadied them.
+- Files: Source/SushiBar.cs, Defs (Pending_SushiBar14) Compiled clean.
+
+## 2026-12-12, round 557: the apprentice steps in (phase 2, parallel batch 10)
+- Design round 1672. When the host is rattled and the bar has an apprentice, the other of the two takes the night's first long wait themselves if they are fit and near: that wait costs only the normal stars, without the rattled half star, and the review says who took it over.
+- Files: Source/SushiBar.cs Compiled clean.
+
+## 2026-12-12, round 558: the pearled pearlfish sleeps in the bedroom (phase 2, parallel batch 10)
+- Design round 1675. A pearled pearlfish set down indoors in a room with a bed sleeps along with whoever sleeps there: each colonist asleep in a bed in that room gets "slept by the pearled pearlfish" (OS_PitThought_SleptByPearlfish, +2, renewed while they sleep; "I slept like that too.
+- Files: Source/PitPearledPearlfishSleep.cs, Defs (Cesspit.xml OS_PitPearledPearlfish, Pending_HomeFinds3) Compiled clean.
+
+## 2026-12-12, round 559: the kettle egg cases keep their warmth (phase 2, parallel batch 10)
+- Design round 1676. The kettle octopus's empty egg cases, glued to a flake of black vent stone still warm from the hottest crack, give off about a torch's heat at home, so a cold room is a little less cold (CompPitKettleEggCases).
+- Files: Source/PitKettleEggWarmth.cs, Defs (Cesspit.xml OS_PitKettleEggCases) Compiled clean.
