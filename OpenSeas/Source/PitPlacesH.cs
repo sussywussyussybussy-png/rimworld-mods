@@ -3129,6 +3129,36 @@ namespace OpenSeas
                     if (!G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 500) still 6% bare, out on the open flesh. Four and five cells from a vein, where neither the clots nor
+            // the ripples go, the pale puckered scar tissue of old hurts the heart has healed over (ScarTissue); and further
+            // out, here and there, a long cut closed with black stitches, neat, the knots all on one side: the physician's
+            // work, or somebody's (OldSutures). Flat, never on a vein, never crowding anything already down
+            ThingDef scarD = F("ScarTissue"), sutD = F("OldSutures");
+            for (int z = 9; scarD != null && sutD != null && z < p.H - 7; z += 5)
+                for (int x = 9; x < p.W - 7; x += 5)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || p.Solid(c) || p.Middle(c) || c.GetTerrain(p.map) != p.main) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 1.5f)) continue;
+                    int veinAt = 99;
+                    bool crowd = false;
+                    for (int dx = -6; dx <= 6; dx++)
+                        for (int dz = -6; dz <= 6; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map)) { crowd = true; continue; }
+                            int dd = Mathf.Max(Mathf.Abs(dx), Mathf.Abs(dz));
+                            if (dd <= 1 && q.GetEdifice(p.map) != null) crowd = true;
+                            if (q.GetTerrain(p.map) == blood && dd < veinAt) veinAt = dd;
+                        }
+                    if (crowd || veinAt < 2) continue;
+                    ThingDef what;
+                    if (veinAt >= 4 && veinAt <= 5) { if (!Chance(0.45f)) continue; what = scarD; }
+                    else if (veinAt > 5) { if (!Chance(0.08f)) continue; what = sutD; }
+                    else continue;
+                    if (!G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the open eye

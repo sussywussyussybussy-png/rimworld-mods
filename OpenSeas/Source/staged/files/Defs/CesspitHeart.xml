@@ -263,4 +263,33 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 500 (PitPlacesH.HeartLayout): the open flesh between the veins. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ScarTissue</defName>
+    <label>scar tissue</label>
+    <description>Pale puckered scar tissue in the flesh of the floor, shiny and drawn tight, where something hurt the heart long ago and it healed over. The beat comes up through it a little out of step with the rest.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ScarTissue</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_OldSutures</defName>
+    <label>old sutures</label>
+    <description>A long cut in the flesh of the floor, closed with black stitches, small and even, every knot tied off on the same side. It has healed well. Somebody did this with care, down here, to the heart of the sea, and then went away.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/OldSutures</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
 </Defs>
