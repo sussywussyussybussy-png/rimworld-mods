@@ -9497,4 +9497,17 @@
     </stages>
   </ThoughtDef>
 
+  <ThoughtDef>
+    <defName>OS_TheHedgesBerries</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>berries from the hedge far off</label>
+        <description>My name is on the label of the children's jar at the bar, and this year there are berries in it off a hedge far away, grown from a cutting of the little bush by the window, grown from a seed of a berry of the bush by the door that I picked from. They sent them back for us. It tasted of three bushes.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
