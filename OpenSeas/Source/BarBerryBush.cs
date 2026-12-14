@@ -62,6 +62,13 @@
 // child at all if none of them is left). The next time they are served it is put on their plate: SecondStars better,
 // and OS_TheTravellersBerry (+3, two days); a message (secondGiven, "osSecondGiven"). The pane shows the pot, and then
 // the second bush by the window. ErrorOnce 81241585.
+// THE TRAVELLER'S NOTE ANSWERED (14 Dec, backlog 405): when the first berry off the little bush has been given, the child
+// it went to writes back to the traveller, and the host gives the letter to the next trader (noteSent, "osNoteSent").
+// HomeDays later (homeDay, "osHomeDay"), after dark, the traveller comes home for one night (homeNight, "osHomeNight"; a
+// message): their ribbon is retied over the old one (seen again this year, no longer faded), they sit by the window
+// beside the little bush their seed made, and the host stands the bar a round of berry cups from both bushes. Everyone
+// served that night has one: HomeStars better, and OS_TheTravellerHome (+3, a day); homeCups counts them. Once a bar.
+// The pane says so. ErrorOnce 81241606.
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -103,6 +110,12 @@ namespace OpenSeas
         public int travelLeft = -1, potDue = -1, bearDue = -1;
         public bool potTook, secondGiven;
         int travelDay = -1;        // the last day the traveller's chance was tried (not saved)
+        public const int HomeDays = 15;      // THE TRAVELLER'S NOTE ANSWERED (backlog 405)
+        public const float HomeStars = 0.2f;
+        public const string HomeMemory = "OS_TheTravellerHome";
+        public bool noteSent;
+        public int homeDay = -1, homeNight = -1, homeCups;
+        readonly List<string> homeServed = new List<string>();      // who has had tonight's round (not saved)
         public int harvestYear = -1, harvestJar, harvestCups;
         public string harvestNames;
         public List<string> bushPickers = new List<string>();
@@ -149,6 +162,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref bearDue, "osBearDue", -1);
             Scribe_Values.Look(ref secondFor, "osSecondFor");
             Scribe_Values.Look(ref secondGiven, "osSecondGiven", false);
+            Scribe_Values.Look(ref noteSent, "osNoteSent", false);      // THE TRAVELLER'S NOTE ANSWERED (backlog 405)
+            Scribe_Values.Look(ref homeDay, "osHomeDay", -1);
+            Scribe_Values.Look(ref homeNight, "osHomeNight", -1);
+            Scribe_Values.Look(ref homeCups, "osHomeCups", 0);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (birthdayGiven == null) birthdayGiven = new List<string>();
@@ -194,6 +211,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lantern left lit: " + e, 81241557); }
             try { CuttingTravels(); }      // THE CUTTING GOES TRAVELLING (backlog 402)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cutting goes travelling: " + e, 81241585); }
+            try { TravellerHome(); }      // THE TRAVELLER'S NOTE ANSWERED (backlog 405)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the traveller's note answered: " + e, 81241606); }
             if (!Spawned || cuttingDue < 0 || GenDate.DaysPassed < cuttingDue) return;
             cuttingDue = -1;
             string who = cuttingFrom ?? "someone";
@@ -282,6 +301,8 @@ namespace OpenSeas
             string s = BirthdayBerryOnly(diner, ref stars);
             try { s += TravellersBerry(diner, ref stars); }      // THE CUTTING GOES TRAVELLING (backlog 402)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cutting goes travelling: " + e, 81241585); }
+            try { s += HomeRound(diner, ref stars); }      // THE TRAVELLER'S NOTE ANSWERED (backlog 405)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the traveller's note answered: " + e, 81241606); }
             return s;
         }
 
@@ -422,9 +443,51 @@ namespace OpenSeas
             ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(SecondMemory);
             if (t != null && diner.needs != null && diner.needs.mood != null) diner.needs.mood.thoughts.memories.TryGainMemory(t);
             MoteMaker.ThrowText(diner.DrawPos, Map, "*the traveller's berry*", new Color(0.9f, 0.3f, 0.45f), 3f);
-            Messages.Message(diner.LabelShort + " has been given the first berry off the little bush by the window of " + Label + ", the one grown from " + travelFrom + "'s seed, on a saucer of its own, and told whose it was.",
+            noteSent = true;      // THE TRAVELLER'S NOTE ANSWERED (backlog 405)
+            homeDay = GenDate.DaysPassed + HomeDays;
+            Messages.Message(diner.LabelShort + " has been given the first berry off the little bush by the window of " + Label + ", the one grown from " + travelFrom + "'s seed, on a saucer of its own, and told whose it was. Afterwards they wrote " + travelFrom + " a letter at the counter, to say so, and the host has given it to the next trader going that way.",
                 new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
             return ", and with it, on a saucer of its own, the first berry off the little bush by the window, grown from the seed " + travelFrom + " sent from far off, kept back for them";
+        }
+
+        // THE TRAVELLER'S NOTE ANSWERED (backlog 405): the traveller comes home for one night
+        bool HomeTonight()
+        {
+            if (homeNight < 0 || !Spawned) return false;
+            int day = GenDate.DaysPassed, hour = GenLocalDate.HourOfDay(Map);
+            return (day == homeNight && hour >= LanternHour) || (day == homeNight + 1 && hour < 6);
+        }
+
+        void TravellerHome()
+        {
+            if (!Spawned || !noteSent || homeNight >= 0 || homeDay < 0 || travelFrom == null) return;
+            if (GenDate.DaysPassed < homeDay || GenLocalDate.HourOfDay(Map) < LanternHour) return;
+            homeNight = GenDate.DaysPassed;
+            homeServed.Clear();
+            int year = GenLocalDate.Year(Map);
+            int i = bushRibbons.IndexOf(travelFrom);
+            bool retied = false;
+            if (i >= 0)
+            {
+                while (ribbonSeen.Count <= i) ribbonSeen.Add(-1);
+                ribbonSeen[i] = year;
+                ribbonFaded.Remove(travelFrom);
+                retied = true;
+            }
+            MoteMaker.ThrowText(DrawPos + new Vector3(0f, 0f, 1f), Map, "*" + travelFrom + " is home*", new Color(0.9f, 0.3f, 0.45f), 4f);
+            Messages.Message(travelFrom + " has come home to " + Label + " for one night, with the child's letter in their pocket" + (retied ? ", and has tied a new ribbon on the berry bush by the door, over their old one" : "") + ". They are sitting by the window beside the little bush their seed made, and the host is standing the whole bar a round of berry cups tonight, a berry off each bush in every cup.",
+                new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        string HomeRound(Pawn diner, ref float stars)
+        {
+            if (diner == null || !HomeTonight() || homeServed.Contains(diner.LabelShort)) return "";
+            homeServed.Add(diner.LabelShort);
+            homeCups++;
+            stars = Mathf.Min(5f, stars + HomeStars);
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(HomeMemory);
+            if (t != null && diner.needs != null && diner.needs.mood != null) diner.needs.mood.thoughts.memories.TryGainMemory(t);
+            return ", and a berry cup on the house, a berry off each bush, because " + travelFrom + " was home for the night and sitting by the window beside the little bush";
         }
 
         // a child picking on the bush's birthday is told whose ribbons those are; the first each year asks for one
@@ -651,7 +714,7 @@ namespace OpenSeas
                 sb.AppendLine(potDue >= 0 ? "In a pot on the counter, the seed of a berry " + travelFrom + " sent from a bush of their own, far off."
                     : !potTook ? "On the counter, an empty pot: " + travelFrom + "'s seed did not come up."
                     : bearDue >= 0 ? "By the window, a little second berry bush grown from " + travelFrom + "'s seed; not bearing yet."
-                    : secondGiven ? "By the window, the little second berry bush grown from " + travelFrom + "'s seed. Its first berry has been given."
+                    : secondGiven ? "By the window, the little second berry bush grown from " + travelFrom + "'s seed. Its first berry has been given." + (homeNight >= 0 ? " " + travelFrom + " came home for a night and sat beside it (" + homeCups + " berry cups stood)." : noteSent ? " A letter has gone to " + travelFrom + " by trader." : "")
                     : "By the window, the little second berry bush grown from " + travelFrom + "'s seed. Its first berry waits in a saucer for " + (secondFor ?? "the next child") + ".");
         }
     }

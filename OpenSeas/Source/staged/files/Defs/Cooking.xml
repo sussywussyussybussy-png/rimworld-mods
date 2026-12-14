@@ -9471,4 +9471,17 @@
     </stages>
   </ThoughtDef>
 
+  <ThoughtDef>
+    <defName>OS_TheTravellerHome</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the traveller came home</label>
+        <description>The one who sent the berry from far off came home to the bar for a night and sat by the window beside the little bush. The host stood everyone a berry cup, a berry off each bush. It felt like the whole bar had come home.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
