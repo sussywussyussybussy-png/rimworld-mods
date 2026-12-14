@@ -188,6 +188,7 @@ namespace OpenSeas
         public List<PitLeviathanRecord> records = new List<PitLeviathanRecord>();
         public List<string> barServed = new List<string>();        // PitLeviathanDishes: "bar id:leviathan", served once
         public List<string> hunts = new List<string>();            // A HUNTER OF THE DEEP (PitSlayer.cs): "colonist id:leviathan", each slaying's slayer
+        public List<string> masterStock = new List<string>();      // THE STOCK POT THAT NEVER EMPTIES (PitDeepBowl.cs): leviathan keys, in the order their bones went in
         public PitLeviathans(Game g) { }
         public static PitLeviathans Get { get { return Current.Game == null ? null : Current.Game.GetComponent<PitLeviathans>(); } }
 
@@ -208,9 +209,11 @@ namespace OpenSeas
             Scribe_Collections.Look(ref records, "osPitLeviathans", LookMode.Deep);
             Scribe_Collections.Look(ref barServed, "osPitLeviathanBarServed", LookMode.Value);
             Scribe_Collections.Look(ref hunts, "osPitLeviathanHunts", LookMode.Value);
+            Scribe_Collections.Look(ref masterStock, "osPitLeviathanMasterStock", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && records == null) records = new List<PitLeviathanRecord>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && barServed == null) barServed = new List<string>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && hunts == null) hunts = new List<string>();
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && masterStock == null) masterStock = new List<string>();
         }
     }
 

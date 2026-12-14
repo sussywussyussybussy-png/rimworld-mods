@@ -6539,6 +6539,10 @@ Backlog 355 (PitDeepBowl.cs). A diner served any bowl of the leviathan stock, at
 
 Backlog 319 (Regulars.Together in BarProgress.cs; BarWorld.toldPairs, saved; the call in SushiBar.cs after the lapsed regulars' return). WORD OF THE LAPSED now remembers who told whom ("told id:teller id"). When the told regular is next served, if the one who told them is on the same map, alive and about, they take the stool beside them: half a star (TogetherStars), "on the stool beside <teller>, who had told them to come"; and the teller, served at any bar the same day, gets the same half star once, "on the stool beside <told>, whom they had told about the place". The pair is forgotten when the told one next eats, together or not. The first time, a message. Not at a feast. ErrorOnce 81241295. Not tested in game.
 
+### Cloud bar round (14 Dec), the stock pot that never empties
+
+Backlog 358 (PitDeepBowl.Pot; PitLeviathans.masterStock, saved). Whenever a bowl of the leviathan stock is served, the bones of each leviathan in it go into the pit counter's master stock, once each, in order; every bowl after that remembers all of them, so a bowl made from one leviathan counts every leviathan in the pot for the bowl of the deep (three), the first tastes and the slayer's bowl. A message when new bones go in (once the pot holds more than one). From five, every bowl is the legendary stock: LegendStars (0.3) more, halved when carried up, and the review says how many leviathans deep it is; the first time, a message. ErrorOnce 81241300. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6965,7 +6969,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 355. ~~**The slayer's bowl.**~~ Done 14 Dec (cloud), not halved when carried up: it is the slayer's tongue, not the bar's. When a leviathan's slayer is served a bowl of the deep with that leviathan's bones in it, they taste which fat is theirs: a quarter star more, a line in the review, and a good memory.
 356. **The patient's bowl.** (Was 354, made smaller.) The bowl of the deep can be carried to a colonist in a medical bed as a meal by whoever is tending them; eaten in bed it gives the warmth and a little faster healing (a day's hediff); once a day.
 357. **The bowl at the graveside.** A bowl of the stock with the bones of a leviathan in it, set on the grave of the colonist who slew it, at the anniversary: the bar's name rises a little and everyone who sees it remembers them.
-358. **The stock pot that never empties.** The pit counter keeps a master stock going: each time a new leviathan falls and its bones go in, the stock gets one step deeper (a bowl of it remembers every leviathan ever added), up to a cap; after five, the bowl is legendary.
+358. ~~**The stock pot that never empties.**~~ Done 14 Dec (cloud): the bones go in when a bowl is served, not made, and the legendary bowl is a third of a star better. The pit counter keeps a master stock going: each time a new leviathan falls and its bones go in, the stock gets one step deeper (a bowl of it remembers every leviathan ever added), up to a cap; after five, the bowl is legendary.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

@@ -23,6 +23,14 @@
 // whatever else, a line in the review naming it, and a good memory (OS_Bar_SlayersBowl, +4, a day). If they slew more
 // than one that went in, the review names all of them, but the stars are the same. The first time, a message.
 // ErrorOnce 81241290.
+//
+// THE STOCK POT THAT NEVER EMPTIES (14 Dec, backlog 358). The pit counter keeps a master stock going
+// (PitLeviathans.masterStock, saved): the bones of every leviathan in a bowl that is served go into it, once each, in
+// the order they went in, and every bowl after that remembers all of them, so a bowl made from one leviathan's bones
+// counts every leviathan in the pot, for the bowl of the deep, the first tastes and the slayer's bowl alike. A
+// leviathan going in for the first time: a message. Once Legend have gone in, every bowl is the legendary stock:
+// LegendStars more (and, carried up, Up of that), and the review says how many it remembers. The first time, a message.
+// ErrorOnce 81241300.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -35,9 +43,10 @@ namespace OpenSeas
     {
         public const string BowlDef = "OS_PitDeepBowl", WarmthDef = "OS_PitDeepBowlWarmth";
         public const float DeepChance = 0.4f, FullStars = 0.6f, ThinStars = 0.15f, Up = 0.5f, SlayerStars = 0.25f;
-        public const int Needs = 3;
+        public const int Needs = 3, Legend = 5;
+        public const float LegendStars = 0.3f;
         public const string SlayerThought = "OS_Bar_SlayersBowl";
-        static bool told, upTold, slayerTold;
+        static bool told, upTold, slayerTold, legendTold;
 
         public static float Serve(Building_SushiBar bar, Pawn diner, float stars, ref string why)
         {
@@ -45,7 +54,11 @@ namespace OpenSeas
             bool up = bar.def.defName != PitBar.BarDef;                                    // carried up out of the pit to another bar
             Thing b = bar.InReach(BowlDef);
             if (b == null || !Rand.Chance(DeepChance)) return stars;
-            List<PitLeviathan> on = PitLeviathanDishes.InSlainOrder(PitLeviathanDishes.OnBoard(b));
+            List<PitLeviathan> on = PitLeviathanDishes.OnBoard(b);
+            string pot = "";
+            try { on = Pot(bar, on, ref pot); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stock pot that never empties: " + e, 81241300); }
+            on = PitLeviathanDishes.InSlainOrder(on);
             Thing one = b.stackCount > 1 ? b.SplitOff(1) : b;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
             string first = "";
@@ -53,6 +66,18 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the leviathan stock's first taste: " + e, 81241283); }
             float k = up ? Up : 1f;
             float mine = 0f;
+            if (on.Count >= Legend)
+            {
+                mine += LegendStars * k;
+                first += "; the legendary stock, the pit counter's pot that has never been emptied, " + on.Count + " leviathans deep: you can taste every one of them, one after another, like reading a list of the dead";
+                if (!legendTold)
+                {
+                    legendTold = true;
+                    Messages.Message("The pit counter's master stock now remembers " + on.Count + " leviathans: " + PitLeviathanDishes.Names(PitLeviathanDishes.InSlainOrder(on)) + ". " + diner.LabelShort + " was brought a bowl of it, and the counter went quiet. It is legendary now: every bowl from the pot is better, wherever it is served, and people will talk about it as long as the pot is kept going.",
+                        new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
+            first += pot;
             try { mine = Slayer(diner, on, ref first); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the slayer's bowl: " + e, 81241290); }
             if (up)
@@ -83,6 +108,27 @@ namespace OpenSeas
                 Messages.Message(diner.LabelShort + " was brought the bowl of the deep at " + bar.Label + ": a stock of the bones of " + PitLeviathanDishes.Names(on) + ", simmered a day at the pit counter, amber, with three colours of fat on it that would not run together. One bowl, and the cold went out of them, and the aches, and the shake in their hands, all at once. It will last them the day.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
             }
             return stars + FullStars * k + mine;
+        }
+
+        // ---- the stock pot that never empties: the bowl's bones go into the master stock, and the bowl remembers it all
+        static List<PitLeviathan> Pot(Building_SushiBar bar, List<PitLeviathan> on, ref string why)
+        {
+            PitLeviathans g = PitLeviathans.Get;
+            if (g == null) return on;
+            if (g.masterStock == null) g.masterStock = new List<string>();
+            List<PitLeviathan> added = new List<PitLeviathan>();
+            for (int i = 0; i < on.Count; i++)
+                if (!g.masterStock.Contains(on[i].Key)) { g.masterStock.Add(on[i].Key); added.Add(on[i]); }
+            List<PitLeviathan> all = new List<PitLeviathan>();
+            for (int i = 0; i < g.masterStock.Count; i++)
+                for (int k = 0; k < PitLeviathan.All.Count; k++)
+                    if (PitLeviathan.All[k].Key == g.masterStock[i] && !all.Contains(PitLeviathan.All[k])) all.Add(PitLeviathan.All[k]);
+            int remembered = all.Count - on.Count;
+            if (remembered > 0) why += "; and it remembered " + remembered + " more, from the pot at the pit counter that has never been emptied";
+            if (added.Count > 0 && all.Count > 1)
+                Messages.Message("The bones of " + PitLeviathanDishes.Names(added) + " have gone into the pit counter's master stock, which is never emptied: every bowl of it now remembers " + all.Count + " leviathans" + (all.Count >= Legend ? "." : ", and after " + Legend + " it will be legendary."),
+                    new LookTargets(bar), MessageTypeDefOf.NeutralEvent, false);
+            return all;
         }
 
         // ---- the slayer's bowl: the diner struck the last blow on one of the leviathans in it
