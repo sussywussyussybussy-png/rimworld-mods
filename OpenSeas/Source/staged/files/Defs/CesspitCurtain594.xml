@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 594 of the perfect cesspit: the glowing curtain's fallen whale, squid egg masses, sunk diving bells and lost lamps (PitPlacesH.cs, the end of CurtainLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallenWhale</defName>
+    <label>fallen whale</label>
+    <description>Far out in the open water between the curtains, where no chain comes down, a whale that died somewhere far above has come to rest on the floor: its ribs stand up out of the silt in two curved rows, its skull a little way off, and the bones are furred white and orange with the mats and the bone-eating worms that live off them, which glow a faint green in the dark. A whale fall feeds the deep for fifty years. Taken apart: the bones, and the oil in them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallenWhale</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.4,3.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(110,220,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SquidEggMass</defName>
+    <label>squid egg mass</label>
+    <description>A sausage of clear jelly as long as a diver, drifted down from the curtains and lying on the floor between them, packed full of thousands of squid eggs, each one with a tiny squid curled inside it and each squid with its own faint violet light, so the whole thing glows from within like a lamp made of frogspawn. They hatch all at once, a cloud of them, and go up into the curtain. Taken apart: the jelly.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SquidEggMass</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(190,120,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SunkDiveBell</defName>
+    <label>sunk diving bell</label>
+    <description>An old brass diving bell lying on its side just under the curtain, beside where a parting was. It came down through the parting on its cable as the parting closed, and the chains took the cable, and the bell came the rest of the way on its own. Its little round window is still lit from inside, a lamp nobody has turned off, and there is nobody in it. Taken apart: brass and iron, and the bell's air pump.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SunkDiveBell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.9,1.9)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,200,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LostLamp</defName>
+    <label>lost lamp</label>
+    <description>A diver's hand lamp lying on the floor under the curtain, still burning, its beam going off sideways along the silt at nothing. Look up from it and you will find, somewhere in the chains above, the diver who dropped it. Taken apart: the lamp's fuel and its works.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LostLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,220,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

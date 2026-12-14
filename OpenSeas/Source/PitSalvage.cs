@@ -553,6 +553,10 @@ namespace OpenSeas
             { "ChimeSpire",     new[] { Y("OS_PitGlass", 2, 3), Y("Cloth", 1, 1) } },
             { "StagRubbing",    new[] { Y("OS_PitGlass", 1, 1) } },
             { "DroppedPane",    new[] { Y("OS_PitGlass", 2, 4) } },
+            { "FallenWhale",    new[] { Y("Chemfuel", 4, 8), Y("BlocksMarble", 2, 3) } },                           // round 594: the glowing curtain's whale fall, egg masses, diving bell and lost lamps
+            { "SquidEggMass",   new[] { Y("InsectJelly", 3, 6) } },
+            { "SunkDiveBell",   new[] { Y("Steel", 12, 20), Y("ComponentIndustrial", 1, 2) } },
+            { "LostLamp",       new[] { Y("ComponentIndustrial", 0, 1), Y("Chemfuel", 2, 4) } },
             { "LastWords",      new[] { Y("BlocksSlate", 8, 14), Y("Steel", 1, 2) } },
             { "SaltFont",         new[] { Y("OS_PitSalt", 12, 20) } },                           // round 567: the salt cathedral's furnishings
             { "SaltConfessional", new[] { Y("OS_PitSalt", 8, 14), Y("Steel", 1, 3) } },

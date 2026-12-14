@@ -170,6 +170,76 @@ namespace OpenSeas
                         Put(p, t, c.x, c.z);
                     }
             }
+            // (round 594) the floor under the open water: one whale fall, far out from any chain, the ribs standing out of
+            // the silt and lit by the mats that eat them; between the curtains, the jelly sausages of squid egg masses,
+            // drifted down and lying lit from inside; beside a parting's end, the diving bell that came down through it
+            // as it closed, on its side, its window still lit; and under the curtains where the caught divers hang, the
+            // hand lamps they dropped, still burning
+            {
+                ThingDef fallD = F("FallenWhale"), eggD = F("SquidEggMass"), bellD = F("SunkDiveBell"), lampD = F("LostLamp");
+                List<IntVec3> laid594 = new List<IntVec3>();
+                Func<IntVec3, float, bool> apart594 = delegate(IntVec3 c, float r)
+                {
+                    foreach (IntVec3 o in laid594) if (o.InHorDistOf(c, r)) return false;
+                    return true;
+                };
+                Func<IntVec3, int, float> chainNear = delegate(IntVec3 c, int r)
+                {
+                    float best = 99f;
+                    for (int dx = -r; dx <= r; dx++)
+                        for (int dz = -r; dz <= r; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map)) continue;
+                            Building e = q.GetEdifice(p.map);
+                            if (e != null && e.def == chain) best = Mathf.Min(best, Mathf.Sqrt(dx * dx + dz * dz));
+                        }
+                    return best;
+                };
+                Func<IntVec3, ThingDef, int, bool> fits594 = delegate(IntVec3 c, ThingDef d, int m)
+                {
+                    return d != null && G_Open(p, c) && !p.Middle(c) && c.DistanceToEdge(p.map) >= 8 && !c.InHorDistOf(p.mid, p.keep + 8f) && c.GetEdifice(p.map) == null && G_Room(p, d, c, m) && G_Joined(p, c, 60);
+                };
+                for (int t = 0; t < 300 && fallD != null; t++)
+                {
+                    IntVec3 c = new IntVec3(Rand.RangeInclusive(12, p.W - 12), 0, Rand.RangeInclusive(12, p.H - 12));
+                    if (!fits594(c, fallD, 2) || chainNear(c, 7) < 7f) continue;
+                    Put(p, fallD, c.x, c.z);
+                    if (c.GetEdifice(p.map) != null) { laid594.Add(c); break; }
+                }
+                int eggs = Rand.RangeInclusive(3, 5);
+                for (int t = 0; t < 600 && eggs > 0 && eggD != null; t++)
+                {
+                    IntVec3 c = new IntVec3(Rand.RangeInclusive(10, p.W - 10), 0, Rand.RangeInclusive(10, p.H - 10));
+                    if (!fits594(c, eggD, 1) || !apart594(c, 14f)) continue;
+                    float near = chainNear(c, 6);
+                    if (near < 3f || near > 6f) continue;
+                    Put(p, eggD, c.x, c.z);
+                    if (c.GetEdifice(p.map) != null) { laid594.Add(c); eggs--; }
+                }
+                partings.Shuffle();
+                int bells = Chance(0.5f) ? 2 : 1;
+                foreach (IntVec3 c0 in partings)
+                {
+                    if (bells <= 0 || bellD == null) break;
+                    for (int t = 0; t < 10; t++)
+                    {
+                        IntVec3 c = c0 + new IntVec3(Rand.RangeInclusive(-3, 3), 0, -Rand.RangeInclusive(2, 4));
+                        if (!fits594(c, bellD, 1) || !apart594(c, 20f)) continue;
+                        Put(p, bellD, c.x, c.z);
+                        if (c.GetEdifice(p.map) != null) { laid594.Add(c); bells--; break; }
+                    }
+                }
+                int lamps = Rand.RangeInclusive(2, 4);
+                foreach (IntVec3 c0 in under)
+                {
+                    if (lamps <= 0 || lampD == null) break;
+                    IntVec3 c = c0 + new IntVec3(Rand.RangeInclusive(-1, 1), 0, -Rand.RangeInclusive(0, 1));
+                    if (!fits594(c, lampD, 0) || !apart594(c, 10f)) continue;
+                    Put(p, lampD, c.x, c.z);
+                    if (c.GetEdifice(p.map) != null) { laid594.Add(c); lamps--; }
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the brine lake
