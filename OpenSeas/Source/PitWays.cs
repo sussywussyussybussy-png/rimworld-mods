@@ -725,6 +725,10 @@ namespace OpenSeas
             { "Fish_Pit_PigletSquid", Curious }, // grin
             { "Fish_Pit_NoblePen", Curious }, // for your gloves
             { "Fish_Pit_Mirrorbelly", Curious }, // smile
+            { "Fish_Pit_Tonguefish", Curious },  // a coin in the crack
+            { "Fish_Pit_Halosaur", Curious },    // a long stillness
+            { "Fish_Pit_Flapjack", Curious },    // a cool hand
+            { "Fish_Pit_Lancetfish", Curious },  // bite back
             { "Fish_Pit_RainbowRunner", Curious }, // this way
             { "Fish_Pit_Belemnite", Curious }, // draw
             { "Fish_Pit_Brittlestar", Curious }, // that one

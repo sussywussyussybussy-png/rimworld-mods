@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LXXIII (PitStratumLifeLXXIII.cs, 14 Dec): a fifth creature by night for the unbottom, the leviathan's road, the hollow moon and the black maw. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Tonguefish</defName>
+    <label>tonguefish</label>
+    <description>A tonguefish of the unbottom: the deepest flatfish there is, a pale little sole the shape of a tongue, both its small eyes crowded onto one side of its head and its fins running all the way round its body into a pointed tail. It lies flat in the cracks between the slabs, and when a diver comes it slides out and leaves them what it was lying on. Sweet, and gone in a bite.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Tonguefish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Halosaur</defName>
+    <label>halosaur</label>
+    <description>A halosaur of the leviathan's road: a long pale eel-like fish as long as a leg, with a pointed snout overhanging a small mouth, a row of tiny lights along its flank, and a body that tapers back and back into a tail as fine as a thread. It swims head-down along the trench the great thing wears, as if it had always been following it, and it keeps still beside a worn-out diver until they have rested. Soft, white and a little oily.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Halosaur</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Flapjack</defName>
+    <label>flapjack</label>
+    <description>A flapjack of the hollow moon: a little orange octopus as flat and soft as a pancake, its eight short arms webbed all the way to the tips into one round skirt, two small fins on top of it like ears and two dark eyes between them. It settles on the grey dust like a dropped glove, and over a diver's worst fresh cut like a cool hand. Jelly-soft; better left alone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Flapjack</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Lancetfish</defName>
+    <label>lancetfish</label>
+    <description>A lancetfish of the black maw: a long thin silver fish as long as a person, with a tall sail of a fin running most of the length of its back and a long mouth full of fangs, two of them longer than the rest like daggers. It eats its own kind. It squares up to a diver among the teeth of the maw and snaps at them until they snap back. Its flesh is watery and nobody eats it twice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Lancetfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>11.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>

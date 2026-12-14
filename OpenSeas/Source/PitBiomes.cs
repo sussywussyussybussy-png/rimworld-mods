@@ -113,7 +113,7 @@ namespace OpenSeas
                 A("Fish_Pit_Twinfish", "Fish_Pit_PaleSole", "Fish_Pit_Lookdown", "Fish_Pit_Cutlassfish", "Fish_Pit_SilverDollar"), A("Fish_Pit_Glassjaw", "Fish_Pit_MirrorStar", "Fish_Pit_Reflection", "Fish_Pit_Moony", "Fish_Pit_Mirrorbelly")),
             // Fish_Pit_UnbottomWyrm is an unbottom gorgonopsid since redesign 58 (9 Dec): it was a sea serpent like the rime serpent.
             new PitBiome(8, 0, "Unbottom", "the unbottom", "There is no bottom. Each hole opens on another floor of black stone and dark water, a little heavier than the last.",
-                A("Fish_Pit_Crownfish", "Fish_Pit_Drifter", "Fish_Pit_Cookiecutter", "Fish_Pit_Snailfish", "Fish_Pit_Pelagothuria"), A("Fish_Pit_StarlessEel", "Fish_Pit_UnbottomWyrm", "Fish_Pit_VampireSquid", "Fish_Pit_GiantAmphipod")),
+                A("Fish_Pit_Crownfish", "Fish_Pit_Drifter", "Fish_Pit_Cookiecutter", "Fish_Pit_Snailfish", "Fish_Pit_Pelagothuria"), A("Fish_Pit_StarlessEel", "Fish_Pit_UnbottomWyrm", "Fish_Pit_VampireSquid", "Fish_Pit_GiantAmphipod", "Fish_Pit_Tonguefish")),
             // ---- the deeper layers' summer, autumn and winter (round 539; their own life, rounds 540 and 541)
             // Fish_Pit_VeilJelly is a veil gossamer worm and Fish_Pit_CloakSquid a cloak spectral bat since redesign 59 (9 Dec).
             new PitBiome(5, 1, "Curtain", "the glowing curtain", "Open black water hung with living chains of violet light, let down from somewhere far above and swaying, though nothing moves the water.",
@@ -143,13 +143,13 @@ namespace OpenSeas
                 A("Fish_Pit_CometCrab", "Fish_Pit_SeaAngel", "Fish_Pit_MeteorSnail", "Fish_Pit_Stargazer", "Fish_Pit_Ratfish"), A("Fish_Pit_StarWhale", "Fish_Pit_NebulaEel", "Fish_Pit_Constellation", "Fish_Pit_SeaFirefly", "Fish_Pit_Brittlestar")),
             // Fish_Pit_BoneScorpion is a bone giant petrel since redesign 67 (9 Dec), a petrel-fish with wing-fins since redraw 562.
             new PitBiome(8, 1, "Leviathan", "the leviathan's road", "A trench worn through the stone by something enormous that still passes along it, with the bones of what it has eaten on either side.",
-                A("Fish_Pit_BoneScorpion", "Fish_Pit_Pilotfish", "Fish_Pit_Remora", "Fish_Pit_WhaleLouse", "Fish_Pit_Osedax"), A("Fish_Pit_Leviathan", "Fish_Pit_SpiderCrab", "Fish_Pit_BlackSwallower", "Fish_Pit_BaskingShark")),
+                A("Fish_Pit_BoneScorpion", "Fish_Pit_Pilotfish", "Fish_Pit_Remora", "Fish_Pit_WhaleLouse", "Fish_Pit_Osedax"), A("Fish_Pit_Leviathan", "Fish_Pit_SpiderCrab", "Fish_Pit_BlackSwallower", "Fish_Pit_BaskingShark", "Fish_Pit_Halosaur")),
             // Fish_Pit_MoonSpider is a silver moonrat and Fish_Pit_CraterCrab a crater lugworm since redesign 68 (9 Dec).
             new PitBiome(8, 2, "Hollow", "the hollow moon", "A pale floor of fine grey dust, pitted with craters, under black water. It looks like the moon, and it is quieter than anywhere.",
-                A("Fish_Pit_MoonSpider", "Fish_Pit_DustBear", "Fish_Pit_CraterCrab", "Fish_Pit_CirclePuffer", "Fish_Pit_TripodFish"), A("Fish_Pit_MoonJelly", "Fish_Pit_Moonfish", "Fish_Pit_Earthshine", "Fish_Pit_Flounder")),
+                A("Fish_Pit_MoonSpider", "Fish_Pit_DustBear", "Fish_Pit_CraterCrab", "Fish_Pit_CirclePuffer", "Fish_Pit_TripodFish"), A("Fish_Pit_MoonJelly", "Fish_Pit_Moonfish", "Fish_Pit_Earthshine", "Fish_Pit_Flounder", "Fish_Pit_Flapjack")),
             // Fish_Pit_MawNewt is a maw solifuge and Fish_Pit_ToothHermit a tooth fangblenny since redesign 69 (9 Dec).
             new PitBiome(8, 3, "Maw", "the black maw", "Teeth as tall as people stand out of the floor in rows, curving inwards, and the water is warm, as if something were breathing it.",
-                A("Fish_Pit_MawNewt", "Fish_Pit_ToothCleaner", "Fish_Pit_TongueBiter", "Fish_Pit_Mouthbrooder", "Fish_Pit_SabretoothFish"), A("Fish_Pit_Gulper", "Fish_Pit_Viperfish", "Fish_Pit_ToothHermit", "Fish_Pit_PelicanEel")),
+                A("Fish_Pit_MawNewt", "Fish_Pit_ToothCleaner", "Fish_Pit_TongueBiter", "Fish_Pit_Mouthbrooder", "Fish_Pit_SabretoothFish"), A("Fish_Pit_Gulper", "Fish_Pit_Viperfish", "Fish_Pit_ToothHermit", "Fish_Pit_PelicanEel", "Fish_Pit_Lancetfish")),
             // ---- below the unbottom (round 554): one of these, at random, on every floor past layer 8, all year
             // Fish_Pit_SkyRay is a sky flying snake, Fish_Pit_CloudWhale a cloud ankylosaurus, Fish_Pit_StormEel a storm deinonychus and Fish_Pit_RainJelly a rain pitohui since redesign 70 (9 Dec). Redraw 565 (14 Dec) made the cloud ankylosaurus a cloud-knobbed boxfish with paddles and a club in its tail fin, and the storm deinonychus an eel-raptor with a feather-fin and sickle spines on its pelvic fins.
             new PitBiome(9, -1, "DrownedSky", "the drowned sky", "The floor is white and soft as cloud, and the water above it is lit pale blue as if there were a sky up there after all. Things fly here.",
