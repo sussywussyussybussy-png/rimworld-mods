@@ -9537,6 +9537,19 @@
   </ThoughtDef>
 
   <ThoughtDef>
+    <defName>OS_TheLettersCameHome</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>something came back from the far house</label>
+        <description>We sent all the letters back to the far house in a bundle with a ribbon on. Today a trader brought something back from their hedge, pressed, in a fold of paper with nothing written on it. The host pinned it up on its own where the letters were. Nothing written on it. They didn't need to.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
     <defName>OS_TheTravellersChild</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>

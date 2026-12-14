@@ -273,6 +273,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the two houses' children write: " + e, 81241694); }
             try { PenFriendTick(); }      // THE PEN FRIEND COMES (BarChildrensLetters.cs, backlog 421)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pen friend comes: " + e, 81241711); }
+            try { LettersHomeTick(); }      // THE LETTERS GO HOME (BarChildrensLetters.cs, backlog 423)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the letters go home: " + e, 81241729); }
             if (!Spawned || cuttingDue < 0 || GenDate.DaysPassed < cuttingDue) return;
             cuttingDue = -1;
             string who = cuttingFrom ?? "someone";
@@ -369,6 +371,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the two houses' children write: " + e, 81241694); }
             try { s += PenFriendStory(diner, ref stars); }      // THE PEN FRIEND COMES (backlog 421)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pen friend comes: " + e, 81241711); }
+            try { s += LettersHomeStory(diner, ref stars); }      // THE LETTERS GO HOME (backlog 423)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the letters go home: " + e, 81241729); }
             return s;
         }
 

@@ -17,6 +17,17 @@
 // that evening hears some of it and goes home with the story in their review (PenStars better). Each reader's pen friend
 // comes once (penCame). The pane names those whose pen friends have come. Saved per bar (osLetterReaders, osPenCame,
 // osPenNames, osPenDay, osPenFor, osPenYear). ErrorOnce 81241711.
+//
+// THE LETTERS GO HOME (14 Dec, backlog 423). When one of the grown readers whose pen friend came is gone (dead, or no
+// longer one of the colony anywhere), the host takes down every letter pinned behind the counter, ties them in a bundle
+// with a ribbon, and in the early evening (PenFrom to PenTo o'clock, one check in PenOdds) sends them back to the far
+// house by a trader going that way, with one last letter on top written by the bar's newest reader if a child of the
+// colony who has read one out is still a child, else by the host (a message; letHomeFor, letHomeWriter, letHomeBundle). No more
+// letters come after that, and no more pen friends. The next season, in the day (KidsLetterFrom to KidsLetterTo, one
+// check in KidsLetterOdds), a trader leaves a pressed thing from the far hedge with no letter at all, and the host pins it
+// up alone where the bundle was (letHomeReturn): every reader of the colony still here has OS_TheLettersCameHome (+4,
+// three days), and every diner served that day is told what it is (LetHomeStars better). The pane says so ever after.
+// Saved per bar (osHomeFor, osHomeWriter, osHomeBundle, osHomeKey, osHomeReturn, osHomeDay). ErrorOnce 81241729.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -42,6 +53,10 @@ namespace OpenSeas
         public List<string> penNames = new List<string>();
         public int penDay = -1, penYear = -1;
         public string penFor;
+        public const float LetHomeStars = 0.1f;
+        public const string LetHomeMemory = "OS_TheLettersCameHome";
+        public string letHomeFor, letHomeWriter, letHomeReturn;
+        public int letHomeBundle, letHomeKey = -1, letHomeDay = -1;
 
         void LettersExpose()
         {
@@ -56,6 +71,12 @@ namespace OpenSeas
             Scribe_Values.Look(ref penDay, "osPenDay", -1);
             Scribe_Values.Look(ref penFor, "osPenFor");
             Scribe_Values.Look(ref penYear, "osPenYear", -1);
+            Scribe_Values.Look(ref letHomeFor, "osHomeFor");      // THE LETTERS GO HOME (backlog 423)
+            Scribe_Values.Look(ref letHomeWriter, "osHomeWriter");
+            Scribe_Values.Look(ref letHomeBundle, "osHomeBundle", 0);
+            Scribe_Values.Look(ref letHomeKey, "osHomeKey", -1);
+            Scribe_Values.Look(ref letHomeReturn, "osHomeReturn");
+            Scribe_Values.Look(ref letHomeDay, "osHomeDay", -1);
             if (kidsPressed == null) kidsPressed = new List<string>();
             if (kidsReaders == null) kidsReaders = new List<int>();
             if (penCame == null) penCame = new List<int>();
@@ -72,7 +93,7 @@ namespace OpenSeas
 
         void LettersTick()
         {
-            if (!Spawned || jarChildDay < 0 || GenDate.DaysPassed <= jarChildDay || travelFrom == null) return;
+            if (!Spawned || jarChildDay < 0 || GenDate.DaysPassed <= jarChildDay || travelFrom == null || letHomeFor != null) return;
             int season = BarProgress.SeasonIndex(Map);
             if (season < 0) return;
             int key = GenLocalDate.Year(Map) * 4 + season;
@@ -121,7 +142,7 @@ namespace OpenSeas
 
         void LettersPane(StringBuilder sb)
         {
-            if (kidsLetters <= 0) return;
+            if (kidsLetters <= 0) { HomePane(sb); return; }
             string[] one = { "flower", "leaf", "berry", "budded twig" }, many = { "flowers", "leaves", "berries", "budded twigs" };
             int[] n = new int[4];
             for (int i = 0; i < kidsPressed.Count; i++)
@@ -131,12 +152,13 @@ namespace OpenSeas
             sb.AppendLine("Pinned behind the counter, " + kidsLetters + " letter" + (kidsLetters == 1 ? "" : "s") + " from the children of " + (travelFrom ?? "the far house") + "'s house, pressed in them " + NameList(parts) + " off their hedge."
                 + (kidsReadBy != null ? " The last was read out to the bar by " + kidsReadBy + "." : kidsLetterDay == GenDate.DaysPassed ? " Today's waits for the first child at the bar to read it out." : "")
                 + (penNames.Count > 0 ? " Grown, " + NameList(penNames) + " " + (penNames.Count == 1 ? "has" : "have") + " had a pen friend from the far house come to sit with them under the letters." : ""));
+            HomePane(sb);
         }
 
         // THE PEN FRIEND COMES (backlog 421): the summer a child who read a letter out is grown, one who wrote to them comes
         void PenFriendTick()
         {
-            if (!Spawned || kidsReaders.Count == 0 || travelFrom == null) return;
+            if (!Spawned || kidsReaders.Count == 0 || travelFrom == null || letHomeFor != null) return;
             if (BarProgress.SeasonIndex(Map) != 1) return;     // summer
             int year = GenLocalDate.Year(Map);
             if (penYear == year) return;
@@ -171,6 +193,77 @@ namespace OpenSeas
             if (diner.LabelShort == penFor)
                 return ", and they hardly ate it, for talking: the one who wrote to them all those years sat beside them under the pinned letters, and the old letters were laid out between them, and they kept picking one up and reading a line of it aloud and the two of them laughing";
             return ", and at the end of the counter all evening " + penFor + " sat with a young one from " + (travelFrom ?? "the far house") + "'s house who wrote to them as a child, their old letters laid out between them, reading bits out and laughing; everyone at the bar heard some of it, and it went home with them";
+        }
+
+        // THE LETTERS GO HOME (backlog 423): a grown reader whose pen friend came is gone, and the letters go back
+        void LettersHomeTick()
+        {
+            if (!Spawned || travelFrom == null) return;
+            if (letHomeFor == null)
+            {
+                if (penCame.Count == 0 || kidsLetters <= 0) return;
+                var here = new HashSet<int>();
+                foreach (Pawn p in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists) here.Add(p.thingIDNumber);
+                string gone = null;
+                for (int i = 0; i < penCame.Count; i++)
+                    if (!here.Contains(penCame[i])) { gone = i < penNames.Count ? penNames[i] : "one of them"; break; }
+                if (gone == null) return;
+                int hour = GenLocalDate.HourOfDay(Map);
+                if (hour < PenFrom || hour > PenTo || !Rand.Chance(1f / PenOdds)) return;
+                string writer = null;
+                List<Pawn> cols = Map.mapPawns.FreeColonistsSpawned;
+                for (int i = kidsReaders.Count - 1; i >= 0 && writer == null; i--)
+                    for (int j = 0; j < cols.Count; j++)
+                        if (cols[j].thingIDNumber == kidsReaders[i] && cols[j].DevelopmentalStage == DevelopmentalStage.Child) { writer = cols[j].LabelShort; break; }
+                letHomeFor = gone;
+                letHomeWriter = writer;
+                letHomeBundle = kidsLetters;
+                int season = BarProgress.SeasonIndex(Map);
+                letHomeKey = GenLocalDate.Year(Map) * 4 + Mathf.Max(0, season);
+                MoteMaker.ThrowText(DrawPos, Map, "*the letters go home*", new Color(0.9f, 0.85f, 0.7f), 4f);
+                Messages.Message("With " + gone + " gone, the host has taken down all " + kidsLetters + " of the letters pinned behind the counter at " + Label + ", every one with its pressed thing still in it, and tied them up in a bundle with a ribbon, and given them to a trader going " + travelFrom + "'s way this evening to take back to the far house. "
+                    + (writer != null ? "On top is one last letter, written at the counter this afternoon by " + writer + ", the newest of the bar's readers, very carefully, in their best hand." : "On top is one last letter, written by the host, short.")
+                    + " There is a pale square on the wall where they were.",
+                    new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            if (letHomeReturn != null) return;
+            int s = BarProgress.SeasonIndex(Map);
+            if (s < 0) return;
+            int key = GenLocalDate.Year(Map) * 4 + s;
+            if (key == letHomeKey) return;
+            int h = GenLocalDate.HourOfDay(Map);
+            if (h < KidsLetterFrom || h > KidsLetterTo || !Rand.Chance(1f / KidsLetterOdds)) return;
+            letHomeReturn = KidsPressed[s];
+            letHomeDay = GenDate.DaysPassed;
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(LetHomeMemory);
+            var readers = new List<string>();
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+            {
+                if (!kidsReaders.Contains(p.thingIDNumber)) continue;
+                readers.Add(p.LabelShort);
+                if (t != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(t);
+            }
+            MoteMaker.ThrowText(DrawPos, Map, "*no letter*", new Color(0.9f, 0.85f, 0.7f), 4f);
+            Messages.Message("A trader from " + travelFrom + "'s way left something at " + Label + " today for the bar: " + letHomeReturn + ", in a fold of paper with nothing written on it at all. The host has pinned it up on its own in the middle of the pale square where the letters were."
+                + (readers.Count > 0 ? " " + NameList(readers) + ", who read the letters out once, stood looking at it a long time." : ""),
+                new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // every diner served on the day it comes is told what the pressed thing on the wall is
+        string LettersHomeStory(Pawn diner, ref float stars)
+        {
+            if (diner == null || letHomeDay < 0 || GenDate.DaysPassed != letHomeDay || letHomeReturn == null || !Spawned) return "";
+            stars = Mathf.Min(5f, stars + LetHomeStars);
+            return ", and asked what the one pressed thing was, pinned up alone in the middle of a pale square on the wall behind the counter, and the host told them about the letters, and where they had gone, and that this had come back today with no letter at all, and that none was needed";
+        }
+
+        void HomePane(StringBuilder sb)
+        {
+            if (letHomeFor == null) return;
+            sb.AppendLine("The letters from " + (travelFrom ?? "the far house") + "'s house went home, " + letHomeBundle + " of them in a bundle with a ribbon, when " + letHomeFor + " was gone"
+                + (letHomeWriter != null ? ", with a last letter from " + letHomeWriter + " on top." : ".")
+                + (letHomeReturn != null ? " Pinned alone where they were, " + letHomeReturn + ", that came back with no letter." : ""));
         }
     }
 }
