@@ -1207,6 +1207,28 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Room(p, what, m, 0) || !G_Joined(p, c, 60) || !G_Joined(p, m, 60)) continue;
                     Put(p, what, c.x, c.z); Put(p, what, m.x, m.z);
                 }
+            // (round 535) still a twenty-fifth bare, out past the ripples: on the mirror, empty gilt frames laid flat on it,
+            // framing nothing but the floor's own reflection, by someone who wanted to keep a piece of it; out on the glass
+            // sand, the silvered plates the first mirror-makers used, gone black with tarnish. In pairs across the seam, or
+            // one on the seam itself; wherever nothing stands within five cells of either
+            ThingDef frameD = F("EmptyFrames"), plateD = F("TarnishedPlates");
+            for (int sz = 6; frameD != null && plateD != null && sz < p.H - 6; sz += 4)
+                for (int sx = 6; sx <= cx + 2; sx += 4)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-1, 1), 0, sz + Rand.RangeInclusive(-1, 1));
+                    if (c.x >= cx - 3) c = new IntVec3(cx, 0, c.z);                 // on the seam: one, its own reflection
+                    IntVec3 m = new IntVec3(2 * cx - c.x, 0, c.z);
+                    if (!p.In(c) || !p.In(m) || c.DistanceToEdge(p.map) < 7 || m.DistanceToEdge(p.map) < 7) continue;
+                    if (p.Middle(c) || p.Middle(m) || p.Solid(c) || p.Solid(m) || c.GetEdifice(p.map) != null || m.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 4f) || (p.V(c) - p.MidV).magnitude < 40f) continue;
+                    TerrainDef t = c.GetTerrain(p.map);
+                    if (t != m.GetTerrain(p.map) || (t != p.main && t != p.lo)) continue;
+                    if (H_Near(p, c, 5) > 0 || H_Near(p, m, 5) > 0 || !Chance(0.7f)) continue;
+                    ThingDef what = t == p.main ? frameD : plateD;
+                    if (!G_Room(p, what, c, 0) || !G_Room(p, what, m, 0) || !G_Joined(p, c, 60) || !G_Joined(p, m, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                    if (m != c) Put(p, what, m.x, m.z);
+                }
         }
 
         // ---------------------------------------------------------------- the prism caves

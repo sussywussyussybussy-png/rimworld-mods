@@ -643,6 +643,8 @@ namespace OpenSeas
             { "CabinetCards",   new[] { Y("Cloth", 0, 1), Y("Gold", 0, 1) } },                   // round 523: portraits never collected, the gold off the names
             { "VigilCandles",   new[] { Y("Chemfuel", 0, 1) } },                                  // round 524: the vigil's candle stubs, the wax
             { "FacedownMirrors", new[] { Y("Silver", 1, 2), Y("OS_PitGlass", 0, 1) } },        // round 524: hand mirrors laid face down, their silver backs
+            { "EmptyFrames",    new[] { Y("WoodLog", 1, 2), Y("Gold", 0, 1) } },                   // round 535: gilt frames laid on the mirror, framing nothing
+            { "TarnishedPlates", new[] { Y("Silver", 1, 3) } },                                 // round 535: the first mirror-makers' silvered plates, tarnished
             { "SurveyProbes",   new[] { Y("Steel", 3, 6), Y("ComponentIndustrial", 0, 1) } },    // round 519: an old survey's probe and its box
             { "NetFloats",      new[] { Y("OS_PitGlass", 2, 4), Y("Cloth", 1, 2) } },            // round 521: glass floats in their nets, the underside
             { "HangingLines",   new[] { Y("Cloth", 1, 2), Y("Steel", 0, 1) } },                  // round 521: somebody's fishing line, let down

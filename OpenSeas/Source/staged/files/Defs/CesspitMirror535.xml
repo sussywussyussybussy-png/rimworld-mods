@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 535 (14 Dec): the mirror floor's empty frames and tarnished plates (PitPlacesH.cs, MirrorLayout). -->
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_EmptyFrames</defName>
+    <label>empty frames</label>
+    <description>Gilt picture frames laid flat on the mirror floor with no glass and no picture in them, so that each one frames nothing but a piece of the floor's own reflection: the dark water overhead, and whoever leans over it. Someone wanted to keep a piece. On the other side of the seam, the same frames, laid the same way. Taken up: a little wood, and gold leaf off the mouldings.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/EmptyFrames</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TarnishedPlates</defName>
+    <label>tarnished plates</label>
+    <description>Square plates of silvered copper half sunk in the glass sand, the kind the first mirror-makers polished before anyone knew how to put silver behind glass, gone black with tarnish in rainbows at the edges. Rubbed with a thumb, a patch of one still shows a face. Taken up: silver.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TarnishedPlates</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+</Defs>
