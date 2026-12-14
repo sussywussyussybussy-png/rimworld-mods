@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LXIX (PitStratumLifeLXIX.cs, 14 Dec): a fifth creature by night for the brine vents, the lava gardens, the tar pits and the sulphur springs. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_VentCrab</defName>
+    <label>brine vent crab</label>
+    <description>A brine vent crab of the brine vents: a ghost-white crab the width of a palm, stained rust-red about the legs from the vent chimneys it lives on. It picks at the chimneys' crust for the bacteria in it and leaves the metal; at night it brings the nuggets down and sets them at divers' feet. Sweet white meat in the claws.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_VentCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CinderBlenny</defName>
+    <label>cinder blenny</label>
+    <description>A cinder blenny of the lava gardens: a little charcoal blenny freckled with ember-orange, with frilled horns over its big eyes, that lives in a hole in warm black glass and looks out of it at everything. It shows a tired diver to a warm hollow in the glass beside its hole and watches them doze. Barely a mouthful.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CinderBlenny</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SeepSnailfish</defName>
+    <label>seep snailfish</label>
+    <description>A seep snailfish of the tar pits: a soft, pale-pink snailfish like a tadpole made of jelly, with little black eyes and a sucker on its belly, that lives where the cold seeps come up beside the tar. It clings to the glove of a diver who is low and will not let go for a long while. Watery meat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SeepSnailfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SpringNudibranch</defName>
+    <label>spring nudibranch</label>
+    <description>A spring nudibranch of the sulphur springs: a sea slug as long as a finger, sulphur-yellow with white edges and a fringe of orange plumes down its back, that grazes the yellow crusts. Its mucus is warm and smells of the springs, and takes the edge off an ache; it crawls onto divers in pain. Do not eat it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SpringNudibranch</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SeepSnailfish</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a snailfish held on</label>
+        <description>A little pink snailfish stuck itself to my glove down by the tar and would not let go, for the longest time. Like a child holding a hand. I don't know why that helped, but it did.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <HediffDef>
+    <defName>OS_PitNudibranchBalm</defName>
+    <label>nudibranch balm</label>
+    <description>A spring nudibranch went slowly over the worst of the hurt, leaving a warm mucus that smells of the sulphur springs. It takes the edge off the ache.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.92, 0.3)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>15000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.6</painFactor>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>
