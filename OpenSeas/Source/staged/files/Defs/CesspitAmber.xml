@@ -122,4 +122,45 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 485: the ResinSeeps's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ResinSeepsLit</defName>
+    <label>resin seep, glowing</label>
+    <description>A resin seep at night: the pool glows from inside, a deep warm amber like a coal under ash, brightest where the bubbles stand in it, and the gnats caught in it show black against the light. Whatever lights it is down in the old forest under the stone. Taken apart: now and then a bead hard enough to keep, still warm.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ResinSeepsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,170,60,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 485: the FernPrints's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FernPrintsLit</defName>
+    <label>fern prints, foxfire in them</label>
+    <description>The fern prints at night: a faint green foxfire has come up in the lines of the old fronds, every leaflet and every curled head drawn in cold light on the dark stone, as if the ferns remembered growing. The beetles pressed with them stay dark. Taken apart: nothing. They are in the floor.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FernPrintsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(150,255,140,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

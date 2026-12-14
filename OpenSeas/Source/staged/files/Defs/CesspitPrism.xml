@@ -120,4 +120,24 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 485: the SplitGeodes's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SplitGeodesLit</defName>
+    <label>split geodes, glowing</label>
+    <description>The split geodes at night: the crystal points inside them glow violet, each hollow a little cup of light on the chamber floor, throwing its colours up over the grey stone of its own shell. Taken apart: crystal, and now and then a piece of green stone worth keeping.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SplitGeodesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(200,140,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

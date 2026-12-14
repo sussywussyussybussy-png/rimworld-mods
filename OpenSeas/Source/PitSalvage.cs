@@ -597,6 +597,7 @@ namespace OpenSeas
             { "SaltStalagmitesLit", new[] { Y("OS_SeaSalt", 1, 2) } },                            // round 343: its night twin
             { "AmberPineStump", new[] { Y("WoodLog", 1, 3), Y("Jade", 0, 1) } },             // round 342: the amber trench's old forest
             { "ResinSeeps",     new[] { Y("Jade", 0, 1) } },                                   // round 484: a bead hard enough to keep
+            { "ResinSeepsLit", new[] { Y("Jade", 0, 1) } },                                     // round 485: its night twin
             { "AmberPineStumpLit", new[] { Y("WoodLog", 1, 3), Y("Jade", 0, 1) } },           // round 343: its night twin
             { "ShearedTeeth",   new[] { Y("Steel", 2, 4) } },                                    // round 344: the clockworks' fallen teeth
             { "FallenJewel",    new[] { Y("Gold", 1, 2), Y("Jade", 0, 1) } },                   // round 344: a jewel bearing (Jade for the stone)
@@ -1011,6 +1012,7 @@ namespace OpenSeas
             { "CrystalShards", new[] { Y("OS_PitGlass", 1, 3) } },                                       // round 476: the prism caves
             { "CrystalShardsLit", new[] { Y("OS_PitGlass", 1, 3) } },                                     // round 479: its night twin
             { "SplitGeodes",   new[] { Y("OS_PitGlass", 0, 2), Y("Jade", 0, 1) } },                         // round 476: lined with crystal
+            { "SplitGeodesLit", new[] { Y("OS_PitGlass", 0, 2), Y("Jade", 0, 1) } },                         // round 485: its night twin
             { "RejectLenses",  new[] { Y("OS_PitGlass", 2, 3) } },                                       // round 476: spoilt at the grinder
             { "LostInPool",    new[] { Y("Silver", 1, 4), Y("Cloth", 0, 1) } },                             // round 477: the lido's pools
             { "DroppedTowels", new[] { Y("Cloth", 1, 2) } },                                             // round 477: round the pools
