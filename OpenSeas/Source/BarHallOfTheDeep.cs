@@ -44,7 +44,14 @@
 // the map, a new diner (one who has heard none of the stories yet) at the bar is told the first story not by the teller
 // but by them, at the counter; the teller sits on their stool and listens, and corrects nothing (ToldBackStars instead of
 // ToldStars; the story counts as heard). The first time at each bar, a message, and the one telling remembers it
-// (OS_Bar_TheStoryToldBack). Kept as "ToldBack:<bar>:<id>".
+// (OS_Bar_TheStoryToldBack). Kept as "ToldBack:<bar>:<id>", and the night and name as "ToldBackOn:<bar>:<id>:<day>:<name>".
+//
+// THE STOOL KEPT (backlog 432, 14 Dec): once the one who first told a story back at a bar is gone from the colony (dead,
+// or gone off, no longer among its free colonists anywhere), their stool at the counter is kept empty on the anniversary
+// of the night they first told it. That night the first newcomer at the bar is told the first story by the teller, as
+// before, but facing the empty stool, and is sat beside it (StoolStars instead of ToldStars; the story counts as heard).
+// The first such night each year, a message and the teller remembers it (OS_Bar_TheStoolKept). Kept as
+// "StoolKept:<bar>:<year>".
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -55,9 +62,9 @@ namespace OpenSeas
 {
     public static class BarHallOfTheDeep
     {
-        public const float HallStars = 0.3f, HallEach = 0.1f, HallCap = 1.5f, HallFame = 1f, WholeFame = 3f, HookStars = 0.05f, HookFame = 1f, ChalkStars = 0.05f, ChalkFame = 1f, ToldStars = 0.05f, AskedStars = 0.15f, ToldBackStars = 0.1f;
+        public const float HallStars = 0.3f, HallEach = 0.1f, HallCap = 1.5f, HallFame = 1f, WholeFame = 3f, HookStars = 0.05f, HookFame = 1f, ChalkStars = 0.05f, ChalkFame = 1f, ToldStars = 0.05f, AskedStars = 0.15f, ToldBackStars = 0.1f, StoolStars = 0.15f;
         public const int ChalkFrom = 17;
-        public const string ToldThought = "OS_Bar_TellsTheDeep", AskedThought = "OS_Bar_TheStoryAskedFor", ToldBackThought = "OS_Bar_TheStoryToldBack";
+        public const string ToldThought = "OS_Bar_TellsTheDeep", AskedThought = "OS_Bar_TheStoryAskedFor", ToldBackThought = "OS_Bar_TheStoryToldBack", StoolThought = "OS_Bar_TheStoolKept";
         public const int HallFrom = 3;
         static readonly int[] Milestones = { 3, 5, 8, 12, 16, 20, 25, 30, 40 };
         static string[] trophies;
@@ -310,6 +317,23 @@ namespace OpenSeas
                     return;
                 }
                 PitLeviathan l = names[heard % names.Count];
+                string gone;
+                if (heard == 0 && StoolNight(g, bar, day, out gone))
+                {
+                    // THE STOOL KEPT: the anniversary of the night one now gone first told it back; told facing their empty stool
+                    SetHeard(g, bar, diner, 1, day, l.Key);
+                    stars += StoolStars;
+                    why += ", and was told " + l.Name + "'s story, the first of them, by " + teller.LabelShort + ", who told it facing the empty stool at the end of the counter, " + gone + "'s, kept empty tonight, a year to the night since " + gone + " first told it there; and was sat beside it";
+                    string key = "StoolKept:" + bar.thingIDNumber + ":" + year;
+                    if (!g.barServed.Contains(key))
+                    {
+                        g.barServed.Add(key);
+                        ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(StoolThought);
+                        if (t != null && teller.needs != null && teller.needs.mood != null) teller.needs.mood.thoughts.memories.TryGainMemory(t);
+                        Messages.Message("Nobody has sat on " + gone + "'s stool at " + bar.LabelCap + " tonight. It is a year to the night since " + gone + " first stood at the counter and told a newcomer the first of the leviathans' stories, and " + gone + " is gone now. A newcomer came in, and " + teller.LabelShort + " told them " + l.Name + "'s story, the first, the way " + gone + " told it, facing the empty stool, and sat the newcomer down beside it.", new LookTargets(teller), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                    return;
+                }
                 if (heard == 0)
                 {
                     // THE STORY TOLD BACK: one who put a teller right a year ago or more tells the new diner the first story
@@ -323,6 +347,7 @@ namespace OpenSeas
                         if (!g.barServed.Contains(key))
                         {
                             g.barServed.Add(key);
+                            g.barServed.Add("ToldBackOn:" + bar.thingIDNumber + ":" + back.thingIDNumber + ":" + day + ":" + back.LabelShort);
                             ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(ToldBackThought);
                             if (t != null && back.needs != null && back.needs.mood != null) back.needs.mood.thoughts.memories.TryGainMemory(t);
                             Messages.Message("A newcomer sat down at " + bar.LabelCap + " tonight, and it was not " + teller.LabelShort + " who told them the first of the leviathans' stories, " + l.Name + "'s, but " + back.LabelShort + ", standing at the counter, the way it was told to them. " + teller.LabelShort + " sat on " + back.LabelShort + "'s stool with a cup and listened to the whole of it, and did not correct a thing.", new LookTargets(back), MessageTypeDefOf.PositiveEvent, false);
@@ -376,6 +401,29 @@ namespace OpenSeas
                 }
             }
             return null;
+        }
+
+        // the anniversary of the night one who first told a story back here, now gone from the colony, first told it
+        static bool StoolNight(PitLeviathans g, Building_SushiBar bar, int day, out string gone)
+        {
+            gone = null;
+            string pre = "ToldBackOn:" + bar.thingIDNumber + ":";
+            for (int i = 0; i < g.barServed.Count; i++)
+            {
+                string k = g.barServed[i];
+                if (!k.StartsWith(pre, StringComparison.Ordinal)) continue;
+                string[] p = k.Substring(pre.Length).Split(new[] { ':' }, 3);
+                int id, first;
+                if (p.Length < 3 || !int.TryParse(p[0], out id) || !int.TryParse(p[1], out first)) continue;
+                if (day <= first || (day - first) % GenDate.DaysPerYear != 0) continue;
+                bool here = false;
+                foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                    if (c.thingIDNumber == id) { here = true; break; }
+                if (here) continue;
+                gone = p[2];
+                return true;
+            }
+            return false;
         }
 
         static bool Asked(PitLeviathans g, Building_SushiBar bar, Pawn diner, int year)

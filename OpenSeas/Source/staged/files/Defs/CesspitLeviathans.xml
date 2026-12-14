@@ -3098,6 +3098,19 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- The stool kept (BarHallOfTheDeep.cs, backlog 432). -->
+  <ThoughtDef>
+    <defName>OS_Bar_TheStoolKept</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the stool kept</label>
+        <description>A year to the night since they first told it back at the bar, and they're gone now. Nobody sat on their stool. I told the newcomer the first story the way they told it, facing the empty stool, and sat the newcomer down beside it.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <!-- The slayer's bowl (PitDeepBowl.cs, backlog 355). -->
   <ThoughtDef>
     <defName>OS_Bar_SlayersBowl</defName>
