@@ -222,7 +222,7 @@ namespace OpenSeas
             { "Fish_Pit_FlamboyantCuttle", new[] { 0.371f, 0.371f, 0.201f, 0.161f, 0.371f } },
             { "Fish_Pit_FlashbulbJelly", new[] { 0.777f, 0.777f, 0.777f, 0.777f, 0.777f } },
             { "Fish_Pit_Flashlightfish", new[] { 0.897f, 0.839f, 0.723f, 0.504f, 0.897f } },
-            { "Fish_Pit_Floater", new[] { 0.652f, 0.652f, 0.223f, 0.223f, 0.652f } },
+            { "Fish_Pit_Floater", new[] { 0.866f, 0.866f, 0.268f, 0.228f, 0.853f } },
             { "Fish_Pit_FloorwalkerShark", new[] { 1.000f, 1.000f, 0.295f, 0.344f, 1.000f } },
             { "Fish_Pit_FlourCuttle", new[] { 0.714f, 0.714f, 0.522f, 0.339f, 0.692f } },
             { "Fish_Pit_FoghornCod", new[] { 0.643f, 0.638f, 0.335f, 0.330f, 0.643f } },
