@@ -2872,6 +2872,53 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 582) the maw was all teeth and leavings, nothing alive in it but what swims through. Now: at the foot
+            // of some of the great teeth near the throat, a cleaning station, banded shrimp and a cleaner wrasse or two
+            // picking the tooth over, the way they do a moray's; and round the lip of the throat, a ring of the maw's own
+            // barbels, fleshy and pale, standing up out of the gum and leaning in toward the hole. Both lie flat and can be
+            // walked over, so neither shuts a way
+            ThingDef cleanD = F("CleaningStation"), barbD = F("LipBarbels");
+            if (cleanD != null)
+            {
+                List<IntVec3> roots = new List<IntVec3>();
+                for (int dx = -52; dx <= 52; dx++)
+                    for (int dz = -52; dz <= 52; dz++)
+                    {
+                        IntVec3 q = new IntVec3(p.mid.x + dx, 0, p.mid.z + dz);
+                        if (!q.InBounds(p.map) || !q.InHorDistOf(p.mid, 52f) || q.InHorDistOf(p.mid, 18f)) continue;
+                        Building e = q.GetEdifice(p.map);
+                        if (e != null && e.def == tooth) roots.Add(q);
+                    }
+                roots.Shuffle();
+                List<IntVec3> stations = new List<IntVec3>();
+                int wantC = Rand.RangeInclusive(6, 10);
+                foreach (IntVec3 r in roots)
+                {
+                    if (stations.Count >= wantC) break;
+                    bool apart = true;
+                    foreach (IntVec3 o in stations) if (o.InHorDistOf(r, 9f)) apart = false;
+                    if (!apart) continue;
+                    foreach (IntVec3 dd in GenAdj.CardinalDirections)
+                    {
+                        IntVec3 c = r + dd;
+                        if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null || !G_Joined(p, c, 60)) continue;
+                        GenSpawn.Spawn(cleanD, c, p.map);
+                        stations.Add(r);
+                        break;
+                    }
+                }
+            }
+            if (barbD != null)
+            {
+                int n = Rand.RangeInclusive(10, 14);
+                float b0 = Rand.Range(0f, 360f);
+                for (int k = 0; k < n; k++)
+                {
+                    IntVec3 c = (p.MidV + Vector3Utility.FromAngleFlat(b0 + k * 360f / n + Rand.Range(-6f, 6f)) * Rand.Range(13.6f, 15f)).ToIntVec3();
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null || !G_Joined(p, c, 60)) continue;
+                    GenSpawn.Spawn(barbD, c, p.map);
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the drowned sky

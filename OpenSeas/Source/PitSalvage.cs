@@ -745,6 +745,7 @@ namespace OpenSeas
             { "DigGrid",        new[] { Y("Steel", 1, 2), Y("Cloth", 0, 1) } },                     // round 527: the diggers' grid
             { "TraceFossils",   new[] { Y("BlocksSandstone", 1, 3) } },                          // round 527: tracks and burrows in the stone
             { "BittenOars",     new[] { Y("WoodLog", 1, 3) } },                                  // round 340: the black maw's lanes
+            { "CleaningStation", new[] { Y("Fish_Pit_BarberShrimp", 1, 2) } },                     // round 582: the black maw's cleaners
             { "BittenOarsLit", new[] { Y("WoodLog", 1, 3) } },                                    // round 343: its night twin
             { "SaltStalagmites", new[] { Y("OS_SeaSalt", 1, 2) } },                              // round 341: the salt cathedral's workings
             { "SaltStalagmitesLit", new[] { Y("OS_SeaSalt", 1, 2) } },                            // round 343: its night twin

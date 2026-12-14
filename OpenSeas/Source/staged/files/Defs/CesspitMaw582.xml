@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 582 of the perfect cesspit: the black maw's cleaning stations at the foot of the great teeth, and the barbels round the lip of the throat (PitPlacesH.cs, MawLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CleaningStation</defName>
+    <label>cleaning station</label>
+    <description>At the foot of one of the great teeth, where it comes up out of the gum, a cleaning station: a crowd of little banded shrimp, red and white, swaying on their long white feelers, and a cleaner wrasse or two, blue with a black stripe, dancing up and down the tooth and picking it over the way they pick over a moray's mouth. Whatever the maw is, they are not afraid of it. They will clean a diver's glove, too, if it is held still. Picked over: a few shrimp, sweet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CleaningStation</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0</fillPercent>
+    <passability>Standable</passability>
+    <statBases>
+      <Beauty>6</Beauty>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LipBarbels</defName>
+    <label>lip barbels</label>
+    <description>Round the lip of the throat, the maw's own barbels stand up out of the gum: fleshy, pale, as thick as an arm and twice as long, ringed faintly like a worm, and all of them leaning a little in toward the hole, the way a catfish's whiskers lean toward food. They taste the water. When a diver walks between them they turn, slowly, one after another, to follow. They cannot be cut: the blade turns on them like on a wet rope./description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LipBarbels</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0</fillPercent>
+    <passability>Standable</passability>
+    <statBases>
+      <Beauty>-2</Beauty>
+    </statBases>
+  </ThingDef>
+</Defs>
