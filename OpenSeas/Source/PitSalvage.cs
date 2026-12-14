@@ -1398,6 +1398,9 @@ namespace OpenSeas
             { "CakeStand",      new[] { Y("@snack", 2, 4), Y("Silver", 2, 6) } },
             { "BreadShelf",     new[] { Y("OS_PitDrownedLoaf", 0, 2), Y("WoodLog", 2, 4) } },
             { "FlourSacks",     new[] { Y("RawCorn", 4, 10) } },
+            { "BroodingStove",  new[] { Y("Steel", 4, 8) } },                                     // round 585: the egg orchard's heaters
+            { "ScareThief",     new[] { Y("Cloth", 2, 4), Y("Steel", 1, 3) } },                   // round 585: its scarecrows
+            { "CandlingBooth",  new[] { Y("Cloth", 4, 8), Y("WoodLog", 2, 4) } },                 // round 585: by the packing shed
             { "DoughMixer",     new[] { Y("Steel", 20, 35), Y("ComponentIndustrial", 1, 2) } },   // round 583: the drowned bakery's mixers
             { "FaggotStack",    new[] { Y("WoodLog", 3, 6) } },                                   // round 583: brushwood for the ovens
             { "BakersBarrow",   new[] { Y("WoodLog", 2, 4), Y("OS_PitDrownedLoaf", 1, 3) } },           // round 583: loaded for the morning round

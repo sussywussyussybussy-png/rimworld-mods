@@ -409,6 +409,16 @@ namespace OpenSeas
                 if (!p.Middle(bc) && !bc.InHorDistOf(p.mid, 7f)) Put(p, F("Bench"), bc.x, bc.z);
             }
             List<CellRect> keepOff = new List<CellRect> { shed.ExpandedBy(3) };
+            // (round 585) the candling booth by the packing shed, where the eggs were held up to a lamp to see what was
+            // in them before they were graded: a little black canvas booth, its flap tied back, a stool outside
+            ThingDef boothD = F("CandlingBooth");
+            for (int t = 0; t < 40 && boothD != null; t++)
+            {
+                IntVec3 bc = new IntVec3(shed.CenterCell.x + Rand.RangeInclusive(-14, 14), 0, door + (shedAt.z > p.mid.z ? -Rand.RangeInclusive(2, 6) : Rand.RangeInclusive(1, 5)));
+                if (Mathf.Abs(bc.x - shed.CenterCell.x) < 7 || !G_Room(p, boothD, bc, 1) || bc.InHorDistOf(p.mid, clearing + 2f)) continue;
+                PutBig(p, boothD, bc);
+                if (bc.GetEdifice(p.map) != null) { keepOff.Add(CellRect.CenteredOn(bc, 3)); break; }
+            }
             // the plots
             plots.Shuffle();
             for (int k = 0; k < plots.Count; k++)
@@ -418,6 +428,34 @@ namespace OpenSeas
                 else if (k == 2) E_Nest(p, r, tree, shells, keepOff);
                 else if (k == 3) E_Wild(p, r, tree, shells, keepOff);
                 else E_Rows(p, r, tree, shells, ladder, crate, keepOff);
+            }
+            // (round 585) the brooding stoves: squat iron orchard heaters on the corners where the rides cross, lit through
+            // the cold months with a ring of eggs warming on the rim; and in the rows, the scare-thieves, old diving suits
+            // stuffed with weed on cross-poles, hung with tin lids and spent shells to rattle at the egg thieves
+            ThingDef stoveD = F("BroodingStove"), scareD = F("ScareThief");
+            foreach (int x in xs)
+                foreach (int z in zs)
+                {
+                    if (new IntVec3(x, 0, z).InHorDistOf(p.mid, clearing + 3f)) continue;
+                    int wx = x == cx ? 3 : 2, wz = z == cz ? 3 : 2;
+                    int sx = Chance(0.5f) ? x + wx : x - wx, sz = Chance(0.5f) ? z + wz : z - wz;
+                    IntVec3 sc = new IntVec3(sx, 0, sz);
+                    if (!Chance(0.8f) || sc.GetEdifice(p.map) != null) continue;
+                    bool off = false;
+                    foreach (CellRect kr in keepOff) if (kr.Contains(sc)) off = true;
+                    if (!off) Put(p, stoveD, sx, sz);
+                }
+            int scares = 0;
+            for (int k = 4; k < plots.Count && scareD != null && scares < 5; k++)
+            {
+                CellRect r = plots[k];
+                for (int t = 0; t < 12; t++)
+                {
+                    IntVec3 c = new IntVec3(r.CenterCell.x + Rand.RangeInclusive(-3, 3), 0, r.CenterCell.z + Rand.RangeInclusive(-3, 3));
+                    if (!G_Room(p, scareD, c, 1)) continue;
+                    Put(p, scareD, c.x, c.z);
+                    if (c.GetEdifice(p.map) != null) { scares++; break; }
+                }
             }
             ClearDoors(p);
             Unshut(p);

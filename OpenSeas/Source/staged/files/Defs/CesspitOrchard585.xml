@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 585 of the perfect cesspit: the egg orchard's brooding stoves, scare-thieves and candling booth (PitPlacesE.cs, OrchardLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BroodingStove</defName>
+    <label>brooding stove</label>
+    <description>A squat iron orchard heater on three splayed legs, set on the corner where two rides cross, its stubby chimney cold but its grate still glowing orange under the water. On the wide rim round the fire box is a ring of sand, and in the sand a ring of the orchard's eggs, set there to keep warm, the way the growers did through the cold months, going round the stoves all night with a lantern. Some of them are moving. Taken apart: iron.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BroodingStove</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,140,60,0)</glowColor>
+      </li>
+    </comps>
+    <statBases>
+      <Beauty>3</Beauty>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ScareThief</defName>
+    <label>scare-thief</label>
+    <description>An old canvas diving suit, stuffed with weed until it stands out stiff, hung on a cross-pole in the middle of a row of egg trees with its arms out along the pole and its brass helmet on top, the front glass cracked. Strings of tin lids and spent egg shells are tied off both its arms, and when the water moves they rattle. The growers put them up against the egg thieves, which were never afraid of them. Taken apart: canvas, and the helmet's brass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ScareThief</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.35</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CandlingBooth</defName>
+    <label>candling booth</label>
+    <description>A little square booth of black canvas pitched by the packing shed, its flap tied back. Inside, on a bench, is a rack of the orchard's eggs and a brass candling lamp with a hole in its side, still lit, so that an egg held up to the hole shows through pink and whatever is in it shows dark; the graders took turns in here, one at a time, while the next waited on the stool outside, and sorted the good from the bad. Taken apart: the canvas and the poles.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CandlingBooth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.5,2.5)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <fillPercent>0.8</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(255,200,110,0)</glowColor>
+      </li>
+    </comps>
+    <statBases>
+      <Beauty>2</Beauty>
+    </statBases>
+  </ThingDef>
+</Defs>
