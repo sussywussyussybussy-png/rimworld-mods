@@ -100,4 +100,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 479: the CrystalShards's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CrystalShardsLit</defName>
+    <label>crystal shards, giving back the day</label>
+    <description>The crystal shards at night: the light they drank all day comes back out of them, slowly, pale violet, and the little rainbows they threw are gone. It is a cold light; nothing grows by it. Taken apart: a few shards of pit glass, and they go dark in the hand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CrystalShardsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(200,176,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

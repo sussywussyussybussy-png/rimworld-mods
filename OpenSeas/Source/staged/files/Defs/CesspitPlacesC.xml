@@ -690,4 +690,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 479: the RakedLeaves's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RakedLeavesLit</defName>
+    <label>raked leaves, foxfire in them</label>
+    <description>The raked leaves at night: foxfire has taken in the bottom of the heaps, where they rot, a cold blue-green flecked leaf by leaf through them. The keeper would have burned them. Taken apart: some dry leaves, and the glow goes out of them in the air.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RakedLeavesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,255,210,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

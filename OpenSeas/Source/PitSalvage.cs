@@ -1008,15 +1008,18 @@ namespace OpenSeas
             { "Dandelions",    new[] { Y("Hay", 1, 2) } },                                                  // round 474: the allotment grass
             { "DandelionsLit", new[] { Y("Hay", 1, 2) } },                                                   // round 475: its night twin
             { "CrystalShards", new[] { Y("OS_PitGlass", 1, 3) } },                                       // round 476: the prism caves
+            { "CrystalShardsLit", new[] { Y("OS_PitGlass", 1, 3) } },                                     // round 479: its night twin
             { "SplitGeodes",   new[] { Y("OS_PitGlass", 0, 2), Y("Jade", 0, 1) } },                         // round 476: lined with crystal
             { "RejectLenses",  new[] { Y("OS_PitGlass", 2, 3) } },                                       // round 476: spoilt at the grinder
             { "LostInPool",    new[] { Y("Silver", 1, 4), Y("Cloth", 0, 1) } },                             // round 477: the lido's pools
             { "DroppedTowels", new[] { Y("Cloth", 1, 2) } },                                             // round 477: round the pools
             { "WrackLine",     new[] { Y("Hay", 1, 2) } },                                               // round 477: the front
+            { "WrackLineLit", new[] { Y("Hay", 1, 2) } },                                                 // round 479: its night twin
             { "ModelYachts",   new[] { Y("WoodLog", 0, 1), Y("Cloth", 0, 1) } },                            // round 478: the boating lake
             { "DryLilies",     new[] { Y("Hay", 1, 2) } },                                               // round 478: the lake bed
             { "RoseBeds",      new[] { Y("Hay", 0, 1), Y("MedicineHerbal", 0, 1) } },                     // round 478: the rose garden
             { "RakedLeaves",   new[] { Y("Hay", 1, 3) } },                                               // round 478: by the keeper's hut
+            { "RakedLeavesLit", new[] { Y("Hay", 1, 3) } },                                               // round 479: its night twin
             { "SpanglesLit", new[] { Y("Silver", 1, 4), Y("Gold", 0, 1) } },   // round 467: its night twin
             { "BrazierAsh",    new[] { Y("WoodLog", 0, 2) } },
             { "BrazierAshLit", new[] { Y("WoodLog", 0, 2) } }, // round 455: its night twin

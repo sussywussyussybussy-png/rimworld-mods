@@ -101,4 +101,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 479: the WrackLine's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WrackLineLit</defName>
+    <label>the wrack line, sea-sparkle in it</label>
+    <description>The wrack line at night: sea-sparkle in the weed, little blue specks that wink when anything stirs it, the last of a tide that never comes back. Taken apart: a handful of dry weed, and the sparks go out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WrackLineLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(110,190,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
