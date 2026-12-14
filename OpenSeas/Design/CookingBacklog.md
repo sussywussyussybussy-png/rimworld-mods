@@ -6527,6 +6527,10 @@ Backlog 311. On a freezing evening (outdoors below 0) with the warming pot lit i
 
 Backlog 351. The pit bar's leviathan stock (OS_PitDeepBowl, from backlog 348) already remembered whose bones went into it. Now any bowl of it served at the pit bar counts as a dish of each of those leviathans for the bar's first-serving fame: for each one the bar has never served before, its name rises by FirstFame (4), once, under the same "<bar id>:<leviathan>" key the leviathans' own dishes use. So a dish of that leviathan served later gives no first fame again, and a stock served after its dish gives none. One message names them all, and the review adds "and it was the first taste of ... this bar has given anyone, if only in a stock". ErrorOnce 81241283. Not a new ingredient and not a soup at any bar, as first written: the bowl of the deep already was that stock, at the pit bar only.
 
+### Cloud bar round (14 Dec), the stock carried up
+
+Backlog 353 (PitDeepBowl.cs). A bowl of the pit bar's leviathan stock carried up out of the cesspit and put in reach of any other sushi bar is served there too, with the same chance (0.4) as at the pit bar: half the stars (Up 0.5; 0.3 for the full bowl of the deep, 0.075 for a thin stock), the warmth hediff the same, and the review says it was "carried up out of the pit to be served here". The first taste of each leviathan in it counts at that bar as well (backlog 351). The first time, a message: the diners at that counter want to know where it came from. The pit bar's own first-bowl message is kept for the pit bar. No new ErrorOnce (the call in SushiBar.cs keeps 81241253). Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6948,7 +6952,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 350. ~~**The trophy's night.**~~ Done 14 Dec (cloud), without the half price.
 351. ~~**The leviathan stock.**~~ Done 14 Dec (cloud), on the bowl of the deep's stock (backlog 348) rather than a new ingredient: any bowl of it, of one leviathan or three, counts as each one's first serving at that bar.
 352. ~~**Name the dish.**~~ Done 14 Dec (cloud), without the cook's skill or the free meal.
-353. **The stock carried up.** A bowl of the deep carried up out of the pit to the colony's own sushi bar is served there too, now and then, with the soup course: half the stars it has at the pit bar, the warmth the same, and the first taste of each leviathan in it counts at that bar as well. The upper bar's diners ask where it came from.
+353. ~~**The stock carried up.**~~ Done 14 Dec (cloud), with the same chance as at the pit bar rather than with the soup course.
 354. **Broth for the sick bay.** A bowl of the deep fed to a colonist in a medical bed by whoever is tending them: the warmth for a day and a little faster healing, once a day; the patient remembers who brought it.
 355. **The slayer's bowl.** When a leviathan's slayer is served a bowl of the deep with that leviathan's bones in it, they taste which fat is theirs: a quarter star more, a line in the review, and a good memory.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
