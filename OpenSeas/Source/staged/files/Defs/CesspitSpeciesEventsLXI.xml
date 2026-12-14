@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Species events LXI (PitSpeciesEventsLXI.cs): the memories three of them leave. -->
+
+  <ThoughtDef>
+    <defName>OS_PitThought_FreedomOfTheTown</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>freeman of the drowned town</label>
+        <description>The great red grouper in the drowned town hall made me a freeman of the town, before the empty benches, with all the old rights: I may drive sheep over its bridge. There are no sheep and the bridge is under the sea. I am very proud.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LastFrame</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>bowled the last frame</label>
+        <description>The drowned bowling alley's scoreboard was one frame short of the end of the last league night, and I bowled it, with a puffer fish, and every pin went down. The scoreboard clicked over. I finished it for them.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_HomeLate</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw the last bird home</label>
+        <description>In the drowned pigeon loft at dusk the last bird of the last race came home, years late, bones and a ring, and the little goby clocked it in. It got home. Whatever else, it got home.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
