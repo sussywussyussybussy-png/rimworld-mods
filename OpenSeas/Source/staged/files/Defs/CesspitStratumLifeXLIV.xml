@@ -29,7 +29,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SabretoothFish</defName>
     <label>sabretooth fish</label>
-    <description>A sabretooth fish of the black maw: a little dark fish with a big head, silver eyes that look up, and fangs so long for its face that it cannot close its mouth over them. It swallows what it can and some things it cannot, and when it cannot it spits them out whole.</description>
+    <description>A sabretooth fish of the black maw: a stubby little fish, dark bronze with patches of silver like rubbed-off gilt, with a big head, two telescope eyes standing up out of the top of it to look straight up, and two curved sabre fangs in its lower jaw so long they reach right up past its snout, so that it cannot close its mouth over them. It swallows what it can and some things it cannot, and when it cannot it spits them out whole.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SabretoothFish</texPath>
     </graphicData>

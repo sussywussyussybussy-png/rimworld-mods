@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The stratum's new life, LXX (PitStratumLifeLXX.cs, 14 Dec): a fifth creature by night for the dark, the glowing curtain, the brine lake and the sponge cathedral. -->
+<!-- The stratum's new life, LXX (PitStratumLifeLXX.cs, 14 Dec): a fifth creature by night for the dark, the glowing curtain, the brine lake and the sponge cathedral (a glass lizardfish since redraw 589; it was a second tripodfish). -->
 <Defs>
 
   <ThingDef ParentName="OS_PitFishBase">
@@ -39,11 +39,11 @@
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFishBase">
-    <defName>Fish_Pit_Tripodfish</defName>
-    <label>tripodfish</label>
-    <description>A tripodfish of the sponges: a dark lizard-headed fish that stands among the glass sponges on three long pale stilts of fin ray, two under its belly and one under its tail, facing into the current with its long pectoral rays held out over its head to feel for what drifts by. It is so still it seems not to breathe. Divers who stand and watch it grow steadier. Soft grey meat.</description>
+    <defName>Fish_Pit_Lizardfish</defName>
+    <label>glass lizardfish</label>
+    <description>A glass lizardfish of the sponge cathedral: a long pale glassy fish with tan saddles across its back, a lizard's wide head lined with needle teeth and a big gold eye. It lies propped up on its pelvic fins on top of the glass sponges, facing into the current, so still it seems not to breathe, and takes a passing shrimp faster than the eye can follow. At night a diver who watches it grows steadier. Firm white meat, very bony.</description>
     <graphicData>
-      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Tripodfish</texPath>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Lizardfish</texPath>
     </graphicData>
     <statBases>
       <MarketValue>10.0</MarketValue>

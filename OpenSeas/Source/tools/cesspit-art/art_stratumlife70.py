@@ -1,3 +1,4 @@
+# (The sponges' creature is a glass lizardfish since redraw 589, drawn by art_redraw589.py; tripod_* are no longer used.)
 # The stratum's new life, LXX (PitStratumLifeLXX.cs): four night creatures for the fifth layer's natural places.
 # The snipe eel of the dark (a ribbon of a bronze eel, thin as a bootlace and as long as a rope, its bird's-beak jaws
 # curving apart at the tips, a thread for a tail), the ribbonfish of the curtain (a long silver ribbon of a fish,
@@ -277,4 +278,4 @@ def tripod_top(rnd):
 save_all('Fish_Pit_SnipeEel', snipe_side(random.Random(7001)), snipe_top(random.Random(7001)))
 save_all('Fish_Pit_Ribbonfish', ribbon_side(random.Random(7002)), ribbon_top(random.Random(7002)))
 save_all('Fish_Pit_IceWorm', iceworm_side(random.Random(7003)), iceworm_top(random.Random(7003)))
-save_all('Fish_Pit_Tripodfish', tripod_side(random.Random(7004)), tripod_top(random.Random(7004)))
+# the tripodfish was a second one (the hollow moon's): it is a glass lizardfish since redraw 589 (art_redraw589.py)

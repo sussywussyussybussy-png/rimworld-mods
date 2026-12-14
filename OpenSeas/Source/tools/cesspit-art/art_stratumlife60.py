@@ -1,3 +1,4 @@
+# (The bowling puffer is drawn by art_redraw589.py since redraw 589.)
 # The stratum's new life, LX (PitStratumLifeLX.cs): the bowling puffer of the drowned bowling alley (a round, glossy
 # black puffer marbled maroon like a bowling ball, with three finger-holes in its side and little fins, big round eyes),
 # the matron wrasse of the drowned cottage hospital (a slender cleaner wrasse, starched white with a navy stripe from
@@ -233,7 +234,7 @@ def grouper_top(rnd):
 
 
 r = random.Random(5600)
-save_all('Fish_Pit_BowlingPuffer', puffer_side(), puffer_top(r))
+# save_all('Fish_Pit_BowlingPuffer', puffer_side(), puffer_top(r))   # redrawn by art_redraw589.py
 save_all('Fish_Pit_MatronWrasse', wrasse_side(), wrasse_top(r))
 save_all('Fish_Pit_ForecastTetra', tetra_side(), tetra_top(r))
 save_all('Fish_Pit_AldermanGrouper', grouper_side(), grouper_top(r))

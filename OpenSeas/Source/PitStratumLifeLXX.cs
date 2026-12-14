@@ -16,9 +16,11 @@
 //    feet, that lives in burrows in the methane ice on the lake's shore and pushes a lump of it out of its burrow at a
 //    diver; the ice fizzes and leaves a fuel that keeps (Chemfuel FuelMin-FuelMax), "*methane ice*". Once a day to each
 //    diver. The first time, a message.
-//  - THE TRIPODFISH (the sponges, by night): a dark fish that stands among the glass sponges on three long stilts of fin
-//    ray, facing into the current, so still it seems not to breathe; a diver who stands and watches it learns to hold as
-//    still (Shooting +Steady xp), "*steady*". Once a day to each diver. The first time, a message.
+//  - THE GLASS LIZARDFISH (the sponges, by night): a long pale glassy lizardfish with tan saddles and a lizard's head
+//    full of needle teeth, propped up on its pelvic fins on top of a glass sponge, so still it seems not to breathe, that
+//    strikes faster than can be seen; a diver who stands and watches it learns to hold as still and loose as quick
+//    (Shooting +Steady xp), "*steady*". Once a day to each diver. The first time, a message. (It was a second tripodfish
+//    until redraw 589; the hollow moon has its own.)
 //
 // ErrorOnce 81241707 (81241708 in PitHunt.cs). Not tested in the game. C# 5.
 using System;
@@ -31,13 +33,13 @@ namespace OpenSeas
 {
     public static class PitStratumLifeLXX
     {
-        public const string Snipe = "Fish_Pit_SnipeEel", Ribbon = "Fish_Pit_Ribbonfish", Worm = "Fish_Pit_IceWorm", Tripod = "Fish_Pit_Tripodfish";
+        public const string Snipe = "Fish_Pit_SnipeEel", Ribbon = "Fish_Pit_Ribbonfish", Worm = "Fish_Pit_IceWorm", Lizard = "Fish_Pit_Lizardfish";
         public const float Reach = 5f, TornBelow = 0.8f, Mend = 0.25f, JoyBelow = 0.5f, Show = 0.15f, Steady = 250f;
         public const int FuelMin = 4, FuelMax = 8;
         public const int PerQuarter = 15000, PerDay = 60000, FishRest = 2500, Idle = 250;
         static readonly Dictionary<int, int> rest = new Dictionary<int, int>();       // creature id -> tick it may act again
         static readonly Dictionary<int, int> helped = new Dictionary<int, int>();     // diver id and kind -> tick last served
-        static bool snipeTold, ribbonTold, wormTold, tripodTold;
+        static bool snipeTold, ribbonTold, wormTold, lizardTold;
         static Map last;
 
         static readonly Color Bronze = new Color(0.85f, 0.65f, 0.4f), Crimson = new Color(1f, 0.35f, 0.4f), Pink = new Color(1f, 0.65f, 0.7f), Pale = new Color(0.9f, 0.9f, 0.85f);
@@ -45,7 +47,7 @@ namespace OpenSeas
         public static void Tick(Map map)
         {
             if (map == null || CesspitLayers.DepthOf(map) < 1) return;
-            if (map != last) { rest.Clear(); helped.Clear(); snipeTold = ribbonTold = wormTold = tripodTold = false; last = map; }
+            if (map != last) { rest.Clear(); helped.Clear(); snipeTold = ribbonTold = wormTold = lizardTold = false; last = map; }
             IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
             int now = Find.TickManager.TicksGame;
             List<FishPawn> mine = null;
@@ -71,13 +73,13 @@ namespace OpenSeas
                     if (d == Snipe) Stitch(f, divers, now, 1);
                     else if (d == Ribbon) Dance(f, divers, now, 2);
                     else if (d == Worm) Ice(f, divers, now, 3);
-                    else if (d == Tripod) Still(f, divers, now, 4);
+                    else if (d == Lizard) Still(f, divers, now, 4);
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LXX (" + d + "): " + e, 81241707); }
             }
         }
 
-        static bool Mine(string d) { return d == Snipe || d == Ribbon || d == Worm || d == Tripod; }
+        static bool Mine(string d) { return d == Snipe || d == Ribbon || d == Worm || d == Lizard; }
 
         static bool Diver(Pawn p)
         {
@@ -163,14 +165,14 @@ namespace OpenSeas
             Told(ref wormTold, "A fat pink bristle worm put its head out of a burrow in the white ice on the brine lake's shore, and pushed out of it, ring after ring, a lump of the ice at " + p.LabelShort + "'s feet, and went back in. The ice fizzed and smoked in the water and was gone, and what it left behind was a fuel, oily, that kept.", p);
         }
 
-        // ---- the tripodfish: steady
+        // ---- the glass lizardfish: steady
         static void Still(FishPawn f, List<Pawn> divers, int now, int kind)
         {
             Pawn p = Near(f, divers, kind, now, PerDay, delegate(Pawn q) { return q.skills != null && q.skills.GetSkill(SkillDefOf.Shooting) != null && !q.skills.GetSkill(SkillDefOf.Shooting).TotallyDisabled; });
             if (p == null) { rest[f.thingIDNumber] = now + Idle; return; }
             p.skills.Learn(SkillDefOf.Shooting, Steady, true);
             Acted(f, p, kind, now, "*steady*", Pale);
-            Told(ref tripodTold, "Among the glass sponges a dark fish stood up off the floor on three long pale stilts of fin, facing into the current with its long feelers held out over its head, so still it did not seem to breathe. " + p.LabelShort + " stood and watched it a long while, and found they had gone as still as it, their breath slow, their hands quite steady.", p);
+            Told(ref lizardTold, "On top of a glass sponge a long pale lizardfish lay propped up on its fins, its lizard's head lifted, so still it did not seem to breathe. " + p.LabelShort + " stood and watched it a long while, and found they had gone as still as it, their breath slow, their hands quite steady; and then a shrimp went by and the lizardfish had it, quicker than they could see, and was lying still again as if it had never moved.", p);
         }
     }
 }

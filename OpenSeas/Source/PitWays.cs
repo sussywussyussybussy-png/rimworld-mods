@@ -719,7 +719,7 @@ namespace OpenSeas
             { "Fish_Pit_SnipeEel", Curious }, // in and out
             { "Fish_Pit_Ribbonfish", Curious }, // watch me
             { "Fish_Pit_IceWorm", Curious }, // for you
-            { "Fish_Pit_Tripodfish", Curious }, // be still
+            { "Fish_Pit_Lizardfish", Curious }, // be still
             { "Fish_Pit_HumGrunt", Curious }, // hush now
             { "Fish_Pit_CarpenterWrasse", Curious }, // see how it fits
             { "Fish_Pit_PigletSquid", Curious }, // grin

@@ -5,7 +5,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BowlingPuffer</defName>
     <label>bowling puffer</label>
-    <description>A bowling puffer of the drowned bowling alley: a round puffer, glossy black and marbled maroon like a polished bowling ball, with three dark finger-holes in its side that are not holes at all. It likes being bowled, and comes back up the ball return by itself. Its flesh is safe, unlike most puffers'.</description>
+    <description>A bowling puffer of the drowned bowling alley: a round puffer, glossy black and marbled maroon like a polished bowling ball, with three dark finger-holes in its side that are not holes at all, a pale speckled belly, short spines standing up all over it, a white buck-toothed beak and glassy fins fluttering at its sides. It likes being bowled, and comes back up the ball return by itself. Its flesh is safe, unlike most puffers'.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BowlingPuffer</texPath>
     </graphicData>

@@ -1,4 +1,5 @@
-# The stratum's new life, XLIV (PitStratumLifeXLIV.cs): four creatures by day.
+# The stratum's new life, XLIV (PitStratumLifeXLIV.cs): four creatures by day. (The sabretooth fish is drawn by
+# art_redraw589.py since redraw 589.)
 #   Fish_Pit_Ratfish         a chimaera of the fallen stars: silver-brown, white-spotted, a rabbit snout, huge green eyes,
 #                            wing pectorals, a tall first dorsal with its venom spine, a whip tail
 #   Fish_Pit_TripodFish      a pale slim fish standing on three long fin rays, its pectoral rays held forward like feelers
@@ -401,6 +402,6 @@ def wolf_top(rnd):
 r = random.Random(544)
 save_all('Fish_Pit_Ratfish', ratfish_side(), ratfish_top(r))
 save_all('Fish_Pit_TripodFish', tripod_side(), tripod_top(r))
-save_all('Fish_Pit_SabretoothFish', sabre_side(), sabre_top(r))
+# save_all('Fish_Pit_SabretoothFish', sabre_side(), sabre_top(r))   # redrawn by art_redraw589.py
 save_all('Fish_Pit_Wolffish', wolf_side(), wolf_top(r))
 print('ok')
