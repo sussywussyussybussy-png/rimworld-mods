@@ -29,6 +29,13 @@ namespace OpenSeas
         // every leviathan's trophy, for the hall of the deep (BarHallOfTheDeep.cs, bar 427)
         public static IEnumerable<string> AllTrophies { get { return trophyOf.Values; } }
 
+        // one leviathan's trophy, by its key; null if it has none (the empty hook, BarHallOfTheDeep.cs, bar 428)
+        public static string TrophyOf(string key)
+        {
+            string t;
+            return key != null && trophyOf.TryGetValue(key, out t) ? t : null;
+        }
+
         // how many years it has been, today, since it was first slain; 0 if today is not the day
         public static int YearsToday(PitLeviathanRecord r, int now)
         {
