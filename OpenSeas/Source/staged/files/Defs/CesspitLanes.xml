@@ -99,4 +99,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 509: the FallenScoreboards's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallenScoreboardsLit</defName>
+    <label>fallen scoreboard, flickering</label>
+    <description>The fallen scoreboard at night: something in its burst housing still holds a charge, and the cracked screen flickers up green in the dark with its last game on it, three names, a row of strikes and a frame left open, and goes out, and comes again, as if waiting for somebody to bowl. Taken apart: as by day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallenScoreboardsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(110,255,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

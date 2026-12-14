@@ -235,4 +235,24 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 509: the PaleUrchins's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PaleUrchinsLit</defName>
+    <label>pale urchins, glowing</label>
+    <description>The pale urchins at night: at the tip of every blunt spine a point of lilac light, and they are moving, slowly, so that the slate is sown with small wandering stars, each leaving a dimmer track behind it where it has grazed. Taken apart: nothing.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PaleUrchinsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(200,150,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

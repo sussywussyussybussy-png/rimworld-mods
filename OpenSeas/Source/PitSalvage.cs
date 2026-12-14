@@ -754,6 +754,7 @@ namespace OpenSeas
             { "LaneStrays",    new[] { Y("WoodLog", 1, 3), Y("Steel", 0, 2) } },                // round 388: the drowned lanes' strays
             { "LaneStraysLit", new[] { Y("WoodLog", 1, 3), Y("Steel", 0, 2) } },                 // round 391: its night twin
             { "FallenScoreboards", new[] { Y("Steel", 2, 4), Y("ComponentIndustrial", 0, 1) } }, // round 507: the lanes' scoreboards, come down
+            { "FallenScoreboardsLit", new[] { Y("Steel", 2, 4), Y("ComponentIndustrial", 0, 1) } }, // round 509: its night twin
             { "RinkRail",      new[] { Y("WoodLog", 2, 4), Y("Steel", 1, 2) } },
             { "RinkLeavings",  new[] { Y("Steel", 0, 1), Y("Cloth", 1, 2) } },                    // round 389: the roller rink's leavings
             { "RinkLeavingsLit", new[] { Y("Steel", 0, 1), Y("Cloth", 1, 2) } },                   // round 391: its night twin

@@ -214,4 +214,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 509: the SpongeSaplings's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpongeSaplingsLit</defName>
+    <label>sponge saplings, lit</label>
+    <description>The sponge saplings at night: their glass carries light the way old fibre does, and the faint glow of the cathedral floor is drawn up through each lattice to the frill at its mouth, so every one stands in the dark like a little lamp of lace, palest blue. Taken apart: nothing; they are too young to take.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpongeSaplingsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(150,200,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
