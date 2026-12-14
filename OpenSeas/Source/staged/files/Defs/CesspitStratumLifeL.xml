@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, L (PitStratumLifeL.cs, 14 Dec): a fifth creature by day for the egg orchard, the upside-down sea, the drowned kitchen and the salt cathedral. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CandlingGoby</defName>
+    <label>candling goby</label>
+    <description>A candling goby of the egg orchard: a pale pink sand goby the length of a finger, spotted orange, with its eyes up on top of its head and its pelvic fins joined into a little sucker it sits on. It carries one of the trees' jelly eggs about in its mouth and holds it up to the light to look at what is inside, turning it, the way a farmer candles eggs. Nobody knows what it is looking for. Small, and sweet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CandlingGoby</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Halfbeak</defName>
+    <label>halfbeak</label>
+    <description>A halfbeak of the upside-down sea: a long thin silver fish with a blue back, whose lower jaw runs out into a beak as long as its head, tipped red, and whose upper jaw is hardly there at all. It lives right under the surface, and here the surface is the floor, so it skips along it like a stone thrown on a pond, upside down. Good eating, if bony.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Halfbeak</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LatticeFlounder</defName>
+    <label>lattice flounder</label>
+    <description>A lattice flounder of the drowned kitchen: a flatfish as big as a dish, with both its eyes on the one side, crusted gold and brown on top in a criss-cross of strips that go over and under like the lattice on a pie, browned in spots as if it had come out of the oven. It lies on the oven trays and does not move unless it must. White, firm, and very good.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LatticeFlounder</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SaltPuffer</defName>
+    <label>salt puffer</label>
+    <description>A salt puffer of the salt cathedral: a round rose-coloured puffer the size of a melon, crusted all over with little white cubes of salt that grow on its skin like frost. Startled, it blows itself up into a ball and the crust cracks off it in a shower; it grows back. The flesh is sweet and, here at least, not poisonous; it is very salty.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SaltPuffer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SkippedStone</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a halfbeak skipped past</label>
+        <description>A silver fish went skipping along the surface past me like a stone on a pond, all the way, eight skips, upside down. I counted.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

@@ -172,18 +172,18 @@ namespace OpenSeas
             // ---- round 595
             // Fish_Pit_PrunerCrab is a pruner crossbill, Fish_Pit_BroodEel a brood oviraptor and Fish_Pit_EggWarden an egg warden bush dog since redesign 76 (9 Dec).
             new PitBiome(9, -1, "Orchard", "the egg orchard", "Pale trees with no leaves stand in rows on pink silt, and from every branch hangs an egg in a skin of jelly, some as small as peas and some as big as a diver. Some of them are moving. It is warm, like a nest.",
-                A("Fish_Pit_EggThief", "Fish_Pit_NursemaidShrimp", "Fish_Pit_PrunerCrab", "Fish_Pit_OrchardArcher"), A("Fish_Pit_Hatchling", "Fish_Pit_BroodEel", "Fish_Pit_EggWarden", "Fish_Pit_Bloodbelly")),
+                A("Fish_Pit_EggThief", "Fish_Pit_NursemaidShrimp", "Fish_Pit_PrunerCrab", "Fish_Pit_OrchardArcher", "Fish_Pit_CandlingGoby"), A("Fish_Pit_Hatchling", "Fish_Pit_BroodEel", "Fish_Pit_EggWarden", "Fish_Pit_Bloodbelly")),
             // ---- round 597
             // Fish_Pit_KeelShark is a keel ogre-faced spider since redesign 77 (9 Dec).
             new PitBiome(9, -1, "Underside", "the upside-down sea", "Here the sea is upside down. The floor is the underside of the sea's own surface, bright and rippling, and the keels of boats float on it; above the divers' heads, or below, is the dark where the bottom should be. The bubbles fall.",
-                A("Fish_Pit_UpsideDownCatfish", "Fish_Pit_BlueDragon", "Fish_Pit_BlueButton", "Fish_Pit_Velella"), A("Fish_Pit_CassiopeaJelly", "Fish_Pit_KeelShark", "Fish_Pit_MoonGazer", "Fish_Pit_UpfallJelly")),
+                A("Fish_Pit_UpsideDownCatfish", "Fish_Pit_BlueDragon", "Fish_Pit_BlueButton", "Fish_Pit_Velella", "Fish_Pit_Halfbeak"), A("Fish_Pit_CassiopeaJelly", "Fish_Pit_KeelShark", "Fish_Pit_MoonGazer", "Fish_Pit_UpfallJelly")),
             // ---- round 606
             // Fish_Pit_PotHermit is a pot vinegaroon, Fish_Pit_LadleEel a ladle shoveler and Fish_Pit_SteamJelly a steam luna moth since redesign 78 (9 Dec).
             new PitBiome(9, -1, "Kitchen", "the drowned kitchen", "A kitchen bigger than a town: cream tiles going on into the dark, shelves of jars, copper pots as big as houses, and black iron stoves in rows with their fires still lit. It smells of something cooking, always, and nobody is cooking it.",
-                A("Fish_Pit_PotHermit", "Fish_Pit_Sugarfish", "Fish_Pit_LadleEel", "Fish_Pit_SpiceDragonet"), A("Fish_Pit_Scullion", "Fish_Pit_CleaverPrawn", "Fish_Pit_SteamJelly", "Fish_Pit_Butterfish")),
+                A("Fish_Pit_PotHermit", "Fish_Pit_Sugarfish", "Fish_Pit_LadleEel", "Fish_Pit_SpiceDragonet", "Fish_Pit_LatticeFlounder"), A("Fish_Pit_Scullion", "Fish_Pit_CleaverPrawn", "Fish_Pit_SteamJelly", "Fish_Pit_Butterfish")),
             // ---- round 610
             new PitBiome(9, -1, "Salt", "the salt cathedral", "A nave cut out of a mountain of rock salt, white and rose, so high the roof is lost; pillars of salt in rows down it, some of them worn into the shapes of people, and a light coming up through the floor as if through a window. Nothing rots here. Nothing has, for a very long time.",
-                A("Fish_Pit_Saltfin", "Fish_Pit_HaliteCrab", "Fish_Pit_SaltSunfish", "Fish_Pit_RoseShrimp"), A("Fish_Pit_PillarEel", "Fish_Pit_BrineShark", "Fish_Pit_CenserJelly", "Fish_Pit_Cardinalfish")),
+                A("Fish_Pit_Saltfin", "Fish_Pit_HaliteCrab", "Fish_Pit_SaltSunfish", "Fish_Pit_RoseShrimp", "Fish_Pit_SaltPuffer"), A("Fish_Pit_PillarEel", "Fish_Pit_BrineShark", "Fish_Pit_CenserJelly", "Fish_Pit_Cardinalfish")),
             // ---- round 618
             // Fish_Pit_BucketCrab is a bucket sandgrouse, Fish_Pit_RopeEel a rope gordian worm, Fish_Pit_WishJelly a wish puffin, Fish_Pit_PennyShark a penny gharial and Fish_Pit_Grubber a coin sengi since redesign 79 (9 Dec).
             new PitBiome(9, -1, "Wishes", "the wishing floor", "A floor of coins, ankle-deep, copper gone green and silver gone black and new brass shining, going on into the dark: every coin anybody ever threw down a well, and every one with a wish on it. Buckets hang down on ropes out of nowhere, and sometimes the ropes jerk.",

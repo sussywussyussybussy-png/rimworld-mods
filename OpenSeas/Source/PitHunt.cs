@@ -294,6 +294,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XLVIII: " + e, 81241491); }
             try { PitStratumLifeXLIX.Tick(map); } // the frieze wrasse, the catalogue blenny, the glass comb, the bell drum (PitStratumLifeXLIX.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XLIX: " + e, 81241502); }
+            try { PitStratumLifeL.Tick(map); } // the candling goby, the halfbeak, the lattice flounder, the salt puffer (PitStratumLifeL.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, L: " + e, 81241512); }
             try { PitSpeciesEvents.Tick(map); }     // species events: the brood, the blanket, the tusking, the chorus (PitSpeciesEvents.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events: " + e, 81241156); }
             try { PitSpeciesEventsII.Tick(map); }   // species events II: the punch, the bloom, the carrion herd, the offering, the cloak (PitSpeciesEventsII.cs)
