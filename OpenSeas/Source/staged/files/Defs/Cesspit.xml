@@ -12375,7 +12375,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ThermometerSnail</defName>
     <label>thermometer tarsier</label>
-    <description>A tarsier no bigger than a fist, all enormous round eyes, that clings to the charts at the foot of the drowned cottage hospital's beds and climbs them as slowly as mercury going up a thermometer, as if reading the night's temperatures.</description>
+    <description>A tarsier no bigger than a fist, all enormous round eyes, that clings to the charts at the foot of the drowned cottage hospital's beds and climbs them as slowly as mercury going up a thermometer, as if reading the night's temperatures. It is a frogfish as much as a tarsier: its body a round pink bulb like a thermometer's, its long thin tail glassy and marked off in degrees with a red line up it, and it grips with the fingered fins of a frogfish.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ThermometerSnail</texPath>
     </graphicData>
@@ -12807,7 +12807,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ChaffJelly</defName>
     <label>chaff quelea</label>
-    <description>A quelea, a little straw-buff weaver bird with a stout red beak, that feeds in flocks on the spilt grain of the drowned watermill. Anything walking through the flock sends it up all at once, like chaff thrown off a winnowing floor, and it settles again a little way off.</description>
+    <description>A quelea, a little straw-buff weaver bird with a stout red beak, that feeds in flocks on the spilt grain of the drowned watermill. Anything walking through the flock sends it up all at once, like chaff thrown off a winnowing floor, and it settles again a little way off. Under water it is a halfbeak: a slim straw fish streaked brown on the back, with the quelea's black mask and its red bill grown into a long red lower jaw, and two straw pectorals for wings.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChaffJelly</texPath>
     </graphicData>
@@ -13131,7 +13131,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CreamJelly</defName>
     <label>cream skylark</label>
-    <description>A skylark, cream-coloured with a buttercup-yellow breast, that rises straight up off the floor of the drowned dairy singing, higher and higher, the way cream rises in a pan of milk left overnight. Divers below stop what they are doing to listen.</description>
+    <description>A skylark, cream-coloured with a buttercup-yellow breast, that rises straight up off the floor of the drowned dairy singing, higher and higher, the way cream rises in a pan of milk left overnight. Divers below stop what they are doing to listen. Under water it is a gurnard, a sea robin, streaked like a lark, with a buttercup throat, a crest of spines, the gurnard's great barred pectorals spread like a lark's wings and three red feelers under its chin that it walks on.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CreamJelly</texPath>
     </graphicData>
