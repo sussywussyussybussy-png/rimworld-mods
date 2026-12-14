@@ -96,4 +96,44 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- round 481: by the wheelwright's and the farrier's, the fields and the green -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TyreHoops</defName>
+    <label>iron tyres</label>
+    <description>Iron cart tyres lying on the paving by the drowned wheelwright's where they were dropped, rusting from the inside out. In one place the round stone tyring plate they were shrunk on, a hole in the middle for the hub, scorched black all round the edge where the hot iron was dropped over the wood and the boys stood by with buckets.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TyreHoops</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_NettleBeds</defName>
+    <label>nettles and docks</label>
+    <description>Nettles grown up thick in the fields round the drowned smithy, where the horses waiting to be shod were tied to the hedge and dunged the ground, and beside them, as there always are, the broad red-veined leaves of the docks. The sting is still in them, under the water. The fibre of the stems will make a coarse thread.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/NettleBeds</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_QuoitsPitch</defName>
+    <label>quoits pitch</label>
+    <description>A quoits pitch on the drowned green: an iron pin driven into a square bed of clay, and round about it the horseshoes the smith's customers threw at it of a summer evening while they waited, one ringed right round the pin. Somebody's last throw, and a good one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/QuoitsPitch</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

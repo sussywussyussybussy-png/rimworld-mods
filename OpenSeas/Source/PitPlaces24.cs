@@ -153,6 +153,37 @@ namespace OpenSeas
             ClearDoors(p);
             p.Rim(4f);
             Unshut(p);
+            // (round 481) still a twelfth bare, mostly the open ground either side of the wheelwright's and the shoeing
+            // shed and the paving by them: there, iron cart tyres lying where they were dropped and the round tyring plate
+            // they were shrunk on; in the fields and the rough ground, nettles and docks where the horses were tied; and on
+            // the green north of the smithy a quoits pitch or two, the pin and the thrown shoes. After the rim and the
+            // unshutting, so neither moves; not in a building, clear of the middle and anything standing
+            ThingDef tyresDef = F("TyreHoops"), nettleDef = F("NettleBeds"), quoitsDef = F("QuoitsPitch");
+            CellRect green = Span(mx - sh - 30, S.maxZ + 8, mx + sh + 30, S.maxZ + 34);
+            CellRect byW = W.ExpandedBy(14), byE = E.ExpandedBy(14);
+            for (int z = 9; z < p.H - 8; z += 5)
+                for (int x = 9; x < p.W - 8; x += 5)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f) || inS.Contains(c) || W.ExpandedBy(1).Contains(c) || E.ExpandedBy(1).Contains(c) || I.ExpandedBy(1).Contains(c) || C.ExpandedBy(1).Contains(c)) continue;
+                    if (Span(mx - 81, l0 - 19, mx - 57, l0 - 2).Contains(c) || Span(mx + 57, l0 - 19, mx + 81, l0 - 2).Contains(c)) continue;     // the lane cottages
+                    TerrainDef under = c.GetTerrain(p.map);
+                    ThingDef what = null;
+                    if (under == p.hi) { if ((byW.Contains(c) || byE.Contains(c)) && Chance(0.5f)) what = tyresDef; }
+                    else if (green.Contains(c)) { if (Chance(0.14f)) what = quoitsDef; }
+                    else if (Chance(0.12f)) what = nettleDef;
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
     }
 }
