@@ -319,6 +319,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the High Diver's kin: " + e, 81241686); }
             try { LeadingLady.Killed(this); }                        // an understudy, who would go on in her place, killed in the drowned theatre (PitLeadingLady.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Leading Lady's understudy: " + e, 81241695); }
+            try { PaintedMare.Killed(this); }                        // a barker cormorant, who calls the punters to her ride, killed at the drowned fair (PitPaintedMare.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Painted Mare's barker: " + e, 81241703); }
             try { OldSoak.Killed(this); }                            // a doctor fish, the ones that nibble its scalds, killed in the drowned bathhouse (PitOldSoak.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Old Soak's doctor fish: " + e, 81241679); }
             try { BarGrudgeJaw.Killed(this); }                      // the grudge's jaw, for a bar's wall (BarGrudgeJaw.cs, backlog 296)

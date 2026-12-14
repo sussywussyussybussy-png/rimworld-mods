@@ -70,6 +70,7 @@ namespace OpenSeas
                 case "OldSoak": return "it comes up out of the hot pool at you, tusks first, and the steam goes over you";
                 case "HighDiver": return "it comes down off the top board straight at you, wings folded, and the pool comes up round you";
                 case "LeadingLady": return "she sweeps down off the stage over the orchestra pit straight at you, fans spread, and the house lights go out";
+                case "PaintedMare": return "she comes off the carousel at you at a gallop, mane flying, and the organ plays faster";
                 case "Midnight": return "it comes on along the line to you in jerks, tick, tick, tick, and lands";
                 case "Sounder": return "the floor goes from under you and it comes up through the hole";
                 case "Skyhorn": return "it breaches straight up through you, tusk first";

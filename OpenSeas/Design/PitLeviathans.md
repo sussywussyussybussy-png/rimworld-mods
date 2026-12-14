@@ -1615,6 +1615,38 @@ wings for her cue ever since. (The understudies, the creatures that would go on 
   box office's takings, her stage jewellery, and the boxes of chocolates left at the stage door for her).
 - **Built (14 Dec, cloud):** `LeadingLady` in `PitLeadingLady.cs`. Art: `tools/cesspit-art/art_leadinglady.py`.
 
+### 45. The Painted Mare — the drowned fairground
+
+A seahorse as tall as the carousel is wide, painted all over like a carousel galloper: dappled white over her bony
+rings, a red and gold saddle-cloth with tassels down her flanks, a gilt mane that is her dorsal fin, a coronet, glass
+eyes, a bridle of brass rings round her snout, and in her curled tail one of the carousel's twisted brass poles, held
+like a sceptre. She was the horse at the front of the carousel, the one every child wanted, and when the fair went
+under she got down off her pole and swam. (The barker cormorants, who call the punters to her ride, are hers.)
+
+- **Why she comes:** by herself while divers are on the layer, more in the evening (six to ten), when the naphtha
+  flares are lit; sooner when they take apart the prize stalls, the dodgems, the ticket booth or the big wheel; much
+  sooner if they take a carousel horse off its pole, one of hers; soonest when they kill a barker cormorant. Omen: the
+  steam organ stops its three notes and starts the carousel's tune from the beginning, and the carousel speeds up,
+  empty, with one pole at the front bare.
+- **The round:** a diver within 12, three times in five: spokes of brass pole come out from her one after another,
+  each a sixth of a turn on (blunt, a stun), and a second revolution half a spoke on; enraged, a third. Go round with
+  it, behind the spoke that has just gone.
+- **The coconut shy:** a diver within 26, three times in five: she bats prizes at the diver (five discs, one on them
+  and four about them, blunt, a stun), and again a beat later a step on; enraged, a third throw. Keep moving.
+- **The gallop:** otherwise: a wide lane from her right through the diver (blunt, a long stun), and on the beat the
+  poles come down either side of it; enraged, the gallop again down the middle. Step aside, then step back.
+- **Signature, the big wheel:** eight cars come down in a ring round the diver one after another, going round, then
+  the hub on the diver; from the second phase the steam organ's three notes roll out from her in rings; at her last
+  stand, the round as well, longer. Get out between the cars before the hub, then time the notes.
+- **Volley:** "the brass poles come down behind her", a trail (blunt). **Desperation:** "the carousel spins off its
+  pin", the spiral (blunt).
+- **She fights to the end.**
+- **Dishes:** painted mare kabayaki (cooked; moving +0.1 for a day, at a gallop) and painted mare namerou (raw; mental
+  break threshold -0.04 for a day, round again).
+- **Slain:** her painted head and gilt mane on one of the carousel's brass poles in a turned base
+  (OS_PitPaintedMareHead), and steel 40-70, silver 40-70, gold 2-5 and cloth 20-35 (brass poles and the big wheel's
+  bolts, the fair's takings, the carousel's gilt, the stalls' striped canopies).
+
 ### The Zodiac Ray (the drowned planetarium, summoned)
 
 - **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
@@ -1708,5 +1740,5 @@ wings for her cue ever since. (The understudies, the creatures that would go on 
 5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
    fossil bed (13 Dec); the eighth's is still to come.
 6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec); the drowned library's is the Shusher
-   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec). The rest of the strata (the drowned hall, the glass garden, the orchard, the underside, the salt cathedral...)
+   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec); the drowned fairground's is the Painted Mare (14 Dec). The rest of the strata (the drowned hall, the glass garden, the orchard, the underside, the salt cathedral...)
    are still without one.

@@ -115,6 +115,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the High Diver's taking: " + e, 81241687); }
             try { LeadingLady.Taken(previousMap, parent.Position, parent.def.defName); }       // the theatre's seats, boxes and great curtain taken apart (PitLeadingLady.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Leading Lady's taking: " + e, 81241696); }
+            try { PaintedMare.Taken(previousMap, parent.Position, parent.def.defName); }       // the fair's stalls, dodgems, ticket booth, big wheel and carousel horses taken apart (PitPaintedMare.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Painted Mare's taking: " + e, 81241704); }
             try { OldSoak.Taken(previousMap, parent.Position, parent.def.defName); }         // the bathhouse's lockers and slipper baths taken apart (PitOldSoak.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Old Soak's lockers: " + e, 81241680); }
             try { BarThornCutter.Cut(previousMap, parent); }      // a moon thorn cut, counted for the thorn-cutter's apprentice (BarThornCutter.cs)

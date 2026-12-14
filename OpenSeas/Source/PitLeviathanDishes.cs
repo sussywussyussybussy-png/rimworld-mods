@@ -249,6 +249,12 @@
 //    (OS_Dish_Signature_LeadingLadyUsu, the white flesh sliced so thin the plate shows through, laid in a fan, with
 //    momiji oroshi and ponzu; raw) and its eater knows how to work a room for a day (OS_PitLeadingLadyPoise:
 //    negotiation ability +0.15).
+//  - THE PAINTED MARE (14 Dec): painted mare kabayaki (OS_Dish_Signature_PaintedMare, her flesh split and grilled over
+//    charcoal in a sweet soy glaze, laid over rice in a lacquer box, with sansho; cooked, a stove too) and its eater goes
+//    at everything at a gallop for a day (OS_PitPaintedMareGallop: moving +0.1); painted mare namerou
+//    (OS_Dish_Signature_PaintedMareNamerou, her raw flesh chopped on the board with miso, ginger, spring onion and shiso
+//    until it holds together; raw) and its eater would go round again for a day (OS_PitPaintedMareRound: mental break
+//    threshold -0.04).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -325,6 +331,7 @@ namespace OpenSeas
         public const string OldLightYakiDef = "OS_Dish_Signature_OldLight", OldLightSomenDef = "OS_Dish_Signature_OldLightSomen", OldLightWatchDef = "OS_PitOldLightWatch", OldLightEyeDef = "OS_PitOldLightEye";
         public const string KnellNabeDef = "OS_Dish_Signature_Knell", KnellKurageDef = "OS_Dish_Signature_KnellKurage", KnellHumDef = "OS_PitKnellHum", KnellBeatDef = "OS_PitKnellBeat";
         public const string ShowcaseKorokkeDef = "OS_Dish_Signature_Showcase", ShowcaseSashimiDef = "OS_Dish_Signature_ShowcaseSashimi", ShowcaseStarDef = "OS_PitShowcaseStar", ShowcaseGlassDef = "OS_PitShowcaseGlass";
+        public const string PaintedMareKabayakiDef = "OS_Dish_Signature_PaintedMare", PaintedMareNamerouDef = "OS_Dish_Signature_PaintedMareNamerou", PaintedMareGallopDef = "OS_PitPaintedMareGallop", PaintedMareRoundDef = "OS_PitPaintedMareRound";
         public const string LeadingLadyKaraageDef = "OS_Dish_Signature_LeadingLady", LeadingLadyUsuDef = "OS_Dish_Signature_LeadingLadyUsu", LeadingLadyLimelightDef = "OS_PitLeadingLadyLimelight", LeadingLadyPoiseDef = "OS_PitLeadingLadyPoise";
         public const string HighDiverEihireDef = "OS_Dish_Signature_HighDiver", HighDiverSashimiDef = "OS_Dish_Signature_HighDiverSashimi", HighDiverSpringDef = "OS_PitHighDiverSpring", HighDiverNerveDef = "OS_PitHighDiverNerve";
         public const string OldSoakNabeDef = "OS_Dish_Signature_OldSoak", OldSoakSashimiDef = "OS_Dish_Signature_OldSoakSashimi", OldSoakWarmDef = "OS_PitOldSoakWarm", OldSoakHideDef = "OS_PitOldSoakHide";
@@ -423,6 +430,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_HighDiverSashimi", "HighDiver" },
             { "OS_Dish_Signature_LeadingLady", "LeadingLady" },
             { "OS_Dish_Signature_LeadingLadyUsu", "LeadingLady" },
+            { "OS_Dish_Signature_PaintedMare", "PaintedMare" },
+            { "OS_Dish_Signature_PaintedMareNamerou", "PaintedMare" },
             { "OS_Dish_Signature_MidnightSashimi", "Midnight" },
             { "OS_Dish_Signature_Sounder", "Sounder" },
             { "OS_Dish_Signature_SounderSashimi", "Sounder" },
@@ -539,6 +548,7 @@ namespace OpenSeas
             if (dn == OldSoakNabeDef || dn == OldSoakSashimiDef) { OldSoakAte(p, dn == OldSoakSashimiDef); return; }
             if (dn == HighDiverEihireDef || dn == HighDiverSashimiDef) { HighDiverAte(p, dn == HighDiverSashimiDef); return; }
             if (dn == LeadingLadyKaraageDef || dn == LeadingLadyUsuDef) { LeadingLadyAte(p, dn == LeadingLadyUsuDef); return; }
+            if (dn == PaintedMareKabayakiDef || dn == PaintedMareNamerouDef) { PaintedMareAte(p, dn == PaintedMareNamerouDef); return; }
             if (dn == SounderAspicDef || dn == SounderSashimiDef) { SounderAte(p, dn == SounderSashimiDef); return; }
             if (dn == SkySearedDef || dn == MuktukDef) { SkyhornAte(p, dn == MuktukDef); return; }
             if (dn == DressedDef || dn == ClawSashimiDef) { GroundskeeperAte(p, dn == ClawSashimiDef); return; }
@@ -1041,6 +1051,23 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the High Diver's dishes: " + e, 81241689); }
         }
 
+        // the Painted Mare's dishes: the kabayaki's gallop, the namerou's going round again
+        static void PaintedMareAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? PaintedMareRoundDef : PaintedMareGallopDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten painted mare namerou, her raw flesh chopped on the board with miso and ginger until it held together, and for a day nothing much upsets them: they would go round again.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten painted mare kabayaki, grilled in a sweet glaze over rice in a lacquer box, and for a day they go at everything at a gallop.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Painted Mare's dishes: " + e, 81241706); }
+        }
+
         // the Leading Lady's dishes: the karaage's limelight, the usuzukuri's poise
         static void LeadingLadyAte(Pawn p, bool raw)
         {
@@ -1494,7 +1521,7 @@ namespace OpenSeas
             { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }, { "Lightcatcher", GlassSashimiDef },
             { "PitchWyrm", BlackSashimiDef }, { "Smasher", RainbowSashimiDef }, { "Shroud", JellySaladDef }, { "Vesper", VesperSashimiDef },
             { "Clearblood", ClearSashimiDef }, { "Fleeceworm", PlumeSashimiDef }, { "Skygazer", CheekSashimiDef },
-            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }, { "Quern", UsuDef }, { "Glory", TokorotenDef }, { "Undertaker", HakarlDef }, { "Fourlegs", RollmopsDef }, { "Widower", AmaebiDef }, { "RoadMother", RoadTartareDef }, { "Bloodletter", CarpaccioDef }, { "Shusher", ShusherSashimiDef }, { "Midnight", MidnightSashimiDef }, { "OldBlue", OldBlueOdoriDef }, { "LastExpress", LastExpressUsuDef }, { "OldLight", OldLightSomenDef }, { "Knell", KnellKurageDef }, { "Showcase", ShowcaseSashimiDef }, { "OldSoak", OldSoakSashimiDef }, { "HighDiver", HighDiverSashimiDef }, { "LeadingLady", LeadingLadyUsuDef }, { "Sounder", SounderSashimiDef }, { "Skyhorn", MuktukDef }, { "Groundskeeper", ClawSashimiDef }, { "Tongue", TongueNigiriDef }
+            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }, { "Quern", UsuDef }, { "Glory", TokorotenDef }, { "Undertaker", HakarlDef }, { "Fourlegs", RollmopsDef }, { "Widower", AmaebiDef }, { "RoadMother", RoadTartareDef }, { "Bloodletter", CarpaccioDef }, { "Shusher", ShusherSashimiDef }, { "Midnight", MidnightSashimiDef }, { "OldBlue", OldBlueOdoriDef }, { "LastExpress", LastExpressUsuDef }, { "OldLight", OldLightSomenDef }, { "Knell", KnellKurageDef }, { "Showcase", ShowcaseSashimiDef }, { "OldSoak", OldSoakSashimiDef }, { "HighDiver", HighDiverSashimiDef }, { "LeadingLady", LeadingLadyUsuDef }, { "PaintedMare", PaintedMareNamerouDef }, { "Sounder", SounderSashimiDef }, { "Skyhorn", MuktukDef }, { "Groundskeeper", ClawSashimiDef }, { "Tongue", TongueNigiriDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 
