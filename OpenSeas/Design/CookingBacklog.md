@@ -6617,6 +6617,7 @@ Backlog 316. One runner's note in ten (BarRunnerGossip.GossipIn) brings only gos
 376. **A lantern not brought back.** A lantern taken home on the lantern walk that does not come back the next morning means its regular has had a bad night: their people are asked after by the next trader, and if the regular comes again within the season they bring the lantern mended and a dish of their own cooking for the house.
 377. **The glow cup.** Berries from the pit's drowned garden, boiled down, make a syrup that glows faintly blue in the jar: a cup of shaved ice with it on glows on the counter after dark, sold to the curious at triple, and a diner who drinks it by night sees the bar's lanterns ringed with light until morning.
 378. **The jar runs dry.** A child who asks at a bar whose red cup's jar is empty, in winter with no berry syrup anywhere, is given a cup of ice with a single berry on top by the host instead, worth a quarter star where the red cup is worth half; the child remembers the berry, and the next spring's first jar of syrup is poured for them before anyone.
+379. **The fishmonger comes back.** A fishmonger turned down for a grudge jaw comes back a year later with a better offer and a story of his own: a jaw he bought elsewhere that never clacked, and how his customers laughed. Turn him down twice and he gives up and sends the bar a crate of his best fish every winter instead, out of respect.
 
 ### Cloud bar round (14 Dec), the child's red cup
 
@@ -6661,6 +6662,10 @@ Backlog 309 (BarSeasonSyrup.cs): citron syrup for the spring ice, and an agave s
 ### Cloud bar round (14 Dec), the red cup's own jar
 
 Backlog 368 (BarRedCupJar.cs): a jar of berry syrup kept back for the children after the red cup has been asked for three times. New idea 378.
+
+### Cloud bar round (14 Dec), a jaw for the fishmonger
+
+Backlog 363 (BarGrudgeJaw.cs): a grudge jaw that has clacked on three stormy nights is asked after by a fishmonger. Sell it, or keep it and be liked the better for it. New idea 379.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
@@ -7119,7 +7124,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 360. ~~**The jaw that bites back.**~~ Done 14 Dec (cloud): in a thunderstorm, at night, once a night (one bar check in twelve), the best grudge jaw by a bar clacks shut: the nearest person within six cells is stunned a second and takes OS_JawClacked (-2, half a day); the cook it hunted, if on the map and they have cooked more of its kind since it died, takes OS_JawKnowsMe (-3, two days). Nothing lets a fish go, so leaving its kind alone stands in for releasing one. Jaws now keep their fish's def (older jaws: no cook memory).
 361. **The finale remembered.** A child who watched a finale asks every festival after whether there will be another; the first festival night of the next year with two crates in stock, a colonist who was a child at the first finale lights the first rocket, and the bar's name rises a point more.
 362. ~~**The crate that did not go up.**~~ Done 14 Dec (cloud): BarCrateSaved.cs. A colonist seen carrying a crate of fireworks with a fire within six cells has got it out: OS_GotTheCrateOut (+5, six days) and a message at once. That evening (18 to 23, the same day or the next), the first bar they stand within fourteen cells of with a regular there cheers them: each regular (up to six) stands them a drink (OS_StoodADrinkForTheCrate, +2 each, stacking at 0.75) and a little joy (0.05 each, 0.3 at most), and thinks the better of them (OS_CrateSaverRespected, social +6, twenty days). Kept in BarWorld (osCrateSaver, osCrateSaverName, osCrateSavedDay).
-363. **A jaw for the fishmonger.** A grudge jaw that has clacked on three stormy nights is asked after by a passing trader, who offers a good price for it ("a jaw that bites back"): sell it and the bar loses the story, keep it and the regulars like the bar the better for not selling.
+363. ~~**A jaw for the fishmonger.**~~ Done 14 Dec (cloud): BarGrudgeJaw.Fishmonger. A grudge jaw counts the stormy nights it clacks (osClacks). After three, a fishmonger passing the bar one afternoon asks for it, once: "a jaw that bites back", 800 silver. Selling takes the jaw and its story away. Keeping it raises the bar's name 2, and every review under it is 0.1 star better ("the jaw the house would not sell to the fishmonger"). The bar's text says it is not for sale, or how many storms it has clacked in. New idea 379.
 364. ~~**The stool kept.**~~ Done 14 Dec (cloud): BarStoolKept.cs. The stool where a regular's cup was left out is not sat on by strangers for a season: a diner who takes it is told whose it was and moves along, and a regular who sits there on purpose on the anniversary is stood a drink by the house.
 365. ~~**The slate's last name.**~~ Done 14 Dec (cloud): BarPaidUp.cs. The settling regular pays that meal in cash; diners at that bar get +0.25 star for the week; the first new tab gets OS_ChaffedUnderPaidUp (-1) and takes PAID UP down.
 366. ~~**The lantern walk home.**~~ Done 14 Dec (cloud): BarLanternWalk.cs. Every regular who settles their slate under the settling up lanterns is remembered for the evening; at closing, if any did, they go home together with a lantern each (a message naming them, OS_LanternWalkHome +3 for a day to those still on the map), and the lanterns are out for the night (saved). From six the next morning they are back on the step, with 4 silver a lantern and up to 10 over in one of them.

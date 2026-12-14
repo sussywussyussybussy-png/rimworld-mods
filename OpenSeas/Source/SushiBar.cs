@@ -10303,6 +10303,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { BarGrudgeJaw.Storm(this); }      // THE JAW THAT BITES BACK (BarGrudgeJaw.cs, backlog 360)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the jaw that bites back: " + e, 81241345); }
+            try { BarGrudgeJaw.Fishmonger(this); }      // A JAW FOR THE FISHMONGER (BarGrudgeJaw.cs, backlog 363)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a jaw for the fishmonger: " + e, 81241424); }
             try { BarCupLeftOut.Tick(this); }      // A CUP LEFT OUT (BarCupLeftOut.cs, backlog 308)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a cup left out: " + e, 81241351); }
             try { StoolPlateTick(); }      // THE EMPTY STOOL'S PLATE (BarStoolKept.cs, backlog 372)
