@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LV (PitStratumLifeLV.cs, 14 Dec): a fifth creature by day for the drowned ballroom, the drowned launderette, the drowned school and the drowned greenhouse. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DebutanteMandarin</defName>
+    <label>debutante mandarin</label>
+    <description>A debutante mandarin of the drowned ballroom: a stubby dragonet no longer than a hand, blue swirled with orange and green like a ball gown, with a great tall sail of a first dorsal fin spotted blue, fanned pectorals and a big red eye. It rises off the parquet in front of whoever comes near, and turns, and waits, until they dance with it. Its skin is slimy and bitter; there is very little of it to eat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DebutanteMandarin</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SoapBoxfish</defName>
+    <label>soap boxfish</label>
+    <description>A soap boxfish of the drowned launderette: a yellow box of a fish with black spots, a pout of a mouth and little fins that scull it along, its body cased in plates like a tortoise's. Frightened, it sweats a soapy froth from its skin, as boxfish do, that is poison to anything that bites it. It hides in the machines. Its flesh is safe once the skin is off, and rather good.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SoapBoxfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SchoolTetra</defName>
+    <label>school tetra</label>
+    <description>A school tetra of the drowned school: a slim silver fish no longer than a finger, with an ink-blot on its shoulder, red-tipped fins and a chalk-white line down its side. They come in classes, file into the rows behind the desks and turn to face the blackboard, and whoever stands at it finds themselves teaching. A mouthful each; fried whole by the handful.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SchoolTetra</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BumblebeeGoby</defName>
+    <label>bumblebee goby</label>
+    <description>A bumblebee goby of the drowned greenhouse: a stout little goby banded yellow and black, with two dorsal fins and its pelvic fins joined into a sucker under it, that bumbles from flower to flower of the drowned garden and sits on each with its sucker while the pollen goes up round it. Sweet little fish, eaten whole.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BumblebeeGoby</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>

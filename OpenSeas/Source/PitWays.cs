@@ -659,6 +659,10 @@ namespace OpenSeas
             { "Fish_Pit_DivingFlyingfish", Curious },           // it wants an audience for the dive
             { "Fish_Pit_HaberdasherSole", Shy },                // it lies flat on the counter
             { "Fish_Pit_LecturerLanternfish", Curious },        // it comes to give its lecture
+            { "Fish_Pit_DebutanteMandarin", Curious },          // it comes to ask you to dance
+            { "Fish_Pit_SoapBoxfish", Shy | Venom },            // it backs away in a froth, and its skin is poison
+            { "Fish_Pit_SchoolTetra", Curious },                // the class turns to face you
+            { "Fish_Pit_BumblebeeGoby", Shy },                  // it bumbles off to the next flower
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
