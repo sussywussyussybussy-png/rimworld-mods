@@ -184,6 +184,23 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 531) still a twentieth bare: the commons either side of the village, between the fields and the
+            // buildings, too far out for the clinker, the shoes, the tyres or the nettles. On the trodden ground there,
+            // the charcoal burners' clamps that made the smith's fuel, turf mounds with smoke holes; on the grass, cow
+            // parsley along the field edges and the lane. Wherever nothing stands within six cells
+            ThingDef clampDef = F("CharcoalClamp"), parsleyDef = F("CowParsley");
+            for (int z = 6; clampDef != null && parsleyDef != null && z < p.H - 6; z += 4)
+                for (int x = 6; x < p.W - 6; x += 4)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-1, 1), 0, z + Rand.RangeInclusive(-1, 1));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 4f) || inS.Contains(c) || W.ExpandedBy(1).Contains(c) || E.ExpandedBy(1).Contains(c) || I.ExpandedBy(1).Contains(c) || C.ExpandedBy(1).Contains(c)) continue;
+                    if (Span(mx - 81, l0 - 19, mx - 57, l0 - 2).Contains(c) || Span(mx + 57, l0 - 19, mx + 81, l0 - 2).Contains(c)) continue;     // the lane cottages
+                    if (H_Near(p, c, 6) > 0 || !Chance(0.7f)) continue;
+                    ThingDef what = c.GetTerrain(p.map) == p.hi ? clampDef : parsleyDef;
+                    if (!G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
     }
 }

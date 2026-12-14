@@ -156,4 +156,32 @@
       </li>
     </comps>
   </ThingDef>
+
+  <!-- Round 531: the commons either side of the village (PitPlaces24.cs, SmithyLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CharcoalClamp</defName>
+    <label>charcoal clamp</label>
+    <description>A charcoal burner's clamp, the smith's fuel in the making: a low round mound of cordwood stacked on end and covered over with turf and earth, with smoke holes poked round its sides and a ring of blackened ground about it. A rake and a sieve are left leaning on it. The holes still let out a thin blue smoke, which does not rise. Taken apart: charcoal, as good as wood for a fire.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CharcoalClamp</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CowParsley</defName>
+    <label>cow parsley</label>
+    <description>Cow parsley along the field edges and the lane, the way it grows on every country verge in May: hollow green stems as high as a child, feathery leaves, and white lace umbels held up flat to a sun that is not there. Taken apart: an armful of green stuff for fodder.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CowParsley</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
