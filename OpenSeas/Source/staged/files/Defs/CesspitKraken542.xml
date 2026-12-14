@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 542 (14 Dec): the kraken's garden's shell middens, dragged spars and pulled buoys (PitPlacesH.cs, KrakenLayout). -->
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShellMiddens</defName>
+    <label>shell middens</label>
+    <description>A heap of shells at the edge of the dark, every one cracked or drilled: crab backs, clam halves, a whelk with a neat round hole bored in it, all thrown out of a kraken's hole after it ate, the way an octopus heaps its leavings at its door, so that you can tell what it has been eating, and how much. Taken up: a little salt, and now and then something it missed.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShellMiddens</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DraggedSpars</defName>
+    <label>dragged spars</label>
+    <description>Spars and oars from boats the kraken pulled down, snapped short and lying where an arm let them go: a mast's end with the iron band still on it, two oars crossed, the splintered ends pale and the rest gone black in the dark silt. Taken up: wood, waterlogged but sound, and the iron off it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DraggedSpars</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PulledBuoys</defName>
+    <label>pulled buoys</label>
+    <description>A buoy the kraken dragged down, rusted red and dented where an arm wrapped it, still on its chain, the chain running off into the silt to a sinker that came down with it. A few more of them lie about the garden like dropped marbles. Taken up: iron, and plenty of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PulledBuoys</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+</Defs>

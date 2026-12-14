@@ -703,6 +703,36 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 542) the dark silt was still the barest part of the garden, and the plain floor next: near a hole, the
+            // shells the kraken threw out after it ate, cracked and heaped the way an octopus heaps them at its door; out on
+            // the dark silt, the spars and oars of the boats it pulled down; and on the plain floor, buoys dragged down by
+            // their chains, still on them. Never by a hole's mouth, nor near anything else
+            ThingDef midD = F("ShellMiddens"), sparD = F("DraggedSpars"), buoyD = F("PulledBuoys");
+            for (int z = 6; midD != null && sparD != null && buoyD != null && z < p.H - 6; z += 4)
+                for (int x = 6; x < p.W - 6; x += 4)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-1, 1), 0, z + Rand.RangeInclusive(-1, 1));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 4f)) continue;
+                    Vector3 v = p.V(c);
+                    float near = 999f;
+                    bool mouth = false;
+                    for (int i = 0; i < holes.Count; i++)
+                    {
+                        float dh = (holes[i] - v).magnitude;
+                        if (dh < holeR[i] + 2.5f) mouth = true;
+                        near = Mathf.Min(near, dh - holeR[i]);
+                    }
+                    if (mouth) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    ThingDef what;
+                    int room;
+                    if (tf == p.lo) { what = near < 14f ? midD : sparD; room = near < 14f ? 3 : 4; }
+                    else if (tf == p.hi) continue;
+                    else { what = buoyD; room = 5; }
+                    if (H_Near(p, c, room) > 0 || !Chance(0.7f) || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the pearl beds

@@ -669,6 +669,9 @@ namespace OpenSeas
             { "LidBarnacles",   new[] { Y("@snack", 1, 3) } },                                   // round 541: barnacles grown on the open eye's lids
             { "TearFilm",       new[] { Y("Chemfuel", 1, 2) } },                                 // round 541: the tear film's oil, in sheens on the white
             { "IrisSpecks",     new[] { Y("Silver", 0, 2) } },                                   // round 541: chalk-pale specks in the iris
+            { "ShellMiddens",   new[] { Y("OS_SeaSalt", 1, 2), Y("@snack", 0, 1) } },             // round 542: the kraken's middens at its holes
+            { "DraggedSpars",   new[] { Y("WoodLog", 1, 3), Y("Steel", 0, 1) } },                // round 542: spars and oars of the boats it pulled down
+            { "PulledBuoys",    new[] { Y("Steel", 2, 4) } },                                    // round 542: buoys dragged down by their chains
             { "SurveyProbes",   new[] { Y("Steel", 3, 6), Y("ComponentIndustrial", 0, 1) } },    // round 519: an old survey's probe and its box
             { "NetFloats",      new[] { Y("OS_PitGlass", 2, 4), Y("Cloth", 1, 2) } },            // round 521: glass floats in their nets, the underside
             { "HangingLines",   new[] { Y("Cloth", 1, 2), Y("Steel", 0, 1) } },                  // round 521: somebody's fishing line, let down
