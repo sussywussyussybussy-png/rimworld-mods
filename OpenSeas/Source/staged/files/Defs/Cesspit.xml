@@ -7251,7 +7251,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HeartJelly</defName>
     <label>bleeding-heart dove</label>
-    <description>A plump grey-blue ground dove with a bright red splash on its white breast, as if it had been stabbed. In the cesspit's beating heart they walk the warm floor in pairs, cooing in time with the beat, and when one is hurt its mate will not leave it.</description>
+    <description>A plump grey-blue ground dove with a bright red splash on its white breast, as if it had been stabbed. In the cesspit's beating heart they walk the warm floor in pairs, cooing in time with the beat, and when one is hurt its mate will not leave it. It has a fish's body under the feathers, round as a puffer and scaled at the rump: its wings are soft fan fins, its pink feet pink fins beneath it, its tail a fanned tail fin, and gill slits open behind its eye.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HeartJelly</texPath>
     </graphicData>
@@ -11223,7 +11223,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_NegativeSquid</defName>
     <label>negative zebra</label>
-    <description>A zebra the wrong way round, black where a zebra is white and white where it is black, its dark eyes rimmed in white. It comes out at night in the drowned photographer's studio and stands quite still among the drying prints.</description>
+    <description>A zebra the wrong way round, black where a zebra is white and white where it is black, its dark eyes rimmed in white. It comes out at night in the drowned photographer's studio and stands quite still among the drying prints. From the neck down it is a fish, deep-bodied, the reversed stripes running back to a black tail fin; its mane is a white crest of fin down its neck and back, its forelegs two striped fins, and gill slits open behind its jaw.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NegativeSquid</texPath>
     </graphicData>
@@ -11319,7 +11319,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ChambermaidCuttle</defName>
     <label>chambermaid magpie</label>
-    <description>A magpie, neat in black like a dress and white like an apron, that comes out at night in the drowned grand hotel and turns down the beds, leaving a little chocolate in gold foil on every pillow. It has a weakness for them itself.</description>
+    <description>A magpie, neat in black like a dress and white like an apron, that comes out at night in the drowned grand hotel and turns down the beds, leaving a little chocolate in gold foil on every pillow. It has a weakness for them itself. Under the feathers it is a fish: its wings are two big black fins with the white patch, its long tail a long blue-green streamer of tail fin, and it breathes through gill slits behind its eye.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChambermaidCuttle</texPath>
     </graphicData>
