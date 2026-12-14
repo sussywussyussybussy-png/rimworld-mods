@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events, LXXV (PitSpeciesEventsLXXV.cs, 14 Dec): the prompt wrasse's curtain call, the ember binturong's popcorn and the ghost-light jelly's last show. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_HouseOnItsFeet</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a curtain call</label>
+        <description>The prompt wrasse brought me out to the front of the stage and the whole house turned to face me at once, every fish of it, like an audience on its feet. I bowed. I keep thinking of it.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_BinturongPopcorn</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>smelled popcorn</label>
+        <description>A warm furry thing from the fire station curled round my shoulders and smelled exactly of buttered popcorn, and for a while I was at the pictures again, in the dark, with the film about to start.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_GhostLight</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard the last show</label>
+        <description>The jelly sat on the empty stage like the lamp they leave burning all night, and I heard the last show still going on, faint, the laughter and the music. I stayed for the end. It ended well.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
