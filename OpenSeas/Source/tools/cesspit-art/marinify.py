@@ -50,6 +50,7 @@ DEF = dict(
     ntail=None,        # the same for the north picture
     thin=0,            # cut threads this thin off the animal before looking for its tail
     east=True,         # False: leave the east picture as it is (a pose the fins cannot go on)
+    rot=0,             # turn the east picture this many degrees first (-90: an upright animal laid belly-down, swimming)
     north=True,        # the same for the north picture
 )
 
@@ -61,23 +62,23 @@ CFG = {
     'Fish_Pit_MoonSpider':      dict(fin=(170, 172, 186), caudal='fork', csize=1.1),
     'Fish_Pit_GhostLightJelly': dict(fin=(236, 214, 170), rim=(255, 248, 220), caudal='lunate'),
     'Fish_Pit_Sexton':          dict(fin=(226, 168, 160), caudal='round', dorsal=0.7),
-    'Fish_Pit_Diva':            dict(east=False),           # clings upright in its side view
-    'Fish_Pit_HopperCuttle':    dict(east=False),           # hangs upside down
+    'Fish_Pit_Diva':            dict(rot=-90),           # clings upright in its side view
+    'Fish_Pit_HopperCuttle':    dict(rot=90),               # hangs upside down: laid head-first
     'Fish_Pit_CloakSquid':      dict(csize=0.55, pect=0, dorsal=0.5, anal=0.6),   # bats: the wings are their fins
     'Fish_Pit_HawkmothSquid':   dict(csize=0.55, pect=0, dorsal=0.5, anal=0.6),
     'Fish_Pit_HorseshoeSnail':  dict(csize=0.6, pect=0.6, dorsal=0.6),            # curled up
-    'Fish_Pit_EffigyWhale':     dict(east=False),           # upright birds: their side views want a hand redraw
-    'Fish_Pit_PickledPlesiosaur': dict(east=False),
-    'Fish_Pit_ShutterShark':    dict(east=False),
+    'Fish_Pit_EffigyWhale':     dict(rot=-90),           # upright birds, laid belly-down, swimming
+    'Fish_Pit_PickledPlesiosaur': dict(rot=-90),
+    'Fish_Pit_ShutterShark':    dict(rot=-90),
     'Fish_Pit_BallSnail':       dict(east=False, north=False),   # its ball reads as the body: hand redraw
     'Fish_Pit_BrimstoneShrimp': dict(east=False),
     'Fish_Pit_SheetMusicJelly': dict(east=False),           # raised wings: the fins land on the wing
     'Fish_Pit_SteamJelly':      dict(east=False),
-    'Fish_Pit_TillerCuttle':    dict(east=False),           # stands upright
+    'Fish_Pit_TillerCuttle':    dict(east=False),           # stands upright; laid down, its limbs go everywhere
     'Fish_Pit_BroadsheetWhale': dict(east=False),           # spread wings / upright poses
     'Fish_Pit_DiscoBallJelly':  dict(east=False),
-    'Fish_Pit_JackCrab':        dict(east=False),
-    'Fish_Pit_JackInTheBoxSquid': dict(east=False),
+    'Fish_Pit_JackCrab':        dict(rot=-90),
+    'Fish_Pit_JackInTheBoxSquid': dict(rot=-90),
     'Fish_Pit_PulseCrab':       dict(thin=4),               # its legs reach further back than its tail
     'Fish_Pit_Turnkey':         dict(dorsal=0),             # its own sail is its dorsal fin
     'Fish_Pit_InnerTubeJelly':  dict(csize=0.75, pect=0.7),
@@ -622,6 +623,8 @@ def main():
         fa = os.path.join(T, 'FishAnimal', name)
         e0 = from_base(fa + '_east.png')
         n0 = from_base(fa + '_north.png')
+        if c['rot']:
+            e0 = e0.rotate(c['rot'], resample=Image.BICUBIC, expand=False)
         e = view_big(e0, east_view, c) if c['east'] else e0
         n = view_big(n0, north_view, c) if c['north'] else n0
         if dry:
