@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XIX (PitSpeciesEventsXIX.cs, 14 Dec). -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_GuardOfHonour</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a guard of honour</label>
+        <description>All the needlefish in the drowned lido went off the boards one after another over my head as I walked along the pool, an arch of silver the whole length of it, like crossed swords at a wedding. Nobody has ever done that for me.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
