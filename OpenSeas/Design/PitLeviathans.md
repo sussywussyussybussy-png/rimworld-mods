@@ -261,6 +261,42 @@ before it. The leviathan's road was not given one, because it already has its ow
   nobody plays, the room is so still that the diners put their own ears to it and hear the hollow moon: +0.3 stars
   (`PitLeviathanDishes.Ear`). So it is worth having whether or not the bar keeps a musician.
 
+## The summoned
+
+Some leviathans do not come on their own. They are called, the way a boss is in a game of hidden altars and dropped
+sigils: by doing something deliberate on their layer. The layer hints at it, in notes left lying about (one page at a
+time, each read by a diver walking up to it: `PitLoreNotes.cs`, a reusable registry of books, the pages a colony has
+read kept in `PitLeviathans.loreRead`), or in what is drawn and carved there. They fight like a bullet hell: they rarely
+touch a diver themselves, and they fill the floor with patterns, every shot of which is warned before it lands, so a
+diver who watches the floor and keeps moving takes nothing.
+
+### The Zodiac Ray (the drowned planetarium, summoned)
+
+- **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
+  found her picture in the dark over the projector, and found how to call her down.
+- **The hints:** five pages of the lecturer's notes (`OS_PitFeature_LecturerNotes`) lie in the aisles and the foyer:
+  the tenth constellation; the four starstones round the ambulatory; a dead creature of the dome laid on each, as an
+  offering of light; only at night, and she leaves at dawn; her stars fall, and every one of them shows on the floor
+  first. One page has a sketch of four stars joined in a kite.
+- **The ritual:** a corpse of any planetarium creature (its day or night roster) laid within 1.6 of each of the four
+  starstones round the ambulatory. Each stone lit for the first time throws a mote; at two and three lit, a message. All
+  four lit by day: a message that the picture is there but the dome is too bright to see it. All four at night (from
+  the 20th hour to the 5th): the bodies go up into the dark as light, the tenth constellation lights on the dome, and
+  600 ticks later she comes down over the projector.
+- **The fight:** she glides, keeping 10 cells off the nearest diver, and does not bite. Every 520 ticks (340 in her
+  second phase, below half her health) a pattern:
+  - *Starfall:* 10 discs (16 in her second phase) round a diver, falling one after another: burn 5-8.
+  - *Spiral:* 3 arms (5 in her second phase) of 10 stars winding out from her, 9 ticks a step: burn 4-7.
+  - *Constellation:* 5 or 6 stars round a diver joined by lanes, all of which flash at once: burn 8-12, stun 30.
+  - *Halo:* four rings spreading out from her, each with a gap to walk out through: burn 6-9.
+  - *Comet* (second phase only): a lane warned, and she dashes down it: blunt 14-20, stun 60.
+- **Leaves:** at dawn, whatever state she is in, she rises back into the dark. Driven off at 30% the first time. Slain,
+  she leaves her star chart (`OS_PitZodiacChart`, her back stretched on a round driftwood frame) and the glass of her
+  stars (`OS_PitGlass` 12-24).
+- **Built (14 Dec, cloud):** `ZodiacRay` in `PitZodiacRay.cs`, the notes in `PitLoreNotes.cs`, the notes placed in
+  `PlanetariumLayout`. Art: `tools/cesspit-art/art_zodiacray.py`.
+- **Still to do:** her dishes, and what her chart does at a bar.
+
 ## At the sushi bars
 
 - Each leviathan's dishes are made at both sushi counters, from its meat only, by a cook of skill 10 or more.

@@ -24,7 +24,7 @@ namespace OpenSeas
             "Fish_Pit_MoonCuttle", "Fish_Pit_GhostShrimp", "Fish_Pit_ChoirSpider", "Fish_Pit_MirrorStar", "Fish_Pit_UnbottomWyrm", "Fish_Pit_NightMoray", "Fish_Pit_KelpDragon", "Fish_Pit_FrostKrill", "Fish_Pit_CobbleCrab", "Fish_Pit_GraveHag", "Fish_Pit_AuroraStar",
             "Fish_Pit_CinderCrab", "Fish_Pit_LavaNewt", "Fish_Pit_TarBeetle", "Fish_Pit_TarCroc", "Fish_Pit_BrimstoneShrimp", "Fish_Pit_SulphurBell",
             "Fish_Pit_VeilJelly", "Fish_Pit_CloakSquid", "Fish_Pit_BrineShrimp", "Fish_Pit_BrineLeech", "Fish_Pit_LatticeCrab", "Fish_Pit_GlassOctopus", "Fish_Pit_BarnacleTurtle", "Fish_Pit_WreckConger", "Fish_Pit_Krakenling", "Fish_Pit_Kraken", "Fish_Pit_PearlStar", "Fish_Pit_Nautilus",
-            "Fish_Pit_MantisShrimp", "Fish_Pit_CombJelly", "Fish_Pit_Trilobite", "Fish_Pit_Mosasaur", "Fish_Pit_CometCrab", "Fish_Pit_StarWhale", "Fish_Pit_LanternThief", "Fish_Pit_GrottoBull", "Fish_Pit_Ironfoot", "Fish_Pit_AmberSleeper", "Fish_Pit_WreckBorer", "Fish_Pit_LashViper", "Fish_Pit_SteepleCrab", "Fish_Pit_OldJaw", "Fish_Pit_Listener", "Fish_Pit_BoneScorpion", "Fish_Pit_Leviathan", "Fish_Pit_MoonSpider", "Fish_Pit_MoonJelly", "Fish_Pit_MawNewt", "Fish_Pit_Gulper",
+            "Fish_Pit_MantisShrimp", "Fish_Pit_CombJelly", "Fish_Pit_Trilobite", "Fish_Pit_Mosasaur", "Fish_Pit_CometCrab", "Fish_Pit_StarWhale", "Fish_Pit_LanternThief", "Fish_Pit_GrottoBull", "Fish_Pit_Ironfoot", "Fish_Pit_AmberSleeper", "Fish_Pit_WreckBorer", "Fish_Pit_LashViper", "Fish_Pit_SteepleCrab", "Fish_Pit_OldJaw", "Fish_Pit_Listener", "Fish_Pit_ZodiacRay", "Fish_Pit_BoneScorpion", "Fish_Pit_Leviathan", "Fish_Pit_MoonSpider", "Fish_Pit_MoonJelly", "Fish_Pit_MawNewt", "Fish_Pit_Gulper",
             "Fish_Pit_MimicOctopus", "Fish_Pit_ReefProwler", "Fish_Pit_Helicoprion", "Fish_Pit_WolfEel", "Fish_Pit_Tuskwhale", "Fish_Pit_Dunkleosteus",
             "Fish_Pit_Archelon", "Fish_Pit_GargoyleRay", "Fish_Pit_SleeperShark", "Fish_Pit_Megalodon", "Fish_Pit_FrostRay", "Fish_Pit_LeopardSeal",
             "Fish_Pit_Mola", "Fish_Pit_LionsMane", "Fish_Pit_BoxJelly", "Fish_Pit_Anomalocaris", "Fish_Pit_Ichthyosaur", "Fish_Pit_Beluga", "Fish_Pit_AuroraOrca",
@@ -1053,6 +1053,7 @@ namespace OpenSeas
                 case "Fish_Pit_SteepleCrab": return i == 0 ? "great claw" : "walking legs";
                 case "Fish_Pit_OldJaw": return i == 0 ? "jaw blades" : "armoured head";
                 case "Fish_Pit_Listener": return i == 0 ? "round mouth" : "blind head";
+                case "Fish_Pit_ZodiacRay": return i == 0 ? "wing edge" : "barbed tail";
                 case "Fish_Pit_BoneScorpion": return i == 0 ? "hooked bill" : "wings";
                 case "Fish_Pit_Leviathan": return i == 0 ? "jaws" : "coils";
                 case "Fish_Pit_MoonSpider": return i == 0 ? "teeth" : "claws";
