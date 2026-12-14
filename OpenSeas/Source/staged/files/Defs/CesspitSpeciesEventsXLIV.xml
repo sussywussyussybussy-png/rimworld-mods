@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XLIV (PitSpeciesEventsXLIV.cs, 14 Dec): the ichthyosaur's live birth. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LiveBirth</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw an ichthyosaur born</label>
+        <description>An ichthyosaur had her calf right in front of me, tail first, and it turned round and swam up to breathe all on its own, the first breath anything like it has taken in a very long time. I keep thinking about it.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
