@@ -267,6 +267,9 @@ namespace OpenSeas
         //    with a lamp lit; benches down the aisles for whoever is looking;
         //  - cross corridors through the galleries, and in the middle, round the hole, the rotunda: the visitors' walk,
         //    benches round it, palms.
+        //  - (round 588) the keepers and the visitors left their things: the keepers' feed carts down the aisles, wooden
+        //    stepping stools under the glass for the children, a gift stand either side of the turnstiles, and glass cases
+        //    of shells on velvet round the rotunda.
         static void AquariumLayout(PitPlan p)
         {
             p.ownExtras = true;
@@ -290,6 +293,7 @@ namespace OpenSeas
             };
             const float R = 22f;
             ThingDef glass = F("TankGlass"), tank = F(PitAquarium.Tank), label = F("TankLabel"), bench = F("Bench"), palm = F("PottedPalm");
+            ThingDef stool = F("SteppingStool"), cart = F("FeedCart");      // (round 588)
             for (int u = 0; u < n; u++)
             {
                 int zb = foyerTop + 21 * u;
@@ -306,6 +310,7 @@ namespace OpenSeas
                             if (E_Near(p, room, R + 2f)) continue;
                             E_Tank(p, room, north, glass, tank, label);
                             if (Chance(0.12f)) Put(p, F("TapNotice"), x + w / 2 + 2, north ? zb + 7 : zb + 14);    // (round 60) for whoever is inside
+                            if (Chance(0.1f)) Put(p, stool, x + w / 2 - 2, north ? zb + 7 : zb + 14);               // (round 588) for the children
                         }
                         x += w;
                     }
@@ -317,6 +322,13 @@ namespace OpenSeas
                     if (walk(new IntVec3(x, 0, zb + 3)) || c.InHorDistOf(p.mid, R + 2f)) continue;
                     Most(p, bench, x, c.z, 0.75f);
                 }
+                // (round 588) a keeper's feed cart here and there down the aisle, across from the benches
+                for (int x = b.minX + 16; x < b.maxX - 6; x += 24)
+                {
+                    IntVec3 c = new IntVec3(x, 0, zb + 12 - (u % 2));
+                    if (c.InHorDistOf(p.mid, R + 2f)) continue;
+                    Most(p, cart, x, c.z, 0.35f);
+                }
             }
             // the corridors cut through the foyer wall
             foreach (int c0 in cor) for (int x = c0; x <= c0 + 5; x++) { IntVec3 d = new IntVec3(x, 0, foyerTop); p.Clear(d); p.doors.Add(d); }
@@ -326,12 +338,14 @@ namespace OpenSeas
             Put(p, F("TicketBooth"), cx - 5, b.minZ + 2); Put(p, F("TicketBooth"), cx + 5, b.minZ + 2);
             for (int x = cx - 9; x <= cx + 9; x += 2) Put(p, F("Turnstile"), x, b.minZ + 6);
             for (int x = b.minX + 4; x < b.maxX - 3; x += 9) { if (Mathf.Abs(x - cx) < 14) continue; Most(p, palm, x, foyerTop - 1, 0.7f); Most(p, bench, x + 3, b.minZ + 3, 0.6f); }
+            Put(p, F("GiftStand"), cx - 15, b.minZ + 9); Put(p, F("GiftStand"), cx + 15, b.minZ + 9);       // (round 588) either side of the turnstiles
             // the rotunda round the hole
             p.Disc(p.MidV, R, delegate(IntVec3 c) { p.Clear(c); p.Floor(c, p.main); });
             RoundRoom(p, p.MidV, R, FourWays, 4f);      // the tanks stop short of it, so a walk goes all round outside
             p.Ring(p.MidV, 13f, 0, 0f, delegate(IntVec3 c) { p.Disc(p.V(c), 1.2f, delegate(IntVec3 d) { if (!p.Solid(d)) p.Floor(d, p.hi); }); });
             for (int k = 0; k < 15; k++) { IntVec3 c = At(p, k * 24f + 6f, 17f); Most(p, bench, c.x, c.z, 0.85f); }
             for (int k = 0; k < 8; k++) { IntVec3 c = At(p, k * 45f + 22.5f, 20f); Put(p, palm, c.x, c.z); }
+            for (int k = 0; k < 6; k++) { IntVec3 c = At(p, k * 60f + 30f, 10f); Put(p, F("ShellCase"), c.x, c.z); }     // (round 588) the shell cases
             // (round 99) the aquarium stands in its town: the street past its doors, the terraces round about
             tSeaside = true;                                                                       // (round 137) the aquarium stands on the front
             T_Around(p, new List<CellRect> { b });

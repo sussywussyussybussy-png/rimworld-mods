@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 588 of the perfect cesspit: the upturned aquarium's feed carts, stepping stools, gift stands and shell cases (PitPlacesE.cs, AquariumLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FeedCart</defName>
+    <label>keeper's feed cart</label>
+    <description>An iron cart on two wheels, the kind the keepers pushed down the aisle at feeding time: a bucket of dried shrimp gone to pink stone, a bucket of chopped greens that the water has turned into something else, and the long-handled scoop laid across both. The handles are worn bright where hands pushed it. The fish still come to it out of habit. Taken apart: iron, and whatever is left in the buckets.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FeedCart</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SteppingStool</defName>
+    <label>stepping stool</label>
+    <description>A worn wooden two-step stool by the tanks, put there so the children could see in over the rail. The top step is rubbed pale in the middle. There are small footprints in the silt on the lower step, and nobody can say whose, or when. Taken apart: wood.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SteppingStool</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GiftStand</defName>
+    <label>gift stand</label>
+    <description>The aquarium's gift stand, three shelves under a cash tin: a row of little glass fish in every colour, a row of shells with prices still pencilled inside them, and a rack of postcards of the tanks as they were when they were the right way up. Most of it is still there. People down here do not steal souvenirs; they have the real thing. Taken apart: the shelving, and a little silver from the tin.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GiftStand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShellCase</defName>
+    <label>shell case</label>
+    <description>A glass-topped case on legs, shells laid out in rows on blue velvet: spiral shells, scallops, cowries, each with its little card in a careful hand giving the name and where it was found. The velvet has not faded at all down here. The cards have; you cannot read any of them now. Taken apart: wood and glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShellCase</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+</Defs>

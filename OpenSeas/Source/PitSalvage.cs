@@ -1408,6 +1408,10 @@ namespace OpenSeas
             { "StreetLamp",     new[] { Y("Steel", 3, 6) } },                                     // round 586: its high streets
             { "StreetLampOut",  new[] { Y("Steel", 3, 6) } },
             { "HouseTable",     new[] { Y("WoodLog", 2, 5) } },                                   // round 586: its houses
+            { "FeedCart",       new[] { Y("Steel", 3, 6), Y("OS_PitHarvest_TankFern", 0, 3) } },   // round 588: the upturned aquarium's keepers
+            { "SteppingStool",  new[] { Y("WoodLog", 1, 3) } },                                   // round 588: for the children
+            { "GiftStand",      new[] { Y("WoodLog", 3, 6), Y("Silver", 2, 8) } },                // round 588: in the foyer
+            { "ShellCase",      new[] { Y("WoodLog", 2, 4), Y("Cloth", 1, 2) } },                 // round 588: round the rotunda
             { "DoughMixer",     new[] { Y("Steel", 20, 35), Y("ComponentIndustrial", 1, 2) } },   // round 583: the drowned bakery's mixers
             { "FaggotStack",    new[] { Y("WoodLog", 3, 6) } },                                   // round 583: brushwood for the ovens
             { "BakersBarrow",   new[] { Y("WoodLog", 2, 4), Y("OS_PitDrownedLoaf", 1, 3) } },           // round 583: loaded for the morning round
