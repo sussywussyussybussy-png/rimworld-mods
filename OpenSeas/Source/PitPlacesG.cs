@@ -181,6 +181,46 @@ namespace OpenSeas
         }
 
         // (round 268) would a solid thing at s cut its open neighbours off from each other, looking no further than 5 cells?
+        // (round 484) G_Pinch looks at one slot at a time, but two stones a little apart can seal a nook between them that
+        // neither seals alone. This takes every slot as if a stone stood on it, floods the open floor from the middle,
+        // and frees any slot beside open floor the flood did not reach; again until none is left
+        static void G_FreeSlots(PitPlan p)
+        {
+            IntVec3 from = IntVec3.Invalid;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(p.mid, 8f, true)) if (c.InBounds(p.map) && c.Standable(p.map)) { from = c; break; }
+            if (!from.IsValid) return;
+            for (int round = 0; round < 6; round++)
+            {
+                HashSet<IntVec3> slot = new HashSet<IntVec3>(p.slots);
+                HashSet<IntVec3> seen = new HashSet<IntVec3>();
+                Queue<IntVec3> q = new Queue<IntVec3>();
+                if (slot.Contains(from)) return;
+                seen.Add(from); q.Enqueue(from);
+                while (q.Count > 0)
+                {
+                    IntVec3 c = q.Dequeue();
+                    for (int i = 0; i < 4; i++)
+                    {
+                        IntVec3 n = c + GenAdj.CardinalDirections[i];
+                        if (seen.Contains(n) || slot.Contains(n) || !n.InBounds(p.map) || !n.Standable(p.map)) continue;
+                        seen.Add(n); q.Enqueue(n);
+                    }
+                }
+                int freed = 0;
+                for (int k = p.slots.Count - 1; k >= 0; k--)
+                {
+                    IntVec3 s = p.slots[k];
+                    for (int i = 0; i < 4; i++)
+                    {
+                        IntVec3 n = s + GenAdj.CardinalDirections[i];
+                        if (!n.InBounds(p.map) || slot.Contains(n) || seen.Contains(n) || !n.Standable(p.map)) continue;
+                        p.slots.RemoveAt(k); freed++; break;
+                    }
+                }
+                if (freed == 0) return;
+            }
+        }
+
         static bool G_Pinch(PitPlan p, IntVec3 s)
         {
             List<IntVec3> open = new List<IntVec3>();
@@ -1788,6 +1828,33 @@ namespace OpenSeas
                 }
                 if (got > 0) stands.Add(g);
             }
+            // (round 484) the trench floor between the stands, and its dark middle line, were still bare (0.08). Down the
+            // dark middle, where the trench is deepest, resin still wells up out of the old forest under the stone in
+            // slow seeps, little pools of it skinned over gold; and on the pale floor either side, where the cut stone is
+            // freshest, the prints of the ferns that grew under the pines, pressed flat in the stone. Both away from the
+            // hole, the caves and the stumps, never in a gully, beside nothing standing
+            ThingDef seeps = F("ResinSeeps"), ferns = F("FernPrints");
+            for (int z = 6; z < p.H - 6; z += 5)
+                for (int x = 6; x < p.W - 6; x += 5)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || gully.Contains(c) || c.GetEdifice(p.map) != null || c.InHorDistOf(p.mid, 20f)) continue;
+                    TerrainDef t = c.GetTerrain(p.map);
+                    ThingDef what = t == dark ? seeps : t == p.main ? ferns : null;
+                    if (what == null || !Chance(what == seeps ? 0.55f : 0.4f)) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in stumps) if ((o - p.V(c)).magnitude < 3.5f) ok = false;
+                    foreach (Vector3 o in caves) if ((o - p.V(c)).magnitude < 7f) ok = false;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 n = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!p.In(n) || n.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
+            G_FreeSlots(p);         // (round 484) two stones together sealed a nook on 2 of 24 maps
         }
 
         // ---------------------------------------------------------------- the aurora shelf

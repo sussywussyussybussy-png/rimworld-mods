@@ -596,6 +596,7 @@ namespace OpenSeas
             { "SaltStalagmites", new[] { Y("OS_SeaSalt", 1, 2) } },                              // round 341: the salt cathedral's workings
             { "SaltStalagmitesLit", new[] { Y("OS_SeaSalt", 1, 2) } },                            // round 343: its night twin
             { "AmberPineStump", new[] { Y("WoodLog", 1, 3), Y("Jade", 0, 1) } },             // round 342: the amber trench's old forest
+            { "ResinSeeps",     new[] { Y("Jade", 0, 1) } },                                   // round 484: a bead hard enough to keep
             { "AmberPineStumpLit", new[] { Y("WoodLog", 1, 3), Y("Jade", 0, 1) } },           // round 343: its night twin
             { "ShearedTeeth",   new[] { Y("Steel", 2, 4) } },                                    // round 344: the clockworks' fallen teeth
             { "FallenJewel",    new[] { Y("Gold", 1, 2), Y("Jade", 0, 1) } },                   // round 344: a jewel bearing (Jade for the stone)

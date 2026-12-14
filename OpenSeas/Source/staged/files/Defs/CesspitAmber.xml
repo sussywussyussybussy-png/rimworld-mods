@@ -74,6 +74,34 @@
     <pathCost>20</pathCost>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+  <!-- Round 484: down the trench's dark middle and on its pale floor (PitPlacesG.cs, AmberLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ResinSeeps</defName>
+    <label>resin seep</label>
+    <description>Down the dark middle of the trench, where it is deepest, the old forest under the stone is still weeping: resin wells up through the silt in a slow seep and spreads into a little pool, skinned over gold on top and soft underneath, with a bubble rising through it now and then and standing a long while before it breaks. Small things that settle on it stay. Taken apart: now and then a bead hard enough to keep.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ResinSeeps</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FernPrints</defName>
+    <label>fern prints</label>
+    <description>On the pale floor of the trench, where the cut stone is freshest, the prints of the ferns that grew under the amber pines, pressed flat when the stone came down over them: whole fronds, every leaflet, curled heads still rolled up tight, brown on the cream stone as if somebody had laid them there to dry. Some have a beetle pressed with them. Taken apart: nothing. They are in the floor.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FernPrints</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
   <!-- Round 343: the AmberPineStump's night twin (PitNightShift.cs). -->
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_AmberPineStumpLit</defName>
