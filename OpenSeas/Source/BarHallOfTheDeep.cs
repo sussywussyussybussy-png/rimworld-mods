@@ -23,7 +23,7 @@ namespace OpenSeas
         {
             PitLeviathanDishes.LureDef, PitLeviathanDishes.TusksDef, PitLeviathanDishes.OperculumDef, PitLeviathanDishes.LivingAmberDef,
             PitLeviathanDishes.BladesDef, PitLeviathanDishes.ViperHeadDef, PitLeviathanDishes.SteepleBellDef, PitLeviathanDishes.JawHelmDef,
-            PitLeviathanDishes.ListenerEarDef, PitLeviathanDishes.ZodiacChartDef
+            PitLeviathanDishes.ListenerEarDef, PitLeviathanDishes.ZodiacChartDef, PitLeviathanDishes.OtherFaceDef
         };
 
         public static int Count(Building_SushiBar bar)

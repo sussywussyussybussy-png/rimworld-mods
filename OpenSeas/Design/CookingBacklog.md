@@ -6551,6 +6551,10 @@ Backlog 356 (PitPatientsBowl.cs: a MapComponent every 2500 ticks, and JobDriver_
 
 The first summoned leviathan's dishes, made to be eaten before her fight the way a potion is before a boss (PitLeviathanDishes.RayAte, StarRead, Chart; CesspitLeviathans.xml). Zodiac hoshi-zukuri (raw, at either sushi counter): slices laid out on black slate in her constellation. It gives OS_PitStarRead for a day: her stars do half as much damage and stun half as long (in ZodiacRay.EveryTick), and research +0.15. Comet kushiyaki (counter or stove): her wing edge on one long skewer. It gives OS_PitCometFoot for a day, move speed +0.4. Both count as hers, and the hoshi-zukuri is her taste on the moriawase. Her star chart by the counter is worth +0.4 stars after dark, when the diners pick out its constellations, and +0.15 by day. It counts for the hall of the deep (whose texts now give the number of trophies, not "nine") and for the trophy's night. ErrorOnce 81241310/11. Not tested in game.
 
+### Cloud bar round (14 Dec), the Other's dishes
+
+The second summoned leviathan's dishes, like the Zodiac Ray's taken before its fight (PitLeviathanDishes.OtherAte, Unreflected, OtherFace; CesspitLeviathans.xml). Kagami-zukuri (raw, at either sushi counter): two mirrored fans of its flesh with a seam of sesame. It gives OS_PitUnreflected for a day: the Other watches the eater only when no other diver is there, its echo stops following them (TheOther.Watched, EveryTick), and mental break threshold -0.05. Silverskin tempura (counter or stove, with sea salt) gives OS_PitSilverskin for a day: sharp armour +0.15. Both count as its own, and the kagami-zukuri is its taste on the moriawase. Its face by the counter: every diner sees their own face (+0.15 stars), and one in eight sees someone else's behind it and turns round to nobody (+0.5, with a message once a day at a bar). It counts for the hall of the deep and the trophy's night. ErrorOnce 81241314/15. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 

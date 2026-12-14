@@ -75,6 +75,16 @@
 //  - THE ZODIAC RAY'S CHART AT A BAR (Chart, in the review chain): her back stretched on driftwood, the star chart of a
 //    sky that never was. By night the diners pick out its constellations and argue over them: ChartNight stars better;
 //    by day ChartDay. (14 Dec)
+//  - THE OTHER (14 Dec, summoned): kagami-zukuri (OS_Dish_Signature_TheOther, raw: two fans of its pale flesh laid the
+//    one the mirror of the other on a silvered plate, a line of black sesame down the middle for the seam) and silverskin
+//    tempura (OS_Dish_Signature_SilverskinTempura, cooked, also on a stove: its silvered skin fried in shards as bright as
+//    broken glass). Before its fight: whoever eats the kagami-zukuri has no reflection for a day (OS_PitUnreflected:
+//    the Other cannot watch them while it has anyone else to watch, and its echo cannot follow them, TheOther.Watched
+//    and EveryTick; mental break threshold -0.05); whoever eats the tempura is silver-skinned for a day (OS_PitSilverskin:
+//    sharp armour +0.15, and its glass cuts).
+//  - ITS FACE AT A BAR (OtherFace, in the review chain): every diner looks into it and sees their own face: FaceStars;
+//    one in FaceOdds sees someone else's face behind theirs and turns round, and there is nobody: FaceSaw, and once a
+//    day at a bar a message. (14 Dec)
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -126,6 +136,8 @@ namespace OpenSeas
         public const string JawRawDef = "OS_Dish_Signature_OldJaw", PlateRoastDef = "OS_Dish_Signature_PlateRoast", DeepTimeDef = "OS_PitDeepTime", BoneHideDef = "OS_PitBoneHide";
         public const string HoshiDef = "OS_Dish_Signature_ZodiacRay", CometSkewerDef = "OS_Dish_Signature_CometSkewer", StarReadDef = "OS_PitStarRead", CometFootDef = "OS_PitCometFoot", ZodiacChartDef = "OS_PitZodiacChart";
         public const float StarReadHurt = 0.5f, ChartNight = 0.4f, ChartDay = 0.15f;
+        public const string KagamiDef = "OS_Dish_Signature_TheOther", TempuraDef = "OS_Dish_Signature_SilverskinTempura", UnreflectedDef = "OS_PitUnreflected", SilverskinDef = "OS_PitSilverskin", OtherFaceDef = "OS_PitOtherFace";
+        public const float FaceStars = 0.15f, FaceSaw = 0.5f, FaceOdds = 8f;
         public const string SomenDef = "OS_Dish_Signature_Listener", EarCrispDef = "OS_Dish_Signature_EarCrisp", HushedDef = "OS_PitHushed", GoodListenerDef = "OS_PitGoodListener";
         static readonly Dictionary<string, string> owner = new Dictionary<string, string>
         {
@@ -149,6 +161,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_EarCrisp", "Listener" },
             { "OS_Dish_Signature_ZodiacRay", "ZodiacRay" },
             { "OS_Dish_Signature_CometSkewer", "ZodiacRay" },
+            { "OS_Dish_Signature_TheOther", "TheOther" },
+            { "OS_Dish_Signature_SilverskinTempura", "TheOther" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -224,6 +238,7 @@ namespace OpenSeas
             if (dn == JawRawDef || dn == PlateRoastDef) { JawAte(p, dn == JawRawDef); return; }
             if (dn == SomenDef || dn == EarCrispDef) { ListenerAte(p, dn == SomenDef); return; }
             if (dn == HoshiDef || dn == CometSkewerDef) { RayAte(p, dn == HoshiDef); return; }
+            if (dn == KagamiDef || dn == TempuraDef) { OtherAte(p, dn == KagamiDef); return; }
             if (dn != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -373,6 +388,51 @@ namespace OpenSeas
                 else Messages.Message(p.LabelShort + " has eaten comet kushiyaki, her wing edge glazed and grilled on one long skewer, and for a day they are fleet as a comet.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Zodiac Ray's dishes: " + e, 81241310); }
+        }
+
+        // the Other's dishes: the kagami-zukuri takes the eater's reflection away, the tempura silvers their skin
+        static void OtherAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? UnreflectedDef : SilverskinDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten kagami-zukuri, two fans of the Other's flesh laid the one the mirror of the other, and for a day they have no reflection: still water and glass show the room behind them, and the Other could not find them in the mirror floor.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten silverskin tempura, the Other's skin fried in shards as bright as broken glass, and for a day their own skin has a sheen of silver on it that glass does not cut easily.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Other's dishes: " + e, 81241314); }
+        }
+
+        // whoever has eaten the kagami-zukuri today: the Other cannot find them (TheOther.Watched, EveryTick)
+        static HediffDef unreflected;
+        public static bool Unreflected(Pawn p)
+        {
+            if (unreflected == null) unreflected = DefDatabase<HediffDef>.GetNamedSilentFail(UnreflectedDef);
+            return unreflected != null && p != null && p.health != null && p.health.hediffSet.HasHediff(unreflected);
+        }
+
+        // the Other's face by the counter: every diner sees their own face in it, and now and then someone else's behind
+        static readonly Dictionary<int, int> faceTold = new Dictionary<int, int>();
+        public static float OtherFace(Building_SushiBar bar, Pawn diner, float stars, ref string why)
+        {
+            if (bar == null || !bar.Spawned || bar.InReach(OtherFaceDef) == null) return stars;
+            if (!Rand.Chance(1f / FaceOdds))
+            {
+                why += ", and their own face looking back at them out of the Other's face by the counter";
+                return stars + FaceStars;
+            }
+            why += ", and in the Other's face by the counter they saw someone else's face behind their own, and turned round, and there was nobody there; they have been telling people since";
+            int now = Find.TickManager.TicksGame, last;
+            if (diner != null && (!faceTold.TryGetValue(bar.thingIDNumber, out last) || now - last > GenDate.TicksPerDay))
+            {
+                faceTold[bar.thingIDNumber] = now;
+                Messages.Message(diner.LabelShort + " looked into the Other's face by the counter at " + bar.LabelCap + " and saw, behind their own face, someone else's; and turned round, and there was nobody there.", new LookTargets(bar), MessageTypeDefOf.NeutralEvent, false);
+            }
+            return stars + FaceSaw;
         }
 
         // whoever has eaten the hoshi-zukuri today: the Zodiac Ray's stars hurt them less (ZodiacRay.EveryTick)
@@ -525,7 +585,7 @@ namespace OpenSeas
         {
             { "LanternThief", BrothDef }, { "GrottoBull", StewDef }, { "Ironfoot", EscargotDef }, { "AmberSleeper", AmberSashimiDef },
             { "WreckBorer", BorerSashimiDef }, { "LashViper", ViperSashimiDef }, { "SteepleCrab", CrabNigiriDef }, { "OldJaw", JawRawDef },
-            { "Listener", SomenDef }, { "ZodiacRay", HoshiDef }
+            { "Listener", SomenDef }, { "ZodiacRay", HoshiDef }, { "TheOther", KagamiDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 

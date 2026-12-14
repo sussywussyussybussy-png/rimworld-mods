@@ -2231,6 +2231,146 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- the Other's dishes, at either sushi counter, and the tempura on a stove too: taken before its fight, the way a potion is before a boss -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_TheOther</defName>
+    <label>kagami-zukuri</label>
+    <description>The Other's flesh, pale and clean and smelling of nothing at all, cut into two fans of thin slices laid on a round silvered plate, the one fan the exact mirror of the other, every slice matched, and down the middle between them a single line of black sesame for the seam. Two cups of soy, one each side. It is meant to be shared across the table by two who sit facing. Whoever eats it has no reflection for a day: still water and glass show the room behind them, and the Other could not find them in the mirror floor.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureTheOther</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>0.85</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_SilverskinTempura</defName>
+    <label>silverskin tempura</label>
+    <description>The Other's silvered skin, cut into shards and fried in the lightest batter until each one is a brittle curl as bright as a piece of broken mirror, heaped on black paper on a dark plate with a wedge of lemon and a cone of sea salt. They catch the light across the room. Whoever eats it is silver-skinned for a day: a sheen of silver on them that glass does not cut easily.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureSilverskinTempura</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.85</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitUnreflected</defName>
+    <label>no reflection</label>
+    <description>A plate of kagami-zukuri, and for a day the eater has no reflection: still water and glass and the mirror floor show the room behind them and not them. The Other cannot find them in the mirror while it has anyone else to watch, and its echo cannot follow them. It is oddly restful not to see yourself.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.8, 0.85, 0.95)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MentalBreakThreshold>-0.05</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitSilverskin</defName>
+    <label>silver-skinned</label>
+    <description>A plate of silverskin tempura, and for a day the eater has a sheen of silver on their skin, like the back of a looking glass, and glass and blades do not cut them easily.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.85, 0.9)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Sharp>0.15</ArmorRating_Sharp>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_TheOther</defName>
+    <label>make kagami-zukuri</label>
+    <description>Cut the Other's pale flesh into two fans the exact mirror of each other and lay them on a silvered plate with a line of sesame for the seam. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Laying out kagami-zukuri.</jobString>
+    <workAmount>1700</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_TheOther</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_TheOther</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_TheOther>1</OS_Dish_Signature_TheOther>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_SilverskinTempura</defName>
+    <label>make silverskin tempura</label>
+    <description>Cut the Other's silvered skin into shards and fry them in the lightest batter until they curl as bright as broken mirror, and salt them. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Frying silverskin tempura.</jobString>
+    <workAmount>1700</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_TheOther</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_SeaSalt</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_TheOther</li><li>OS_SeaSalt</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_SilverskinTempura>1</OS_Dish_Signature_SilverskinTempura>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
   <!-- THE LEVIATHAN MORIAWASE (PitLeviathanDishes.cs, cloud bar round 13 Dec): a board of three leviathans, at either sushi counter -->
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_Signature_Moriawase</defName>

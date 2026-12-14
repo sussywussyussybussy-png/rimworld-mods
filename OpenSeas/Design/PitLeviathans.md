@@ -334,7 +334,16 @@ diver who watches the floor and keeps moving takes nothing.
   (`OS_PitOtherFace`, an oval of mirror on a driftwood stand) and the silver of its back (silver 40-80).
 - **Built (14 Dec, cloud):** `TheOther` in `PitTheOther.cs`, the ledger in `PitLoreNotes.cs`, the pages placed at the
   end of `MirrorLayout`. Art: `tools/cesspit-art/art_theother.py`.
-- **Still to do:** its dishes, and what its face does at a bar.
+- **Dishes (14 Dec):** taken before its fight, like the Zodiac Ray's.
+  - *Kagami-zukuri* (raw): two fans of its pale flesh on a silvered plate, each the mirror of the other, a line of
+    black sesame for the seam. It gives `OS_PitUnreflected` for a day: the Other watches the eater only if no other
+    diver is there, and its echo stops following them; mental break threshold -0.05.
+  - *Silverskin tempura* (its skin fried in shards as bright as broken glass; counter or stove). It gives
+    `OS_PitSilverskin` for a day: sharp armour +0.15, against glass that cuts.
+  - Both count as its own; the kagami-zukuri is its taste on the moriawase. Art: `tools/cesspit-art/art_otherdishes.py`.
+- **Its face at a bar (14 Dec):** every diner sees their own face in it: +0.15 stars. One in eight sees someone else's
+  face behind theirs, turns round, and nobody is there: +0.5, with a message once a day at a bar
+  (`PitLeviathanDishes.OtherFace`). It counts for the hall of the deep and the trophy's night.
 
 ## At the sushi bars
 

@@ -177,18 +177,20 @@ namespace OpenSeas
             Keep(map, p, target);
         }
 
+        // the nearest diver; one who has eaten kagami-zukuri has no reflection, and is watched only if nobody else is there
         static Pawn Watched(Map map, Pawn self)
         {
-            Pawn best = null; float bd = 99999f;
+            Pawn best = null, hidden = null; float bd = 99999f, hd = 99999f;
             List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
             for (int i = 0; i < ours.Count; i++)
             {
                 Pawn c = ours[i];
                 if (!Ours(c) || c.Downed || c.Dead) continue;
                 float d = (c.DrawPos - self.DrawPos).sqrMagnitude;
+                if (PitLeviathanDishes.Unreflected(c)) { if (d < hd) { hd = d; hidden = c; } continue; }
                 if (d < bd) { bd = d; best = c; }
             }
-            return best;
+            return best != null ? best : hidden;
         }
 
         // it keeps to the diver's reflection: the same place, the other side of the seam (never too close to them)
@@ -320,7 +322,7 @@ namespace OpenSeas
                     for (int k = 0; k < hit.Count; k++)
                         if (!m.Hit(hit[k].thingIDNumber, now)) GrottoBull.Knock(hit[k], p, DamageDefOf.Cut, s.dmin, s.dmax, s.stun, 0f);
                     // the echo: again, where they stand now
-                    if (s.echo > 0 && s.follow != null && s.follow.Spawned && !s.follow.Dead && s.follow.Map == map)
+                    if (s.echo > 0 && s.follow != null && s.follow.Spawned && !s.follow.Dead && s.follow.Map == map && !PitLeviathanDishes.Unreflected(s.follow))
                     {
                         if (next == null) next = new List<Shot>();
                         Vector3 at = s.follow.DrawPos; at.y = 0f;

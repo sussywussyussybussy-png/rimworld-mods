@@ -22,7 +22,7 @@ namespace OpenSeas
             { "LanternThief", PitLeviathanDishes.LureDef }, { "GrottoBull", PitLeviathanDishes.TusksDef }, { "Ironfoot", PitLeviathanDishes.OperculumDef },
             { "AmberSleeper", PitLeviathanDishes.LivingAmberDef }, { "WreckBorer", PitLeviathanDishes.BladesDef }, { "LashViper", PitLeviathanDishes.ViperHeadDef },
             { "SteepleCrab", PitLeviathanDishes.SteepleBellDef }, { "OldJaw", PitLeviathanDishes.JawHelmDef }, { "Listener", PitLeviathanDishes.ListenerEarDef },
-            { "ZodiacRay", PitLeviathanDishes.ZodiacChartDef }
+            { "ZodiacRay", PitLeviathanDishes.ZodiacChartDef }, { "TheOther", PitLeviathanDishes.OtherFaceDef }
         };
 
         // how many years it has been, today, since it was first slain; 0 if today is not the day

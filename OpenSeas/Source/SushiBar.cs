@@ -15826,6 +15826,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Listener's ear by the counter: " + e, 81241136); }
             try { if (!feast) stars = PitLeviathanDishes.Chart(this, stars, ref why); }      // THE ZODIAC RAY'S CHART (PitLeviathanDishes.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Zodiac Ray's chart on the wall: " + e, 81241311); }
+            try { if (!feast) stars = PitLeviathanDishes.OtherFace(this, diner, stars, ref why); }      // THE OTHER'S FACE (PitLeviathanDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Other's face by the counter: " + e, 81241315); }
             try { if (!feast) stars = BarHallOfTheDeep.Review(this, stars, ref why); }      // THE HALL OF THE DEEP: three or more of their trophies (BarHallOfTheDeep.cs, backlog 349)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the hall of the deep: " + e, 81241271); }
             try { if (!feast) stars = PitLeviathanDishes.Helm(this, diner, stars, ref why); }      // THE OLD JAW'S HELMET, after the others: a floor for critics (PitLeviathanDishes.cs)
@@ -16798,6 +16800,8 @@ namespace OpenSeas
             try { if (InReach(PitLeviathanDishes.ListenerEarDef) != null) sb.AppendLine(MusicNow ? "The Listener's ear stands by the counter and carries the music to every seat (x" + PitLeviathanDishes.EarMusic.ToString("0.0") + " the music's patience)." : "The Listener's ear stands by the counter, and with no music the room is so still the diners hear the hollow moon in it (+" + PitLeviathanDishes.EarQuiet.ToString("0.0#") + " stars)."); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Listener's ear in the bar's text: " + e, 81241139); }
             try { if (InReach(PitLeviathanDishes.ZodiacChartDef) != null) sb.AppendLine("The Zodiac Ray's star chart hangs by the counter: after dark the diners pick out its constellations (+" + PitLeviathanDishes.ChartNight.ToString("0.0#") + " stars; +" + PitLeviathanDishes.ChartDay.ToString("0.0#") + " by day)."); }
+            catch (Exception) { }
+            try { if (InReach(PitLeviathanDishes.OtherFaceDef) != null) sb.AppendLine("The Other's face stands by the counter: every diner sees their own face in it (+" + PitLeviathanDishes.FaceStars.ToString("0.0#") + " stars), and one in " + PitLeviathanDishes.FaceOdds.ToString("0") + " someone else's behind it (+" + PitLeviathanDishes.FaceSaw.ToString("0.0#") + ")."); }
             catch (Exception) { }
             try { if (InReach(PitLeviathanDishes.ViperHeadDef) != null) sb.AppendLine("The Lash Viper's head stands by the counter: the seated diners stare at it longer than they mean to (patience x" + PitLeviathanDishes.ViperPatience.ToString("0.00") + ")."); }
             catch (Exception) { }
