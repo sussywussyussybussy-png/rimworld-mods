@@ -3118,10 +3118,12 @@ namespace OpenSeas
                 for (int i = 0; i < Rand.RangeInclusive(6, 12); i++) p.Disc(at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 5f), Rand.Range(0.7f, 1.3f), delegate(IntVec3 c) { p.Rock(c); });
             }
             // lava tubes, roofs fallen in here and there
+            List<Vector3[]> tubes = new List<Vector3[]>();      // (round 601) kept for the lavacicles; no Rand of its own
             for (int k = 0; k < 3; k++)
             {
                 Vector3 a = PlaceSpot(p, 20, 22f), d = Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)), sd = new Vector3(d.z, 0f, -d.x);
                 float len = Rand.Range(20f, 32f);
+                tubes.Add(new Vector3[] { a, d, sd, new Vector3(len, 0f, 0f) });
                 Strip(p, a, a + d * len, 3.5f, deep);
                 for (float u = 0f; u < len; u += 1f)
                 {
@@ -3309,6 +3311,65 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 601) nothing stood on the fire itself, nor at the cone's lip, nor in the tubes. Now: crust rafts, slabs
+            // of black skin riding the glowing rivers and the fire lake, only where the glow runs wide all round them, at
+            // least 6 apart; fumaroles round the cone's flank, steaming cracks crusted lemon-yellow with sulphur, 11 to 16
+            // out from the cone, at least 5 apart; and lavacicles down the floors of the lava tubes, the drips off the roof
+            // set in little stacked mounds, every 4 or so along each tube. All flat, so nothing is shut.
+            ThingDef raftD = F("CrustRafts"), fumD = F("Fumaroles"), cicleD = F("Lavacicles");
+            List<Vector3> rafts = new List<Vector3>();
+            int nraft = Mathf.RoundToInt(p.Reach * 0.12f) + 2;
+            for (int t = 0; raftD != null && t < nraft * 60 && rafts.Count < nraft; t++)
+            {
+                IntVec3 c = t < 30 && rafts.Count < 3
+                    ? (cone + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 6f)).ToIntVec3()
+                    : new IntVec3(Rand.RangeInclusive(8, p.W - 9), 0, Rand.RangeInclusive(8, p.H - 9));
+                if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || c.InHorDistOf(p.mid, p.keep + 6f) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                bool ok = true;
+                for (int dx = -2; dx <= 2 && ok; dx++)
+                    for (int dz = -2; dz <= 2 && ok; dz++)
+                    {
+                        IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                        if (!q.InBounds(p.map) || q.GetTerrain(p.map) != ember || q.GetEdifice(p.map) != null) ok = false;
+                    }
+                Vector3 v = p.V(c);
+                foreach (Vector3 o in rafts) if ((o - v).magnitude < 6f) ok = false;
+                if (!ok || !G_Room(p, raftD, c, 0) || !G_Joined(p, c, 60)) continue;
+                Put(p, raftD, c.x, c.z);
+                rafts.Add(v);
+            }
+            List<Vector3> fums = new List<Vector3>();
+            int nfum = Rand.RangeInclusive(4, 7);
+            for (int t = 0; fumD != null && t < nfum * 40 && fums.Count < nfum; t++)
+            {
+                IntVec3 c = (cone + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(11f, 16f)).ToIntVec3();
+                if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                Vector3 v = p.V(c);
+                bool ok = true;
+                foreach (Vector3 o in fums) if ((o - v).magnitude < 5f) ok = false;
+                for (int dx = -1; dx <= 1 && ok; dx++)
+                    for (int dz = -1; dz <= 1 && ok; dz++)
+                    {
+                        IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                        if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                    }
+                if (!ok || !G_Room(p, fumD, c, 0) || !G_Joined(p, c, 60)) continue;
+                Put(p, fumD, c.x, c.z);
+                fums.Add(v);
+            }
+            for (int k = 0; cicleD != null && k < tubes.Count; k++)
+            {
+                Vector3 ta = tubes[k][0], td = tubes[k][1], tsd = tubes[k][2];
+                float tlen = tubes[k][3].x;
+                for (float u = 2f + Rand.Range(0f, 2f); u < tlen - 2f; u += Rand.Range(3.5f, 5f))
+                {
+                    if (!Chance(0.6f)) continue;
+                    IntVec3 c = (ta + td * u + tsd * Rand.Range(-0.8f, 0.8f)).ToIntVec3();
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null || c.GetTerrain(p.map) != deep) continue;
+                    if (!G_Room(p, cicleD, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, cicleD, c.x, c.z);
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the tar pits

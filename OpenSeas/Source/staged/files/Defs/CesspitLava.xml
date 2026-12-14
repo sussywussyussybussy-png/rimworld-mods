@@ -332,4 +332,50 @@
       </skillRequirements>
     </recipeMaker>
   </ThingDef>
+  <!-- Round 601: crust rafts on the flows, fumaroles round the cone, lavacicles in the tubes (PitPlacesG.cs LavaLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CrustRafts</defName>
+    <label>crust raft</label>
+    <description>A slab of black skin that cooled on the top of the lava and broke away, riding down the glowing river like an ice floe on a thaw: wrinkled and dull on top, its edges curled up and glowing orange underneath where the melt still licks them, with little rafts of it jostling behind. It turns slowly as it goes. It will bear a quick step and no more. Taken apart: slabs of the dark rock it set into, and a little glass off its edges.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CrustRafts</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,120,40,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Fumaroles</defName>
+    <label>fumarole</label>
+    <description>A crack in the cone's flank where the hot breath of the fire comes up through the water in a shimmer and a thread of bubbles, crusted all round its lips with sulphur in lemon-yellow needles and orange stains, the black glass round about bleached white by the fumes. It smells of struck matches even under the water. Taken apart: lumps of the yellow crust, which burn with a blue flame.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Fumaroles</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>12</pathCost>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Lavacicles</defName>
+    <label>lavacicles</label>
+    <description>On the floor of the lava tube, under the roof where the melt dripped as the tube drained, the drips set one on another in little stacked mounds, knobbly and glazed, black with a purple and bronze sheen, like candle wax run down and gone hard. Overhead the matching icicles of rock still hang from the roof. Taken apart: the glazed drips, which snap like toffee and are glass inside.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Lavacicles</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>10</pathCost>
+  </ThingDef>
+
 </Defs>

@@ -477,6 +477,9 @@ namespace OpenSeas
             { "GlassFloats",    new[] { Y("OS_PitGlass", 3, 6), Y("Cloth", 1, 2) } },          // round 173: the jellyfish bloom
             { "JellyCrock",     new[] { Y("@snack", 3, 6), Y("Cloth", 1, 2), Y("WoodLog", 1, 1) } },   // round 213: the jelly-catcher's crock
             { "MoonJellies",    new[] { Y("InsectJelly", 1, 3) } },                              // round 349: the bloom's sunk moon jellies
+            { "CrustRafts",     new[] { Y("BlocksSlate", 4, 8), Y("OS_PitGlass", 0, 2) } },         // round 601: the lava gardens' crust rafts on the flows
+            { "Fumaroles",      new[] { Y("Chemfuel", 2, 4) } },                                  // round 601: the sulphur round the cone's fumaroles
+            { "Lavacicles",     new[] { Y("OS_PitGlass", 1, 3) } },                               // round 601: the lava tubes' glazed drips
             { "PeleTears",      new[] { Y("OS_PeleTears", 2, 5) } },                             // round 434: the lava field's Pele's tears (bar 337)
             { "PeleTearsLit",   new[] { Y("OS_PeleTears", 2, 5) } },                             // and their night twin
             { "AshDrifts",      new[] { Y("OS_PitAsh", 2, 4) } },                                // round 434: the lava field's ash drifts (bar 336)
