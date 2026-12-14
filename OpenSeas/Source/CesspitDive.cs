@@ -248,6 +248,8 @@ namespace OpenSeas
         public int caught;
         public string plant;                // the layer's own plant (round 530), grown in patches, ready to harvest
         public int plantPatches = 9;
+        public string plant2;               // (plants round 600) a second plant of the layer's own, so a natural layer has more than one
+        public int plant2Patches = 4;
         // the seasonal biomes' own features (round 532)
         public string feature;              // a ThingDef (OS_PitFeature_*): coral heads, columns, ice pillars...
         public int features;                // how many, in clusters of up to featureCluster
@@ -366,19 +368,8 @@ namespace OpenSeas
                     }
                     if (n > 0) k++;     // never loop for ever on a crowded floor
                 }
-            ThingDef grows = plant.NullOrEmpty() ? null : DefDatabase<ThingDef>.GetNamedSilentFail(plant);
-            if (grows != null)
-                for (int k = 0; k < plantPatches * grow; k++)
-                {
-                    IntVec3 c0;
-                    if (!Open(map, mid, out c0)) continue;
-                    foreach (IntVec3 c in GenRadial.RadialCellsAround(c0, Rand.Range(1.8f, 3.6f), true))
-                    {
-                        if (!c.InBounds(map) || !c.Standable(map) || c.GetEdifice(map) != null || c.GetPlant(map) != null || !Rand.Chance(0.6f)) continue;
-                        Plant pl = GenSpawn.Spawn(grows, c, map) as Plant;
-                        if (pl != null) pl.Growth = 1f;
-                    }
-                }
+            Patches(map, mid, plant, plantPatches * grow);
+            Patches(map, mid, plant2, plant2Patches * grow);
             // a landmark or two, different every visit (PitLandmarks.cs)
             try { PitLandmarks.Place(map, depth, wallRock); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's landmarks: " + e, 81223957); }
@@ -517,6 +508,24 @@ namespace OpenSeas
                         IntVec3 cell = (c + dir * (i + bend * 0.6f) + side * (s * k)).ToIntVec3();
                         if (cell.InBounds(map) && !cell.InHorDistOf(mid, 7f) && cell.GetEdifice(map) == null && cell.Standable(map)) GenSpawn.Spawn(rib, cell, map);
                     }
+            }
+        }
+
+        // the layer's plants, in patches, fully grown (round 530; the second plant, plants round 600)
+        static void Patches(Map map, IntVec3 mid, string plant, float count)
+        {
+            ThingDef grows = plant.NullOrEmpty() ? null : DefDatabase<ThingDef>.GetNamedSilentFail(plant);
+            if (grows == null) return;
+            for (int k = 0; k < count; k++)
+            {
+                IntVec3 c0;
+                if (!Open(map, mid, out c0)) continue;
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(c0, Rand.Range(1.8f, 3.6f), true))
+                {
+                    if (!c.InBounds(map) || !c.Standable(map) || c.GetEdifice(map) != null || c.GetPlant(map) != null || !Rand.Chance(0.6f)) continue;
+                    Plant pl = GenSpawn.Spawn(grows, c, map) as Plant;
+                    if (pl != null) pl.Growth = 1f;
+                }
             }
         }
 

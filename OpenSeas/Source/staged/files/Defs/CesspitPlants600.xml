@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 600 (14 Dec): a second plant for four natural layers (GenStep_CesspitLayer.plant2, Defs/Cesspit.xml's generators): coinweed on the coral reef, grease lace at the whale fall, pillow wrack on the lava fields and ink lilies in the kraken's grotto. -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Coinweed</defName>
+    <label>coinweed</label>
+    <description>Chains of flat green segments, each the size and shape of a kidney bean pressed flat and stiff with lime, standing up off the reef in forking stalks like a prickly pear, chalk-white round every edge. It is Halimeda, the cactus alga, and most of the white sand of the reef is its old coins, dropped when it died back.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Coinweed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Coinweed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Coinweed</defName>
+    <label>a handful of coinweed</label>
+    <description>A handful of coinweed segments snapped off the stalk, green coins rimmed with chalk. Too limy to eat raw; boiled down they give a green stock that tastes of the reef.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Coinweed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_GreaseLace</defName>
+    <label>grease lace</label>
+    <description>A tuft of fine white threads standing up off the grey silt round the whale fall and waving in water nobody can feel, each thread tipped yellow, with an oily rainbow sheen on the silt round its root. It grows on the fat that soaks out of a fallen whale, the way the white mats grow on whale falls in the real deep, and it smells, close to, of tallow and eggs.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/GreaseLace</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_GreaseLace</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_GreaseLace</defName>
+    <label>a skein of grease lace</label>
+    <description>A skein of grease lace pulled up off the silt and tied in the middle, white and soft as darning wool. Rendered in a pan it gives a rich yellow fat that fries fish better than butter.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/GreaseLace</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_PillowWrack</defName>
+    <label>pillow wrack</label>
+    <description>Black glossy bladders as big as loaves, stacked one on another like the pillow lava they grow on, each cracked across with a seam that glows orange as if the rock under it were still molten, a few dark blades standing up out of the top of the heap. Warm to the touch. It is a wrack, a brown seaweed, gone black in the heat.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/PillowWrack</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_PillowWrack</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_PillowWrack</defName>
+    <label>pillow wrack bladders</label>
+    <description>A few of the pillow wrack's bladders cut off the heap, black and glossy, still faintly warm along their seams. Roasted whole they split open like chestnuts and are sweet inside.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/PillowWrack</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>15</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_InkLily</defName>
+    <label>ink lily</label>
+    <description>A tall dark purple trumpet lily on a bare stem, its leaves curling round its root like an octopus's arms with pale sucker spots along them, and a drop of ink always hanging off the lip of the flower, ready to fall; the silt under it is stained black. It grows where the kraken has been, and divers say the kraken plants it.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/InkLily</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_InkLily</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_InkLily</defName>
+    <label>ink lilies</label>
+    <description>A few ink lilies cut and tied together, the ink still dripping off them. The flowers are bitter, but the ink in them is good black squid ink, for rice or noodles.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/InkLily</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
