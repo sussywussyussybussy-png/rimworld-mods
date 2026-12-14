@@ -1747,6 +1747,66 @@
     <passability>Standable</passability>
   </ThingDef>
 
+  <!-- ============================================================ the Other (the mirror floor, SUMMONED: PitTheOther.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TheOther</defName>
+    <label>Other</label>
+    <description>A pale ribbon of a thing as long as a street, silvered all over like the back of a looking glass, and where its face should be a smooth oval of mirror in which whoever looks sees their own face looking back. It lives on the other side of the mirror floor and has no side of its own; it comes up only when two divers kneel facing each other across the seam and look down. It does not bite; it fights with the mirror, and everything it does it does twice. Under the silver its flesh is pale and clean and smells of nothing at all.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TheOther</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: its face, an oval of mirror -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitOtherFace</defName>
+    <label>the Other's face</label>
+    <description>The Other's face, come away whole and set up on a stand of driftwood: a smooth oval of mirror the size of a door, silvered at the back with the creature's own silver, framed in the pale rim of its head. Whoever looks into it sees their own face, very clear. Sometimes, people say, someone else's behind it, and when they turn round there is nobody there.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitOtherFace</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.9,1.9)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>24</Beauty>
+      <Mass>12</Mass>
+      <MarketValue>1500</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- the cutter's ledger: loose pages that give its summoning away (PitLoreNotes.cs) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CuttersLedger</defName>
+    <label>cutter's ledger</label>
+    <description>A page torn out of a mirror cutter's ledger, lying on the glass sand: columns of slabs cut and their weights, ruled in a firm hand, and under them a note in the same hand, smaller. A diver who comes close enough to pick it up will read it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CuttersLedger</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
   <!-- the Old Jaw's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes), and the plate roast on a stove too -->
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_Signature_OldJaw</defName>

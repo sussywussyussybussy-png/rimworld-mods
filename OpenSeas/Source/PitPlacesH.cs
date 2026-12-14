@@ -1045,6 +1045,27 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Room(p, what, m, 0) || !G_Joined(p, c, 60) || !G_Joined(p, m, 60)) continue;
                     Put(p, what, c.x, c.z); Put(p, what, m.x, m.z);
                 }
+            // (14 Dec) THE SUMMONED: pages of a mirror cutter's ledger, lying on the glass sand round the oval, that give away
+            // how the Other is called up (PitLoreNotes, PitTheOther.cs): five of them, not in pairs (they blew there); clear
+            // of the hole and of anything standing
+            ThingDef ledger = F("CuttersLedger");
+            int pages = 5;
+            for (int t = 0; t < 400 && ledger != null && pages > 0; t++)
+            {
+                IntVec3 c = new IntVec3(Rand.RangeInclusive(8, p.W - 9), 0, Rand.RangeInclusive(8, p.H - 9));
+                if (!p.In(c) || c.DistanceToEdge(p.map) < 8 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null || c.InHorDistOf(p.mid, p.keep + 8f)) continue;
+                if (c.GetTerrain(p.map) != p.lo || (p.V(c) - p.MidV).magnitude < 40f) continue;
+                bool ok = true;
+                for (int dx = -1; dx <= 1 && ok; dx++)
+                    for (int dz = -1; dz <= 1 && ok; dz++)
+                    {
+                        IntVec3 n2 = new IntVec3(c.x + dx, 0, c.z + dz);
+                        if (!n2.InBounds(p.map) || n2.GetEdifice(p.map) != null) ok = false;
+                    }
+                if (!ok || !G_Room(p, ledger, c, 0) || !G_Joined(p, c, 60)) continue;
+                Put(p, ledger, c.x, c.z);
+                pages--;
+            }
         }
 
         // ---------------------------------------------------------------- the prism caves

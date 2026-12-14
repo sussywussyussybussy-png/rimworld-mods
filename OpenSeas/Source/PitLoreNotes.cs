@@ -40,6 +40,16 @@ namespace OpenSeas
                     "\"Only at night. By day the dome is empty and the projector shows nothing, and she will not come down to an empty sky; and if she is still here when the day comes, she goes back up into the dark with her stars.\"",
                     "\"Do not make her picture unless you mean to be seen by her. When she comes, her stars come with her, and they fall. Watch the floor. Every one of them marks where it will land.\""
                 }));
+            books.Add(new PitLoreBook(TheOther.Key_, "OS_PitFeature_CuttersLedger", "The cutter's ledger",
+                "{0} picked a page of a mirror cutter's ledger up off the glass sand, the columns of slabs and weights ruled in a firm hand, and under them, in the same hand but smaller, a note:",
+                new[]
+                {
+                    "\"Two men to a slab, one each side of the seam, the way it has always been done here. Nobody cuts this floor alone. The old cutters said the floor is a pair, and a pair of you keeps it honest.\"",
+                    "\"The mats are for the looking. At the end of a day the old ones would kneel, two at a time, one each side of the seam, level, facing, and look down each at their own face, and keep still. They said it settled the glass. I have done it. It is very quiet.\"",
+                    "\"Kneeling with Aled tonight, facing across the seam, both of us still a good while: there were three faces in the floor. His, mine, and one between us on the seam where nobody was kneeling. We got up. I have not told the others.\"",
+                    "\"It has no side. That is what I keep coming back to. Everything on this floor is on one side of the seam or the other, and it is on both. Whatever it threw at us, it threw twice: once where it meant, and once at the reflection of where it meant.\"",
+                    "\"If it comes up, watch both sides of the floor. And the floor under your own feet: it shatters wherever you stand, and then wherever you stand then. Do not stand.\""
+                }));
         }
 
         public static void Tick(Map map)

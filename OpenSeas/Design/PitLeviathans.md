@@ -307,6 +307,35 @@ diver who watches the floor and keeps moving takes nothing.
   argue over their names: +0.4 stars; +0.15 by day (`PitLeviathanDishes.Chart`). It counts for the hall of the deep
   and the trophy's night.
 
+### The Other (the mirror floor, summoned)
+
+- **Why:** the mirror floor shows every diver their own reflection, and the cutters who worked it, always two to a
+  slab and one each side of the seam, found once a third face in it. The Other lives on the other side of the mirror.
+  It has no side of its own: a pale ribbon as long as a street, silvered like the back of a looking glass, and its face
+  is a smooth oval of mirror.
+- **The hints:** five pages of a mirror cutter's ledger (`OS_PitFeature_CuttersLedger`) lie on the glass sand round the
+  oval: nobody cuts this floor alone; the mats are for the looking, two at a time, level, facing, keeping still; the
+  night there were three faces; it has no side, and whatever it threw it threw twice; watch both sides, and do not
+  stand. One page has a sketch of two kneeling figures and a face between them.
+- **The ritual:** two divers kneel at once on a pair of the cutters' kneeling mats, one each side of the seam, level
+  with each other, and keep still there for four looks (a look every 250 ticks). Each look throws a mote between them,
+  and the first a message. If either gets up, it starts again. At the fourth, a third face shows on the seam between
+  them, and 600 ticks later it comes up out of the mirror by the hole.
+- **The fight:** it keeps to the reflection of the nearest diver, the same place on the other side of the seam, and
+  does not bite. Every shot is warned, and every one is cast twice, once where it is aimed and once at its reflection
+  across the seam. All of it cuts. Every 500 ticks (330 in its second phase):
+  - *Shards:* a fan of 5 lanes (7 in its second phase) of broken glass from it toward the diver. Its reflection is a
+    fan from the diver's side toward it: 8-12.
+  - *Echo:* the floor shatters where the diver stands, then again where they stand then, 3 times (5 in its second
+    phase), each warned only 70 ticks before: 6-9.
+  - *Cracks:* bars across the whole oval every 6 cells, then the bars between: 5-8, stun 30.
+  - *Kaleidoscope* (second phase only): six lanes from the hole, turning, three times: 9-13.
+- **Leaves:** driven back into the mirror at 30% the first time; it must be called again. Slain, it leaves its face
+  (`OS_PitOtherFace`, an oval of mirror on a driftwood stand) and the silver of its back (silver 40-80).
+- **Built (14 Dec, cloud):** `TheOther` in `PitTheOther.cs`, the ledger in `PitLoreNotes.cs`, the pages placed at the
+  end of `MirrorLayout`. Art: `tools/cesspit-art/art_theother.py`.
+- **Still to do:** its dishes, and what its face does at a bar.
+
 ## At the sushi bars
 
 - Each leviathan's dishes are made at both sushi counters, from its meat only, by a cook of skill 10 or more.
