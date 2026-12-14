@@ -663,6 +663,8 @@ namespace OpenSeas
             PitLog log = PitLog.Get;
             if (c != null && log != null) log.posted.Add(c.dead + "|" + c.writer + "|" + c.deadName + "|" + c.writerName);
             mem.postedHere = true;
+            try { ReturnToSender.Posted(map, at.ToIntVec3()); }       // something is going out the right way (PitReturnToSender.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] Return to Sender's posting: " + e, 81241795); }
             string to = c != null && c.deadName != null ? c.deadName : "the dead";
             letter.Destroy(DestroyMode.Vanish);
             MoteMaker.ThrowText(at, map, "*posted*", 3f);
@@ -800,6 +802,8 @@ namespace OpenSeas
                 if (n < looks) { MoteMaker.ThrowText(rack.DrawPos, map, "*sorting*", 2f); continue; }
                 mem.sorting.Remove(p.thingIDNumber);
                 mem.sortedHoles.Add(rack.thingIDNumber);
+                try { ReturnToSender.Sorted(map, rack.Position); }       // the letters are its own (PitReturnToSender.cs)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] Return to Sender's sorting: " + e, 81241791); }
                 if (Answer(p, map, mem)) continue;
                 PitLog log = PitLog.Get;
                 if (log != null && ++log.sortedLetters % BagEvery == 0)

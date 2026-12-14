@@ -329,6 +329,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Unclaimed's thimble hermit: " + e, 81241763); }
             try { Firmament.Killed(this); }                          // an orrery brittle star, one of its brood, killed in the drowned observatory (PitFirmament.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Firmament's orrery brittle star: " + e, 81241772); }
+            try { ReturnToSender.Killed(this); }                     // a dead-letter ray, one of its brood, killed in the sea's post office (PitReturnToSender.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] Return to Sender's dead-letter rays: " + e, 81241792); }
             try { OldBogey.Killed(this); }                           // a bogey frogfish, one of its brood, killed in the drowned nursery (PitOldBogey.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] Old Bogey's bogey frogfish: " + e, 81241782); }
             try { Glazier.Killed(this); }                            // a petal angel, one of her bees, killed in the glass garden (PitGlazier.cs)

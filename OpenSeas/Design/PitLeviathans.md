@@ -2048,6 +2048,57 @@ else in the sea.
     - silver 30-60 and gold 4-10 (christening spoons, rattles, lockets)
     - three drowned blankets
 
+### 55. Return to Sender — the sea's post office
+
+A gulper eel the length of the hall: a black whip of a body, and a head that is nothing but mouth, a jaw five times the
+size of the rest of it, the lower jaw a loose black pouch like a postman's sack, stuffed with every letter ever sent
+back undelivered. A tiny eye at the tip of the snout. At the end of its tail a light glows red, like the lamp over a
+post office door. It lives in the back room behind the racks, where the dead letters go. The dead-letter rays that
+guard the hall at night are its brood.
+
+- **Why it comes:**
+  - By itself while divers are in the post office.
+  - Sooner every time a letter is sorted out of the pigeonholes: the letters are its own.
+  - Sooner when divers take apart the racks of pigeonholes, the counter, the parcel scales, the sorting table, the
+    mail sacks or the dead-letter door.
+  - Soonest when they kill a dead-letter ray, one of its brood.
+  - The colony's own letter posted settles it a little, while it sleeps: something, at least, is going out the right
+    way.
+  - Omen: every letter in every pigeonhole rustles at once, as if a door had opened somewhere at the back, and a red
+    light comes on over a door nobody has seen open.
+- **The sack:** a diver near, three times in five. Its jaw opens wider than the hall: a fan of five lanes straight out
+  of it (bite, a stun), and a beat later a second fan of four laid in the gaps of the first. Enraged, the first fan
+  again. Stand in a gap, then step across into the gap of the next; or back out of its reach.
+- **The postmark:** a diver further off, three times in five. It franks them: a ring round the diver (blunt, a stun),
+  then three bars across the ring with gaps between them. Enraged, three more bars the other way after. Stay inside
+  the ring, then stand in a gap between the bars.
+- **The sorting:** otherwise. The letters come out of its sack in volleys, a ring of them flying outward on ten lines
+  (cut, paper cuts, a short stun), each of three volleys turned half a line from the last. Enraged, thirteen lines.
+  Stand between two lines, and step sideways between volleys.
+- **Signature, return to sender:** the address closes in on the diver, ring inside ring with a thin gap between each,
+  the outer first, and last a blot of red wax on the spot where they stood. Run out past the outer ring before it
+  falls, or stand in one of the gaps. From the second phase it is addressed to the next diver too. At its last stand,
+  the sorting after.
+- **Volley:** "a fistful of letters comes flying out of its sack at you", a fan (cut). **Desperation:** "every
+  pigeonhole in the hall empties at once", the rain.
+- **It fights to the end.** The colony's letter posted while it is up does not send it away; it turns its head after
+  the letter for a moment, and holds its next move off a little.
+- **Dishes:**
+  - Return to sender usuzukuri. Its black pouch, raw, sliced so thin the plate shows through, fanned round the plate
+    like a spill of envelopes, with a shiso leaf folded like a letter in the middle. Raw. For a day, social impact
+    +0.15: whatever the eater says reaches who it was meant for.
+  - Return to sender kabayaki. Its long body split, steamed, grilled over charcoal and glazed again and again with
+    sweet soy, on rice in a black lacquer box the shape of a parcel. Cooked, a stove too. For a day, move speed +0.4:
+    the eater walks like a postman with a round to finish.
+- **Slain:**
+  - Its tail light, in the scrolled brass bracket of a post office lamp; it goes on glowing red
+    (OS_PitReturnToSenderLamp).
+  - What was in its sack:
+    - six letters to the drowned
+    - two sodden mailbags that never went out
+    - silver 60-100 (the postage) and gold 3-8 (the registered post)
+    - cloth 20-40 (the sack's lining)
+
 ### The Zodiac Ray (the drowned planetarium, summoned)
 
 - **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
@@ -2141,5 +2192,5 @@ else in the sea.
 5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
    fossil bed (13 Dec); the eighth's is still to come.
 6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec); the drowned library's is the Shusher
-   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec); the drowned fairground's is the Painted Mare (14 Dec); the egg orchard's is the Orchard Father (14 Dec); the drowned ballroom's is the Chaperone (14 Dec); the drowned hall's is the Mourner (14 Dec); the salt cathedral's is the Bishop (14 Dec); the glass garden's is the Glazier (14 Dec); the upside-down sea's is the Swallow (14 Dec); the lost property office's is the Unclaimed (14 Dec); the drowned observatory's is the Firmament (14 Dec); the drowned nursery's is Old Bogey (14 Dec). The rest of the strata (...)
+   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec); the drowned fairground's is the Painted Mare (14 Dec); the egg orchard's is the Orchard Father (14 Dec); the drowned ballroom's is the Chaperone (14 Dec); the drowned hall's is the Mourner (14 Dec); the salt cathedral's is the Bishop (14 Dec); the glass garden's is the Glazier (14 Dec); the upside-down sea's is the Swallow (14 Dec); the lost property office's is the Unclaimed (14 Dec); the drowned observatory's is the Firmament (14 Dec); the drowned nursery's is Old Bogey (14 Dec); the sea's post office's is Return to Sender (14 Dec). The rest of the strata (...)
    are still without one.

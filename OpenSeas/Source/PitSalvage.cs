@@ -125,6 +125,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Unclaimed's taking: " + e, 81241764); }
             try { Firmament.Taken(previousMap, parent.Position, parent.def.defName); }    // the observatory's telescopes, floor lights, orreries, chart drawers, chests and tables, star plates, lens shards or dome sheets taken apart (PitFirmament.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Firmament's taking: " + e, 81241773); }
+            try { ReturnToSender.Taken(previousMap, parent.Position, parent.def.defName); }    // the post office's racks, counter, scales, sorting table, mail sacks, dead-letter door (PitReturnToSender.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] Return to Sender's taking: " + e, 81241793); }
             try { OldBogey.Taken(previousMap, parent.Position, parent.def.defName); }    // the nursery's cradles, toy chest, rocking chair, fire, clothes horse, tin bath (PitOldBogey.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] Old Bogey's taking: " + e, 81241783); }
             try { Glazier.Taken(previousMap, parent.Position, parent.def.defName); }    // the glass garden's flowers, jars, chimes, skeps, cans, baths, benches or glass plants taken apart (PitGlazier.cs)
