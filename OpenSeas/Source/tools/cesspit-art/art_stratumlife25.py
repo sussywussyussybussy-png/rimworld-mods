@@ -3,7 +3,7 @@
 #                            gold lights down its belly and side like a uniform's buttons; side on, and from above
 #   Fish_Pit_SeaMouse        a sea mouse of the lost property office: a fat oval worm under grey felt, its sides fringed
 #                            with bristles shining green, gold and blue; side on, and from above
-#   Fish_Pit_FlashlightFish  a flashlight fish of the drowned theatre: a small deep-bodied navy fish with a big bright lamp
+#   Fish_Pit_SpotlightFish  a spotlight fish of the drowned theatre: a small deep-bodied navy fish with a big bright lamp
 #                            under each eye; side on, and from above
 #   Fish_Pit_Wentletrap      a wentletrap of the drowned clockworks: a tall white spiral shell ribbed as if turned on a
 #                            lathe, the foot and feelers out of its round mouth; side on, and from above down the spire
@@ -412,6 +412,6 @@ def wentle_top():
 
 save_all('Fish_Pit_Midshipman', midship_side(), midship_top())
 save_all('Fish_Pit_SeaMouse', mouse_side(), mouse_top())
-# save_all('Fish_Pit_FlashlightFish', flash_side(), flash_top())   # redrawn in art_redraw595.py
+# save_all('Fish_Pit_SpotlightFish', flash_side(), flash_top())   # redrawn in art_redraw595.py
 save_all('Fish_Pit_Wentletrap', wentle_side(), wentle_top())
 print('ok')

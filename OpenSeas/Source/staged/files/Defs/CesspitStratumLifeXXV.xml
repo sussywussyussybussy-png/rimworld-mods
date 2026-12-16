@@ -27,11 +27,11 @@
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFishBase">
-    <defName>Fish_Pit_FlashlightFish</defName>
-    <label>flashlight fish</label>
-    <description>A flashlight fish of the drowned theatre: a deep dark fish edged in gilt scale lines, with a fringe of red fin along its back and belly that hangs in folds like a stage curtain, and under each eye a big bean-shaped lamp of light-making bacteria that it shutters on and off with a black lid of skin, throwing a cone of pale light ahead. In the theatre they have taken over the spotlights, and follow whoever walks on the stage.</description>
+    <defName>Fish_Pit_SpotlightFish</defName>
+    <label>spotlight fish</label>
+    <description>A spotlight fish of the drowned theatre: a deep dark fish edged in gilt scale lines, with a fringe of red fin along its back and belly that hangs in folds like a stage curtain, and under each eye a big bean-shaped lamp of light-making bacteria that it shutters on and off with a black lid of skin, throwing a cone of pale light ahead. In the theatre they have taken over the spotlights, and follow whoever walks on the stage.</description>
     <graphicData>
-      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FlashlightFish</texPath>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SpotlightFish</texPath>
     </graphicData>
     <statBases>
       <MarketValue>5.0</MarketValue>

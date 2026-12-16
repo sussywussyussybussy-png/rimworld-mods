@@ -9,8 +9,8 @@
 //  - THE LINING (the sea mouse, the lost property office): a sea mouse within five cells of a diver, one check in ten:
 //    it crawls into the lining of a lost coat and the diver goes in after it, and finds the coins that fell through the
 //    torn pocket years ago (LiningMin to LiningMax silver at the diver's feet). A message.
-//  - THE CURTAIN CALL (the flashlight fish, the drowned theatre): a flashlight fish within five cells of a diver, one
-//    check in eight: every flashlight fish in the house turns its lamps on the diver at once, and shutters them on and
+//  - THE CURTAIN CALL (the spotlight fish, the drowned theatre): a spotlight fish within five cells of a diver, one
+//    check in eight: every spotlight fish in the house turns its lamps on the diver at once, and shutters them on and
 //    off like a house clapping, and the diver bows (OS_PitThought_CurtainCall, +4, a day; joy +CallJoy). A message.
 //  - THE TRUE SPIRAL (the wentletrap, the drowned clockworks): a wentletrap within five cells of a diver, one check in
 //    ten: the diver holds the shell against a broken mainspring and the ribs match it turn for turn, and the spring can
@@ -27,7 +27,7 @@ namespace OpenSeas
 {
     public static class PitSpeciesEventsXVII
     {
-        public const string Mid = "Fish_Pit_Midshipman", Mouse = "Fish_Pit_SeaMouse", Flash = "Fish_Pit_FlashlightFish", Wentle = "Fish_Pit_Wentletrap";
+        public const string Mid = "Fish_Pit_Midshipman", Mouse = "Fish_Pit_SeaMouse", Flash = "Fish_Pit_SpotlightFish", Wentle = "Fish_Pit_Wentletrap";
         public const string ChordThought = "OS_PitThought_BellChord", CallThought = "OS_PitThought_CurtainCall";
         public const float CallJoy = 0.15f;
         public const int LiningMin = 6, LiningMax = 18, SpiralMin = 1, SpiralMax = 2;
@@ -141,7 +141,7 @@ namespace OpenSeas
             Remember(who, CallThought);
             if (who.needs != null && who.needs.joy != null) who.needs.joy.CurLevel = Mathf.Min(1f, who.needs.joy.CurLevel + CallJoy);
             MoteMaker.ThrowText(who.DrawPos, map, "*a curtain call*", new Color(1f, 0.95f, 0.7f), 4f);
-            Messages.Message("Every flashlight fish in the drowned theatre turned its lamps on " + who.LabelShort + " at once, and then shuttered them on and off, on and off, all over the house, like an audience clapping. " + who.LabelShort + " did not know what else to do, so they bowed. The lamps went on a little longer, and then went out.",
+            Messages.Message("Every spotlight fish in the drowned theatre turned its lamps on " + who.LabelShort + " at once, and then shuttered them on and off, on and off, all over the house, like an audience clapping. " + who.LabelShort + " did not know what else to do, so they bowed. The lamps went on a little longer, and then went out.",
                 new LookTargets(who), MessageTypeDefOf.PositiveEvent, false);
         }
 

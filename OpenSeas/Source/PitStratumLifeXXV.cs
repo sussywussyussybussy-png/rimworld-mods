@@ -10,7 +10,7 @@
 //    shining green and gold, that lies among the gloves on the shelves and is taken for one until it moves. A diver
 //    within five cells picks it up for a mitten (joy +MouseJoy), "*a mitten moved*". Once a quarter of a day to each
 //    diver. The first time, a message.
-//  - THE FLASHLIGHT FISH (the drowned theatre, by day): a small dark fish with a lamp under each eye it shutters on and
+//  - THE SPOTLIGHT FISH (the drowned theatre, by day): a small dark fish with a lamp under each eye it shutters on and
 //    off, that has taken over the spotlights: wherever a diver walks on the stage, it follows them with the light. A
 //    diver within five cells stands in the spotlight and says a line or two (Social +FlashXp), "*in the spotlight*".
 //    Once a quarter of a day to each diver. The first time, a message.
@@ -30,7 +30,7 @@ namespace OpenSeas
 {
     public static class PitStratumLifeXXV
     {
-        public const string Midship = "Fish_Pit_Midshipman", Mouse = "Fish_Pit_SeaMouse", Flash = "Fish_Pit_FlashlightFish", Wentle = "Fish_Pit_Wentletrap";
+        public const string Midship = "Fish_Pit_Midshipman", Mouse = "Fish_Pit_SeaMouse", Flash = "Fish_Pit_SpotlightFish", Wentle = "Fish_Pit_Wentletrap";
         public const string HumThought = "OS_PitThought_HummingBells";
         public const float Reach = 5f, MouseJoy = 0.12f, FlashXp = 150f, WentleXp = 150f;
         public const int PerQuarter = 15000, PerDay = 60000, FishRest = 2500, Idle = 250;
@@ -67,7 +67,7 @@ namespace OpenSeas
                 {
                     int at;
                     if (rest.TryGetValue(f.thingIDNumber, out at) && now < at) continue;
-                    if (d == Flash) Taught(f, divers, now, 2, SkillDefOf.Social, FlashXp, "*in the spotlight*", Spot, ref flashTold, "Wherever {0} walked on the drowned theatre's stage a light followed them, a round white spot, and when they turned to see where it came from there was a little dark fish up in the wings with a lamp under each eye, shuttering them on and off: a flashlight fish, working the spotlights for a house of empty red seats. {0} stood in the light, and since it seemed to be expected, said a line or two out to the dark. They have been saying them better since.");
+                    if (d == Flash) Taught(f, divers, now, 2, SkillDefOf.Social, FlashXp, "*in the spotlight*", Spot, ref flashTold, "Wherever {0} walked on the drowned theatre's stage a light followed them, a round white spot, and when they turned to see where it came from there was a little dark fish up in the wings with a lamp under each eye, shuttering them on and off: a spotlight fish, working the spotlights for a house of empty red seats. {0} stood in the light, and since it seemed to be expected, said a line or two out to the dark. They have been saying them better since.");
                     else if (d == Wentle) Taught(f, divers, now, 3, SkillDefOf.Crafting, WentleXp, "*wound true*", Shell, ref wentleTold, "Among the mainsprings of the drowned clockworks {0} picked up what they took for a little turned part, white and tall and spiralled; and it was a snail, a wentletrap, its shell wound up in ribs so even, turn after turn, that it might have been made on a lathe by the clockmaker who made all the rest. {0} turned it over in their fingers a long time, and has been trying to make things as true since.");
                     else if (d == Mouse) Mitten(f, divers, now);
                     else Hum(f, divers, now);
@@ -97,7 +97,7 @@ namespace OpenSeas
             Messages.Message(text, new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
-        // ---- the flashlight fish, the wentletrap: something learnt
+        // ---- the spotlight fish, the wentletrap: something learnt
         static void Taught(FishPawn f, List<Pawn> divers, int now, int kind, SkillDef skill, float xp, string mote, Color col, ref bool told, string text)
         {
             for (int i = 0; i < divers.Count; i++)

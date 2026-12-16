@@ -3,7 +3,7 @@
 #                   mostly head: a short deep body, a great head of ridged bony plates pitted with sensory pores, a tiny
 #                   pale eye, the jaws hung open on a row of fangs and the two great lower fangs standing up outside
 #                   the snout, chocolate black with a violet sheen, little clear fins.
-#   FlashlightFish  the drowned theatre's flashlight fish: was a plain dark oval. Now the spotlight hand: a deep dark
+#   SpotlightFish  the drowned theatre's spotlight fish: was a plain dark oval. Now the spotlight hand: a deep dark
 #                   body edged in gilt scale lines, a fringe of red velvet along the dorsal and anal fins like a stage
 #                   curtain, and under the eye the great bean of its lamp with a black shutter half drawn, a soft cone
 #                   of light thrown forward out of it.
@@ -129,7 +129,7 @@ def fang_top():
     return im
 
 
-# ---------------- the flashlight fish
+# ---------------- the spotlight fish
 FL, FLD, FLL = (34, 34, 56, 255), (14, 14, 26, 255), (80, 84, 120, 255)
 GILT, VEL, VELL = (214, 176, 80, 255), (150, 20, 34, 255), (210, 60, 70, 255)
 LAMP = (190, 250, 255, 255)
@@ -400,6 +400,6 @@ def skua_top():
 save_all('Fish_Pit_Fangtooth', outlined(fang_side(), 0.6), outlined(fang_top(), 0.6))
 fe, fn = outlined(flash_side(), 0.6), outlined(flash_top(), 0.6)
 fe.alpha_composite(flash_side_glow()); fn.alpha_composite(flash_top_glow())   # the light after the outline, or it goes dark
-save_all('Fish_Pit_FlashlightFish', fe, fn)
+save_all('Fish_Pit_SpotlightFish', fe, fn)
 save_all('Fish_Pit_NightPorter', outlined(porter_side(), 0.6), outlined(porter_top(), 0.6))
 save_all('Fish_Pit_BrokerShark', outlined(skua_side(), 0.6), outlined(skua_top(), 0.6))

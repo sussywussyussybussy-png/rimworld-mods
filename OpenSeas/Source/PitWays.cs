@@ -541,7 +541,7 @@ namespace OpenSeas
             { "Fish_Pit_Flounder", Shy },                    // it lifts off the sand in a ripple and settles again further off
             { "Fish_Pit_Midshipman", Shy },                  // it stops humming and backs in under its bell
             { "Fish_Pit_SeaMouse", Shy },                    // it hunches up and lies still, a mitten again
-            { "Fish_Pit_FlashlightFish", Curious },          // it follows a diver with its light
+            { "Fish_Pit_SpotlightFish", Curious },          // it follows a diver with its light
             { "Fish_Pit_Wentletrap", Shy },                  // it draws into its shell and is a turned part
             { "Fish_Pit_PelicanEel", Curious },              // it comes gaping out at a lamp, and keeps coming
             { "Fish_Pit_TelescopeOctopus", Shy },            // it turns its eyes up from the page and drifts off the shelf

@@ -73,7 +73,7 @@ namespace OpenSeas
             "Fish_Pit_VentShrimp", "Fish_Pit_BigfinSquid", "Fish_Pit_GiantAmphipod", "Fish_Pit_SuckerOctopus",
             "Fish_Pit_WhaleLouse", "Fish_Pit_FlyingFish", "Fish_Pit_HeartUrchin", "Fish_Pit_Stonefish",
             "Fish_Pit_SeaToad", "Fish_Pit_SeaSapphire", "Fish_Pit_SeaFirefly", "Fish_Pit_Flounder",
-            "Fish_Pit_Midshipman", "Fish_Pit_SeaMouse", "Fish_Pit_FlashlightFish", "Fish_Pit_Wentletrap",
+            "Fish_Pit_Midshipman", "Fish_Pit_SeaMouse", "Fish_Pit_SpotlightFish", "Fish_Pit_Wentletrap",
             "Fish_Pit_PelicanEel", "Fish_Pit_TelescopeOctopus", "Fish_Pit_CockatooSquid", "Fish_Pit_Bloodbelly",
             "Fish_Pit_Lanternshark", "Fish_Pit_Needlefish", "Fish_Pit_WatchmanGoby", "Fish_Pit_Cowfish",
             "Fish_Pit_Butterfish", "Fish_Pit_Cardinalfish", "Fish_Pit_Goldfish", "Fish_Pit_Axolotl",
@@ -571,7 +571,7 @@ namespace OpenSeas
                 case "Fish_Pit_Flounder": return i == 0 ? "crooked mouth" : "tail";
                 case "Fish_Pit_Midshipman": return i == 0 ? "wide mouth" : "spined gill";
                 case "Fish_Pit_SeaMouse": return i == 0 ? "jaws" : "bristles";
-                case "Fish_Pit_FlashlightFish": return i == 0 ? "mouth" : "lamp";
+                case "Fish_Pit_SpotlightFish": return i == 0 ? "mouth" : "lamp";
                 case "Fish_Pit_Wentletrap": return i == 0 ? "proboscis" : "foot";
                 case "Fish_Pit_PelicanEel": return i == 0 ? "great jaw" : "whip tail";
                 case "Fish_Pit_TelescopeOctopus": return i == 0 ? "beak" : "webbed arm";
