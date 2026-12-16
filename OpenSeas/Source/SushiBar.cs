@@ -16106,6 +16106,8 @@ namespace OpenSeas
             tip += harvestTip; harvestTip = 0f;      // THE CHILDREN'S HARVEST (BarBerryBush.cs, backlog 387)      // THE THORN-CUTTER'S CUP (BarThornCutter.cs, backlog 380)      // THE CHILD'S RED CUP (BarRedCup.cs, backlog 310)
             try { tip += PitFeast.Tip(def); }        // THE PIT'S RARE ONES: something to tell of
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a rare one of the pit, tipped for: " + e, 81223991); }
+            try { tip += CantorDishes.Tip(def); }        // THE CANTOR'S TABLE: the best plate on any menu (PitCantorDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Cantor's table, tipped for: " + e, 81241823); }
             bool slateDay = runTabs && regular && Regulars.SettlingDay(Map) && Regulars.Tab(diner) > 0 && !Regulars.CashOnly(diner);      // SETTLING UP DAY
             if (slateDay) tip *= 1.2f;
             try { if (slateDay) LanternWalker(diner); }      // THE LANTERN WALK HOME (BarLanternWalk.cs, backlog 366)

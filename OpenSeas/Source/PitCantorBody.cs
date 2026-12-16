@@ -12,7 +12,7 @@
 //    every stall of the choir (PitChoirGhost, OS_PitChoirGhost), and every one of them turns to look at whoever played
 //    the note, and goes on looking at them, turning as they move, for as long as the Cantor is on the layer. If the
 //    one who played is gone (dead, downed, off the layer) they look at whoever the Cantor is after. When it is dead,
-//    or gone, they are gone too. They are what the Cantor's requiem is sung from (Cantor.Requiem).
+//    or gone, they are gone too. They sing streams of the Cantor's hymn at the divers (CantorHell.Choir).
 //  - THE LOOK (15 Dec; the user, of the first version: "it looks really fucking stupid"). The head pawn's own picture is
 //    blank (FishKinds: Fish_Pit_Cantor) and the whole beast is drawn here from art_cantor_paint.py's textures: the skull
 //    turned to the way it is really heading (heading, turned smoothly, not the pawn's four Rot4 facings, which tore the
@@ -69,6 +69,8 @@ namespace OpenSeas
         bool partsChecked;
         Pawn lastHead;
         Vector3 heading = Vector3.right, lastHeadPos;               // the way the head is really turned (not saved)
+        Vector3 glide;                                                // where the head is drawn: eased after the pawn, so it swims, not steps (15 Dec)
+        float thrash, wave;                                           // how hard it is thrashing, and the swimming wave's phase
         public int playingUntil = -1;                                 // the organ is being played (GhostsRising)
         public float GhostFrac;                                       // how many of the stalls have their ghost
         List<Thing> stallOrder;
@@ -125,6 +127,7 @@ namespace OpenSeas
                 int now = Find.TickManager.TicksGame;
                 if (!partsChecked) { partsChecked = true; ClearStrayParts(); }
                 if (now % 10 == 0) WatchOrgan(now);
+                Rumble(now);
                 Pawn head = Head(map);
                 if (head == null)
                 {
@@ -137,9 +140,12 @@ namespace OpenSeas
                 {
                     lastHead = head; trail.Clear();
                     heading = head.Rotation.FacingCell.ToVector3(); heading.y = 0f;
-                    lastHeadPos = head.DrawPos; lastHeadPos.y = 0f;
-                    CoilUp(head);
+                    glide = head.DrawPos; glide.y = 0f;
+                    lastHeadPos = glide;
+                    if (NearEdge(head.Position)) SwimIn(head); else CoilUp(head);
                 }
+                Vector3 hp0 = head.DrawPos; hp0.y = 0f;
+                glide += (hp0 - glide) * 0.14f;
                 Turn(head);
                 Vector3 neck = Neck(head);
                 if (trail.Count == 0 || (trail[0] - neck).sqrMagnitude > 0.04f) trail.Insert(0, neck);
@@ -153,16 +159,62 @@ namespace OpenSeas
 
         Vector3 Neck(Pawn head)
         {
-            Vector3 v = head.DrawPos - heading * NeckOff; v.y = 0f;
+            Vector3 v = glide - heading * NeckOff; v.y = 0f;
             return v;
+        }
+
+        bool NearEdge(IntVec3 c) { return c.x < 8 || c.z < 8 || c.x >= map.Size.x - 8 || c.z >= map.Size.z - 8; }
+
+        // come up at the edge: it swims in from beyond it, the body trailing out straight behind (15 Dec)
+        void SwimIn(Pawn head)
+        {
+            Vector3 centre = map.Center.ToVector3Shifted();
+            ThingDef od = DefDatabase<ThingDef>.GetNamedSilentFail(Cantor.OrganDef);
+            List<Thing> os = od == null ? null : map.listerThings.ThingsOfDef(od);
+            if (os != null && os.Count > 0) centre = os[0].DrawPos;
+            Vector3 d = centre - glide; d.y = 0f;
+            heading = d.sqrMagnitude > 0.01f ? d.normalized : Vector3.right;
+            Vector3 n = Neck(head);
+            float len = Segs * SegGap + 4f;
+            for (float t = 0f; t <= len; t += 0.5f) trail.Add(n - heading * t);
+        }
+
+        // THE RUMBLING (15 Dec): the note is done and the floor shakes for ComeTicks, harder and harder; then it comes
+        void Rumble(int now)
+        {
+            PitLeviathanRecord r = PitLeviathans.Rec(Cantor.Key_);
+            if (r == null || r.state != PitLeviathanRecord.Omen || r.slain > 0 || !Cantor.InChoir(map)) return;
+            int left = r.omenTick + PitLeviathan.OmenTicks - now;
+            if (left <= 0) { Cantor.Arrive(map, r); return; }
+            if (left > Cantor.ComeTicks) return;
+            float k = 1f - left / (float)Cantor.ComeTicks;
+            if (now % 12 == 0)
+            {
+                if (Find.CurrentMap == map) Find.CameraDriver.shaker.DoShake(Mathf.Lerp(0.5f, 2.4f, k));
+                List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+                for (int i = 0; i < 3 + (int)(k * 7); i++)
+                {
+                    IntVec3 c = ours.Count > 0 ? ours.RandomElement().Position + IntVec3.FromVector3(Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(1f, 22f)) : CellFinder.RandomCell(map);
+                    if (c.InBounds(map)) FleckMaker.ThrowDustPuffThick(c.ToVector3Shifted(), map, Rand.Range(1.2f, 2.6f + k * 2f), new Color(0.82f, 0.78f, 0.68f));
+                }
+            }
+            if (now % 100 == 0)
+            {
+                List<Thing> gs = Ghosts();
+                string[] says = { "*rumbling*", "*the floor shakes*", "*something is coming up*", "*the stalls rattle*" };
+                if (gs.Count > 0) MoteMaker.ThrowText(gs.RandomElement().DrawPos + new Vector3(0f, 0f, 0.8f), map, says[Rand.Range(0, says.Length)], new Color(0.9f, 0.82f, 0.7f), 3f);
+            }
         }
 
         // the head turns the way it is going; standing, it turns slowly to whoever is nearest
         void Turn(Pawn head)
         {
-            Vector3 hp = head.DrawPos; hp.y = 0f;
+            Vector3 hp = glide;
             Vector3 mv = hp - lastHeadPos; lastHeadPos = hp;
             bool moving = mv.sqrMagnitude > 0.0001f && mv.sqrMagnitude < 4f;
+            // the faster it goes the harder it thrashes, and the quicker the wave runs down it
+            thrash = Mathf.Lerp(thrash, Mathf.Clamp01(mv.magnitude * 9f), 0.05f);
+            wave += (2.0f + 3.5f * thrash) / 60f;
             Vector3 want = heading;
             if (moving) want = mv.normalized;
             else
@@ -172,7 +224,7 @@ namespace OpenSeas
                 if (want.sqrMagnitude < 0.01f) want = heading;
                 want.Normalize();
             }
-            heading = Vector3.RotateTowards(heading, want, (moving ? 4f : 1.5f) * Mathf.Deg2Rad, 0f);
+            heading = Vector3.RotateTowards(heading, want, (moving ? 3f : 1.2f) * Mathf.Deg2Rad, 0f);
             heading.y = 0f;
             if (heading.sqrMagnitude < 0.0001f) heading = Vector3.right;
             heading.Normalize();
@@ -500,7 +552,7 @@ namespace OpenSeas
         void DrawLiving(Pawn head, float clock)
         {
             float yb = AltitudeLayer.Pawn.AltitudeFor() - 0.04f;
-            Vector3 hp = head.DrawPos; hp.y = 0f;
+            Vector3 hp = glide;
             // the spine: from under the skull, back along the trail, sampled evenly
             path.Clear();
             path.Add(trail[0] + heading * 2.4f);
@@ -519,7 +571,7 @@ namespace OpenSeas
             {
                 float s = Mathf.Max(0f, ss[i]);
                 Vector3 side = new Vector3(-sd[i].z, 0f, sd[i].x);
-                sp[i] += side * (0.55f * Mathf.Clamp01(s / 14f) * Mathf.Sin(clock * 2.0f - s * 0.32f));
+                sp[i] += side * ((0.55f + 1.1f * thrash) * Mathf.Clamp01(s / 14f) * Mathf.Sin(wave - s * 0.32f));
             }
             Build(bodyMesh, bv, buv, n, 1f, yb);
             Build(finMesh, fv, fuv, n, 1.62f, yb - 0.003f);

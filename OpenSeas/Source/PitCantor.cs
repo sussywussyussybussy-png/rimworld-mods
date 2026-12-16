@@ -21,30 +21,15 @@
 //    again once it is dead.
 //  THE PAGES (PitLoreNotes, OS_PitFeature_ChoirPages): five loose pages of the choirmaster's music lie in the aisles and
 //    round the dais (BoneChoirLayout), and give the summoning away a page at a time.
-//  THE CHOIR ANSWERS IT: while it is here, the humming shells (OS_PitFeature_HummingShells) near a diver ring with it:
-//    every ShellGap ticks (ShellGap2 enraged) a ring round each shell within ShellNear of a diver, ShellMax at once
-//    (ShellMax2 enraged), warned ShellWarn: blunt 5-9, a stun of 30. Standing right at the shell is safe; a step out
-//    is not.
-//  MOVES (every MoveGap ticks or so, MoveGapEnraged enraged; warnings three fifths as long enraged):
-//    - THE NOTE: a diver NoteMin to Reach off: a ring round it as wide as the diver is far (NoteBand either side, warned
-//      NoteWarn): blunt 10-16, a stun of 60. Step in toward it, or out, and it misses.
-//    - THE CHORD: a diver ChordMin or more off: three long lanes from it at the diver and either side of them (ChordLen,
-//      warned ChordWarn): blunt 12-18, a stun of 45. One move in three when it could sing the note.
-//    - THE INTAKE: a diver within IntakeReach: it draws breath, and every diver within IntakePull is drawn IntakeStep
-//      cells toward it, and then its mouth closes on the floor round it (IntakeR, warned IntakeWarn): bite 14-22, a stun
-//      of 60. Whoever has eaten its broth is in tune with it and is not drawn (InTune).
-//    - THE REQUIEM: the ghosts within RequiemNear of a diver (RequiemMax, RequiemMax2 enraged) each sing a lane through
-//      the diver and RequiemPast beyond, staggered (warned RequiemWarn): blunt 9-15, a stun of 40, a chill.
-//    - THE COIL: a diver within CoilNear of its body: a disc on every other segment (CoilR, warned CoilWarn): blunt 12-20,
-//      a stun of 60.
-//    - BONE RAIN: RainN (RainN2 enraged) discs of bone splinters on and round a diver (RainNear, RainR, warned RainWarn,
-//      staggered): stab 8-14.
-//    - THE TOLL (enraged only): four lanes out of it, and twice more turned 30 degrees, TollStep apart (TollLen, TollHalf).
-//  SIGNATURE (the framework's): THE ANTHEM: rings going out from it one after another, four (six at its last stand);
-//    from the second phase the requiem with it; at its last stand the coil as well.
-//  It fights to the end (provoked as it comes; the framework will not let it leave once provoked).
+//  THE RUMBLING (15 Dec, the user): ComeTicks (ten seconds) of the floor shaking, dust coming off the stalls and a
+//    rumble under the music (CantorBody.Rumble, CantorMusic), and then it comes up at the edge of the choir (Arrive;
+//    the framework's Spawn picks an edge cell out of the divers' sight) and swims in.
+//  ITS FIGHT IS A BULLET HELL (15 Dec, the user: "more like a bullet hell with the castor not attacking by itself and
+//    rather only flailing about"): OwnFight, so the framework adds no blows; the Cantor strikes at nobody and only
+//    thrashes about the choir (Present: Goto jobs from side to side, sometimes right past a diver, in the leviathans'
+//    own wrath so the divers fight it but it hunts nobody), and the choir sings for it: PitCantorHell.cs.
 //  ITS DISHES (PitLeviathanDishes.cs): choir usuzukuri steadies its eater for a day (blunt armour, against its notes);
-//    choir broth puts them in tune with it (its intake cannot draw them; they sing better).
+//    choir broth puts them in tune with it (its hymn hurts them less; they sing better).
 //  SLAIN: one of its back spines (OS_PitCantorPipe, a trophy that hums), and what lay under the choir in its belly
 //    (silver 60-130, gold 8-20, jade 10-25).
 //
@@ -69,18 +54,11 @@ namespace OpenSeas
         public override float Health { get { return CantorHealth; } }      // the strongest of the pit's leviathans
         public const float CantorHealth = 32f;
         public const string Key_ = "Cantor", OrganDef = "OS_PitFeature_BoneOrgan", PlayJob = "OS_PitPlayBoneOrgan";
-        public const int PlayTicks = 2400, ComeTicks = 300;      // 15 Dec: the organ is played for longer, to music (CantorMusic), and it rises soon after
+        public const int PlayTicks = 2400, ComeTicks = 600;      // 15 Dec: played for longer, to music (CantorMusic); then ten seconds of rumbling (CantorBody.Rumble) before it rises at the edge
         public override string BroodCall { get { return "sings one low note, and the choir's own creatures come up out of the bone sand to it"; } }
 
         public const string FishDef = "Fish_Pit_Cantor", PipeDef = "OS_PitCantorPipe", ShellDef = "OS_PitFeature_HummingShells";
-        public const float Reach = 28f, NoteMin = 5f, NoteBand = 1.3f, ChordMin = 8f, ChordLen = 24f, ChordHalf = 1.3f, IntakeReach = 7f, IntakePull = 10f, IntakeStep = 3f, IntakeR = 3.6f;
-        public const float ShellNear = 7f, ShellIn = 1.2f, ShellOut = 3.4f;
-        public const float RequiemNear = 20f, RequiemHalf = 0.8f, RequiemPast = 7f, CoilR = 2.6f, CoilNear = 4f, RainNear = 7f, RainR = 1.4f, TollLen = 24f, TollHalf = 1.4f;
-        public const int RequiemWarn = 160, RequiemMax = 8, RequiemMax2 = 11, CoilWarn = 150, RainWarn = 130, RainN = 14, RainN2 = 20, TollWarn = 140, TollStep = 45;
-        public const int MoveGap = 520, MoveGapEnraged = 320, NoteWarn = 140, ChordWarn = 130, IntakeWarn = 110, IntakeDraw = 40;
-        public const int ShellGap = 600, ShellGap2 = 380, ShellWarn = 120, ShellMax = 3, ShellMax2 = 5;
-        static readonly Color Bone = new Color(0.95f, 0.9f, 0.78f), Hum = new Color(0.85f, 0.78f, 1f), Breath = new Color(0.8f, 0.9f, 0.85f), Ghost = new Color(0.75f, 0.85f, 1f);
-        static int shellNext;
+        static readonly Color Bone = new Color(0.95f, 0.9f, 0.78f), Hum = new Color(0.85f, 0.78f, 1f);
 
         // whoever has eaten its broth today: its intake cannot draw them
         public static bool InTune(Pawn v)
@@ -138,7 +116,7 @@ namespace OpenSeas
                 + "Under the floor, the hum took it up. Louder, and louder, until the bone sand shivered on the stalls. And then it stopped.\n\n"
                 + "For the first time since anyone came down the choir is silent, and every humming shell on the sand with it, and the quiet rings in the divers' ears.\n\n"
                 + "And while the note sounded the stalls filled, one by one, in the candlelight. In every one of them, where there was nobody, there is somebody now: a singer in a long grey robe, hooded, as thin as smoke, the candle showing through them. They sang with the organ while it played. Now none of them sings. Every one of them has turned to look at " + by.LabelShort + ", and they do not look away.\n\n"
-                + "Something under the floor has woken up, and it is coming up to answer." + (r.scarred ? " It has been hurt before. It remembers who by." : ""),
+                + "Something under the floor has woken up. The floor of the choir has begun to shake, and it is coming up to answer." + (r.scarred ? " It has been hurt before. It remembers who by." : ""),
                 LetterDefOf.ThreatBig, new LookTargets(organ));
         }
 
@@ -148,54 +126,60 @@ namespace OpenSeas
             return td == null ? new List<Thing>() : map.listerThings.ThingsOfDef(td);
         }
 
+        // ITS OWN FIGHT (15 Dec): the framework keeps its health, phases and death; the blows are the hymn's (CantorHell)
+        public override bool OwnFight { get { return true; } }
+
+        public static Pawn HeadOn(Map map) { return CantorBody.Head(map); }
+
         public override void BuildUp(Map map, PitLeviathanRecord r, PitLeviathanMap m)
         {
-            int now = Find.TickManager.TicksGame;
-            if (r.state == PitLeviathanRecord.Asleep) return;          // summoned: only the organ brings it (Played)
-            if (r.state == PitLeviathanRecord.Omen)
-            {
-                if (now - r.omenTick < OmenTicks) return;
-                Pawn p = Spawn(map, r);
-                if (p == null) { r.state = PitLeviathanRecord.Asleep; r.build = 0f; return; }
-                r.build = 0f; r.bareUntil = -1;
-                Provoke(r);
-                Find.LetterStack.ReceiveLetter(r.scarred ? "The Cantor comes again" : "The Cantor",
-                    (r.scarred
-                        ? "The Cantor has risen through the floor of the bone choir again: the great pale singer your divers hurt, one of the pipes down its back still broken off short.\n\n"
-                        : "The note was answered. The bone sand in the aisle heaved, and broke, and it came up through the floor of the choir: a head like a horse's skull the size of a boat, the skin on it gone thin and grey and torn so the bone shows, no eyes in the sockets but a cold violet light down in them, a jaw hanging open on a throat that swells like an organ's bellows. And behind it, coil after coil, the rest of it, longer than the choir: a body you can see the ribs through, a double row of hollow bone pipes standing up out of its back with the same light in them, rags of fin trailing. The hum was it, singing in its sleep. The organ was built to call it, and you have called it.\n\n")
-                    + "The ghosts in the stalls are still looking at whoever played. They will not stop until it is gone.\n\n"
-                    + "While it is here the choir answers it: the humming shells near a diver ring with its voice. Stand right at a shell, or well away.\n\n"
-                    + "Watch the floor. A ring round it through a diver is a note: step in, or out. Long lanes from it are a chord. Lanes from the stalls, through a diver, are the ghosts singing with it. When it draws breath, it draws divers in with it, and then its mouth closes on the floor round it. Close to its body, the whole body comes down. When it is angry it tolls, and the lanes go round.\n\n"
-                    + "It is all one beast: a blow anywhere on that body goes home. It has not come up to be driven off. It sings to the end.",
-                    LetterDefOf.ThreatBig, new LookTargets(p));
-            }
+            if (r.state == PitLeviathanRecord.Omen && Find.TickManager.TicksGame - r.omenTick >= OmenTicks) Arrive(map, r);
         }
 
+        // the rumbling is over (CantorBody counts it down to the tick): it comes up at the edge of the choir
+        public static void Arrive(Map map, PitLeviathanRecord r)
+        {
+            if (r == null || r.state != PitLeviathanRecord.Omen || map == null) return;
+            Cantor self = null;
+            foreach (PitLeviathan l in All) if (l is Cantor) self = (Cantor)l;
+            if (self == null) return;
+            Pawn p = self.Spawn(map, r);
+            if (p == null) { r.state = PitLeviathanRecord.Asleep; r.build = 0f; return; }
+            r.build = 0f; r.bareUntil = -1;
+            Provoke(r);
+            CantorHell h = CantorHell.For(map);
+            if (h != null) h.Clear();
+            FleckMaker.ThrowDustPuffThick(p.DrawPos, map, 4f, new Color(0.85f, 0.8f, 0.7f));
+            Find.LetterStack.ReceiveLetter(r.scarred ? "The Cantor comes again" : "The Cantor",
+                (r.scarred
+                    ? "The Cantor has come up through the floor at the edge of the bone choir again: the great pale singer your divers hurt, one of the pipes down its back still broken off short.\n\n"
+                    : "The rumbling stopped, and at the edge of the choir the bone sand heaved and broke, and it came up out of the floor: a head like a horse's skull the size of a boat, the hide on it gone thin and grey and torn so the bone shows, no eyes in the sockets but a cold violet light down in them. And behind it, coil after coil, the rest of it, longer than the choir: a body you can see the ribs through, hollow bone pipes leaning back down its spine with the same light in them. The hum was it, singing in its sleep. The organ was built to call it, and you have called it.\n\n")
+                + "It does not strike at anyone. It thrashes about the choir, blind, and the choir sings for it: the organ plays on by itself, the ghosts in the stalls sing, its pipes shriek. Every note of the hymn is a shot across the floor. They are slow: watch them, and walk your divers through the gaps. When it is hurt the hymn grows: walls of notes sweep across the choir, and rings of bone close in.\n\n"
+                + "It is all one beast: a blow anywhere on that long body goes home, and it never hits back. Only the hymn does.",
+                LetterDefOf.ThreatBig, new LookTargets(p));
+        }
+
+        static MentalStateDef wrath;
+
+        // hostile, so the divers fight it, but it hunts nobody (the leviathans' own wrath, not a manhunter)
         static void Provoke(PitLeviathanRecord r)
         {
-            if (r.provoked || r.pawn == null) return;
+            if (r.pawn == null) return;
             r.provoked = true;
-            Pawn p = r.pawn;
-            if (p.mindState != null && p.mindState.mentalStateHandler != null)
-                p.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true);
+            Wrath(r.pawn);
         }
 
-        // THE ANTHEM: rings going out from it, one after another
-        public override void Signature(Map map, PitLeviathanRecord r, PitLeviathanMap m, Pawn target, int phase)
+        static void Wrath(Pawn p)
         {
-            Pawn p = r.pawn;
-            Vector3 me = p.DrawPos; me.y = 0f;
-            int n = phase >= 3 ? 6 : 4;
-            for (int k = 0; k < n; k++)
-            {
-                float rad = 4f + k * 3.2f;
-                m.Blow(PitLeviathanMark.Ring, p, me, me, rad, rad - 1.5f, 120 + k * 28, DamageDefOf.Blunt, 9, 15, 45, 0f, Hum, null);
-            }
-            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 2f), map, "*the anthem*", Hum, 3.5f);
-            if (phase >= 2 && target != null) Requiem(map, r, target, RequiemMax2 + 3, 200);
-            if (phase >= 3) Coil(map, r, 260);
+            if (wrath == null) wrath = DefDatabase<MentalStateDef>.GetNamedSilentFail("OS_LeviathanWrath");
+            if (wrath == null || p.mindState == null || p.mindState.mentalStateHandler == null || p.MentalStateDef == wrath) return;
+            if (p.InMentalState) p.mindState.mentalStateHandler.Reset();
+            p.mindState.mentalStateHandler.TryStartMentalState(wrath, null, true, true, false, null, true, false, false);
         }
 
+        static Job flail;
+
+        // IT THRASHES: never at anyone; from one side of the choir to the other, sometimes right past a diver
         public override void Present(Map map, PitLeviathanRecord r, PitLeviathanMap m)
         {
             Pawn p = r.pawn;
@@ -214,221 +198,43 @@ namespace OpenSeas
                 }
                 return;
             }
-            try { ChoirAnswers(map, r, m, now); }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Cantor's choir: " + e, 81241397); }
-            Pawn target = GrottoBull.Nearest(map, p.DrawPos);
-            if (r.move != 0 || target == null || now < r.nextMove) return;
-            float dist = (target.DrawPos - p.DrawPos).magnitude;
-            if (dist > Reach) return;
-            bool mad = Enraged(r);
-            float roll = Rand.Value;
-            if (dist <= IntakeReach && roll < 0.5f) StartIntake(map, r);
-            else if (NearBody(map, CoilNear) && roll < 0.65f) Coil(map, r, Warn(r, CoilWarn));
-            else if (mad && roll < 0.3f) Toll(map, r, target);
-            else if (roll < 0.25f && Requiem(map, r, target, mad ? RequiemMax2 : RequiemMax, Warn(r, RequiemWarn))) { }
-            else if (roll < 0.45f) BoneRain(map, r, target);
-            else if (dist <= IntakeReach) StartIntake(map, r);
-            else if (dist >= ChordMin && roll < 0.7f) StartChord(map, r, target);
-            else if (dist >= NoteMin) StartNote(map, r, dist);
-            else StartChord(map, r, target);
-            r.nextMove = Mathf.Max(r.nextMove, now + (Enraged(r) ? MoveGapEnraged : MoveGap) + Rand.Range(0, 140));
+            if (r.state != PitLeviathanRecord.Here) return;
+            Wrath(p);
+            if (p.Downed || p.jobs == null) return;
+            if (p.mindState != null) p.mindState.enemyTarget = null;
+            bool moving = p.CurJob != null && p.CurJob == flail && p.pather != null && p.pather.Moving;
+            if (moving) return;
+            IntVec3 to;
+            if (!FlailTo(map, p, out to)) return;
+            Job j = JobMaker.MakeJob(JobDefOf.Goto, to);
+            j.locomotionUrgency = r.phase >= 3 ? LocomotionUrgency.Sprint : LocomotionUrgency.Jog;
+            j.expiryInterval = 900;
+            j.checkOverrideOnExpire = false;
+            p.jobs.StartJob(j, JobCondition.InterruptForced);
+            flail = j;
         }
 
-        // the humming shells near a diver ring with its voice
-        void ChoirAnswers(Map map, PitLeviathanRecord r, PitLeviathanMap m, int now)
+        static bool FlailTo(Map map, Pawn p, out IntVec3 to)
         {
-            if (now < shellNext) return;
-            bool mad = Enraged(r);
-            shellNext = now + (mad ? ShellGap2 : ShellGap) + Rand.Range(0, 90);
-            List<Thing> shells = Of(map, ShellDef);
+            IntVec3 centre = p.Position;
+            ThingDef od = DefDatabase<ThingDef>.GetNamedSilentFail(OrganDef);
+            List<Thing> os = od == null ? null : map.listerThings.ThingsOfDef(od);
+            if (os != null && os.Count > 0) centre = os[0].Position;
             List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
-            int most = mad ? ShellMax2 : ShellMax, n = 0;
-            for (int i = 0; i < shells.Count && n < most; i++)
+            if (ours.Count > 0 && Rand.Chance(0.35f))
             {
-                Vector3 a = shells[i].DrawPos; a.y = 0f;
-                bool by = false;
-                for (int k = 0; k < ours.Count && !by; k++) if (!ours[k].Dead && !ours[k].Downed && (ours[k].DrawPos - a).magnitude <= ShellNear) by = true;
-                if (!by) continue;
-                m.Blow(PitLeviathanMark.Ring, r.pawn, a, a, ShellOut, ShellIn, ShellWarn, DamageDefOf.Blunt, 5, 9, 30, 0f, Hum, null);
-                MoteMaker.ThrowText(a + new Vector3(0f, 0f, 0.8f), map, "*it rings*", Hum, 2.5f);
-                n++;
+                Pawn t = ours.RandomElement();
+                centre = t.Position + IntVec3.FromVector3(Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(5f, 8f));
             }
-        }
-
-        // THE REQUIEM: the ghosts in the stalls nearest a diver sing with it: a lane from each, through the diver
-        bool Requiem(Map map, PitLeviathanRecord r, Pawn target, int most, int warn)
-        {
-            CantorBody b = CantorBody.For(map);
-            if (b == null || target == null) return false;
-            Vector3 at = target.DrawPos; at.y = 0f;
-            List<Thing> gs = new List<Thing>();
-            foreach (Thing g in b.Ghosts()) if (g.Spawned && (g.DrawPos - at).MagnitudeHorizontal() <= RequiemNear && (g.DrawPos - at).MagnitudeHorizontal() > 2f) gs.Add(g);
-            if (gs.Count == 0) return false;
-            gs.Shuffle();
-            PitLeviathanMap m = map.GetComponent<PitLeviathanMap>();
-            int n = 0;
-            for (int i = 0; i < gs.Count && n < most; i++)
+            IntVec3 from = p.Position;
+            return CellFinder.TryFindRandomCellNear(centre, map, 16, delegate(IntVec3 c)
             {
-                Vector3 g = gs[i].DrawPos; g.y = 0f;
-                Vector3 d = at - g; float len = d.magnitude;
-                if (len < 0.5f) continue;
-                d /= len;
-                m.Blow(PitLeviathanMark.Lane, r.pawn, g, at + d * RequiemPast, RequiemHalf, 0f, warn + n * 14, DamageDefOf.Blunt, 9, 15, 40, 0.12f, Ghost, null);
-                MoteMaker.ThrowText(gs[i].DrawPos + new Vector3(0f, 0f, 0.8f), map, "*it sings*", Ghost, 2.5f);
-                n++;
-            }
-            MoteMaker.ThrowText(target.DrawPos + new Vector3(0f, 0f, 1.4f), map, "*the requiem*", Ghost, 3.5f);
-            r.nextMove = Find.TickManager.TicksGame + warn;
-            return n > 0;
+                return c.InBounds(map) && c.Standable(map) && !c.InHorDistOf(from, 7f) && map.reachability.CanReach(from, c, PathEndMode.OnCell, TraverseParms.For(p));
+            }, out to);
         }
 
-        // a diver is close to its body
-        static bool NearBody(Map map, float within)
-        {
-            CantorBody b = CantorBody.For(map);
-            if (b == null || b.segPos.Count == 0) return false;
-            List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
-            for (int i = 0; i < ours.Count; i++)
-            {
-                if (ours[i].Dead || ours[i].Downed) continue;
-                Vector3 v = ours[i].DrawPos; v.y = 0f;
-                for (int k = 1; k < b.segPos.Count; k += 2) if ((b.segPos[k] - v).MagnitudeHorizontal() <= within) return true;
-            }
-            return false;
-        }
-
-        // THE COIL: the whole length of it comes down on the floor where it lies
-        void Coil(Map map, PitLeviathanRecord r, int warn)
-        {
-            CantorBody b = CantorBody.For(map);
-            if (b == null || b.segPos.Count == 0) return;
-            PitLeviathanMap m = map.GetComponent<PitLeviathanMap>();
-            for (int k = 1; k < b.segPos.Count; k += 2)
-                m.Blow(PitLeviathanMark.Disc, r.pawn, b.segPos[k], b.segPos[k], CoilR, 0f, warn + k * 4, DamageDefOf.Blunt, 12, 20, 60, 0f, Bone, null);
-            Hold(r.pawn, warn);
-            MoteMaker.ThrowText(r.pawn.DrawPos + new Vector3(0f, 0f, 2f), map, "*it coils*", Bone, 3.5f);
-            r.nextMove = Find.TickManager.TicksGame + warn;
-        }
-
-        // BONE RAIN: it shakes, and the pipes down its back loose splinters of bone over a diver
-        void BoneRain(Map map, PitLeviathanRecord r, Pawn target)
-        {
-            int warn = Warn(r, RainWarn), n = Enraged(r) ? RainN2 : RainN;
-            Vector3 at = target.DrawPos; at.y = 0f;
-            PitLeviathanMap m = map.GetComponent<PitLeviathanMap>();
-            m.Blow(PitLeviathanMark.Disc, r.pawn, at, at, RainR, 0f, warn, DamageDefOf.Stab, 8, 14, 20, 0f, Bone, null);
-            for (int i = 1; i < n; i++)
-            {
-                Vector3 c = at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Mathf.Sqrt(Rand.Value) * RainNear;
-                m.Blow(PitLeviathanMark.Disc, r.pawn, c, c, RainR, 0f, warn + i * 7, DamageDefOf.Stab, 8, 14, 20, 0f, Bone, null);
-            }
-            Hold(r.pawn, warn);
-            MoteMaker.ThrowText(r.pawn.DrawPos + new Vector3(0f, 0f, 2f), map, "*its pipes shriek*", Bone, 3.5f);
-            r.nextMove = Find.TickManager.TicksGame + warn;
-        }
-
-        // THE TOLL (angry): four long lanes out of it, and again, turned, and again
-        void Toll(Map map, PitLeviathanRecord r, Pawn target)
-        {
-            Pawn p = r.pawn;
-            int warn = Warn(r, TollWarn);
-            Vector3 me = p.DrawPos; me.y = 0f;
-            Vector3 d = target.DrawPos - me; d.y = 0f;
-            float a0 = d.sqrMagnitude > 0.01f ? d.AngleFlat() : 0f;
-            PitLeviathanMap m = map.GetComponent<PitLeviathanMap>();
-            for (int w = 0; w < 3; w++)
-                for (int k = 0; k < 4; k++)
-                {
-                    float a = a0 + k * 90f + w * 30f;
-                    m.Lane(p, me + Vector3Utility.FromAngleFlat(a) * 2f, me + Vector3Utility.FromAngleFlat(a) * TollLen, TollHalf, warn + w * TollStep, DamageDefOf.Blunt, 12, 18, 60, Hum);
-                }
-            Hold(p, warn + 2 * TollStep);
-            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 2f), map, "*it tolls*", Hum, 3.5f);
-            r.nextMove = Find.TickManager.TicksGame + warn + 2 * TollStep;
-        }
-
-        int Warn(PitLeviathanRecord r, int ticks) { return Enraged(r) ? ticks * 3 / 5 : ticks; }
-
-        static void Hold(Pawn p, int warn)
-        {
-            if (p.jobs != null) p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait_Combat, warn + 30), JobCondition.InterruptForced);
-        }
-
-        void StartNote(Map map, PitLeviathanRecord r, float dist)
-        {
-            Pawn p = r.pawn;
-            int warn = Warn(r, NoteWarn);
-            Vector3 me = p.DrawPos; me.y = 0f;
-            map.GetComponent<PitLeviathanMap>().Blow(PitLeviathanMark.Ring, p, me, me, dist + NoteBand, Mathf.Max(0.5f, dist - NoteBand), warn, DamageDefOf.Blunt, 10, 16, 60, 0f, Hum, null);
-            Hold(p, warn);
-            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.8f), map, "*one long note*", Hum, 3f);
-            r.nextMove = Find.TickManager.TicksGame + warn;
-        }
-
-        void StartChord(Map map, PitLeviathanRecord r, Pawn target)
-        {
-            Pawn p = r.pawn;
-            int warn = Warn(r, ChordWarn);
-            Vector3 me = p.DrawPos; me.y = 0f;
-            Vector3 dir = target.DrawPos - me; dir.y = 0f;
-            if (dir.sqrMagnitude < 0.01f) dir = Vector3.forward;
-            float a0 = dir.AngleFlat();
-            PitLeviathanMap m = map.GetComponent<PitLeviathanMap>();
-            for (int k = -1; k <= 1; k++)
-                m.Lane(p, me, me + Vector3Utility.FromAngleFlat(a0 + k * 16f) * ChordLen, ChordHalf, warn + (k == 0 ? 0 : 15), DamageDefOf.Blunt, 12, 18, 45, Hum);
-            p.Rotation = Rot4.FromAngleFlat(a0);
-            Hold(p, warn);
-            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.8f), map, "*a chord*", Hum, 3f);
-            r.nextMove = Find.TickManager.TicksGame + warn;
-        }
-
-        void StartIntake(Map map, PitLeviathanRecord r)
-        {
-            Pawn p = r.pawn;
-            int warn = Warn(r, IntakeWarn);
-            Vector3 me = p.DrawPos; me.y = 0f;
-            r.move = 1;
-            r.moveFire = Find.TickManager.TicksGame + IntakeDraw;
-            map.GetComponent<PitLeviathanMap>().Blow(PitLeviathanMark.Disc, p, me, me, IntakeR, 0f, warn, DamageDefOf.Bite, 14, 22, 60, 0f, Breath, null);
-            Hold(p, warn);
-            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.8f), map, "*it draws breath*", Breath, 3f);
-            r.nextMove = Find.TickManager.TicksGame + warn;
-        }
-
-        // the breath: every diver near is drawn toward it, unless they are in tune with it
-        public override void EveryTick(Map map, PitLeviathanRecord r, PitLeviathanMap m)
-        {
-            Pawn p = r.pawn;
-            int now = Find.TickManager.TicksGame;
-            if (r.move == 0 || now < r.moveFire) return;
-            r.move = 0;
-            List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
-            for (int i = 0; i < ours.Count; i++)
-            {
-                Pawn v = ours[i];
-                if (v == null || v.Dead || !v.Spawned || (v.DrawPos - p.DrawPos).magnitude > IntakePull) continue;
-                if (InTune(v)) { MoteMaker.ThrowText(v.DrawPos + new Vector3(0f, 0f, 1f), map, "*in tune*", Hum, 2.5f); continue; }
-                Draw(p, v);
-            }
-        }
-
-        static void Draw(Pawn by, Pawn v)
-        {
-            Map map = v.Map;
-            Vector3 d = by.DrawPos - v.DrawPos; d.y = 0f;
-            float far = d.magnitude;
-            if (far < 2.5f) return;
-            d /= far;
-            for (float s = Mathf.Min(IntakeStep, far - 2f); s >= 1f; s -= 1f)
-            {
-                IntVec3 c = (v.DrawPos + d * s).ToIntVec3();
-                if (!c.InBounds(map) || !c.Standable(map) || c.GetFirstPawn(map) != null) continue;
-                FleckMaker.ThrowDustPuffThick(v.DrawPos, map, 1.2f, Breath);
-                v.Position = c; v.Notify_Teleported(true, true);
-                MoteMaker.ThrowText(v.DrawPos + new Vector3(0f, 0f, 1f), map, "*drawn in*", Breath, 2.5f);
-                return;
-            }
-        }
+        // the hymn hurts whoever has eaten its broth less: they are in tune with it (CantorHell)
+        public override void EveryTick(Map map, PitLeviathanRecord r, PitLeviathanMap m) { }
 
         public override void Slain(Map map, PitLeviathanRecord r, Corpse body)
         {

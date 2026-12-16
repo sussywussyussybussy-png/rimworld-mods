@@ -241,6 +241,9 @@ namespace OpenSeas
         public const float DriveOffAt = 0f, EnrageAt = 0.5f, LastStandAt = 0.25f, LastStandGap = 0.6f, LeviathanHealth = 12f, SummonedHealth = 18f, RoarR = 6.5f;
         public const int RoarWarn = 150;
         public virtual bool Summoned { get { return false; } }       // THE SUMMONED: called on purpose, and stronger for it
+        // ITS OWN FIGHT (15 Dec, the Cantor's bullet hell): the framework keeps its health, phases and death, but adds none
+        // of its own blows (no roar shockwave, brood, desperation, signature, opening, volley or surge)
+        public virtual bool OwnFight { get { return false; } }
         public virtual float Health { get { return Summoned ? SummonedHealth : LeviathanHealth; } }   // its body size's health scale
         public static float HealthOf(string fishDefName)
         {
@@ -2290,16 +2293,22 @@ namespace OpenSeas
             if (r.phase < 2 && hp < PitLeviathan.EnrageAt)
             {
                 r.phase = 2;
-                Roar(l, r, false);
-                try { Brood(l, r, false); } catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's brood: " + e, 81241323); }
+                if (!l.OwnFight)
+                {
+                    Roar(l, r, false);
+                    try { Brood(l, r, false); } catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's brood: " + e, 81241323); }
+                }
             }
             if (r.phase < 3 && hp < PitLeviathan.LastStandAt)
             {
                 r.phase = 3; r.provoked = true;
                 PitLeviathan.Give(p, "OS_PitLeviathanLastStand");
-                Roar(l, r, true);
-                try { Desperation(l, r); } catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's desperation: " + e, 81241344); }
-                try { Brood(l, r, true); } catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's brood: " + e, 81241323); }
+                if (!l.OwnFight)
+                {
+                    Roar(l, r, true);
+                    try { Desperation(l, r); } catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's desperation: " + e, 81241344); }
+                    try { Brood(l, r, true); } catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's brood: " + e, 81241323); }
+                }
             }
         }
 
@@ -2797,6 +2806,7 @@ namespace OpenSeas
                     l.Present(map, r, this);
                     if (r.pawn != null && r.phase >= 3 && r.nextMove != before && r.nextMove > now)      // its last stand: quicker between moves
                         r.nextMove = now + Mathf.RoundToInt((r.nextMove - now) * PitLeviathan.LastStandGap);
+                    if (l.OwnFight) continue;          // its own fight: none of the framework's blows
                     try { Sign(l, r, now); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's signature: " + e, 81241320); }
                     try { Opening(l, r, now); }

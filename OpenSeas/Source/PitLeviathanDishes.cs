@@ -102,7 +102,7 @@
 //  - THE CANTOR (14 Dec): choir usuzukuri (OS_Dish_Signature_Cantor, raw: its white throat cut thin and laid in rows like
 //    the choir's stalls) steadies its eater for a day (OS_PitSteadied: blunt armour +0.35, against its notes); choir broth
 //    (OS_Dish_Signature_ChoirBroth, cooked, a stove too, with sea salt: its bones boiled a day till the broth goes white)
-//    puts them in tune with it (OS_PitInTune: its intake cannot draw them, Cantor.InTune; social impact +0.15).
+//    puts them in tune with it (OS_PitInTune: its hymn hurts them half as much and never makes them flinch, Cantor.InTune / CantorHell; social impact +0.15).
 //  - THE LIGHTCATCHER (14 Dec): glass sashimi (OS_Dish_Signature_Lightcatcher, raw: its clear flesh cut in cubes like cut crystal and
 //    set on shaved ice) makes its eater clear-eyed for a day (OS_PitClearEyed: sight +0.15, and the glass spires do not
 //    throw its light at them, Lightcatcher.ClearEyed); smoked-glass yaki (OS_Dish_Signature_SmokedGlass, cooked, a stove too,
@@ -440,6 +440,10 @@ namespace OpenSeas
             { "OS_Dish_Signature_EiHire", "Stormwing" },
             { "OS_Dish_Signature_Cantor", "Cantor" },
             { "OS_Dish_Signature_ChoirBroth", "Cantor" },
+            { "OS_Dish_Signature_CantorNigiri", "Cantor" }, { "OS_Dish_Signature_CantorTataki", "Cantor" },      // THE CANTOR'S TABLE (PitCantorDishes.cs)
+            { "OS_Dish_Signature_CantorMarrow", "Cantor" }, { "OS_Dish_Signature_CantorNabe", "Cantor" },
+            { "OS_Dish_Signature_CantorConsomme", "Cantor" }, { "OS_Dish_Signature_CantorAspic", "Cantor" },
+            { "OS_Dish_Signature_CantorRequiem", "Cantor" },
             { "OS_Dish_Signature_Lightcatcher", "Lightcatcher" },
             { "OS_Dish_Signature_SmokedGlass", "Lightcatcher" },
             { "OS_Dish_Signature_PitchWyrm", "PitchWyrm" },
@@ -579,6 +583,8 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Steeple Crab's bell at a bar: " + e, 81241120); }
+            try { stars += CantorDishes.Review(bar, dish, ref why); }      // THE CANTOR'S TABLE (PitCantorDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Cantor's table at a bar: " + e, 81241822); }
             return stars + DishStars;
         }
 
@@ -604,7 +610,8 @@ namespace OpenSeas
             if (dn == KagamiDef || dn == TempuraDef) { OtherAte(p, dn == KagamiDef); return; }
             if (dn == PearlFlowerDef || dn == TakoyakiDef) { HoardAte(p, dn == PearlFlowerDef); return; }
             if (dn == StormSashimiDef || dn == EiHireDef) { StormAte(p, dn == StormSashimiDef); return; }
-            if (dn == ChoirSashimiDef || dn == ChoirBrothDef) { CantorAte(p, dn == ChoirSashimiDef); return; }
+            if (dn == ChoirSashimiDef || dn == ChoirBrothDef) { CantorAte(p, dn == ChoirSashimiDef); CantorDishes.Ate(p, dn, quiet); return; }
+            if (CantorDishes.Is(dn)) { CantorDishes.Ate(p, dn, quiet); return; }      // THE CANTOR'S TABLE (PitCantorDishes.cs)
             if (dn == GlassSashimiDef || dn == SmokedGlassDef) { LightcatcherAte(p, dn == GlassSashimiDef); return; }
             if (dn == BlackSashimiDef || dn == KabayakiDef) { WyrmAte(p, dn == BlackSashimiDef); return; }
             if (dn == RainbowSashimiDef || dn == ClubGrillDef) { SmasherAte(p, dn == RainbowSashimiDef); return; }

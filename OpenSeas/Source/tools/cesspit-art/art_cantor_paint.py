@@ -10,6 +10,7 @@
 #   Cantor/CantorPipe   64x160: one hollow bone pipe leaning back, its mouth at the top glowing.
 #   Cantor/CantorTail   320x320: the fan of bone rays and torn membrane, the root at the left middle, spreading right.
 #   Cantor/CantorGlow   64x64: a soft round glow for the violet lights (drawn additively, tinted in the game).
+#   Cantor/CantorShotNote, CantorShotGhost (64x64), CantorShotBone (32x80, point up): the hymn's shots (PitCantorHell).
 #   python art_cantor_paint.py "<mod>/Textures/OpenSeas"
 import sys, os, math, random
 from PIL import Image, ImageFilter
@@ -438,5 +439,43 @@ def glow():
     save(img, 'CantorGlow')
 
 
-which = sys.argv[2:] or ['head', 'body', 'fins', 'pipe', 'tail', 'glow']
+def shots():
+    """the hymn's shots (PitCantorHell.cs): a note, a ghost's note, a bone splinter. Bright cores with a dark rim, so they
+    read against any floor"""
+    W = 64
+    for name, body, core in (('CantorShotNote', (150, 80, 255), (250, 240, 255)), ('CantorShotGhost', (120, 190, 255), (240, 250, 255))):
+        img = Image.new('RGBA', (W, W), (0, 0, 0, 0)); px = img.load()
+        for j in range(W):
+            for i in range(W):
+                x, y = (i + 0.5 - W / 2) / (W / 2), (j + 0.5 - W / 2) / (W / 2)
+                r = math.hypot(x, y)
+                if name == 'CantorShotGhost':
+                    r = math.hypot(x, (y - 0.12) * (1.0 if y < 0.12 else 0.75))      # a little wisp of a tail
+                if r > 1.0: continue
+                if r > 0.8: col, a = (20, 8, 30), sstep(1.0, 0.86, r)                   # the dark rim
+                else:
+                    t = r / 0.8
+                    col = mix(core, body, sstep(0.15, 0.85, t))
+                    col = tuple(c * (1.0 - 0.25 * t * t) for c in col)
+                    a = 1.0
+                px[i, j] = tuple(int(c) for c in col) + (int(255 * a),)
+        save(img, name)
+    W, H = 32, 80
+    img = Image.new('RGBA', (W, H), (0, 0, 0, 0)); px = img.load()
+    for j in range(H):
+        v = 1 - (j + 0.5) / H                    # 0 at the butt, 1 at the point (the top: the way it flies)
+        half = 0.42 * (1 - v ** 2.2) * (0.6 + 0.4 * math.sin(v * math.pi) ** 0.5)
+        for i in range(W):
+            u = (i + 0.5) / W * 2 - 1
+            if abs(u) > half + 0.12: continue
+            if abs(u) > half: col, a = (24, 16, 12), 1.0
+            else:
+                q = u / max(half, 0.01)
+                d = max(0.0, -q * 0.6 + 0.8 * math.sqrt(max(0.0, 1 - q * q)))
+                col = tuple(c * (0.45 + 0.7 * d) for c in mix(BONE_D, BONE, 0.6 + 0.4 * v)); a = 1.0
+            px[i, j] = tuple(int(clamp(c, 0, 255)) for c in col) + (int(255 * a),)
+    save(img, 'CantorShotBone')
+
+
+which = sys.argv[2:] or ['head', 'body', 'fins', 'pipe', 'tail', 'glow', 'shots']
 for w in which: globals()[w]()

@@ -4,16 +4,22 @@
 // takes over from whatever is playing: the cesspit's soundtrack sinks out (PitMusic.Want) and the game's own music is
 // held off.
 //
-// One tune, in D minor, eight bars, that keeps coming back to the one note the choir hums (D):
-//  - THE NOTE (while the bone organ is played, and on until the Cantor rises): a slow organ chorale, 60 a minute,
-//    over a pedal on the one note, in a great echoing hall. Under it the choir's ghosts sing with it, an "ooh" on
-//    the chords, louder as more of them sit down in the stalls (CantorBody.GhostFrac), and full while the hum has
-//    taken the note up and the Cantor is coming.
-//  - THE ANTHEM (while the Cantor is up and fighting on the layer in view): the same tune, sixteen bars at 92 a
-//    minute: the pedal hammering the note in eighths, kettle drums, a tolling bell every other bar, the organ full,
-//    and the choir singing the tune an octave up the second time round on "aah".
-//    ANGRY (Enraged): a layer laid in time over it (the same length, played in step): a descant an octave above, the
-//    drums in sixteenths, and a brass-like swell on every chord.
+// One tune, in D minor, eight bars, built on the old chant of the dead (the Dies Irae: F E F D E C D D) and on the one
+// note the choir hums (D). 15 Dec, the user: "Make the music more dramatic and deeper. Make it scary": everything an
+// octave or two down, a pedal on low D with a 32-foot rank under it, and the harmony gone wrong: the flat second
+// (E flat) after the tonic, B flat minor, A with a flat ninth, and the tritone (G sharp diminished) in the middle.
+//  - THE NOTE (while the bone organ is played): a slow organ chorale, 50 a minute, over the low pedal, in a great
+//    echoing hall, a bell tolling low. Under it the choir's ghosts: a men's choir chanting the tune an octave down and
+//    humming the chords, louder as more of them sit down in the stalls (CantorBody.GhostFrac).
+//  - THE RUMBLING (the ten seconds between the organ stopping and the Cantor coming up, CantorBody.Rumble): the organ
+//    sinks out and the floor comes in: a low rumble of the earth moving, a beating drone on D and G sharp, a heartbeat
+//    on the drums, and the ghosts moaning on two notes a half step apart.
+//  - THE ANTHEM (while the Cantor is up and fighting on the layer in view): the same tune, sixteen bars at 84 a
+//    minute: the pedal hammering low D in eighths, a great drum on every bar and the kettle drums on one and three, a
+//    bell tolling every bar (and the tritone with it in the diminished bar), brass swelling from below, and the men's
+//    choir chanting the tune; the second time round the whole choir has it.
+//    ANGRY (Enraged): a layer laid in time over it: a shrieking descant two octaves up with a half step rubbing on
+//    it, the choir screaming a cluster up high, the drums in sixteenths, and the brass a half step apart.
 // When it sinks back, flees or dies, the music sinks with it. Each piece is rendered once, on a thread of its own, as
 // soon as the bone choir is the layer in view, so it is ready when the organ is played.
 // ErrorOnce 81241801. C# 5.
@@ -30,14 +36,14 @@ namespace OpenSeas
     public static class CantorMusic
     {
         const int Rate = 22050;
-        const int OrganBase = 0, OrganChoir = 1, FightBase = 2, FightRage = 3, Count = 4;
+        const int OrganBase = 0, OrganChoir = 1, FightBase = 2, FightRage = 3, Rumbling = 4, Count = 5;
         static readonly AudioClip[] clips = new AudioClip[Count];
         static readonly AudioSource[] src = new AudioSource[Count];
         static readonly float[] vol = new float[Count];
         static GameObject obj;
         static Job job;
         static bool failed;
-        static int mode;                 // 0 none, 1 the note (organ), 2 the anthem (fight)
+        static int mode;                 // 0 none, 1 the note (organ), 2 the anthem (fight), 3 the rumbling (it is coming)
         static float choirWant, look, nextSilence;
         static bool rage;
 
@@ -81,7 +87,12 @@ namespace OpenSeas
             CantorBody b = CantorBody.For(m);
             if (b == null) return;
             if (b.Playing) { mode = 1; choirWant = b.GhostFrac; return; }
-            if (r.state == PitLeviathanRecord.Omen && Cantor.InChoir(m)) { mode = 1; choirWant = 1f; }
+            if (r.state == PitLeviathanRecord.Omen && Cantor.InChoir(m))
+            {
+                int left = r.omenTick + PitLeviathan.OmenTicks - Find.TickManager.TicksGame;
+                if (left <= Cantor.ComeTicks) mode = 3;
+                else { mode = 1; choirWant = 1f; }
+            }
         }
 
         // the bone choir is in view: render ahead, so the music is there the moment the organ sounds
@@ -121,10 +132,11 @@ namespace OpenSeas
             float[] want = new float[Count];
             if (mode == 1) { want[OrganBase] = 1f; want[OrganChoir] = Mathf.Clamp01(0.15f + 0.85f * choirWant); }
             if (mode == 2) { want[FightBase] = 1f; want[FightRage] = rage ? 1f : 0f; }
+            if (mode == 3) want[Rumbling] = 1f;
             // the organ's note goes out slowly as the anthem comes in; a layer coming in starts in step with its base
             for (int i = 0; i < Count; i++)
             {
-                float rateUp = i == FightBase ? 1f / 1.5f : i == FightRage ? 1f / 2.5f : i == OrganChoir ? 1f / 1.5f : 1f / 1.2f;
+                float rateUp = i == FightBase ? 1f / 1.5f : i == FightRage ? 1f / 2.5f : i == OrganChoir ? 1f / 1.5f : i == Rumbling ? 1f / 2f : 1f / 1.2f;
                 float rateDown = mode == 0 ? 1f / 4f : i == OrganBase || i == OrganChoir ? 1f / 3f : 1f / 1.5f;
                 vol[i] = Mathf.MoveTowards(vol[i], want[i], dt * (want[i] > vol[i] ? rateUp : rateDown));
                 AudioSource s = src[i];
@@ -183,28 +195,28 @@ namespace OpenSeas
         }
 
         // ------------------------------------------------------------------ the tune
-        // D minor, eight bars of four beats: the chords (root, third, fifth, and a seventh or -1) and the tune (midi, beats)
+        // D minor, eight bars of four beats: the chords (any number of notes) and the tune (midi, beats)
         static readonly int[][] chords =
         {
-            new[] { 50, 53, 57, -1 },   // Dm
-            new[] { 46, 50, 53, -1 },   // Bb
-            new[] { 43, 46, 50, -1 },   // Gm
-            new[] { 45, 49, 52, -1 },   // A
-            new[] { 50, 53, 57, -1 },   // Dm
-            new[] { 41, 45, 48, -1 },   // F
-            new[] { 43, 46, 50, -1 },   // Gm
-            new[] { 45, 49, 52, 55 },   // A7
+            new[] { 50, 53, 57 },           // Dm
+            new[] { 51, 55, 58 },           // Eb (the flat second: wrong, and heavy)
+            new[] { 46, 49, 53 },           // Bbm
+            new[] { 45, 49, 52, 55, 58 },   // A7 flat 9
+            new[] { 50, 53, 57 },           // Dm
+            new[] { 44, 47, 50, 53 },       // G#dim7 (the tritone under the D)
+            new[] { 43, 46, 50, 51 },       // Gm with the flat sixth rubbing on the fifth
+            new[] { 45, 49, 52, 55, 58 },   // A7 flat 9
         };
         static readonly int[][] tune =
         {
-            new[] { 74, 2, 69, 1, 74, 1 },
-            new[] { 77, 1, 76, 1, 74, 1, 70, 1 },
-            new[] { 70, 2, 74, 1, 79, 1 },
-            new[] { 76, 2, 73, 2 },
-            new[] { 74, 1, 77, 1, 81, 2 },
-            new[] { 77, 2, 72, 1, 77, 1 },
-            new[] { 79, 1, 77, 1, 76, 1, 74, 1 },
-            new[] { 73, 3, 76, 1 },
+            new[] { 65, 1, 64, 1, 65, 1, 62, 1 },      // dies irae
+            new[] { 63, 1, 60, 1, 62, 2 },             // dies illa (bent onto the flat second)
+            new[] { 65, 1, 65, 1, 66, 1, 65, 1 },
+            new[] { 64, 2, 61, 1, 58, 1 },
+            new[] { 65, 1, 64, 1, 65, 1, 62, 1 },
+            new[] { 62, 1, 59, 1, 56, 1, 53, 1 },      // down the diminished chord
+            new[] { 55, 1, 58, 1, 63, 1, 62, 1 },
+            new[] { 61, 2, 58, 1, 57, 1 },
         };
 
         const int TableN = 4096;
@@ -338,6 +350,48 @@ namespace OpenSeas
             }
         }
 
+        // a pure drone, held the whole loop: f and a partner a few tenths of a cycle off, so it beats; whole cycles to the
+        // loop, so it joins without a click
+        static void Drone(float[] l, float[] r, double L, double midi, float amp, double beat)
+        {
+            int n = (int)(L * Rate);
+            double f = Math.Round(Hz(midi) * L) / L, g = Math.Round((Hz(midi) + beat) * L) / L, o = Math.Round(Hz(midi) * 2 * L) / L;
+            for (int i = 0; i < n && i < l.Length; i++)
+            {
+                double x = i / (double)Rate;
+                float v = (S(f * x) + S(g * x) + 0.25f * S(o * x)) * amp;
+                l[i] += v; r[i] += v;
+            }
+        }
+
+        // the earth moving: brown noise low-passed twice, a channel each, heaving in slow waves; the end crossfaded into
+        // the start so it loops
+        static void Earth(float[] l, float[] r, double L, float amp, int seed)
+        {
+            int n = (int)(L * Rate), X = Rate * 2;
+            float a = 1f - Mathf.Exp(-2f * Mathf.PI * 55f / Rate);
+            for (int ch = 0; ch < 2; ch++)
+            {
+                var rnd = new System.Random(seed + ch * 7919);
+                var buf = new float[n + X];
+                float b = 0f, y1 = 0f, y2 = 0f;
+                for (int i = 0; i < buf.Length; i++)
+                {
+                    b = b * 0.998f + ((float)rnd.NextDouble() * 2f - 1f) * 0.08f;
+                    y1 += a * (b - y1); y2 += a * (y1 - y2);
+                    buf[i] = y2;
+                }
+                float[] o = ch == 0 ? l : r;
+                for (int i = 0; i < n && i < o.Length; i++)
+                {
+                    float v = i < X ? buf[i] * (i / (float)X) + buf[n + i] * (1f - i / (float)X) : buf[i];
+                    double x = i / (double)Rate;
+                    float heave = (float)(0.65 + 0.35 * Math.Sin(2 * Math.PI * x * 3.0 / L + ch));
+                    o[i] += v * heave * amp * 6f;
+                }
+            }
+        }
+
         // a great stone hall: parallel combs and two allpasses, a channel each with its own lengths
         static void Hall(float[] x, double size, float wet, int seed)
         {
@@ -377,42 +431,48 @@ namespace OpenSeas
 
         static void Render(Job j)
         {
-            // ---- THE NOTE: the organ chorale, 60 a minute, eight bars
+            // ---- THE NOTE: the organ chorale, 50 a minute, eight bars
             {
-                double beat = 1.0, bar = 4 * beat, L = 8 * bar;
-                int n = (int)(L * Rate), T = 6 * Rate, N = n + T;
+                double beat = 60.0 / 50.0, bar = 4 * beat, L = 8 * bar;
+                int n = (int)(L * Rate), T = 7 * Rate, N = n + T;
                 var l = new float[N]; var r = new float[N];
                 var cl = new float[N]; var cr = new float[N];
+                Drone(l, r, L, 26, 0.05f, 0.6);
                 for (int b = 0; b < 8; b++)
                 {
                     double t0 = b * bar;
-                    // the pedal: the one note, held under everything, and an octave below it
-                    Organ(l, r, t0, bar, 38, 0.16f, 0f, organStops, 0.03);
-                    Organ(l, r, t0, bar, 26, 0.12f, 0f, fluteStops, 0.02);
-                    // the chord on the manual, and the choir's ghosts on it
                     int[] c = chords[b];
-                    for (int k = 0; k < 4; k++)
+                    // the pedal: low D (G sharp in the diminished bar), the 32-foot rank an octave below it
+                    int ped = b == 5 ? 32 : 26;
+                    Organ(l, r, t0, bar, ped, 0.15f, 0f, organStops, 0.02);
+                    Organ(l, r, t0, bar, ped - 12, 0.12f, 0f, fluteStops, 0.0);
+                    Organ(l, r, t0, bar, c[0] - 12, 0.08f, 0f, reedStops, 0.0);
+                    // the chord low on the manual, and the ghosts humming it
+                    for (int k = 0; k < c.Length; k++)
                     {
-                        if (c[k] < 0) continue;
-                        Organ(l, r, t0, bar, c[k] + 12, 0.07f, (k - 1) * 0.3f, organStops, 0.05);
-                        Choir(cl, cr, t0, bar, c[k] + 12, 0.24f, false, 4, b * 31 + k);
+                        Organ(l, r, t0, bar, c[k], 0.055f, (k - 1.5f) * 0.25f, organStops, 0.05);
+                        Choir(cl, cr, t0, bar, c[k], 0.22f, false, 4, b * 31 + k);
                     }
-                    // the tune, on a flute stop with the tremulant
+                    // the chant: a flute with the tremulant and a dark reed an octave down; the ghosts chant it lower still
                     double at = t0;
                     for (int q = 0; q < tune[b].Length; q += 2)
                     {
                         double d = tune[b][q + 1] * beat;
-                        Organ(l, r, at, d * 0.96, tune[b][q], 0.11f, 0.15f, fluteStops, 0.07);
-                        Organ(l, r, at, d * 0.96, tune[b][q] - 12, 0.05f, -0.15f, organStops, 0.05);
+                        int m = tune[b][q];
+                        Organ(l, r, at, d * 0.96, m, 0.09f, 0.15f, fluteStops, 0.07);
+                        Organ(l, r, at, d * 0.96, m - 12, 0.08f, -0.15f, reedStops, 0.03);
+                        Choir(cl, cr, at, d * 0.97, m - 12, 0.32f, false, 6, b * 71 + q);
                         at += d;
                     }
+                    // a low bell, tolling at the top of every phrase
+                    if (b % 4 == 0) Bell(l, r, t0, 50, 0.13f);
                 }
-                Finish(j, OrganBase, l, r, n, T, 1.25, 0.55f, 4800f);
-                Finish(j, OrganChoir, cl, cr, n, T, 1.25, 0.65f, 3600f);
+                Finish(j, OrganBase, l, r, n, T, 1.5, 0.6f, 3600f);
+                Finish(j, OrganChoir, cl, cr, n, T, 1.5, 0.7f, 2600f);
             }
-            // ---- THE ANTHEM: the same tune, sixteen bars at 92, with drums, bell and choir
+            // ---- THE ANTHEM: the same chant, sixteen bars at 84, drums, bells, brass and the choir
             {
-                double beat = 60.0 / 92.0, bar = 4 * beat, L = 16 * bar;
+                double beat = 60.0 / 84.0, bar = 4 * beat, L = 16 * bar;
                 int n = (int)(L * Rate), T = 5 * Rate, N = n + T;
                 var l = new float[N]; var r = new float[N];
                 var gl = new float[N]; var gr = new float[N];
@@ -422,51 +482,76 @@ namespace OpenSeas
                     bool second = bb >= 8;
                     double t0 = bb * bar;
                     int[] c = chords[b];
-                    int root = c[0] - 12;
-                    // the pedal hammers the note in eighths, falling to the chord's root on the off beats
+                    int root = c[0] - 24;
+                    // the pedal hammers low D in eighths, falling to the chord's root on the off beats
                     for (int e = 0; e < 8; e++)
                     {
                         double et = t0 + e * beat / 2;
-                        double m = e % 2 == 0 ? 38 : root;
+                        double m = e % 2 == 0 ? 26 : root;
                         Organ(l, r, et, beat / 2 * 0.8, m, e % 4 == 0 ? 0.2f : 0.14f, 0f, reedStops, 0.0);
                     }
-                    Organ(l, r, t0, bar, 26, 0.12f, 0f, fluteStops, 0.0);
-                    // the chord, full organ
-                    for (int k = 0; k < 4; k++)
+                    Organ(l, r, t0, bar, b == 5 ? 20 : 14, 0.13f, 0f, fluteStops, 0.0);
+                    // the chord, full organ, low
+                    for (int k = 0; k < c.Length; k++)
                     {
-                        if (c[k] < 0) continue;
-                        Organ(l, r, t0, bar * 0.98, c[k] + 12, 0.07f, (k - 1) * 0.35f, organStops, 0.0);
-                        Organ(l, r, t0, bar * 0.98, c[k], 0.05f, (1 - k) * 0.35f, reedStops, 0.0);
-                        Choir(l, r, t0, bar, c[k] + 12, second ? 0.1f : 0.2f, true, 4, bb * 53 + k);
+                        Organ(l, r, t0, bar * 0.98, c[k], 0.06f, (k - 1.5f) * 0.3f, organStops, 0.0);
+                        Organ(l, r, t0, bar * 0.98, c[k] - 12, 0.05f, (1.5f - k) * 0.3f, reedStops, 0.0);
+                        Choir(l, r, t0, bar, c[k] + (second ? 12 : 0), 0.13f, second, 4, bb * 53 + k);
                     }
-                    // the tune: organ reeds in octaves; the second time round the choir takes it, an octave up
+                    // the chant: reeds in octaves; the men's choir has it, and the second time round the whole choir
                     double at = t0;
                     for (int q = 0; q < tune[b].Length; q += 2)
                     {
                         double d = tune[b][q + 1] * beat;
                         int m = tune[b][q];
-                        Organ(l, r, at, d * 0.92, m - 12, 0.12f, 0.1f, reedStops, 0.0);
-                        Organ(l, r, at, d * 0.92, m, second ? 0.1f : 0.07f, -0.1f, organStops, 0.0);
-                        if (second) Choir(l, r, at, d * 0.95, m, 0.3f, true, 6, bb * 97 + q);
-                        // angry: a descant above it
-                        Organ(gl, gr, at, d * 0.92, m + 12, 0.07f, 0.3f, organStops, 0.0);
-                        if (second) Choir(gl, gr, at, d * 0.95, m + 12, 0.18f, true, 4, bb * 41 + q);
+                        Organ(l, r, at, d * 0.92, m - 12, 0.11f, 0.1f, reedStops, 0.0);
+                        Organ(l, r, at, d * 0.92, m, 0.07f, -0.1f, organStops, 0.0);
+                        Choir(l, r, at, d * 0.95, m - 12, 0.34f, false, 6, bb * 97 + q);
+                        if (second) Choir(l, r, at, d * 0.95, m, 0.26f, true, 6, bb * 89 + q);
+                        // angry: a shrieking descant two octaves up, a half step rubbing on it
+                        Organ(gl, gr, at, d * 0.92, m + 24, 0.05f, 0.3f, organStops, 0.0);
+                        Organ(gl, gr, at, d * 0.92, m + 25, 0.02f, -0.3f, organStops, 0.0);
+                        Choir(gl, gr, at, d * 0.95, m + 12, 0.18f, true, 4, bb * 41 + q);
                         at += d;
                     }
-                    // the kettle drums on one and three, D and A; a roll into every fourth bar
-                    Timp(l, r, t0, 38, 0.5f, bb * 3);
-                    Timp(l, r, t0 + 2 * beat, 33, 0.38f, bb * 3 + 1);
+                    // a great drum on every bar; the kettle drums on one and three; a roll into every fourth bar
+                    Timp(l, r, t0, 26, 0.7f, bb * 5);
+                    Timp(l, r, t0, 38, 0.42f, bb * 3);
+                    Timp(l, r, t0 + 2 * beat, 33, 0.36f, bb * 3 + 1);
                     if (b == 3 || b == 7)
-                        for (int s = 0; s < 8; s++) Timp(l, r, t0 + 2 * beat + s * beat / 4, 38, 0.12f + 0.04f * s, bb * 7 + s);
-                    // a bell tolling the note, every other bar
-                    if (bb % 2 == 0) Bell(l, r, t0, 62, 0.16f);
-                    // angry: the drums in sixteenths, and a swell on the chord
-                    for (int s = 0; s < 16; s++) Timp(gl, gr, t0 + s * beat / 4, s % 4 == 0 ? 38 : 45, s % 4 == 0 ? 0.3f : 0.14f, bb * 17 + s);
-                    Swell(gl, gr, t0, bar, c[0], 0.12f);
-                    Swell(gl, gr, t0, bar, c[2], 0.08f);
+                        for (int s = 0; s < 8; s++) Timp(l, r, t0 + 2 * beat + s * beat / 4, 33, 0.12f + 0.05f * s, bb * 7 + s);
+                    // a bell tolling every bar, and the tritone tolling with it in the diminished bar
+                    Bell(l, r, t0, 50, 0.14f);
+                    if (b == 5) Bell(l, r, t0 + beat, 56, 0.12f);
+                    // brass swelling up from below
+                    Swell(l, r, t0, bar, c[0] - 12, 0.07f);
+                    // angry: the drums in sixteenths, brass a half step apart, the choir screaming a cluster up high
+                    for (int s = 0; s < 16; s++) Timp(gl, gr, t0 + s * beat / 4, s % 4 == 0 ? 33 : 38, s % 4 == 0 ? 0.32f : 0.15f, bb * 17 + s);
+                    Swell(gl, gr, t0, bar, c[0] - 12, 0.12f);
+                    Swell(gl, gr, t0, bar, c[0] - 11, 0.06f);
+                    Choir(gl, gr, t0, bar, c[0] + 24, 0.07f, true, 3, bb * 13);
+                    Choir(gl, gr, t0, bar, c[0] + 25, 0.06f, true, 3, bb * 13 + 1);
                 }
-                Finish(j, FightBase, l, r, n, T, 1.0, 0.38f, 6500f);
-                Finish(j, FightRage, gl, gr, n, T, 1.0, 0.38f, 6500f);
+                Finish(j, FightBase, l, r, n, T, 1.2, 0.42f, 5200f);
+                Finish(j, FightRage, gl, gr, n, T, 1.2, 0.42f, 6500f);
+            }
+            // ---- THE RUMBLING: twelve seconds of the earth moving, the drone, the heartbeat, the ghosts moaning
+            {
+                double L = 12.0;
+                int n = (int)(L * Rate), T = 6 * Rate, N = n + T;
+                var l = new float[N]; var r = new float[N];
+                Earth(l, r, L, 1f, 4242);
+                Drone(l, r, L, 26, 0.09f, 0.75);
+                Drone(l, r, L, 32, 0.05f, 0.5);
+                for (int k = 0; k < 10; k++)
+                {
+                    double t = k * 1.2;
+                    Timp(l, r, t, 26, 0.55f, k);
+                    Timp(l, r, t + 0.28, 31, 0.35f, k + 50);
+                }
+                Choir(l, r, 0.0, L - 0.5, 38, 0.2f, false, 5, 77);
+                Choir(l, r, 0.0, L - 0.5, 39, 0.16f, false, 5, 78);
+                Finish(j, Rumbling, l, r, n, T, 1.6, 0.5f, 1800f);
             }
             // the layers keep their own peaks, but are scaled with their bases, so a layer is never louder than it was written
         }

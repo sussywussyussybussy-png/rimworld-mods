@@ -3635,8 +3635,8 @@
       <texPath>OpenSeas/Cooking/SignatureCantor</texPath>
     </graphicData>
     <statBases>
-      <MarketValue>440</MarketValue>
-      <Nutrition>0.9</Nutrition>
+      <MarketValue>960</MarketValue>
+      <Nutrition>1.2</Nutrition>
       <WorkToMake>450</WorkToMake>
     </statBases>
     <ingestible>
@@ -3649,13 +3649,13 @@
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_Signature_ChoirBroth</defName>
     <label>choir broth</label>
-    <description>The Cantor's bones, which are hollow, boiled at a roll for a whole day with sea salt till the marrow is out of them and the broth has gone white and thick as milk, served in a deep bowl with noodles and a slice of its throat laid over them. The pot hums while it boils. Whoever drinks it is in tune with the Cantor for a day: its breath cannot draw them in, and they sing better than they ever have.</description>
+    <description>The Cantor's bones, which are hollow, boiled at a roll for a whole day with sea salt till the marrow is out of them and the broth has gone white and thick as milk, served in a deep bowl with noodles and a slice of its throat laid over them. The pot hums while it boils. Whoever drinks it is in tune with the Cantor for a day: its hymn hurts them half as much and never makes them flinch, and they sing better than they ever have.</description>
     <graphicData>
       <texPath>OpenSeas/Cooking/SignatureChoirBroth</texPath>
     </graphicData>
     <statBases>
-      <MarketValue>400</MarketValue>
-      <Nutrition>1.0</Nutrition>
+      <MarketValue>940</MarketValue>
+      <Nutrition>1.3</Nutrition>
       <WorkToMake>450</WorkToMake>
     </statBases>
     <ingestible>
@@ -3668,7 +3668,7 @@
   <HediffDef>
     <defName>OS_PitSteadied</defName>
     <label>steadied</label>
-    <description>Choir usuzukuri, and for a day the eater is steadied: the Cantor's notes, and the humming shells', go through them and do not shake them, and blows land softer.</description>
+    <description>A dish of the Cantor's meat, and for a day the eater is steadied: the notes of its hymn go through them and do not shake them, and blows land softer.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.95, 0.9, 0.78)</defaultLabelColor>
     <isBad>false</isBad>
@@ -3690,7 +3690,7 @@
   <HediffDef>
     <defName>OS_PitInTune</defName>
     <label>in tune</label>
-    <description>Choir broth, and for a day the drinker is in tune with the Cantor: when it draws breath they breathe with it instead of being drawn in, and they sing, and talk, better than they ever have.</description>
+    <description>A dish of the Cantor's bones, and for a day the eater is in tune with it: its hymn hurts them half as much and never makes them flinch, and they sing, and talk, better than they ever have.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.85, 0.78, 1.0)</defaultLabelColor>
     <isBad>false</isBad>
@@ -3765,6 +3765,384 @@
       <li>ElectricStove</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- 15 Dec, the user: "Add a lot of food related to the castor. Make all foods the best relative to everything else ... the
+       tastiest, and have them make the customers the happiest." Every dish of the Cantor is worth more than any other dish
+       in the mod (the God dish is 900), feeds more than the other leviathans' dishes, gives a memory of its own on top of
+       the leviathan dish's (OS_AteCantorDish +24; the requiem OS_AteCantorRequiem +40), and at a bar earns extra stars and
+       tips (PitCantorDishes.cs). -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_CantorNigiri</defName>
+    <label>choir nigiri</label>
+    <description>The Cantor's white throat meat cut in thick, cold slabs and laid over warm rice pressed by hand, a brush of nikiri on each and a fleck of sea salt that crackles, eight pieces stood in a row on a long bone-white board like the singers on the front bench of the choir. The rice is warm and the meat is cold and the two meet in the mouth. Whoever eats it is steadied for a day: the Cantor's notes go through them and do not shake them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureCantorNigiri</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>960</MarketValue>
+      <Nutrition>1.2</Nutrition>
+      <WorkToMake>533</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_CantorTataki</defName>
+    <label>hymn tataki</label>
+    <description>A block of the Cantor's back meat seared black for a breath on one of its own pipe-bones heated white in the coals, plunged into ice, and cut across so every slice is a dark rim round a heart as raw and pale as the bone sand, fanned out with grated ginger and spring onion and a ponzu with a little of its broth in it. The pipe hums while it heats. Whoever eats it is steadied for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureCantorTataki</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>1000</MarketValue>
+      <Nutrition>1.3</Nutrition>
+      <WorkToMake>566</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_CantorMarrow</defName>
+    <label>pipe marrow</label>
+    <description>Two of the Cantor's hollow back-pipes split down their length and roasted till the marrow inside goes soft and trembling and faintly violet, served in the bone with coarse sea salt, a spoon and toasted bread. You eat it out of the instrument that sang at you. Whoever eats it is in tune with the Cantor for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureCantorMarrow</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>1050</MarketValue>
+      <Nutrition>1.5</Nutrition>
+      <WorkToMake>600</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_CantorNabe</defName>
+    <label>bone-choir nabe</label>
+    <description>A clay pot set on a burner at the table, the white choir broth at a simmer in it, and the whole of the Cantor laid round it to cook at the eater's own pace: throat, back, the fins sliced thin, rings of its bone, tofu, greens and noodles to finish the broth. The pot hums the whole time it is on the flame. Whoever eats from it is steadied and in tune with the Cantor for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureCantorNabe</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>1100</MarketValue>
+      <Nutrition>1.8</Nutrition>
+      <WorkToMake>800</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_CantorConsomme</defName>
+    <label>ghost-light consomme</label>
+    <description>The choir broth clarified with a raft of minced throat meat till it runs clear as glass, with a faint violet light in it like the light in the Cantor's eye sockets, poured at the table over one cut of its throat cooked so gently it is still translucent. The steam off it is cold. Whoever drinks it is in tune with the Cantor for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureCantorConsomme</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>980</MarketValue>
+      <Nutrition>1.1</Nutrition>
+      <WorkToMake>733</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_CantorAspic</defName>
+    <label>choir aspic</label>
+    <description>The choir broth, so thick with what came out of the Cantor's bones that it sets by itself, poured into moulds the shape of organ pipes over cubes of throat meat and slivers of its fin and turned out standing in a row, trembling, pale as candles. It tastes of the deep and of nothing else. Whoever eats it is steadied for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureCantorAspic</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>1020</MarketValue>
+      <Nutrition>1.2</Nutrition>
+      <WorkToMake>733</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_CantorRequiem</defName>
+    <label>the requiem</label>
+    <description>The whole of the Cantor in nine small courses on bone-white plates, eaten in the order the choirmaster's pages give for the hymn: usuzukuri, nigiri, the seared back, the aspic, the clear consomme, the marrow in its pipe, the nabe, rice with the last of the broth poured over it, and to end a single note: one shard of its pipe-bone, sugared, that rings when it is bitten. A cook who can serve it is spoken of for years, and whoever has eaten it never quite stops hearing the choir. Whoever eats it is steadied, and in tune with the Cantor, for two days.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureCantorRequiem</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>1600</MarketValue>
+      <Nutrition>2.4</Nutrition>
+      <WorkToMake>1600</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_CantorNigiri</defName>
+    <label>make choir nigiri</label>
+    <description>Make choir nigiri of the Cantor's meat. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making choir nigiri.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Cantor</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>RawRice</li></thingDefs></filter>
+        <count>0.2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Cantor</li><li>RawRice</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_CantorNigiri>1</OS_Dish_Signature_CantorNigiri>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_CantorTataki</defName>
+    <label>make hymn tataki</label>
+    <description>Make hymn tataki of the Cantor's meat. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making hymn tataki.</jobString>
+    <workAmount>1700</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Cantor</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_SeaSalt</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Cantor</li><li>OS_SeaSalt</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_CantorTataki>1</OS_Dish_Signature_CantorTataki>
+    </products>
+    <skillRequirements>
+      <Cooking>11</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_CantorMarrow</defName>
+    <label>make pipe marrow</label>
+    <description>Make pipe marrow of the Cantor's meat. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making pipe marrow.</jobString>
+    <workAmount>1800</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Cantor</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_SeaSalt</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Cantor</li><li>OS_SeaSalt</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_CantorMarrow>1</OS_Dish_Signature_CantorMarrow>
+    </products>
+    <skillRequirements>
+      <Cooking>11</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_CantorNabe</defName>
+    <label>make bone-choir nabe</label>
+    <description>Make bone-choir nabe of the Cantor's meat. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making bone-choir nabe.</jobString>
+    <workAmount>2400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Cantor</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_SeaSalt</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Cantor</li><li>OS_SeaSalt</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_CantorNabe>1</OS_Dish_Signature_CantorNabe>
+    </products>
+    <skillRequirements>
+      <Cooking>12</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_CantorConsomme</defName>
+    <label>make ghost-light consomme</label>
+    <description>Make ghost-light consomme of the Cantor's meat. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making ghost-light consomme.</jobString>
+    <workAmount>2200</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Cantor</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_SeaSalt</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Cantor</li><li>OS_SeaSalt</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_CantorConsomme>1</OS_Dish_Signature_CantorConsomme>
+    </products>
+    <skillRequirements>
+      <Cooking>11</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_CantorAspic</defName>
+    <label>make choir aspic</label>
+    <description>Make choir aspic of the Cantor's meat. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making choir aspic.</jobString>
+    <workAmount>2200</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Cantor</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_SeaSalt</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Cantor</li><li>OS_SeaSalt</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_CantorAspic>1</OS_Dish_Signature_CantorAspic>
+    </products>
+    <skillRequirements>
+      <Cooking>11</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_CantorRequiem</defName>
+    <label>make the requiem</label>
+    <description>Make the requiem of the Cantor's meat. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making the requiem.</jobString>
+    <workAmount>4800</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Cantor</li></thingDefs></filter>
+        <count>1.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_SeaSalt</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>RawRice</li></thingDefs></filter>
+        <count>0.2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Cantor</li><li>OS_SeaSalt</li><li>RawRice</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_CantorRequiem>1</OS_Dish_Signature_CantorRequiem>
+    </products>
+    <skillRequirements>
+      <Cooking>14</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <ThoughtDef>
+    <defName>OS_AteCantorDish</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>tasted the hymn</label>
+        <description>I ate of the Cantor. It was the best thing I have ever eaten, and I can still hear it, very faintly, a long way down.</description>
+        <baseMoodEffect>24</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_AteCantorRequiem</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ate the requiem</label>
+        <description>Nine courses of the Cantor, in the order of its hymn, and a note of its bone at the end that rang when I bit it. Nothing I eat again will be anything after that. I do not mind.</description>
+        <baseMoodEffect>40</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 
   <!-- ============================================================ the Lightcatcher (the glass forest, brought by the light; PitLightcatcher.cs) -->
   <ThingDef ParentName="OS_PitFishBase">
