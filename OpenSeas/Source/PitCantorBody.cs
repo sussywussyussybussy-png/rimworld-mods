@@ -13,6 +13,14 @@
 //    the note, and goes on looking at them, turning as they move, for as long as the Cantor is on the layer. If the
 //    one who played is gone (dead, downed, off the layer) they look at whoever the Cantor is after. When it is dead,
 //    or gone, they are gone too. They are what the Cantor's requiem is sung from (Cantor.Requiem).
+//  - THE LOOK (15 Dec; the user, of the first version: "it looks really fucking stupid"). The head pawn's own picture is
+//    blank (FishKinds: Fish_Pit_Cantor) and the whole beast is drawn here from art_cantor_paint.py's textures: the skull
+//    turned to the way it is really heading (heading, turned smoothly, not the pawn's four Rot4 facings, which tore the
+//    neck off the body on a diagonal), and the body as ONE continuous strip of hide and ribs down the trail, swaying, its
+//    torn fins under it, a row of bone pipes leaning back down its spine with violet light in their mouths, the bone fan
+//    of the tail. The sockets and the pipes glow and pulse. A dead Cantor's skull is drawn on its corpse.
+//  - THE GHOSTS SIT DOWN AS THE ORGAN IS PLAYED (15 Dec, the user): GhostsRising, from the back of the choir to the
+//    stalls nearest the player, while the note is played (Playing); if the player stops before the end they go.
 // ErrorOnce 81241798 (the body), 81241799 (the ghosts). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -49,7 +57,8 @@ namespace OpenSeas
     public class CantorBody : MapComponent
     {
         public const int Segs = 18, PartEvery = 2;
-        public const float SegGap = 2.1f, NeckOff = 3.4f, WidthHead = 6.4f, WidthTail = 2.2f;
+        public const float SegGap = 2.1f, NeckOff = 4.4f;
+        public const float HeadLen = 13f, HeadWide = 8.125f, BodyTile = 4.5f, TailSize = 4.6f;
         public Pawn summoner;                                         // who played the note: the ghosts look at them
         public bool ghosts;                                           // the ghosts are up on this map
         readonly List<Vector3> trail = new List<Vector3>();          // the neck's way, newest first (not saved)
@@ -58,8 +67,10 @@ namespace OpenSeas
         readonly List<Vector3> segDir = new List<Vector3>();
         bool partsChecked;
         Pawn lastHead;
-
-        static Material segA, segB, tail;
+        Vector3 heading = Vector3.right, lastHeadPos;               // the way the head is really turned (not saved)
+        public int playingUntil = -1;                                 // the organ is being played (GhostsRising)
+        public float GhostFrac;                                       // how many of the stalls have their ghost
+        List<Thing> stallOrder;
         static readonly Dictionary<int, CantorBody> byMap = new Dictionary<int, CantorBody>();
 
         public CantorBody(Map map) : base(map) { }
@@ -117,10 +128,17 @@ namespace OpenSeas
                 {
                     if (parts.Count > 0) RemoveParts();
                     trail.Clear(); segPos.Clear(); segDir.Clear(); lastHead = null;
-                    if (ghosts && now % 120 == 0 && !Up()) GhostsGone();
+                    if (ghosts && now % 120 == 0 && !Up() && !Playing) GhostsGone();
                     return;
                 }
-                if (head != lastHead) { lastHead = head; trail.Clear(); CoilUp(head); }
+                if (head != lastHead)
+                {
+                    lastHead = head; trail.Clear();
+                    heading = head.Rotation.FacingCell.ToVector3(); heading.y = 0f;
+                    lastHeadPos = head.DrawPos; lastHeadPos.y = 0f;
+                    CoilUp(head);
+                }
+                Turn(head);
                 Vector3 neck = Neck(head);
                 if (trail.Count == 0 || (trail[0] - neck).sqrMagnitude > 0.04f) trail.Insert(0, neck);
                 Trim();
@@ -131,18 +149,39 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Cantor's body: " + e, 81241798); }
         }
 
-        public static Vector3 Neck(Pawn head)
+        Vector3 Neck(Pawn head)
         {
-            Vector3 d = head.Rotation.FacingCell.ToVector3();
-            Vector3 v = head.DrawPos - d * NeckOff; v.y = 0f;
+            Vector3 v = head.DrawPos - heading * NeckOff; v.y = 0f;
             return v;
+        }
+
+        // the head turns the way it is going; standing, it turns slowly to whoever is nearest
+        void Turn(Pawn head)
+        {
+            Vector3 hp = head.DrawPos; hp.y = 0f;
+            Vector3 mv = hp - lastHeadPos; lastHeadPos = hp;
+            bool moving = mv.sqrMagnitude > 0.0001f && mv.sqrMagnitude < 4f;
+            Vector3 want = heading;
+            if (moving) want = mv.normalized;
+            else
+            {
+                Pawn t = GrottoBull.Nearest(map, head.DrawPos);
+                if (t != null) { want = t.DrawPos - head.DrawPos; want.y = 0f; }
+                if (want.sqrMagnitude < 0.01f) want = heading;
+                want.Normalize();
+            }
+            heading = Vector3.RotateTowards(heading, want, (moving ? 4f : 1.5f) * Mathf.Deg2Rad, 0f);
+            heading.y = 0f;
+            if (heading.sqrMagnitude < 0.0001f) heading = Vector3.right;
+            heading.Normalize();
+            lastHeading = heading;
         }
 
         // risen: the body lies in a coil round where the head came up, and swims out of it
         void CoilUp(Pawn head)
         {
             Vector3 n = Neck(head);
-            Vector3 back = -head.Rotation.FacingCell.ToVector3();
+            Vector3 back = -heading;
             float a0 = back.AngleFlat();
             float len = Segs * SegGap + 4f, r = 5.5f, got = 0f, a = 0f;
             Vector3 c = n + back * r;
@@ -240,10 +279,47 @@ namespace OpenSeas
         }
 
         // ------------------------------------------------------------------ the ghosts
+        public bool Playing { get { return Find.TickManager.TicksGame <= playingUntil; } }
+
+        // the organ is being played (frac of the note so far): the stalls fill, from the back of the choir to the player
+        public void GhostsRising(Pawn by, float frac)
+        {
+            if (!Playing) stallOrder = null;          // a new playing
+            playingUntil = Find.TickManager.TicksGame + 40;
+            summoner = by;
+            ghosts = true;
+            ThingDef gd = DefDatabase<ThingDef>.GetNamedSilentFail(PitChoirGhost.Def);
+            if (gd == null) return;
+            if (stallOrder == null)
+            {
+                stallOrder = new List<Thing>();
+                foreach (ThingDef sd in StallDefs()) foreach (Thing st in map.listerThings.ThingsOfDef(sd)) if (st.Spawned) stallOrder.Add(st);
+                Vector3 o = by.DrawPos;
+                stallOrder.Sort(delegate(Thing a, Thing b) { return (b.DrawPos - o).sqrMagnitude.CompareTo((a.DrawPos - o).sqrMagnitude); });
+            }
+            int want = Mathf.Clamp(Mathf.CeilToInt(stallOrder.Count * Mathf.Clamp01(frac * 1.08f)), 0, stallOrder.Count);
+            GhostFrac = stallOrder.Count == 0 ? 1f : want / (float)stallOrder.Count;
+            for (int i = 0; i < want; i++)
+            {
+                Thing st = stallOrder[i];
+                if (st == null || !st.Spawned || HasGhost(st.Position, gd)) continue;
+                GenSpawn.Spawn(ThingMaker.MakeThing(gd), st.Position, map);
+                FleckMaker.ThrowDustPuffThick(st.DrawPos, map, 1.1f, new Color(0.78f, 0.84f, 1f, 0.6f));
+            }
+        }
+
+        bool HasGhost(IntVec3 c, ThingDef gd)
+        {
+            List<Thing> here = c.GetThingList(map);
+            for (int j = 0; j < here.Count; j++) if (here[j].def == gd) return true;
+            return false;
+        }
+
         public void GhostsUp(Pawn by)
         {
             summoner = by;
             ghosts = true;
+            GhostFrac = 1f; stallOrder = null;
             ThingDef gd = DefDatabase<ThingDef>.GetNamedSilentFail(PitChoirGhost.Def);
             if (gd == null) return;
             foreach (ThingDef sd in StallDefs())
@@ -266,6 +342,7 @@ namespace OpenSeas
         {
             ghosts = false;
             summoner = null;
+            GhostFrac = 0f; stallOrder = null; playingUntil = -1;
             ThingDef gd = DefDatabase<ThingDef>.GetNamedSilentFail(PitChoirGhost.Def);
             if (gd == null) return;
             List<Thing> all = new List<Thing>(map.listerThings.ThingsOfDef(gd));
@@ -304,32 +381,250 @@ namespace OpenSeas
             return l > 0 && l >= d;
         }
 
-        // ------------------------------------------------------------------ drawn every frame
+        // ------------------------------------------------------------------ drawn every frame (15 Dec repaint)
+        const int RN = 90;                                             // points down the body strip
+        const string Tex = "OpenSeas/Cesspit/Cantor/";
+        static Material headMat, deadMat, bodyMat, finMat, pipeMat, tailMat;
+        static Material[] glowMats;
+        static Mesh bodyMesh, finMesh;
+        static readonly Vector3[] bv = new Vector3[RN * 2], fv = new Vector3[RN * 2];
+        static readonly Vector2[] buv = new Vector2[RN * 2], fuv = new Vector2[RN * 2];
+        static readonly int[] strip = MakeStrip();
+        static readonly Vector3[] sp = new Vector3[RN], sd = new Vector3[RN];
+        static readonly float[] ss = new float[RN];
+        static readonly List<Vector3> path = new List<Vector3>();
+        static Vector3 lastHeading = Vector3.right;
+        static ThingDef headRace;
+        static List<Thing> corpses = new List<Thing>();
+        static int corpseLook;
+        public const float BodyLen = Segs * SegGap;
+
+        // both windings, so the strip shows whichever way it is laid
+        static int[] MakeStrip()
+        {
+            var t = new int[(RN - 1) * 12];
+            for (int i = 0; i < RN - 1; i++)
+            {
+                int a = i * 2, o = i * 12;
+                t[o] = a; t[o + 1] = a + 2; t[o + 2] = a + 1; t[o + 3] = a + 1; t[o + 4] = a + 2; t[o + 5] = a + 3;
+                t[o + 6] = a; t[o + 7] = a + 1; t[o + 8] = a + 2; t[o + 9] = a + 1; t[o + 10] = a + 3; t[o + 11] = a + 2;
+            }
+            return t;
+        }
+
+        static Material Mat(string name, Shader sh, Color c, bool repeat)
+        {
+            Texture2D t = ContentFinder<Texture2D>.Get(Tex + name, false);
+            if (t == null) return null;
+            if (repeat) t.wrapMode = TextureWrapMode.Repeat;
+            return MaterialPool.MatFrom(new MaterialRequest(t, sh, c));
+        }
+
+        static bool Ready()
+        {
+            if (headMat != null) return true;
+            headMat = Mat("CantorHead", ShaderDatabase.Transparent, Color.white, false);
+            deadMat = Mat("CantorHead", ShaderDatabase.Transparent, new Color(0.72f, 0.7f, 0.68f), false);
+            bodyMat = Mat("CantorBody", ShaderDatabase.Transparent, Color.white, true);
+            finMat = Mat("CantorFins", ShaderDatabase.Transparent, Color.white, true);
+            pipeMat = Mat("CantorPipe", ShaderDatabase.Transparent, Color.white, false);
+            tailMat = Mat("CantorTail", ShaderDatabase.Transparent, Color.white, false);
+            glowMats = new Material[8];
+            for (int i = 0; i < glowMats.Length; i++)
+                glowMats[i] = Mat("CantorGlow", ShaderDatabase.MoteGlow, new Color(0.7f, 0.47f, 1f, (i + 1) / (float)glowMats.Length), false);
+            bodyMesh = new Mesh(); bodyMesh.MarkDynamic();
+            finMesh = new Mesh(); finMesh.MarkDynamic();
+            return headMat != null && bodyMat != null;
+        }
+
+        static Material Glow(float a)
+        {
+            int i = Mathf.Clamp(Mathf.RoundToInt(a * glowMats.Length) - 1, -1, glowMats.Length - 1);
+            return i < 0 ? null : glowMats[i];
+        }
+
+        // how wide the body is, s cells behind the neck: swelling behind the skull, then a long taper to the tail
+        static float WidthAt(float s)
+        {
+            float up = 2.5f + 1.1f * Mathf.Sin(Mathf.Clamp01(s / 7f) * Mathf.PI * 0.5f);
+            float t = Mathf.Clamp01((s - 7f) / (BodyLen - 7f));
+            return up * Mathf.Pow(1f - t, 0.8f) + 0.9f * t;
+        }
+
         public override void MapComponentUpdate()
         {
-            if (segPos.Count == 0 || map != Find.CurrentMap) return;
+            if (map != Find.CurrentMap) return;
             try
             {
-                if (segA == null)
-                {
-                    segA = MaterialPool.MatFrom("OpenSeas/Cesspit/Cantor/CantorSegA", ShaderDatabase.Transparent);
-                    segB = MaterialPool.MatFrom("OpenSeas/Cesspit/Cantor/CantorSegB", ShaderDatabase.Transparent);
-                    tail = MaterialPool.MatFrom("OpenSeas/Cesspit/Cantor/CantorTail", ShaderDatabase.Transparent);
-                }
-                float y = AltitudeLayer.Pawn.AltitudeFor() - 0.04f;
-                for (int k = segPos.Count - 1; k >= 0; k--)
-                {
-                    float t = k / (float)(Segs - 1);
-                    float w = Mathf.Lerp(WidthHead, WidthTail, t);
-                    bool last = k == Segs - 1;
-                    float len = last ? w * 1.6f : SegGap * 1.75f;
-                    Vector3 pos = segPos[k] + (last ? -segDir[k] * len * 0.3f : Vector3.zero);
-                    pos.y = y - k * 0.0004f;
-                    Quaternion q = Quaternion.AngleAxis(segDir[k].AngleFlat() - 90f, Vector3.up);
-                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, q, new Vector3(len, 1f, last ? w * 1.5f : w)), last ? tail : (k % 2 == 0 ? segA : segB), 0);
-                }
+                if (!Ready()) return;
+                float clock = Find.TickManager.TicksGame / 60f;
+                Pawn head = Head(map);
+                if (head != null && trail.Count >= 2) DrawLiving(head, clock);
+                DrawDead();
             }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the Cantor's body: " + e, 81241798); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing the Cantor: " + e, 81241798); }
+        }
+
+        void DrawLiving(Pawn head, float clock)
+        {
+            float yb = AltitudeLayer.Pawn.AltitudeFor() - 0.04f;
+            Vector3 hp = head.DrawPos; hp.y = 0f;
+            // the spine: from under the skull, back along the trail, sampled evenly
+            path.Clear();
+            path.Add(trail[0] + heading * 2.4f);
+            for (int i = 0; i < trail.Count; i++) path.Add(trail[i]);
+            int n = Resample(path, -2.4f, BodyLen);
+            if (n < 4) return;
+            for (int pass = 0; pass < 2; pass++)
+                for (int i = 1; i < n - 1; i++) sp[i] = (sp[i - 1] + sp[i] * 2f + sp[i + 1]) * 0.25f;
+            for (int i = 0; i < n; i++)
+            {
+                Vector3 d = sp[Mathf.Max(0, i - 1)] - sp[Mathf.Min(n - 1, i + 1)]; d.y = 0f;
+                sd[i] = d.sqrMagnitude > 0.0001f ? d.normalized : heading;
+            }
+            // it swims: a wave down the body, nothing at the neck, most at the tail
+            for (int i = 0; i < n; i++)
+            {
+                float s = Mathf.Max(0f, ss[i]);
+                Vector3 side = new Vector3(-sd[i].z, 0f, sd[i].x);
+                sp[i] += side * (0.55f * Mathf.Clamp01(s / 14f) * Mathf.Sin(clock * 2.0f - s * 0.32f));
+            }
+            Build(bodyMesh, bv, buv, n, 1f, yb);
+            Build(finMesh, fv, fuv, n, 1.62f, yb - 0.003f);
+            Graphics.DrawMesh(finMesh, Matrix4x4.identity, finMat, 0);
+            Graphics.DrawMesh(bodyMesh, Matrix4x4.identity, bodyMat, 0);
+
+            // the tail's bone fan, from the last of it
+            Vector3 tp = sp[n - 1], back = -sd[n - 1];
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(tp + back * TailSize * 0.42f + Vector3.up * (yb - 0.0015f), Rot(back), new Vector3(TailSize, 1f, TailSize)), tailMat, 0);
+
+            // the pipes down its back, leaning back, a violet light down in each
+            bool mad = false;
+            PitLeviathanRecord r = PitLeviathans.Rec(Cantor.Key_);
+            if (r != null) mad = PitLeviathan.Enraged(r);
+            int k = 0;
+            for (float s = 2.6f; s < BodyLen - 6f; s += 2.6f, k++)
+            {
+                int i = Index(s, n);
+                float w = WidthAt(s), sc = Mathf.Max(0.5f, 1.35f - s / 32f);
+                float lean = k % 2 == 0 ? 16f : -16f;
+                Vector3 side = new Vector3(-sd[i].z, 0f, sd[i].x);
+                Vector3 bas = sp[i] + side * ((k % 2 == 0 ? 1f : -1f) * w * 0.12f);
+                Vector3 dir = Quaternion.AngleAxis(lean, Vector3.up) * -sd[i];
+                float len = 2.3f * sc;
+                Vector3 c = bas + dir * len * 0.42f; c.y = yb + 0.001f + k * 0.0001f;
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(c, Rot(dir, true), new Vector3(0.9f * sc, 1f, len)), pipeMat, 0);
+                Vector3 mouth = bas + dir * len * 0.86f; mouth.y = AltitudeLayer.MoteOverhead.AltitudeFor();
+                float pulse = 0.55f + 0.35f * Mathf.Sin(clock * (mad ? 6f : 2.5f) + k * 0.9f);
+                Material g = Glow(pulse);
+                if (g != null) Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(mouth, Quaternion.identity, Vector3.one * (1.3f * sc + 0.3f)), g, 0);
+            }
+
+            // the skull, turned the way it is heading
+            Vector3 hpos = hp; hpos.y = AltitudeLayer.Pawn.AltitudeFor() + 0.003f;
+            Quaternion q = Rot(heading);
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(hpos, q, new Vector3(HeadLen, 1f, HeadWide)), headMat, 0);
+            // the light in its sockets, and in the crown of pipes at the back of the skull
+            float eye = 0.75f + 0.25f * Mathf.Sin(clock * (mad ? 7f : 3f));
+            for (int e = -1; e <= 1; e += 2)
+            {
+                Vector3 at = Local(hp, -0.92f, 1.34f * e); at.y = AltitudeLayer.MoteOverhead.AltitudeFor();
+                Material g = Glow(eye);
+                if (g != null) Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.identity, Vector3.one * (mad ? 2.6f : 2.1f)), g, 0);
+            }
+            float[] crown = { -1.2f, 1.2f, -0.6f, 0.6f, 0f };
+            for (int c2 = 0; c2 < crown.Length; c2++)
+            {
+                float yy = crown[c2], bx = -2.7f - 0.35f * Mathf.Abs(yy), by = yy * 0.9f, L = 1.35f - 0.25f * Mathf.Abs(yy);
+                float a = (180f - 26f * yy) * Mathf.Deg2Rad;
+                Vector3 at = Local(hp, bx + L * Mathf.Cos(a), by + L * Mathf.Sin(a)); at.y = AltitudeLayer.MoteOverhead.AltitudeFor();
+                Material g = Glow(0.5f + 0.3f * Mathf.Sin(clock * 3f + c2));
+                if (g != null) Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.identity, Vector3.one * 0.9f), g, 0);
+            }
+        }
+
+        // a point on the skull, in the head texture's own cells (x forward, y to the left), scaled as it is drawn
+        Vector3 Local(Vector3 hp, float x, float y)
+        {
+            float k = HeadLen / 10f;
+            Vector3 left = new Vector3(-heading.z, 0f, heading.x);
+            return hp + heading * (x * k) + left * (y * k);
+        }
+
+        // texture +x (or +z when along) laid along dir
+        static Quaternion Rot(Vector3 dir, bool along = false)
+        {
+            return Quaternion.AngleAxis(dir.AngleFlat() - (along ? 0f : 90f), Vector3.up);
+        }
+
+        static int Index(float s, int n)
+        {
+            for (int i = 0; i < n; i++) if (ss[i] >= s) return i;
+            return n - 1;
+        }
+
+        // the path sampled evenly from s0 to s1 (s = 0 at the neck, which is path[1]) into sp/ss; how many points
+        static int Resample(List<Vector3> pts, float s0, float s1)
+        {
+            float step = (s1 - s0) / (RN - 1), want = 0f, along = 0f;
+            int got = 0, i = 0;
+            float seg = (pts[1] - pts[0]).magnitude;
+            while (got < RN)
+            {
+                while (along + seg < want)
+                {
+                    along += seg; i++;
+                    if (i + 1 >= pts.Count) return got;
+                    seg = (pts[i + 1] - pts[i]).magnitude;
+                }
+                float t = seg > 0.0001f ? (want - along) / seg : 0f;
+                Vector3 p = Vector3.Lerp(pts[i], pts[i + 1], t); p.y = 0f;
+                sp[got] = p; ss[got] = s0 + want;
+                got++; want += step;
+            }
+            return got;
+        }
+
+        static void Build(Mesh m, Vector3[] v, Vector2[] uv, int n, float mul, float y)
+        {
+            for (int i = 0; i < RN; i++)
+            {
+                int j = Mathf.Min(i, n - 1);
+                float w = WidthAt(Mathf.Max(0f, ss[j])) * 0.5f * mul;
+                if (ss[j] < 0f && mul > 1f) w *= Mathf.Clamp01(1f + ss[j] / 2f);       // no fins under the skull
+                Vector3 side = new Vector3(-sd[j].z, 0f, sd[j].x);
+                Vector3 p = sp[j]; p.y = y;
+                v[i * 2] = p - side * w; v[i * 2 + 1] = p + side * w;
+                float vv = -ss[j] / BodyTile;                    // the ribs sweep back toward the flanks
+                uv[i * 2] = new Vector2(0f, vv); uv[i * 2 + 1] = new Vector2(1f, vv);
+            }
+            m.vertices = v; m.uv = uv;
+            if (m.GetIndexCount(0) != strip.Length) m.triangles = strip;
+            m.RecalculateBounds();
+        }
+
+        // a dead Cantor: its skull lies where it fell, the light gone out of it
+        void DrawDead()
+        {
+            if (Time.frameCount >= corpseLook)
+            {
+                corpseLook = Time.frameCount + 60;
+                corpses.Clear();
+                if (headRace == null) headRace = DefDatabase<ThingDef>.GetNamedSilentFail("OS_FishRace_" + Cantor.FishDef);
+                if (headRace != null)
+                    foreach (Thing t in map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse))
+                    {
+                        Corpse c = t as Corpse;
+                        if (c != null && c.Spawned && c.InnerPawn != null && c.InnerPawn.def == headRace) corpses.Add(c);
+                    }
+            }
+            for (int i = 0; i < corpses.Count; i++)
+            {
+                Thing c = corpses[i];
+                if (c == null || !c.Spawned || c.Map != map) continue;
+                Vector3 at = c.DrawPos; at.y = AltitudeLayer.Item.AltitudeFor() + 0.01f;
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Rot(lastHeading), new Vector3(HeadLen, 1f, HeadWide)), deadMat, 0);
+            }
         }
     }
 
@@ -345,7 +640,7 @@ namespace OpenSeas
             try
             {
                 CantorBody b = CantorBody.For(Map);
-                if (b == null || !CantorBody.Up()) { Destroy(DestroyMode.Vanish); return; }
+                if (b == null || (!CantorBody.Up() && !b.Playing)) { Destroy(DestroyMode.Vanish); return; }
                 Pawn w = b.Watched();
                 if (w == null) return;
                 Vector3 d = w.DrawPos - DrawPos; d.y = 0f;

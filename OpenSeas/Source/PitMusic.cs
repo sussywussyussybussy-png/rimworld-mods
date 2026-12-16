@@ -108,6 +108,7 @@ namespace OpenSeas
         static Piece Want()
         {
             if (Current.ProgramState != ProgramState.Playing || Current.Game == null || RimWorld.Planet.WorldRendererUtility.WorldRendered) return null;
+            if (CantorMusic.Holding) return null;          // the Cantor's organ and anthem have the floor (15 Dec)
             Map m = Find.CurrentMap;
             int depth = m == null ? -1 : CesspitLayers.DepthOf(m);
             if (depth <= 0) return null;          // the cesspit's surface keeps the game's own music
@@ -167,7 +168,7 @@ namespace OpenSeas
             }
             if (key == null || key != playing)
             {
-                fade -= dt / (want != null && want.hunt ? 0.8f : 2.5f);
+                fade -= dt / (want != null && want.hunt || CantorMusic.Holding ? 0.8f : 2.5f);
                 if (fade <= 0f)
                 {
                     fade = 0f;

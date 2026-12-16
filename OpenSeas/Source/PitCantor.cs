@@ -14,8 +14,10 @@
 //    it now. A colonist on the layer is ordered to the bone organ at the head of the choir (right-click it with the
 //    colonist selected: CompPitBoneOrgan) and plays it, PlayTicks, the one note the choir hums, the note written over
 //    and over in the book on the choirmaster's lectern (JobDriver_PitPlayBoneOrgan). Only at night, when the candles on
-//    the stalls are lit (CantorBody.CandlesLit). When the note is finished (Played) the hum takes it up and stops, the
-//    ghosts appear and turn to the player, and ComeTicks later it rises through the floor. Only while it sleeps; never
+//    the stalls are lit (CantorBody.CandlesLit). 15 Dec (the user): while it is played the organ's music takes over
+//    (CantorMusic) and the ghosts sit down in the stalls one by one AS it plays, turning to the player
+//    (CantorBody.GhostsRising); when the note is finished (Played) the hum takes it up and stops, and ComeTicks later
+//    it rises through the floor. Only while it sleeps; never
 //    again once it is dead.
 //  THE PAGES (PitLoreNotes, OS_PitFeature_ChoirPages): five loose pages of the choirmaster's music lie in the aisles and
 //    round the dais (BoneChoirLayout), and give the summoning away a page at a time.
@@ -67,7 +69,7 @@ namespace OpenSeas
         public override float Health { get { return CantorHealth; } }      // the strongest of the pit's leviathans
         public const float CantorHealth = 32f;
         public const string Key_ = "Cantor", OrganDef = "OS_PitFeature_BoneOrgan", PlayJob = "OS_PitPlayBoneOrgan";
-        public const int PlayTicks = 600, ComeTicks = 600;
+        public const int PlayTicks = 2400, ComeTicks = 300;      // 15 Dec: the organ is played for longer, to music (CantorMusic), and it rises soon after
         public override string BroodCall { get { return "sings one low note, and the choir's own creatures come up out of the bone sand to it"; } }
 
         public const string FishDef = "Fish_Pit_Cantor", PipeDef = "OS_PitCantorPipe", ShellDef = "OS_PitFeature_HummingShells";
@@ -86,6 +88,8 @@ namespace OpenSeas
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(PitLeviathanDishes.InTuneDef);
             return h != null && v != null && v.health != null && v.health.hediffSet.HasHediff(h);
         }
+
+        public static bool InChoir(Map map) { return Choir(map); }
 
         static bool Choir(Map map)
         {
@@ -133,7 +137,7 @@ namespace OpenSeas
                 by.LabelShort + " has sat down at the bone organ and played the one note on it, the note the choir hums, the note written over and over in the book on the lectern, and held it until the keyboard of teeth was too cold to touch.\n\n"
                 + "Under the floor, the hum took it up. Louder, and louder, until the bone sand shivered on the stalls. And then it stopped.\n\n"
                 + "For the first time since anyone came down the choir is silent, and every humming shell on the sand with it, and the quiet rings in the divers' ears.\n\n"
-                + "And in the candlelight the stalls are not empty any more. In every one of them, where there was nobody, there is somebody: a singer in a long grey robe, hooded, as thin as smoke, the candle showing through them. None of them sings. Every one of them has turned to look at " + by.LabelShort + ", and they do not look away.\n\n"
+                + "And while the note sounded the stalls filled, one by one, in the candlelight. In every one of them, where there was nobody, there is somebody now: a singer in a long grey robe, hooded, as thin as smoke, the candle showing through them. They sang with the organ while it played. Now none of them sings. Every one of them has turned to look at " + by.LabelShort + ", and they do not look away.\n\n"
                 + "Something under the floor has woken up, and it is coming up to answer." + (r.scarred ? " It has been hurt before. It remembers who by." : ""),
                 LetterDefOf.ThreatBig, new LookTargets(organ));
         }
@@ -518,8 +522,20 @@ namespace OpenSeas
             {
                 pawn.rotationTracker.FaceTarget(job.targetA);
                 Thing organ = job.targetA.Thing;
-                if (organ == null || !pawn.IsHashIntervalTick(90)) return;
-                MoteMaker.ThrowText(organ.DrawPos + new Vector3(Rand.Range(-2f, 2f), 0f, 1f), pawn.Map, "*a low note*", new Color(0.85f, 0.78f, 1f), 2.5f);
+                if (organ == null) return;
+                // the ghosts sit down in the stalls as it plays (15 Dec)
+                if (pawn.IsHashIntervalTick(10))
+                {
+                    try
+                    {
+                        CantorBody b = CantorBody.For(pawn.Map);
+                        if (b != null) b.GhostsRising(pawn, 1f - ticksLeftThisToil / (float)Cantor.PlayTicks);
+                    }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the ghosts sitting down: " + e, 81241799); }
+                }
+                if (!pawn.IsHashIntervalTick(150)) return;
+                string[] says = { "*the organ*", "*the one note*", "*the choir sings with it*", "*the pipes groan*" };
+                MoteMaker.ThrowText(organ.DrawPos + new Vector3(Rand.Range(-2f, 2f), 0f, 1f), pawn.Map, says[Rand.Range(0, says.Length)], new Color(0.85f, 0.78f, 1f), 2.5f);
             };
             play.handlingFacing = true;
             play.WithProgressBarToilDelay(TargetIndex.A);

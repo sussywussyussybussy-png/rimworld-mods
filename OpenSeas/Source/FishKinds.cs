@@ -1371,6 +1371,7 @@ namespace OpenSeas
             float shown = info.known ? FishFill.DrawSize(fish.defName, t.draw) : t.draw;      // the picture's empty canvas allowed for (FishFill)
             g.drawSize = new Vector2(shown, shown);
             g.shaderType = ShaderTypeDefOf.Cutout;
+            if (fish.defName == Cantor.FishDef) { g.texPath = "OpenSeas/Leviathan/Blank"; g.graphicClass = typeof(Graphic_Single); }   // CantorBody draws the whole beast (15 Dec)
             ls.bodyGraphicData = g;
             if (pKind.lifeStages[0].dessicatedBodyGraphicData != null)
             {
