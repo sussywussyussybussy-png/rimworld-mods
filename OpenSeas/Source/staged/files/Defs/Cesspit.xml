@@ -4214,7 +4214,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BoneCarp</defName>
     <label>bone carp</label>
-    <description>A pale carp barred with grey exactly where its ribs lie, so that it looks like its own skeleton swimming. It grubs in the sand of the cesspit's bone choir with its whiskers for whatever is buried there.</description>
+    <description>A carp as clear as glass, so clear that all there is to see of it is its skeleton: a white skull with a dark eye in it, a spine, every rib and the rays of every fin, swimming by itself. It grubs in the sand of the cesspit's bone choir with its whiskers for whatever is buried there.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BoneCarp</texPath>
     </graphicData>

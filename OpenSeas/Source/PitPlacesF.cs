@@ -595,6 +595,18 @@ namespace OpenSeas
             PutBig(p, F("BoneOrgan"), new IntVec3(mx, 0, mz + half - 1));
             foreach (int s in new[] { -1, 1 }) for (int k = 0; k < 3; k++) p.Spire(new IntVec3(mx + s * (5 + k), 0, mz + half + 1));
             Put(p, F("BoneLectern"), mx, mz + half - 10);
+            // (16 Dec) THE SUMMONED: the choirmaster's pages, washed out of the lectern's book, that give away how the Cantor is
+            // called up with the bone organ (PitLoreNotes, PitCantor.cs): three down the centre aisle, two by the dais
+            {
+                ThingDef pages = F("ChoirPages");
+                for (int k = 0; k < 5; k++)
+                {
+                    IntVec3 c = k < 3 ? new IntVec3(mx + Rand.RangeInclusive(-3, 3), 0, mz - half + 8 + k * (half * 2 - 24) / 3 + Rand.RangeInclusive(-3, 3))
+                                      : new IntVec3(mx + (k == 3 ? -1 : 1) * Rand.RangeInclusive(8, 14), 0, mz + half - 12 + Rand.RangeInclusive(-2, 2));
+                    for (int t = 0; t < 12 && !Free(p, c); t++) c = new IntVec3(c.x + Rand.RangeInclusive(-2, 2), 0, c.z + Rand.RangeInclusive(-2, 2));
+                    Put(p, pages, c.x, c.z);
+                }
+            }
             Vector3 head = new Vector3(mx + 0.5f, 0f, mz + half - 10 + 0.5f);
             for (float a = 15f; a <= 165f; a += 15f) { IntVec3 c = (head + F_Dir(a) * 6.5f).ToIntVec3(); if (Mathf.Abs(c.x - mx) > 1 && c.z < mz + half - 3) Put(p, stall, c.x, c.z); }
             // the south door: two tusks of bone, ribs leaning in

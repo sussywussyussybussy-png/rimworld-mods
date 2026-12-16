@@ -44,7 +44,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_BoneOrgan</defName>
     <label>bone organ</label>
-    <description>An organ whose pipes are bones, the long bones of things nobody has names for, ranked tallest in the middle, with a keyboard of teeth. Nobody plays it. The water goes in at the bottom of the pipes and out at the top, and that is the hum.</description>
+    <description>An organ whose pipes are bones, the long bones of things nobody has names for, ranked tallest in the middle, with a keyboard of teeth. Nobody plays it. The water goes in at the bottom of the pipes and out at the top, and that is the hum. One tooth in the middle of the keyboard is worn down nearly to the root, as if somebody once pressed it, and only it, for a very long time.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/BoneOrgan</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -52,6 +52,9 @@
     </graphicData>
     <fillPercent>0.9</fillPercent>
     <size>(5,2)</size>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitBoneOrgan" />
+    </comps>
   </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_BoneLectern</defName>

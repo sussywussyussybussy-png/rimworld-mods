@@ -3585,7 +3585,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Cantor</defName>
     <label>Cantor</label>
-    <description>The singer under the bone choir, as long as the choir itself: a pale fish whose skin is so thin the ribs show through it, a throat that swells like the bellows of an organ, and down its back a row of hollow bone spines that sound like organ pipes when it breathes. The choir's hum, that never stops, is it, singing in its sleep. Its flesh is white and dense, like the throat of a great cod, and its bones would make a broth.</description>
+    <description>The singer under the bone choir, and the worst thing in it. Its head is a skull like a horse's the size of a boat, the grey skin on it torn so the bone shows through, its sockets empty but for a cold violet light; its jaw hangs open on a throat that swells like the bellows of an organ. Behind the head it goes on and on, longer than the choir, a body you can see the ribs through, with a double row of hollow bone pipes standing up out of its back that sound when it breathes. The choir's hum, that never stops, is it, singing in its sleep, and the ghosts in the stalls are its congregation. Its flesh is white and dense, like the throat of a great cod, and its bones would make a broth.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Cantor</texPath>
     </graphicData>
@@ -11730,5 +11730,82 @@
       <li>OS_SushiCounter</li>
     </recipeUsers>
   </RecipeDef>
+
+
+  <!-- ============================================================ the Cantor, SUMMONED (16 Dec): playing the bone organ (PitCantor.cs) -->
+  <JobDef>
+    <defName>OS_PitPlayBoneOrgan</defName>
+    <driverClass>OpenSeas.JobDriver_PitPlayBoneOrgan</driverClass>
+    <reportString>playing the one note on the bone organ.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_PlayedTheOrgan</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>played the bone organ</label>
+        <description>I played the one note on the bone organ, and the whole floor of the choir sang it back to me. I can still feel it in my hands.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- the choirmaster's pages: loose sheets of music that give the summoning away (PitLoreNotes.cs) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ChoirPages</defName>
+    <label>choirmaster's pages</label>
+    <description>A loose sheet of the choirmaster's music, washed out of the book on the lectern and blown down the aisles of the bone choir: one note written over and over along the staves, and in the margins a few words in a cramped hand. A diver who comes close enough to pick it up will read it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ChoirPages</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
+  <!-- the Cantor's body (PitCantorBody.cs): invisible, somewhere to hit along it; every blow goes to the head -->
+  <ThingDef ParentName="OS_LeviathanBase">
+    <defName>OS_PitCantorPart</defName>
+    <label>the Cantor</label>
+    <description>The long pale body of the Cantor, the ribs showing through it and a double row of hollow bone pipes down its back.</description>
+    <thingClass>OpenSeas.CantorPart</thingClass>
+    <race>
+      <baseBodySize>8</baseBodySize>
+      <baseHealthScale>1000</baseHealthScale>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="OS_LeviathanKindBase">
+    <defName>OS_PitCantorPart</defName>
+    <label>the Cantor</label>
+    <race>OS_PitCantorPart</race>
+    <combatPower>1200</combatPower>
+  </PawnKindDef>
+
+  <!-- a ghost of the bone choir, on a stall, while the Cantor is called or here (PitCantorBody.cs: PitChoirGhost) -->
+  <ThingDef>
+    <defName>OS_PitChoirGhost</defName>
+    <label>ghost of the choir</label>
+    <description>A singer in a long grey robe, hooded, as thin as smoke, sitting in a stall of the bone choir where nobody sat a moment ago. The candlelight shows through it. It does not sing. Its face, what there is of one under the hood, is turned to somebody, and it does not look away.</description>
+    <thingClass>OpenSeas.PitChoirGhost</thingClass>
+    <category>Ethereal</category>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Cantor/ChoirGhost</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Transparent</shaderType>
+      <drawSize>(1.7,1.7)</drawSize>
+    </graphicData>
+    <altitudeLayer>Pawn</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <tickerType>Normal</tickerType>
+    <rotatable>true</rotatable>
+    <selectable>true</selectable>
+    <useHitPoints>false</useHitPoints>
+    <passability>Standable</passability>
+    <drawGUIOverlay>false</drawGUIOverlay>
+  </ThingDef>
 
 </Defs>

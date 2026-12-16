@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of thirty-five.
+  are a minority: three of fifty-seven, the Cantor the strongest (`Cantor.Health`, 32).
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -384,18 +384,36 @@ before it. The leviathan's road was not given one, because it already has its ow
   lightning's); the ei-hire makes them windborne (`OS_PitWindborne`: move speed +0.15, and its gust cannot throw them).
 - **Built (14 Dec, cloud):** `Stormwing` in `PitStormwing.cs`. Art `tools/cesspit-art/art_stormwing.py`.
 
-### 12. The Cantor — the bone choir
+### 12. The Cantor — the bone choir (overhauled 16 Dec)
 
-- **What it is:** what the bone choir hums for. The hum, that never stops, is something under the floor singing in its
-  sleep: a pale fish as long as the choir, its ivory skin thin enough to see the ribs through, a great head with a throat
-  that swells below it in pleats like an organ's bellows, a small eye with a violet iris, and down its back a row of
-  hollow bone spines standing up like organ pipes, tallest at the head, each open at the top and cut with a mouth. The
-  bone organ at the head of the choir was built by people who heard it, to answer it.
-- **Why it comes:** a natural leviathan, not summoned. The hum gathers by itself while divers are on the layer (0.006 a
-  check, about 1.4 a day), faster when they take what was tuned to it: every fallen organ pipe taken out of the sand 1.5,
-  every sounding plate pulled off its pegs 1. It never forgets. At 8 (6 once it has been driven off) the omen.
-- **Omen:** the hum stops. For the first time since anyone came down the choir is silent, every humming shell with it,
-  and the quiet rings in the divers' ears.
+- **What it is:** what the bone choir hums for, and the strongest leviathan in the pit. The hum, that never stops, is
+  something under the floor singing in its sleep. Its head is a skull like a horse's the size of a boat, the grey hide
+  on it torn away from the snout so the bone and a long uneven overbite of teeth show, wide sockets empty but for a cold
+  violet light, and a crown of short hollow bone pipes round the back of the skull. Behind the head it goes on and on,
+  longer than the choir (eighteen segments, about 38 cells): translucent grey hide with the ribs showing through, the
+  spine, a pair of hollow bone pipes standing up out of every segment with the same light down in them, torn fins of
+  membrane on bone rays, a ragged fan of bone at the tail. The bone organ at the head of the choir was built by people
+  who heard it, to call it.
+- **Built like the Feeder (16 Dec, the user: "huge and more akin to the feeder in terms of its pawn structure"):** the
+  head is the framework's pawn (its health, its phases, its corpse and dishes; drawn from above, ten cells across).
+  `CantorBody` (`PitCantorBody.cs`) draws the body behind it every frame along the way the head has gone; it rises out
+  of the floor in a coil round the head and swims out of it. Every other segment an invisible `CantorPart` pawn
+  (`OS_PitCantorPart`) is somewhere to hit it; it passes every blow to the head, so the whole length is one health
+  pool. Its own blows never touch its parts.
+- **Health:** 32 times a man's (`Cantor.Health`, over the summoned 18): the most of any.
+- **Why it comes: it is summoned** (16 Dec, the user: "summonable by playing the bone organ ... right click with a
+  pawn"). A colonist right-clicks the bone organ (`CompPitBoneOrgan`) and plays it for 600 ticks
+  (`JobDriver_PitPlayBoneOrgan`): the one note the choir hums. **Only at night, when the candles on the stalls are lit**
+  (`CantorBody.CandlesLit`: the lit stalls PitNightShift puts out at night). Only while it sleeps; never again once it
+  is dead. Five loose pages of the choirmaster's music (`OS_PitFeature_ChoirPages`, `PitLoreNotes`) lie in the aisles
+  and give it away a page at a time; the organ's one worn tooth hints at it.
+- **The ghosts (the user: "ghosts appear on the chairs and they look at the pawn ... throughout the fight until the
+  leviathan is gone and dead"):** when the note is played, a ghost of the choir (`OS_PitChoirGhost`) appears on every
+  stall, hooded, thin as smoke, and every one turns to look at whoever played, and goes on turning to them as they move,
+  for as long as the Cantor is called or here (if the player is down or gone, at whoever is nearest it). When it is
+  dead or gone, they are gone.
+- **Omen:** the hum takes the note up, louder, and stops. The choir is silent, every humming shell with it. 600 ticks
+  later it rises through the floor.
 - **On the layer, the choir answers it:** the humming shells near a diver ring with its voice: every 600 ticks (380
   enraged) a ring round each shell within 7 of a diver (1.2 to 3.4 out), three at once (five enraged), warned 120: blunt
   5-9, a stun of 30. Right at the shell is safe; a step out is not.
@@ -404,8 +422,15 @@ before it. The leviathan's road was not given one, because it already has its ow
   16 degrees either side, 24 long, warned 130 and 145: blunt 12-18, a stun of 45; one move in three when it could sing
   the note), *the intake* (a diver within 7: it draws breath, and 40 ticks on every diver within 10 is drawn up to 3
   cells toward it; then its mouth closes on the floor round it, a disc of 3.6 warned 110: bite 14-22, a stun of 60).
+- **New moves (16 Dec, "it should have more attacks"):** *the requiem* (the ghosts within 20 of a diver, eight, eleven
+  enraged, each sing a lane through the diver and 7 beyond, 0.8 either side, staggered 14 ticks, warned 160: blunt 9-15,
+  a stun of 40, a chill), *the coil* (a diver within 4 of its body: a disc of 2.6 on every other segment, warned 150:
+  blunt 12-20, a stun of 60), *bone rain* (14 discs of bone splinters, 20 enraged, on and within 7 of a diver, 1.4 wide,
+  staggered 7 ticks, warned 130: stab 8-14), *the toll* (enraged only: four lanes out of it 24 long, and twice more
+  turned 30 degrees, 45 ticks apart: blunt 12-18, a stun of 60). A move every 520 ticks or so (320 enraged).
 - **Signature, the anthem:** rings going out from it one after another, 4 to 13.6 out, each 28 ticks after the last,
-  four of them (six at the last stand): blunt 9-15, a stun of 45.
+  four of them (six at the last stand): blunt 9-15, a stun of 45. From the second phase the requiem with it (fourteen
+  ghosts); at the last stand the coil as well.
 - **Volley:** a trail, *the note follows you*. **Desperation:** ripples, *the last hymn*. **Surge:** *it rises through
   the floor*. **Brood:** it sings one low note, and the choir's creatures come up out of the bone sand to it.
 - **Fights to the end:** provoked as it comes, so it never leaves.
@@ -418,7 +443,8 @@ before it. The leviathan's road was not given one, because it already has its ow
   steadies its eater for a day (`OS_PitSteadied`: blunt armour +0.35, against its notes and the shells'); the broth puts
   them in tune with it (`OS_PitInTune`: its intake cannot draw them, and social impact +0.15).
 - **Built (14 Dec, cloud):** `Cantor` in `PitCantor.cs`. Art `tools/cesspit-art/art_cantor.py`,
-  `tools/cesspit-art/art_cantordishes.py`.
+  `tools/cesspit-art/art_cantordishes.py`. **Overhauled (16 Dec):** `PitCantorBody.cs`; art
+  `tools/cesspit-art/art_cantor_overhaul.py` (head, body, tail, icon, ghosts, pages).
 
 ### 13. The Lightcatcher — the glass forest
 

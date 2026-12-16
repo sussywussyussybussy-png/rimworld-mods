@@ -241,9 +241,10 @@ namespace OpenSeas
         public const float DriveOffAt = 0f, EnrageAt = 0.5f, LastStandAt = 0.25f, LastStandGap = 0.6f, LeviathanHealth = 12f, SummonedHealth = 18f, RoarR = 6.5f;
         public const int RoarWarn = 150;
         public virtual bool Summoned { get { return false; } }       // THE SUMMONED: called on purpose, and stronger for it
+        public virtual float Health { get { return Summoned ? SummonedHealth : LeviathanHealth; } }   // its body size's health scale
         public static float HealthOf(string fishDefName)
         {
-            for (int i = 0; i < All.Count; i++) if (All[i].Fish == fishDefName) return All[i].Summoned ? SummonedHealth : LeviathanHealth;
+            for (int i = 0; i < All.Count; i++) if (All[i].Fish == fishDefName) return All[i].Health;
             return LeviathanHealth;
         }
         public const int GraceTicks = 2500, OmenTicks = 2500;
@@ -1078,7 +1079,7 @@ namespace OpenSeas
                 for (int i = 0; i < here.Count; i++)
                 {
                     Pawn v = here[i] as Pawn;
-                    if (v != null && v != not && !v.Dead && !got.Contains(v)) got.Add(v);
+                    if (v != null && v != not && !(v is CantorPart) && !v.Dead && !got.Contains(v)) got.Add(v);
                 }
             }
             return got;

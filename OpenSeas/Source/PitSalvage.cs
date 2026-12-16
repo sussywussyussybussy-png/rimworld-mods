@@ -49,8 +49,6 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Hoardmother's garden: " + e, 81241379); }
             try { Stormwing.Taken(previousMap, parent.Position, parent.def.defName); }      // taken from the Stormwing's sky (PitStormwing.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Stormwing's sky: " + e, 81241387); }
-            try { Cantor.Taken(previousMap, parent.Position, parent.def.defName); }      // taken from what was tuned to the Cantor (PitCantor.cs)
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Cantor's choir: " + e, 81241396); }
             try { Lightcatcher.Taken(previousMap, parent.Position, parent.def.defName); }      // a piece of the Lightcatcher's forest taken (PitLightcatcher.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Lightcatcher's forest: " + e, 81241402); }
             try { PitchWyrm.Taken(previousMap, parent.Position, parent.def.defName); }      // pitch taken from the Pitch Wyrm's pits (PitPitchWyrm.cs)

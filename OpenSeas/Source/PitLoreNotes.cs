@@ -40,6 +40,16 @@ namespace OpenSeas
                     "\"Only at night. By day the dome is empty and the projector shows nothing, and she will not come down to an empty sky; and once she has come down she does not go back up, day or night, until one of you is dead.\"",
                     "\"Do not make her picture unless you mean to be seen by her. When she comes, her stars come with her, and they fall. Watch the floor. Every one of them marks where it will land.\""
                 }));
+            books.Add(new PitLoreBook(Cantor.Key_, "OS_PitFeature_ChoirPages", "The choirmaster's pages",
+                "{0} picked a loose sheet of the choirmaster's music up off the bone sand of the choir: one note written over and over along every stave, and in the margin, in a cramped hand:",
+                new[]
+                {
+                    "\"Still the one note. Every service, every year, the one note. The new boys ask why we do not sing anything else, and I tell them: because it does not. We are not singing to God down here. We are singing along.\"",
+                    "\"The hum is under the floor, not in the pipes. I have had my ear to the sand. It breathes in, and the hum goes thin; it breathes out, and the shells ring. It is asleep. It has been asleep since before the stalls were cut.\"",
+                    "\"The old choirmaster said the organ was not built to accompany us. It was built to call it. One note, his note, the worn tooth in the middle of the keyboard, held until the hands go cold. He said the hum takes it up, and then it stops, and then it comes.\"",
+                    "\"Nobody has played it in my time. The book says the last who did was not a choirmaster but a diver, a stranger, who sat down at it without asking. The book does not say what became of the diver. The page after is torn out.\"",
+                    "\"If it is ever woken: the shells will ring with it, so stand right at one or well away. When it sings its note, a ring through you, step in or out. When it draws breath, it draws you in. It will not stop until one of you does.\""
+                }));
             books.Add(new PitLoreBook(TheOther.Key_, "OS_PitFeature_CuttersLedger", "The cutter's ledger",
                 "{0} picked a page of a mirror cutter's ledger up off the glass sand, the columns of slabs and weights ruled in a firm hand, and under them, in the same hand but smaller, a note:",
                 new[]
