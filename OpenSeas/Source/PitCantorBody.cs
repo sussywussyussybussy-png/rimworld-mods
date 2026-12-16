@@ -27,6 +27,7 @@ using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -123,6 +124,7 @@ namespace OpenSeas
             {
                 int now = Find.TickManager.TicksGame;
                 if (!partsChecked) { partsChecked = true; ClearStrayParts(); }
+                if (now % 10 == 0) WatchOrgan(now);
                 Pawn head = Head(map);
                 if (head == null)
                 {
@@ -280,6 +282,36 @@ namespace OpenSeas
 
         // ------------------------------------------------------------------ the ghosts
         public bool Playing { get { return Find.TickManager.TicksGame <= playingUntil; } }
+        int playStart = -1;
+        Pawn player;
+
+        // someone sitting at the bone organ playing the note (JobDriver_PitPlayBoneOrgan): the stalls fill as it plays.
+        // Watched from here, because the organ toil's own tick never ran in the game (15 Dec, the user: "Ghosts still
+        // dont appear mid-organ play").
+        void WatchOrgan(int now)
+        {
+            Pawn who = null; Thing organ = null;
+            List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < ours.Count && who == null; i++)
+            {
+                Pawn p = ours[i];
+                Job j = p.CurJob;
+                if (j == null || j.def == null || j.def.defName != Cantor.PlayJob) continue;
+                Thing o = j.targetA.Thing;
+                if (o == null || !o.Spawned || (p.pather != null && p.pather.Moving)) continue;
+                if (!o.OccupiedRect().ExpandedBy(1).Contains(p.Position)) continue;
+                who = p; organ = o;
+            }
+            if (who == null) { if (now > playingUntil) { playStart = -1; player = null; } return; }
+            if (Cantor.NotNow(map) != null) return;
+            if (playStart < 0 || player != who) { playStart = now; player = who; }
+            GhostsRising(who, (now - playStart) / (float)Cantor.PlayTicks);
+            if ((now - playStart) % 150 == 0)
+            {
+                string[] says = { "*the organ*", "*the one note*", "*the choir sings with it*", "*the pipes groan*" };
+                MoteMaker.ThrowText(organ.DrawPos + new Vector3(Rand.Range(-2f, 2f), 0f, 1f), map, says[Rand.Range(0, says.Length)], new Color(0.85f, 0.78f, 1f), 2.5f);
+            }
+        }
 
         // the organ is being played (frac of the note so far): the stalls fill, from the back of the choir to the player
         public void GhostsRising(Pawn by, float frac)

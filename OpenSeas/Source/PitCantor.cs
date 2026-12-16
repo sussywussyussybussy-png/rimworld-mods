@@ -518,25 +518,12 @@ namespace OpenSeas
             Toil play = ToilMaker.MakeToil("PlayBoneOrgan");
             play.defaultCompleteMode = ToilCompleteMode.Delay;
             play.defaultDuration = Cantor.PlayTicks;
+            // the ghosts and the motes while it plays are CantorBody.WatchOrgan's: a toil's tick did not run here (15 Dec)
             play.tickAction = delegate
             {
                 pawn.rotationTracker.FaceTarget(job.targetA);
-                Thing organ = job.targetA.Thing;
-                if (organ == null) return;
-                // the ghosts sit down in the stalls as it plays (15 Dec)
-                if (pawn.IsHashIntervalTick(10))
-                {
-                    try
-                    {
-                        CantorBody b = CantorBody.For(pawn.Map);
-                        if (b != null) b.GhostsRising(pawn, 1f - ticksLeftThisToil / (float)Cantor.PlayTicks);
-                    }
-                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the ghosts sitting down: " + e, 81241799); }
-                }
-                if (!pawn.IsHashIntervalTick(150)) return;
-                string[] says = { "*the organ*", "*the one note*", "*the choir sings with it*", "*the pipes groan*" };
-                MoteMaker.ThrowText(organ.DrawPos + new Vector3(Rand.Range(-2f, 2f), 0f, 1f), pawn.Map, says[Rand.Range(0, says.Length)], new Color(0.85f, 0.78f, 1f), 2.5f);
             };
+            play.tickIntervalAction = delegate(int delta) { pawn.rotationTracker.FaceTarget(job.targetA); };
             play.handlingFacing = true;
             play.WithProgressBarToilDelay(TargetIndex.A);
             yield return play;
